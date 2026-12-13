@@ -41,6 +41,16 @@ test('shore counts use the municipalities and stay aggregate', () => {
   assert.doesNotMatch(url, /Sold|UnparsedAddress|ListPrice/);
 });
 
+test('the mobile layout wins over the desktop two-column rule', async () => {
+  const css = await fs.readFile('app/claude.css', 'utf8');
+  const desktop = css.indexOf('.pilot-columns { display: grid; grid-template-columns: 1fr 1fr');
+  const mobile = css.lastIndexOf('.pilot-columns, .alert-optional, .pilot-listings');
+  assert.ok(desktop > 0);
+  assert.ok(mobile > desktop);
+  assert.match(css.slice(mobile, mobile + 700), /grid-template-columns: 1fr/);
+  assert.match(css.slice(mobile, mobile + 700), /page-mobile-actions \{ display: grid/);
+});
+
 test('visitor pages do not keep the audit phrases', async () => {
   const paths = [...await filesUnder('app'), ...await filesUnder('components')];
   const banned = /Draft for Justin|recovered public roster|community hub page|connected feed|displayable active|approved feed is connected|SEARCH TEMPORARILY UNAVAILABLE|TODO: approved page copy|Amanda Pittao/i;
