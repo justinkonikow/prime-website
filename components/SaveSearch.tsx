@@ -108,7 +108,7 @@ export function SaveSearch({
     <form className="lead-form alert-form" onSubmit={submit}>
       <h2>{heading}</h2>
       {cover ? <p>This request covers {cover}.</p> : <p>Ask the PRIME team to watch this search.</p>}
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input className="sr-only" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label>Email<input type="email" name="email" required autoComplete="email" /></label>
       <div className="alert-optional">
         <label>Minimum price<input name="minPrice" inputMode="numeric" autoComplete="off" /></label>
