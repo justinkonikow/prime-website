@@ -167,11 +167,13 @@ test('new area filters, copy, and pages stay on the published words', async () =
   const bend = activeListingQuery({ city: 'Lambton Shores', community: 'Grand Bend' });
   assert.match(bend.get('$filter'), /City eq 'Lambton Shores'/);
   assert.match(bend.get('$filter'), /CityRegion eq 'Grand Bend'/);
-  const london = classListingQuery('commercial', { cities: ['London'], transactions: ['sale', 'lease'] });
+  const london = classListingQuery('commercial', { cities: ['London'], cityPrefix: true, transactions: ['sale', 'lease', 'sale-or-lease'] });
   assert.match(london.get('$filter'), /PropertyType eq 'Commercial'/);
   assert.match(london.get('$filter'), /City eq 'London'/);
+  assert.match(london.get('$filter'), /startswith\(City,'London '\)/);
   assert.match(london.get('$filter'), /For Sale/);
   assert.match(london.get('$filter'), /For Lease/);
+  assert.match(london.get('$filter'), /For Sale or Lease/);
   const shore = await fs.readFile('app/api/area-listings/route.ts', 'utf8');
   assert.match(await fs.readFile('lib/area-loaders.mjs', 'utf8'), /South Huron/);
   assert.match(shore, /grand-bend|AREA_LOADERS/);
