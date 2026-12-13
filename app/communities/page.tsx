@@ -20,6 +20,11 @@ export default function CommunitiesPage() {
           <li><Link href="/areas/byron/">Byron, London</Link></li>
           <li><Link href="/areas/lake-huron-waterfront/">Lake Huron waterfront</Link></li>
           <li><Link href="/areas/huron-county-farms/">Huron County farms</Link></li>
+          <li><Link href="/areas/grand-bend-homes/">Grand Bend homes and cottages</Link></li>
+          <li><Link href="/areas/bayfield-homes/">Bayfield homes</Link></li>
+          <li><Link href="/areas/south-huron-farms/">Exeter and South Huron farms</Link></li>
+          <li><Link href="/areas/london-commercial/">London commercial</Link></li>
+          <li><Link href="/areas/goderich-waterfront/">Goderich waterfront</Link></li>
         </ul>
       </nav>
       <div className="listing-grid">

@@ -19,14 +19,14 @@ async function scenario(fn){
    if(url.includes('/tasks?'))return Response.json({tasks:[]});
    if(url.endsWith('/tasks')){tasks.push(JSON.parse(options.body));return Response.json({id:707});}
    throw Error('Unexpected request');
-  },sendMail:async m=>{mail.push(m);return {accepted:['info@primebrokerage.ca'],messageId:m.messageId};}};
+  },sendMail:async m=>{mail.push(m);const to=String(typeof m.to==='object'?m.to.address:m.to||'');return {accepted:[to],messageId:m.messageId};}};
  const read=async()=>JSON.parse(await fs.readFile(path.join(directory,(await fs.readdir(directory)).find(f=>f.endsWith('.json'))),'utf8'));
  try{await fn({opts,sent,mail,tasks,read});}finally{await fs.rm(directory,{recursive:true});}
 }
 
 test('unchecked or omitted choice delivers the enquiry with no newsletter request',async()=>scenario(async({opts,sent,mail,read})=>{
  const r=await acceptLead({...lead,dealsOptIn:false},opts);assert.equal(r.status,200);assert.deepEqual(r.body.newsletter,{state:'not_requested'});
- assert.equal((await read()).newsletterRequest,undefined);assert.equal(sent.length,1);assert.equal(mail.length,1);assert.equal(sent[0].person.id,49429);
+ assert.equal((await read()).newsletterRequest,undefined);assert.equal(sent.length,1);assert.equal(mail.length,2);assert.equal(sent[0].person.id,49429);
  assert.equal(sent[0].person.assignedTo,undefined);assert.equal(sent[0].person.assignedUserId,undefined);assert.match(sent[0].message,/Marketing subscription: not requested/);
 }));
 
@@ -42,13 +42,13 @@ test('affirmative Deals records only the exact topic and server receipt, never c
 test('concurrent duplicate checked submissions share one receipt/request and delivery',async()=>scenario(async({opts,sent,mail,tasks,read})=>{
  const results=await Promise.all(Array.from({length:8},()=>acceptLead({...lead,dealsOptIn:true},opts)));
  assert.equal(new Set(results.map(r=>r.body.reference)).size,1);assert.equal(new Set(results.map(r=>r.body.newsletter.requestId)).size,1);
- assert.equal(sent.length,1);assert.equal(mail.length,1);assert.equal(tasks.length,1);assert.equal((await read()).newsletterRequest.state,'requested_not_confirmed');
+ assert.equal(sent.length,1);assert.equal(mail.length,2);assert.equal(tasks.length,1);assert.equal((await read()).newsletterRequest.state,'requested_not_confirmed');
 }));
 
 test('adding Deals on a repeated enquiry does not repeat CRM/email or replace old evidence',async()=>scenario(async({opts,sent,mail,read})=>{
  const a=await acceptLead(lead,opts);const originalEvent=structuredClone(sent[0]);const b=await acceptLead({...lead,dealsOptIn:true},{...opts,now:opts.now+1000});
  assert.equal(a.body.reference,b.body.reference);assert.equal(b.body.duplicate,true);assert.equal(b.body.newsletter.state,'requested_not_confirmed');
- assert.equal(sent.length,1);assert.equal(mail.length,1);assert.deepEqual(sent[0],originalEvent);assert.equal((await read()).newsletterRequest.requestedAt,new Date(opts.now+1000).toISOString());
+ assert.equal(sent.length,1);assert.equal(mail.length,2);assert.deepEqual(sent[0],originalEvent);assert.equal((await read()).newsletterRequest.requestedAt,new Date(opts.now+1000).toISOString());
 }));
 
 test('unchecked repeat is not an unsubscribe and cannot erase earlier request evidence',async()=>scenario(async({opts,read,sent})=>{
@@ -64,7 +64,7 @@ test('strings, generic inquiry consent and account service never imply newslette
 
 test('newsletter request does not change enquiry outage/retry state or claim delivery',async()=>scenario(async({opts,read,mail})=>{
  const r=await acceptLead({...lead,dealsOptIn:true},{...opts,fetcher:async()=>new Response(null,{status:503})});
- assert.equal(r.status,202);assert.equal(r.body.queued,true);assert.equal(mail.length,1);assert.equal(r.body.newsletter.state,'requested_not_confirmed');
+ assert.equal(r.status,202);assert.equal(r.body.queued,true);assert.equal(mail.length,2);assert.equal(r.body.newsletter.state,'requested_not_confirmed');
  assert.equal((await read()).channels.crm.done,false);assert.equal((await read()).newsletterRequest.deliveryHeld,true);
 }));
 
@@ -97,9 +97,9 @@ test('a later unchecked enquiry preserves the earlier held request and original 
  assert.equal(files.length,2);
  const history=JSON.parse(await fs.readFile(path.join(opts.directory,`history-${a.body.reference}.json`),'utf8'));
  assert.deepEqual(history,before);assert.equal(history.newsletterRequest.deliveryHeld,true);
- assert.equal(sent.length,2);assert.equal(mail.length,2);
+ assert.equal(sent.length,2);assert.equal(mail.length,4);
  assert.match(mail[0].text,/Separate optional Deals request recorded; subscription not confirmed/);
- assert.match(mail[1].text,/No newsletter subscription requested/);
+ assert.match(mail[2].text,/No newsletter subscription requested/);
  await retryPending({...opts,env:{},now:opts.now+31*86400000});
  assert.deepEqual(await queueSummary(opts.directory),{pending:0,needsReview:0,corrupt:0,newsletterRequestsPending:1});
 }));

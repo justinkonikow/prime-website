@@ -180,7 +180,7 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(pilot, /specialist\.email/);
   assert.match(pilots.join('\n'), /the PRIME team|a PRIME farm and land specialist/i);
   assert.match(pilots[2], /Ask PRIME to watch this/);
-  assert.match(pilots[0], /Approved Byron description/);
+  assert.match(pilots[0], /Byron homes for sale: village feel, London address/);
   assert.match(pilots[1], /Lambton Shores/);
   assert.match(pilots[1], /Bluewater/);
   assert.doesNotMatch(pilots.join('\n'), /Draft for Justin|displayable active|connected feed|community hub page/);

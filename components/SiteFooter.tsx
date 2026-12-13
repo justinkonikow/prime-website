@@ -14,6 +14,19 @@ export function SiteFooter() {
           <p><Link href="/listings">Listings</Link><br /><Link href="/communities">Communities</Link><br /><Link href="/sold">Member sold search</Link><br /><Link href="/blog">Articles</Link></p>
         </div>
         <div>
+          <strong>Areas</strong>
+          <p>
+            <Link href="/areas/byron/">Byron</Link><br />
+            <Link href="/areas/lake-huron-waterfront/">Lake Huron shore</Link><br />
+            <Link href="/areas/huron-county-farms/">Huron County farms</Link><br />
+            <Link href="/areas/grand-bend-homes/">Grand Bend</Link><br />
+            <Link href="/areas/bayfield-homes/">Bayfield</Link><br />
+            <Link href="/areas/south-huron-farms/">Exeter and South Huron farms</Link><br />
+            <Link href="/areas/london-commercial/">London commercial</Link><br />
+            <Link href="/areas/goderich-waterfront/">Goderich waterfront</Link>
+          </p>
+        </div>
+        <div>
           <strong>Brokerage</strong>
           <p><Link href="/agents">Team</Link><br /><Link href="/about">About</Link><br /><Link href="/join">Join PRIME</Link><br /><Link href="/privacy">Privacy notice</Link></p>
         </div>

@@ -21,7 +21,11 @@ process.on('message',async message=>{
     const result=await acceptLead({name:'Owner controlled test',email:'jkonikow@gmail.com',kind:'info',listingId:'LOCAL-ONLY',sourcePage:'/listing/local-only',consent:true,dealsOptIn:process.env.PRIME_RECEIPT_TEST_CHECKED==='1'}, {
       directory,now:Date.parse('2026-11-19T20:00:00Z'),
       env:{FUB_API_KEY:'local-mock',SMTP_HOST:'local.invalid',SMTP_USER:'local-mock',SMTP_PASS:'local-mock',MAIL_FROM:'website@primebrokerage.ca'},
-      fetcher,sendMail:async()=>{await record('email');return{accepted:['info@primebrokerage.ca']};}
+      fetcher,sendMail:async message=>{
+        const to=String(typeof message.to==='object'?message.to.address:message.to||'').toLowerCase();
+        if(to==='info@primebrokerage.ca')await record('email');
+        return{accepted:[to]};
+      }
     });
     process.send({result},()=>process.disconnect());
   } catch(error) {process.send({error:error.message},()=>process.disconnect());process.exitCode=1;}

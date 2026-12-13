@@ -22,6 +22,7 @@ export function HomeSearch({ status }: { status: string }) {
       </form>
       <div className="hero-actions">
         <Link className="button" href="/home-valuation/">What&apos;s my property worth?</Link>
+        <Link className="button secondary" href="/alerts/">Get matching listings by email</Link>
         <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
       </div>
       <div className="hc-chips">

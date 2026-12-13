@@ -7,6 +7,7 @@ import { SalesRequest } from './SalesRequest';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
+import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
@@ -148,7 +149,12 @@ export function AreaPilot({
             <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a> · <Link href="/our-team/">Meet the team</Link></p>
           </div>
         </div>
-        {copyApproved && guide ? <p className="area-copy">{guide}</p> : null}
+        {copyApproved && guide ? (
+          <div className="area-copy">
+            {guide.split(/\n\n+/).map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+          </div>
+        ) : null}
+        <ReviewsBlock />
         {typeLinks.length ? (
           <nav className="area-types" aria-label="Property types">
             <h2>Browse by property type</h2>

@@ -146,7 +146,7 @@ export function ListingActions({
           <label className="field"><span>Note</span><textarea name="message" rows={3} maxLength={4000} /></label>
           <label className="check">
             <input name="consent" type="checkbox" value="yes" required />
-            <span>I agree to be contacted about this showing request.</span>
+            <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
           </label>
           <button type="submit" disabled={pending === 'showing'}>Request this time</button>
         </form>
@@ -167,7 +167,7 @@ export function ListingActions({
           </label>
           <label className="check">
             <input name="consent" type="checkbox" value="yes" required />
-            <span>I agree to be contacted about this question.</span>
+            <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
           </label>
           <button type="submit" disabled={pending === 'question'}>Send question</button>
         </form>

@@ -7,6 +7,8 @@ import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
+import { ProofBar } from '../components/ProofBar';
+import { ReviewsBlock } from '../components/ReviewsBlock';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,7 +25,7 @@ function PropTxNotices() {
 
 export const metadata = pageMeta(
   'PRIME Real Estate | Southwestern Ontario',
-  'Explore available properties across Southwestern Ontario, including Norfolk, Oxford and Perth counties. Search by address or area, or ask PRIME about a property you cannot find here.',
+  'Homes, waterfront, farms, commercial and recreational property across London, Huron County and the Lake Huron shore. PRIME is locally owned.',
   '/',
 );
 
@@ -59,7 +61,7 @@ const assetClasses = [
   {
     title: 'Recreational',
     body: 'Buy or sell waterfront retreats, cottages, and four-season escapes.',
-    href: '/waterfront/',
+    href: '/recreational/',
     image: '/images/homepage/asset-recreational.jpg',
     alt: 'Waterfront property at dusk photographed by PRIME Media',
   },
@@ -95,12 +97,13 @@ export default function HomePage() {
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">
           <div className="hc-kicker">Locally owned · Global reach</div>
-          <h1>A better way to buy, sell, and invest.</h1>
-          <p className="hc-lede">More than an agent or a traditional brokerage — a locally owned real estate platform with global reach across every property class.</p>
+          <h1>Your property. Your plan. Local people with global reach.</h1>
+          <p className="hc-lede">Homes, waterfront, farms, commercial and recreational property across London, Huron County and the Lake Huron shore. PRIME is locally owned, with an in-house media team and specialists for every kind of property. Better pricing · Better marketing · Better negotiation · Better results.</p>
           <HomeSearch status={status} />
-          <p className="hero-proof">Better pricing · Better marketing · Better negotiation · Better results</p>
         </div>
       </section>
+      <ProofBar />
+      <ReviewsBlock />
 
       <section className="asset-class" aria-labelledby="asset-class-heading">
         <div className="asset-class-inner">

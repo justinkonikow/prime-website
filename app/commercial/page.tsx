@@ -8,6 +8,7 @@ import { ActiveClassList } from '../../components/ActiveClassList';
 import { LegalFinePrint } from '../../components/LegalFinePrint';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { activeClassSnapshot } from '../../lib/area-stats.mjs';
+import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +26,7 @@ export default function CommercialPage() {
       imageAlt="Commercial property photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Commercial property and investments, handled properly."
-      lede="More than an agent or a traditional brokerage. Buy, sell, or invest in retail, industrial, multi-family, and income-producing assets with local specialists and global reach."
+      lede="Commercial real estate starts with the business, not the building."
       actions={[
         { href: '#area-alert', label: 'Talk with a commercial specialist' },
         { href: '/home-valuation/?type=commercial&area=Southwestern%20Ontario', label: "What's my property worth?", secondary: true },
@@ -42,6 +43,8 @@ export default function CommercialPage() {
     >
       <div className="listing-stack">
         <div className="specialist-block">
+          <p className="asset-intro">Commercial real estate starts with the business, not the building. PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multifamily and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>
+          <p><Link href="/areas/london-commercial/">London commercial real estate</Link></p>
           <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement />
         </div>
         <div className="listings-block">

@@ -21,9 +21,9 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
     assert.match(source, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
     await fs.access('public/images/homepage/' + name);
   }
-  assert.match(page, /<h1>A better way to buy, sell, and invest\.<\/h1>/);
+  assert.match(page, /<h1>Your property\. Your plan\. Local people with global reach\.<\/h1>/);
   assert.match(page, /Locally owned · Global reach/);
-  assert.match(page, /More than an agent or a traditional brokerage/);
+  assert.match(page, /in-house media team/);
   assert.match(page, /Better pricing · Better marketing · Better negotiation · Better results/);
   assert.match(page, /The PRIME platform/);
   assert.match(page, /Every asset class\. Dedicated specialists\./);
@@ -37,7 +37,8 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.match(slides, /label: 'New Development'/);
   assert.doesNotMatch(slides, /asset-luxury\.jpg/);
   assert.match(page, /href: '\/listings\/'/);
-  assert.match(page, /href: '\/waterfront\/'/);
+  assert.match(page, /href: '\/recreational\/'/);
+  assert.match(page, /href="\/waterfront\/"/);
   assert.match(page, /href: '\/farms\/'/);
   assert.match(page, /href: '\/commercial\/'/);
   assert.match(page, /href: '\/new-development\/'/);

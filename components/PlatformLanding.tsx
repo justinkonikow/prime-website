@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
+import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
@@ -70,6 +71,7 @@ export function PlatformLanding({
             ))}
           </div>
           <div id="area-alert">{children}</div>
+          <ReviewsBlock />
           <TeamStrip slugs={teamSlugs} />
         </div>
       </section>

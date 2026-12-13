@@ -14,6 +14,12 @@ const nextConfig = {
         rules.push({ ...rule, source: rule.source + '/' });
       }
     }
+    rules.push(
+      { source: '/grand-bend/residential', destination: '/areas/grand-bend-homes/', permanent: true },
+      { source: '/grand-bend/residential/', destination: '/areas/grand-bend-homes/', permanent: true },
+      { source: '/bayfield/residential', destination: '/areas/bayfield-homes/', permanent: true },
+      { source: '/bayfield/residential/', destination: '/areas/bayfield-homes/', permanent: true },
+    );
     return rules;
   },
 };

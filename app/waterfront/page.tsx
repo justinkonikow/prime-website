@@ -18,8 +18,8 @@ export default function WaterfrontPage() {
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
       eyebrow="Locally owned · Global reach"
-      title="Waterfront and recreational property, with people who know the shore."
-      lede="More than an agent or a traditional brokerage. Buy or sell cottages, waterfront retreats, and four-season escapes with specialists who live in this market."
+      title="Waterfront property, with people who know the shore."
+      lede="Waterfront property is about more than the view."
       actions={[
         { href: '#area-alert', label: 'Talk with a waterfront specialist' },
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
@@ -33,7 +33,8 @@ export default function WaterfrontPage() {
         { title: 'Dedicated specialists', body: 'Recreational property stays with people who know the lakes and the communities along them.' },
       ]}
     >
-      <p><Link href="/areas/lake-huron-waterfront/">Grand Bend to Bayfield</Link></p>
+      <p className="asset-intro">Waterfront property is about more than the view. From the beaches of Grand Bend and Bayfield to the bluffs near Goderich, every stretch of Lake Huron shoreline is different, and so are the rules that come with it. PRIME helps buyers and sellers understand documented lake access, erosion and setbacks, year-round or seasonal roads, and municipal services or well and septic. When you sell, our in-house media team shows the property and its setting the way buyers want to see it, from the water and from the air. Tell us what you&apos;re looking for, and we&apos;ll watch the shore for you.</p>
+      <p><Link href="/areas/lake-huron-waterfront/">Grand Bend to Bayfield</Link> · <Link href="/areas/grand-bend-homes/">Grand Bend</Link> · <Link href="/areas/bayfield-homes/">Bayfield</Link> · <Link href="/areas/goderich-waterfront/">Goderich</Link> · <Link href="/recreational/">Recreational property</Link></p>
       <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement />
       <h2>Waterfront communities</h2>
       <ul className="platform-links">

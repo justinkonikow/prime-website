@@ -64,6 +64,7 @@ export function SaveSearch({
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
+        name: data.get('name'),
         email: data.get('email'),
         city: area,
         message,
@@ -109,6 +110,7 @@ export function SaveSearch({
       <h2>{heading}</h2>
       {cover ? <p>This request covers {cover}.</p> : <p>Ask the PRIME team to watch this search.</p>}
       <input className="sr-only" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <label>First name<input name="name" required autoComplete="given-name" minLength={2} maxLength={80} /></label>
       <label>Email<input type="email" name="email" required autoComplete="email" /></label>
       <div className="alert-optional">
         <label>Minimum price<input name="minPrice" inputMode="numeric" autoComplete="off" /></label>
@@ -123,7 +125,7 @@ export function SaveSearch({
       </label>
       <label className="check">
         <input type="checkbox" name="consent" value="yes" required />
-        <span>I agree to be contacted about this request.</span>
+        <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
       </label>
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Ask PRIME to watch this'}</button>
       {status ? <p role="status">{status}</p> : null}

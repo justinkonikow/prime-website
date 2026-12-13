@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 const pages = [
   ['app/farms/page.tsx', '/images/homepage/asset-farms.jpg', 'Farms and land'],
   ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
-  ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront and recreational'],
+  ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront property, with people who know the shore.'],
   ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
   ['app/sellers/page.tsx', '/images/homepage/asset-residential.jpg', 'Sell with better pricing'],
 ];

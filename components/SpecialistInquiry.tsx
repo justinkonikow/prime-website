@@ -65,7 +65,7 @@ export function SpecialistInquiry({
       <label className="field"><span>What do you need?</span><textarea name="message" required rows={4} maxLength={4000} /></label>
       <label className="check">
         <input name="consent" type="checkbox" value="yes" required />
-        <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email.</span>
+        <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
       </label>
       {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to the PRIME team'}</button>
