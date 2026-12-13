@@ -1,22 +1,30 @@
 import { pageMeta } from '../../components/seo';
 import { ListingsBrowser } from '../../components/ListingsBrowser';
+import { searchActiveResidential } from '../../lib/active-listings.mjs';
+import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Property Search | PRIME Real Estate',
-  'Search available listings by address, city or postal code.',
+  'Search available residential listings by address, city or postal code. This is not full MLS® access.',
   '/listings',
 );
 
 export default async function ListingsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
-  const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value || '']));
+  const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] || '' : value || '']));
+  const feed = await searchActiveResidential({ ...initial, asset: 'residential', transaction: 'sale' }, { env: process.env });
   return (
     <main className="page">
-      <div className="eyebrow">Live property search</div>
+      <div className="eyebrow">Residential listings</div>
       <h1>Find your place in Southwestern Ontario.</h1>
-      <p>Search available listings by address, city or postal code.</p>
-      <div className="notice">MLS® · TRREB. Information herein is deemed reliable but is not guaranteed accurate by the Toronto Regional Real Estate Board. This site may only be used by consumers that have a bona fide interest in the purchase, sale, or lease of real estate and may not be used for any commercial or other purpose.</div>
-      <ListingsBrowser initial={initial} />
+      <p>Search active residential listings by address, city or postal code. Rows without a listing brokerage are hidden.</p>
+      <ListingsBrowser initial={initial} feed={feed} />
+      <p className="notice">{VOW_RELIABLE_NOTICE}</p>
+      <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
+      <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+      <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
     </main>
   );
 }

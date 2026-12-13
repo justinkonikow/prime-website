@@ -1,7 +1,8 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { pageMeta } from '../../components/seo';
 import { SoldView } from '../../components/SoldView';
 import { VowSessionTouch } from '../../components/VowSessionTouch';
+import { clientAddress } from '../../lib/client-address.mjs';
 import { readMemberSession } from '../../lib/member-session.mjs';
 import { memberSoldResult } from '../../lib/member-sold.mjs';
 import { VowError } from '../../lib/vow-client.mjs';
@@ -45,16 +46,17 @@ function Login({ error }: { error?: string }) {
   return (
     <form className="notice" action="/api/member/login" method="post">
       <h2>Member sign-in</h2>
-      <p>Sold search stays behind a member session. This preview accepts a roster email and the server password. The session ends after 60 minutes without activity. A PropTx reviewer signs in with the account supplied in the server environment.</p>
+      <p>Sold search stays behind a member session. Sign in with your PRIME work email and the password issued for your account. The session ends after 60 minutes without activity. A PropTx reviewer uses the separate account configured on this server.</p>
       {error && <p className="notice" role="alert">{error}</p>}
-      <label>Work email<input name="email" type="email" required autoComplete="username" defaultValue="alex@primebrokerage.ca" /></label>
+      <label>Work email<input name="email" type="email" required autoComplete="username" /></label>
       <label>Password<input name="password" type="password" required autoComplete="current-password" /></label>
       <button type="submit">Sign in</button>
     </form>
   );
 }
 
-async function Results({ session, input, query }: { session: { email?: string; role?: string }; input: Query; query: Query }) {
+async function Results({ session, input, query }: { session: { email?: string; role?: string; sid?: string }; input: Query; query: Query }) {
+  const ip = clientAddress({ headers: await headers() });
   try {
     assertVowRateLimit({ key: 'search:' + (session.email || 'member'), limit: 30, windowMs: 10 * 60 * 1000 });
     const { mode, result } = await memberSoldResult(input, session);
@@ -63,8 +65,18 @@ async function Results({ session, input, query }: { session: { email?: string; r
       action: 'vow.search',
       actor: session.email || '',
       role: session.role || '',
-      detail: { city: result.city, count: result.displayableCount, capped: result.capped },
+      detail: { city: result.city, count: result.displayableCount, capped: result.capped, ip, sessionId: session.sid || '' },
     });
+    if (query.focus && /^[A-Za-z0-9_-]{1,100}$/.test(query.focus)) {
+      const shown = result.listings.some(row => row?.id === query.focus) || result.displayable.some(row => row?.id === query.focus);
+      await appendVowAudit({
+        directory: auditDirectory(),
+        action: 'vow.detail',
+        actor: session.email || '',
+        role: session.role || '',
+        detail: { listingKey: query.focus, count: shown ? 1 : 0, ip, sessionId: session.sid || '' },
+      });
+    }
     return <SoldView result={result} query={{ ...query, city: query.city || 'London', preset: query.preset || '90' }} mode={mode} focus={query.focus} />;
   } catch (error) {
     const message = error instanceof VowError ? error.message : 'Sold search is unavailable.';

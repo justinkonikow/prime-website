@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { acceptLead, validateLead } from '../../../../lib/leads.mjs';
+import { publicUrl } from '../../../../lib/request-origin.mjs';
 
 export async function POST(request: Request) {
   const form = await request.formData();
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
     sourcePage: form.get('sourcePage') || '/home-valuation/',
     consent: form.get('consent') === 'yes',
   };
-  const back = new URL('/home-valuation/', request.url);
+  const back = publicUrl(request, '/home-valuation/');
   try {
     validateLead(payload);
     const result = await acceptLead(payload);

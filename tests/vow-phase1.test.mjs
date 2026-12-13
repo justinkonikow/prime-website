@@ -62,6 +62,8 @@ test('notices, password policy, inactivity and audit logging', async () => {
   const sold = await fs.readFile('app/sold/page.tsx', 'utf8');
   assert.match(sold, /VOW_RELIABLE_NOTICE/);
   assert.match(sold, /VOW_BONA_FIDE_NOTICE/);
+  assert.doesNotMatch(sold, /preview accepts a roster email/);
+  assert.doesNotMatch(sold, /defaultValue="alex@primebrokerage.ca"/);
   assert.match(VOW_RELIABLE_NOTICE, /deemed reliable but is not guaranteed accurate by PROPTX/);
   assert.match(VOW_BONA_FIDE_NOTICE, /bona fide interest in the purchase, sale, or lease of real estate/);
   assert.match(VOW_COPYRIGHT_NOTICE, /PropTx Innovations Inc/);

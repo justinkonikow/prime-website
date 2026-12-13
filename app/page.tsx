@@ -1,7 +1,11 @@
 import Link from 'next/link';
 import { pageMeta } from '../components/seo';
 import { HomeSearch } from '../components/HomeSearch';
+import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
+import { VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'PRIME Real Estate | Southwestern Ontario',
@@ -10,7 +14,7 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01 · BUY', 'Search the MLS®.', 'Search active listings by location, price and property type. Connect with an agent for guidance.', 'Browse listings', '/listings', ''],
+  ['01 · BUY', 'Search homes.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'Browse listings', '/listings', ''],
   ['02 · SELL', "What's my home worth?", 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', 'Request a valuation', '/home-valuation', 'navy'],
   ['03 · MLS', 'Get property updates.', 'Choose your criteria and set up property updates in PRIME’s existing portal.', 'Set up listing alerts', '/sold', ''],
   ['04 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
@@ -23,8 +27,13 @@ const assets = [
   ['Recreational', 'Cottage, waterfront, seasonal, hobby'],
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const today = new Date().toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' }).toUpperCase();
+  const feed = await searchActiveResidential({ asset: 'residential', transaction: 'sale' }, { env: process.env });
+  const status = feed.live
+    ? feed.count + ' active residential listing' + (feed.count === 1 ? '' : 's') + ' from the licensed feed. This is not full MLS® access.'
+    : 'Active residential counts appear when the licensed feed returns displayable rows. This is not full MLS® access.';
+  const featured = feed.live ? feed.listings.slice(0, 6) : [];
   return (
     <>
       <section className="hc-hero">
@@ -36,7 +45,7 @@ export default function HomePage() {
           <div className="hc-kicker">PRIME Real Estate Brokerage · London + SWO</div>
           <h1>Find your next home in southwestern Ontario.</h1>
           <p className="hc-lede">Explore available properties across Southwestern Ontario, including Norfolk, Oxford and Perth counties. Search by address or area, or ask PRIME about a property you cannot find here.</p>
-          <HomeSearch />
+          <HomeSearch status={status} />
         </div>
       </section>
 
@@ -57,8 +66,12 @@ export default function HomePage() {
             <Link href="/listings?asset=farm">Farm & land →</Link>
             <Link href="/listings?asset=recreational">Recreational →</Link>
           </div>
-          <div className="home-property-message" role="alert">
-            <p>We could not load the latest listings. The licensed display feed is not connected on this preview. Try property search or call PRIME.</p>
+          <div className="home-property-message" role="status">
+            {feed.live ? (
+              <p>{feed.count.toLocaleString('en-CA')} displayable active residential listing{feed.count === 1 ? '' : 's'}. {VOW_NOT_FULL_ACCESS_NOTICE}</p>
+            ) : (
+              <p>Active residential listings are not loaded. The page is not showing sample listings and is not claiming a live MLS® feed. Try property search or call PRIME.</p>
+            )}
           </div>
           <div className="home-property-preview-footer">
             <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
@@ -73,7 +86,7 @@ export default function HomePage() {
           <div className="hc-pulse-grid">
             {[
               ['Property search', 'MLS®', 'Public active listings'],
-              ['Provider matches', '—', 'Active status in covered areas'],
+              ['Residential listings', feed.live ? feed.count.toLocaleString('en-CA') : '—', feed.live ? 'Displayable active rows' : 'Not loaded'],
               ['PRIME', 'Local', 'Agents across the region'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
               ['Your next move', 'Let’s talk', '519 473 9992'],
@@ -106,12 +119,27 @@ export default function HomePage() {
         <div className="hc-section-head">
           <div>
             <div className="hc-kicker">Just Listed · Featured</div>
-            <h2 className="hc-h2">Six homes worth a walk-through.</h2>
+            <h2 className="hc-h2">Homes worth a walk-through.</h2>
             <div className="accent-rule" />
           </div>
           <Link className="hc-rail-link" href="/listings">All listings →</Link>
         </div>
-        <p role="alert">Listings are temporarily unavailable. Please try the property search or call PRIME.</p>
+        {featured.length ? (
+          <div>
+            {featured.map((listing: { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null }) => (
+              <article key={listing.id} className="sold-card">
+                <div>
+                  <p>{listing.address || 'Address withheld by the seller'}</p>
+                  <p>Listing brokerage: {listing.listOfficeName}</p>
+                  <p>{[listing.city, listing.propertyType].filter(Boolean).join(' · ')}</p>
+                </div>
+              </article>
+            ))}
+            <p className="notice">{VOW_RELIABLE_NOTICE}</p>
+          </div>
+        ) : (
+          <p role="status">No displayable residential listings are loaded. This section does not use sample listings.</p>
+        )}
       </section>
 
       <section className="hc-coverage">
@@ -152,7 +180,7 @@ export default function HomePage() {
           <div><strong>PRIME</strong><b>real estate brokerage</b><span>southwestern Ontario</span></div>
           <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
           <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
-          <div><strong>—</strong><b>provider matches</b><span>fetched live</span></div>
+          <div><strong>{feed.live ? feed.count.toLocaleString('en-CA') : '—'}</strong><b>residential listings</b><span>{feed.live ? 'displayable rows' : 'not loaded'}</span></div>
         </div>
       </section>
 

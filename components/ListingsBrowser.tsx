@@ -1,92 +1,90 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import Link from 'next/link';
 import { LeadForm } from './LeadForm';
 
 const CITIES = ['All', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
 
-export function ListingsBrowser({ initial }: { initial: Record<string, string> }) {
-  const [filters, setFilters] = useState({
-    q: initial.q || '',
-    asset: initial.asset || 'All',
-    city: initial.city || 'All',
-    sort: initial.sort || 'updated',
-    transaction: initial.transaction || 'sale',
-    minPrice: initial.minPrice || '',
-    maxPrice: initial.maxPrice || '',
-    beds: initial.beds || '',
-    baths: initial.baths || '',
-    primeOnly: initial.primeOnly === 'true',
-  });
-  const [more, setMore] = useState(Boolean(initial.minPrice || initial.beds || initial.city));
-  const [open, setOpen] = useState(false);
-  const summary = useMemo(() => [
-    ['Location / MLS / address', filters.q],
-    ['Area', filters.city],
-    ['Category', filters.asset],
-    ['Sale or lease', filters.transaction],
-    ['Minimum price', filters.minPrice],
-    ['Maximum price', filters.maxPrice],
-    ['Minimum bedrooms', filters.beds],
-    ['Minimum bathrooms', filters.baths],
-    ['PRIME listings only', filters.primeOnly ? 'Yes' : ''],
-  ].filter(([, value]) => value && value !== 'All').map(([label, value]) => label + ': ' + value).join('\n'), [filters]);
+export type ActiveCard = {
+  id: string;
+  address: string | null;
+  city: string | null;
+  listPrice: number | null;
+  beds: number | null;
+  baths: number | null;
+  propertyType: string | null;
+  listOfficeName: string;
+  listAgentName: string | null;
+};
 
-  const update = (key: string, value: string | boolean) => setFilters(current => ({ ...current, [key]: value }));
+export type ActiveFeed = {
+  available: boolean;
+  live: boolean;
+  count: number;
+  listings: ActiveCard[];
+  error: string | null;
+  capped: boolean;
+  reason: string;
+};
+
+function money(value: number | null) {
+  if (value == null) return 'Price not reported';
+  return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
+}
+
+export function ListingsBrowser({ initial, feed }: { initial: Record<string, string>; feed: ActiveFeed }) {
+  const [open, setOpen] = useState(false);
+  const asset = initial.asset || 'residential';
+  const transaction = initial.transaction || 'sale';
 
   return (
     <>
-      <div className="search-line">
+      <form className="search-line" action="/listings/" method="get">
         <label className="grow">Search properties
-          <input aria-label="Search listings" value={filters.q} onChange={event => update('q', event.target.value)} placeholder="Address, city or postal code" />
+          <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
         </label>
-        <label>Sort results
-          <select aria-label="Sort results" value={filters.sort} onChange={event => update('sort', event.target.value)}>
-            <option value="updated">Recently updated</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
+        <label>City
+          <select aria-label="City / municipality / county" name="city" defaultValue={initial.city || 'All'}>
+            {CITIES.map(city => <option key={city}>{city}</option>)}
           </select>
         </label>
-        <button type="button" onClick={() => setMore(value => !value)}>{more ? 'Hide filters' : 'More filters'}</button>
-        <button className="secondary" type="button" onClick={() => setFilters({ q: '', asset: 'All', city: 'All', sort: 'updated', transaction: 'sale', minPrice: '', maxPrice: '', beds: '', baths: '', primeOnly: false })}>Clear filters</button>
-      </div>
-      <div className="chips">
-        {[['All', 'All properties'], ['residential', 'Residential'], ['commercial', 'Commercial'], ['farm', 'Farm & land'], ['recreational', 'Recreational']].map(([key, label]) => (
-          <button key={key} type="button" className={filters.asset === key ? '' : 'secondary'} aria-pressed={filters.asset === key} onClick={() => update('asset', key)}>{label}</button>
-        ))}
-      </div>
-      {more && (
-        <div className="filter-grid">
-          {[['minPrice', 'Minimum price'], ['maxPrice', 'Maximum price'], ['beds', 'Minimum bedrooms'], ['baths', 'Minimum bathrooms']].map(([key, label]) => (
-            <label key={key}>{label}<input type="number" min="0" aria-label={label} value={filters[key as 'minPrice']} onChange={event => update(key, event.target.value)} /></label>
+        <label>Minimum price<input aria-label="Minimum price" name="minPrice" inputMode="numeric" defaultValue={initial.minPrice || ''} /></label>
+        <label>Maximum price<input aria-label="Maximum price" name="maxPrice" inputMode="numeric" defaultValue={initial.maxPrice || ''} /></label>
+        <label>Minimum bedrooms<input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" defaultValue={initial.beds || ''} /></label>
+        <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
+        <input type="hidden" name="asset" value="residential" />
+        <input type="hidden" name="transaction" value="sale" />
+        <button type="submit">Search</button>
+      </form>
+      <p>Active residential sales only. One search shows at most 100 listings. Commercial, farm, recreational and lease listings are not on this feed. {asset !== 'residential' || transaction !== 'sale' ? 'Those categories are not requested from the feed.' : ''}</p>
+      {feed.live ? (
+        <div>
+          <p><strong>{feed.count.toLocaleString('en-CA')}</strong> displayable residential listing{feed.count === 1 ? '' : 's'}. This is not full MLS® access.{feed.capped ? ' Results are limited to 100 listings.' : ''}</p>
+          {feed.listings.map(listing => (
+            <article key={listing.id} className="sold-card">
+              <div>
+                <p className="sold-price">{money(listing.listPrice)}</p>
+                <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address withheld by the seller'}</Link></p>
+                <p>Listing brokerage: {listing.listOfficeName}</p>
+                <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType].filter(Boolean).join(' · ')}</p>
+              </div>
+            </article>
           ))}
-          <label>City / municipality / county
-            <select aria-label="City / municipality / county" value={filters.city} onChange={event => update('city', event.target.value)}>
-              {CITIES.map(city => <option key={city}>{city}</option>)}
-            </select>
-          </label>
-          <label>Sale or lease
-            <select aria-label="Sale or lease" value={filters.transaction} onChange={event => update('transaction', event.target.value)}>
-              <option value="sale">For sale</option>
-              <option value="lease">For lease</option>
-            </select>
-          </label>
-          <label className="check"><input type="checkbox" checked={filters.primeOnly} onChange={event => update('primeOnly', event.target.checked)} />PRIME listings only</label>
+        </div>
+      ) : (
+        <div role="alert" className="notice">
+          <h2>{feed.available ? 'No displayable residential listings.' : 'Active residential listings are unavailable.'}</h2>
+          <p>{feed.error || 'The licensed feed did not return displayable rows. This page is not showing sample listings and is not claiming a live MLS® feed.'}</p>
         </div>
       )}
       <section className="notice">
         <div className="eyebrow">A search with a next step</div>
         <h2>Let PRIME help narrow your search.</h2>
-        <p>Share your criteria and ask our team about suitable properties. Your current filters will be included in your request.</p>
+        <p>Share your criteria and ask our team about suitable properties.</p>
         <button type="button" onClick={() => setOpen(true)}>Help me find a property</button>
-        {open && <LeadForm sourcePage="/listings" intent={filters.transaction === 'lease' ? 'rent' : 'buy'} asset={filters.asset === 'farm' ? 'farm' : filters.asset === 'commercial' ? 'commercial' : 'residential'} subject="Help finding a property" />}
+        {open && <LeadForm sourcePage="/listings" intent="buy" asset="residential" subject="Help finding a property" />}
       </section>
-      <div role="alert" className="notice">
-        <h2>Listings are temporarily unavailable.</h2>
-        <p>The licensed display feed is not connected on this preview, so this page does not show other brokerages’ photos or listings. Call 519 473 9992 or send the search above.</p>
-        {summary && <p>{summary}</p>}
-      </div>
-      <p>Each search displays up to 100 listings. Narrow your location, price or property filters to find more matches.</p>
     </>
   );
 }

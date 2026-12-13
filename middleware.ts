@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getRequestOrigin } from './lib/request-origin.mjs';
 import { SITE, hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
 
 export function middleware(request: Request) {
@@ -14,8 +15,8 @@ export function middleware(request: Request) {
   }
   const last = url.pathname.split('/').pop() || '';
   if (request.method === 'GET' && !url.pathname.endsWith('/') && !last.includes('.')) {
-    url.pathname += '/';
-    return NextResponse.redirect(url, 308);
+    const destination = new URL(url.pathname + '/' + url.search, getRequestOrigin(request) + '/');
+    return NextResponse.redirect(destination, 308);
   }
   const response = NextResponse.next();
   const keys = [...url.searchParams.keys()];

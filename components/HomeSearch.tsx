@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-export function HomeSearch() {
+export function HomeSearch({ status }: { status: string }) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const go = (params: Record<string, string>) => {
@@ -26,8 +26,7 @@ export function HomeSearch() {
         <button className="hc-chip" type="button" onClick={() => go({ city: 'Lucan', asset: 'residential' })}>Lucan homes</button>
       </div>
       <div className="hc-search-meta">
-        <span>— provider matches · fetched live</span>
-        <span><b>Real MLS® data</b> · save searches in <a href="/sold">the property portal</a></span>
+        <span>{status}</span>
       </div>
     </div>
   );

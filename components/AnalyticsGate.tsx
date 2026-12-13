@@ -4,12 +4,14 @@ import { usePathname } from 'next/navigation';
 
 export function AnalyticsGate({ id }: { id: string }) {
   const path = usePathname() || '/';
-  if (path === '/sold' || path.startsWith('/sold/') || path.startsWith('/api/sold')) return null;
+  const bare = path.replace(/\/+$/, '') || '/';
+  if (bare === '/sold' || bare.startsWith('/sold/') || bare.startsWith('/api/sold') || bare === '/listings' || bare.startsWith('/listings/') || bare.startsWith('/api/listings')) return null;
   const script = `
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     var path = location.pathname || '';
-    if (path === '/sold' || path.indexOf('/sold/') === 0 || path.indexOf('/api/sold') === 0) return;
+    var bare = path.replace(/\/+$/, '') || '/';
+    if (bare === '/sold' || bare.indexOf('/sold/') === 0 || bare.indexOf('/api/sold') === 0 || bare === '/listings' || bare.indexOf('/listings/') === 0 || bare.indexOf('/api/listings') === 0) return;
     gtag('js', new Date());
     gtag('config', '${id}', { send_page_view: true });
     document.addEventListener('click', function (event) {
