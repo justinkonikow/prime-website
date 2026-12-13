@@ -41,7 +41,7 @@ export function AreaPilot({
   lede: string;
   hook: string;
   guide: string;
-  specialist: { name: string; email: string; slug: string; placeholder: boolean };
+  specialist: { label: string; email: string; contact: string };
   stats: Stats;
   listings: Card[];
   sourcePage: string;
@@ -75,14 +75,14 @@ export function AreaPilot({
           <p><strong>Draft for Justin&apos;s review.</strong> {guide}</p>
         </aside>
         <section className="specialist-card">
-          <div className="eyebrow">Specialist</div>
-          <h2>{specialist.name}</h2>
-          {specialist.placeholder ? <p>Owner not assigned yet. {specialist.name} is the backup until Justin names one.</p> : null}
+          <div className="eyebrow">{specialist.label}</div>
+          <h2>{specialist.contact}</h2>
+          <p>Questions about this area go to PRIME intake. The team follows up from there.</p>
           <p><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
-          <p><Link href={'/agents/' + specialist.slug + '/'}>View profile</Link></p>
+          <p><Link href="/our-team/">Meet the team</Link></p>
         </section>
         <SaveSearch sourcePage={sourcePage} assetClass={assetClass} area={area} criteria={criteria} buttonLabel="Save this search" />
-        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading="Ask the specialist" />
+        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading="Ask about this area" />
         <section>
           <h2>Active listings for this page</h2>
           {listings.length ? listings.map(listing => (

@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { appRedirects, isPublicListingKey, lookupRedirect, nextRedirects } from '../lib/seo-catalog.mjs';
-import { classifyAssetClass, resolveSpecialist, ROUTING_TABLE } from '../lib/specialist-routing.mjs';
+import { classifyAssetClass, specialistArea, INTAKE_EMAIL } from '../lib/specialist-routing.mjs';
 import { leadMeasurement } from '../lib/lead-events.mjs';
 import { routeLead, validateLead } from '../lib/leads.mjs';
 import { saveAlert } from '../lib/alerts.mjs';
@@ -33,32 +33,36 @@ test('middleware redirects path aliases with the request origin', async () => {
   assert.match(agents, /TeamGrid/);
 });
 
-test('specialist table keeps named owners and leaves the rest as backups', () => {
-  assert.equal(resolveSpecialist('farms_land', 'Huron County').name, 'Ryan McLean');
-  assert.equal(resolveSpecialist('seller').name, 'Justin Konikow');
-  assert.equal(resolveSpecialist('seller').email, 'info@primebrokerage.ca');
-  assert.equal(resolveSpecialist('residential', 'Byron').name, 'Alex Bejenaru');
-  for (const assetClass of ['waterfront', 'commercial', 'luxury', 'new_development']) {
-    const row = ROUTING_TABLE.find(entry => entry.assetClass === assetClass);
-    assert.equal(row.placeholder, true);
-    const resolved = resolveSpecialist(assetClass, 'Grand Bend');
-    assert.equal(resolved.name, 'Alex Bejenaru');
-    assert.equal(resolved.placeholder, true);
+test('website leads keep triage labels and do not assign an agent', () => {
+  for (const assetClass of ['residential', 'waterfront', 'commercial', 'luxury', 'new_development', 'farms_land', 'seller']) {
+    const card = specialistArea(assetClass);
+    assert.equal(card.email, INTAKE_EMAIL);
+    assert.equal(card.contact, 'PRIME intake');
+    assert.equal(JSON.stringify(card).includes('Ryan'), false);
+    assert.equal(JSON.stringify(card).includes('Alex'), false);
   }
-  const farm = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, asset: 'farm' });
-  assert.equal(routeLead(farm).owner, 'Ryan McLean');
-  assert.ok(routeLead(farm).tags.includes('PRIME-Web:Class:farms_land'));
-  assert.ok(routeLead(farm).tags.includes('PRIME-Web:Specialist:ryan-mclean'));
+  const farm = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, asset: 'farm', city: 'Exeter', sourcePage: '/farms/' });
+  const farmRoute = routeLead(farm);
+  assert.equal(farmRoute.intake, INTAKE_EMAIL);
+  assert.equal(farmRoute.owner, undefined);
+  assert.ok(farmRoute.tags.includes('PRIME-Web:Class:farms_land'));
+  assert.ok(farmRoute.tags.includes('PRIME-Web:Area:exeter'));
+  assert.ok(farmRoute.tags.includes('PRIME-Web:Inquiry:contact'));
+  assert.ok(farmRoute.tags.includes('PRIME-Web:Source:farms'));
+  assert.equal(farmRoute.tags.some(tag => tag.startsWith('PRIME-Web:Specialist')), false);
   const seller = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, kind: 'walkthrough', city: 'London', sourcePage: '/home-valuation/' });
-  assert.equal(routeLead(seller).owner, 'Justin Konikow');
+  assert.equal(routeLead(seller).owner, undefined);
   assert.ok(routeLead(seller).tags.includes('PRIME-Web:Class:seller'));
   assert.ok(routeLead(seller).tags.includes('PRIME-Web:Area:london'));
   assert.ok(routeLead(seller).tags.includes('PRIME-Web:Source:home-valuation'));
+  assert.ok(routeLead(seller).tags.includes('PRIME-Web:Inquiry:walkthrough'));
   const shore = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, assetClass: 'waterfront', city: 'Bayfield', sourcePage: '/waterfront/' });
-  assert.equal(routeLead(shore).owner, 'Alex Bejenaru');
-  assert.ok(routeLead(shore).tags.includes('PRIME-Web:Specialist-Pending:waterfront'));
+  assert.equal(routeLead(shore).owner, undefined);
+  assert.ok(routeLead(shore).tags.includes('PRIME-Web:Class:waterfront'));
   assert.equal(classifyAssetClass({ kind: 'recruiting', asset: 'farm' }), 'residential');
-  assert.equal(routeLead(validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, kind: 'recruiting', asset: 'farm' })).owner, 'Justin Konikow');
+  const recruiting = routeLead(validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, kind: 'recruiting', asset: 'farm' }));
+  assert.equal(recruiting.owner, undefined);
+  assert.ok(recruiting.tags.includes('PRIME-Web:Recruiting'));
 });
 
 test('alert sign-up stores an email without an account and the measurement log stays aggregate', async () => {
@@ -72,7 +76,8 @@ test('alert sign-up stores an email without an account and the measurement log s
     assert.equal(JSON.stringify(event).includes(secret), false);
     assert.equal(JSON.stringify(event).includes('Secret Street'), false);
     assert.equal(event.area, 'Byron');
-    assert.equal(event.specialist, 'Alex Bejenaru');
+    assert.equal(event.intake, 'info@primebrokerage.ca');
+    assert.equal(JSON.stringify(event).includes('Alex'), false);
     const saved = await saveAlert({
       email: 'subscriber@example.invalid',
       consent: true,

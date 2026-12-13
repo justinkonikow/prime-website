@@ -1,16 +1,16 @@
 import { pageMeta } from '../../../components/seo';
 import { AreaPilot } from '../../../components/AreaPilot';
-import { resolveSpecialist } from '../../../lib/specialist-routing.mjs';
+import { specialistArea } from '../../../lib/specialist-routing.mjs';
 
 export const metadata = pageMeta(
   'Huron County farms | PRIME Real Estate',
-  'Huron County farms and land with Ryan McLean. Farm counts are not taken from the residential feed.',
+  'Huron County farms and land. Farm counts are not taken from the residential feed. Questions go to PRIME intake.',
   '/areas/huron-county-farms',
   false,
 );
 
 export default function HuronFarmsPage() {
-  const specialist = resolveSpecialist('farms_land', 'Huron County');
+  const specialist = specialistArea('farms_land');
   return (
     <AreaPilot
       image="/images/homepage/asset-farms.jpg"
@@ -18,7 +18,7 @@ export default function HuronFarmsPage() {
       eyebrow="The PRIME platform"
       title="Huron County farms."
       lede="Agricultural acreage and working land in Huron County. Farm listings are not published on the public residential feed, so this page does not borrow a residential count."
-      hook="Tell Ryan the township and the acreage. The residential search is not used as a stand-in."
+      hook="Tell PRIME intake the township and the acreage. The residential search is not used as a stand-in."
       guide="Replace this note with PRIME's approved Huron County farm description. No acreage totals or sale prices were written here."
       specialist={specialist}
       stats={null}

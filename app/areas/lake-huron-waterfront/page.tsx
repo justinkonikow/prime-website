@@ -1,7 +1,7 @@
 import { pageMeta } from '../../../components/seo';
 import { AreaPilot } from '../../../components/AreaPilot';
 import { activeAreaSnapshot } from '../../../lib/area-stats.mjs';
-import { resolveSpecialist } from '../../../lib/specialist-routing.mjs';
+import { specialistArea } from '../../../lib/specialist-routing.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +14,7 @@ export const metadata = pageMeta(
 
 export default async function LakeHuronPage() {
   const snapshot = await activeAreaSnapshot([{ city: 'Grand Bend' }, { city: 'Bayfield' }], { env: process.env });
-  const specialist = resolveSpecialist('waterfront', 'Grand Bend');
+  const specialist = specialistArea('waterfront');
   return (
     <AreaPilot
       image="/images/homepage/asset-recreational.jpg"
@@ -22,7 +22,7 @@ export default async function LakeHuronPage() {
       eyebrow="Locally owned · Global reach"
       title="Lake Huron waterfront: Grand Bend to Bayfield."
       lede="One page for the Lambton and Huron shore between Grand Bend and Bayfield. The public feed here is active residential listings in those municipalities, not a waterfront-only extract."
-      hook="One alert covers Grand Bend through Bayfield. A waterfront owner is still to be named."
+      hook="One alert covers Grand Bend through Bayfield. Questions go to PRIME intake."
       guide="Replace this note with PRIME's approved shore description for Grand Bend, Bayfield, and the communities between them. No market statistics were written here."
       specialist={specialist}
       stats={snapshot.available ? {

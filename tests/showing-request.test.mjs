@@ -6,7 +6,10 @@ import { validateLead, routeLead, leadEvent } from '../lib/leads.mjs';
 test('showing preferences reach CRM context without changing property routing or promising an appointment', () => {
   const message = showingMessage({preferredDate:'2026-10-20',preferredPeriod:'evening',tourFormat:'video',message:'Please confirm access to the outbuildings.'});
   const lead = validateLead({name:'PRIME Synthetic QA',email:'info+showing-qa@primebrokerage.ca',consent:true,kind:'showing',intent:'buy',asset:'farm',listingId:'TEST-SYNTHETIC',message});
-  assert.equal(routeLead(lead).owner,'Ryan McLean');
+  assert.equal(routeLead(lead).owner,undefined);
+  assert.equal(leadEvent(lead).person.assignedTo,undefined);
+  assert.ok(routeLead(lead).tags.includes('PRIME-Web:Class:farms_land'));
+  assert.match(leadEvent(lead).property.url,/\/listings\/TEST-SYNTHETIC\//);
   assert(leadEvent(lead).message.includes('Preferred showing date: 2026-10-20'));
   assert(message.includes('Evening') && message.includes('Video tour, if available'));
   assert(message.includes('require confirmation'));

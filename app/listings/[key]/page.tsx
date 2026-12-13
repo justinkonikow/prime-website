@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { pageMeta } from '../../../components/seo';
 import { ListingActions } from '../../../components/ListingActions';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
-import { resolveSpecialist } from '../../../lib/specialist-routing.mjs';
+import { specialistArea } from '../../../lib/specialist-routing.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -50,7 +50,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
     ? await searchActiveResidential({ city: listing.city, asset: 'residential', transaction: 'sale' }, { env: process.env })
     : null;
   const similar = (similarFeed?.listings || []).filter((row: { id: string }) => row.id !== listing.id).slice(0, 3);
-  const specialist = resolveSpecialist('residential', listing.city || '');
+  const specialist = specialistArea('residential');
   return (
     <main className="page listing-detail">
       <p><Link href="/listings/">Back to listings</Link></p>
@@ -70,7 +70,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
         listingId={listing.id}
         city={listing.city || ''}
         address={listing.address || ''}
-        specialist={{ name: specialist.name, email: specialist.email, slug: specialist.slug, placeholder: specialist.placeholder }}
+        specialist={specialist}
       />
       <section>
         <h2>Similar active listings</h2>

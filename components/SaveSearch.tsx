@@ -64,7 +64,7 @@ export function SaveSearch({
         const delivery = data.emailed
           ? ' A confirmation email was sent. Recurring listing emails are not sent yet.'
           : ' It is stored for Follow Up Boss. Recurring listing emails are not sent yet.';
-        setStatus('Saved. ' + (data.specialist ? data.specialist + ' is the contact.' : '') + delivery);
+        setStatus('Saved. PRIME intake has this request.' + delivery);
       }
     } catch {
       setStatus('The alert was not saved. Call 519 473 9992 or email info@primebrokerage.ca.');

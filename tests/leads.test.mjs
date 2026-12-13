@@ -19,14 +19,14 @@ async function scenario(fn){const directory=await fs.mkdtemp(path.join(os.tmpdir
 test('both channels required before accepting a live inquiry',async()=>{for(const missing of ['FUB_API_KEY','SMTP_HOST','SMTP_USER','SMTP_PASS','MAIL_FROM']){const r=await acceptLead(lead,{env:{...env,[missing]:''}});assert.equal(r.status,503);assert.equal(r.body.ok,false);}});
 test('property, seller, farm, recruiting, area and campaign context remain distinct',()=>{
  const seller=validateLead({...lead,kind:'walkthrough',city:'London',propertyAddress:'123 Test St',campaign:{utm_source:'Google',utm_campaign:'valuation'}});
- assert.equal(routeLead(seller).owner,'Justin Konikow');assert.equal(leadEvent(seller).type,'Seller Inquiry');assert.equal(leadEvent(seller).property.street,'123 Test St');assert.equal(leadEvent(seller).campaign.campaign,'valuation');
- assert.equal(routeLead(validateLead({...lead,asset:'farm'})).owner,'Ryan McLean');
+ assert.equal(routeLead(seller).intake,INBOX);assert.equal(routeLead(seller).owner,undefined);assert.equal(leadEvent(seller).type,'Seller Inquiry');assert.equal(leadEvent(seller).property.street,'123 Test St');assert.equal(leadEvent(seller).campaign.campaign,'valuation');
+ assert.equal(routeLead(validateLead({...lead,asset:'farm'})).owner,undefined);assert.ok(routeLead(validateLead({...lead,asset:'farm'})).tags.includes('PRIME-Web:Class:farms_land'));
  const recruit=leadEvent(validateLead({...lead,kind:'recruiting',asset:'farm'}));assert.equal(recruit.source,'PRIME Website Replacement');assert.ok(recruit.person.tags.includes('PRIME-Web:Recruiting'));assert.match(recruit.message,/Marketing subscription: not requested/);
  assert.ok(leadEvent(seller).person.tags.includes('PRIME-Web:Area:london'));
  assert.throws(()=>validateLead(null));
 });
-test('new contact is assigned to verified eligible intake owner and inbox copy always goes to info',async()=>scenario(async({opts,sent,mail,read})=>{
- const r=await acceptLead(lead,opts);assert.equal(r.status,200);assert.equal(r.body.queued,false);assert.equal(sent[0].person.assignedUserId,1);assert.equal(sent[0].source,'PRIME Website Replacement');assert.equal(mail[0].to,INBOX);assert.equal(mail[0].replyTo.address,lead.email);assert.match(mail[0].text,/CRM status: accepted/);assert.match(mail[0].text,/people\/view\/101/);assert.equal((await read()).delivered,true);
+test('new contact is left for CRM intake and inbox copy always goes to info',async()=>scenario(async({opts,sent,mail,read})=>{
+ const r=await acceptLead(lead,opts);assert.equal(r.status,200);assert.equal(r.body.queued,false);assert.equal(sent[0].person.assignedUserId,undefined);assert.equal(sent[0].person.assignedTo,undefined);assert.equal(sent[0].source,'PRIME Website Replacement');assert.equal(mail[0].to,INBOX);assert.equal(mail[0].replyTo.address,lead.email);assert.match(mail[0].text,/CRM status: accepted/);assert.match(mail[0].text,/people\/view\/101/);assert.match(mail[0].text,/Intake: info@primebrokerage.ca/);assert.equal((await read()).delivered,true);
 }));
 test('concurrent repeated submissions share one receipt and one delivery per channel',async()=>scenario(async({opts,sent,mail})=>{
  const results=await Promise.all(Array.from({length:8},()=>acceptLead(lead,opts)));assert.equal(new Set(results.map(r=>r.body.reference)).size,1);assert.equal(sent.length,1);assert.equal(mail.length,1);
@@ -56,10 +56,11 @@ test('ambiguous CRM matches require review, but inbox copy is retained',async()=
  await acceptLead(lead,{...opts,fetcher:async(u,o)=>u.includes('/people?')?Response.json({people:[{id:4},{id:5}]}):opts.fetcher(u,o)});
  assert.equal(sent.length,0);assert.equal(mail.length,1);assert.equal((await read()).channels.crm.manual,true);
 }));
-test('requested eligible agent is assigned; paused agent falls back with review tag',async()=>scenario(async({opts,sent})=>{
- await acceptLead({...lead,agentEmail:'ryan@primebrokerage.ca'},opts);assert.equal(sent[0].person.assignedUserId,3);
- await acceptLead({...lead,agentEmail:'ryan@primebrokerage.ca',message:'paused agent scenario'},{...opts,fetcher:async(u,o)=>u.includes('/users?')?Response.json({users:team.map(v=>({...v,pauseLeadDistribution:v.id===3}))}):opts.fetcher(u,o)});
- assert.equal(sent[1].person.assignedUserId,1);assert.ok(sent[1].person.tags.includes('PRIME-Web:Routing-Review'));
+test('a requested agent is a label for intake and is not assigned',async()=>scenario(async({opts,sent})=>{
+ await acceptLead({...lead,agentEmail:'ryan@primebrokerage.ca'},opts);
+ assert.equal(sent[0].person.assignedUserId,undefined);assert.equal(sent[0].person.assignedTo,undefined);
+ assert.ok(sent[0].person.tags.includes('PRIME-Web:Agent-Requested'));
+ assert.match(sent[0].message,/not assigned/);
 }));
 test('unaccepted info recipient cannot be marked delivered',async()=>scenario(async({opts,read})=>{
  const r=await acceptLead(lead,{...opts,sendMail:async()=>({accepted:[],rejected:[INBOX]})});assert.equal(r.status,202);assert.equal((await read()).channels.email.done,false);
@@ -90,7 +91,7 @@ test('email and phone matching different contacts require review rather than cha
 
 
 test('farm inquiries use inquiry-only website intake and create an assigned follow-up task',async()=>scenario(async({opts,sent,read})=>{
- await acceptLead({...lead,asset:'farm'},opts);assert.equal(sent[0].source,'PRIME Website Replacement');assert.equal(sent[0].person.assignedUserId,3);assert.equal((await read()).channels.followup.taskId,707);
+ await acceptLead({...lead,asset:'farm'},opts);assert.equal(sent[0].source,'PRIME Website Replacement');assert.equal(sent[0].person.assignedUserId,undefined);assert.equal(sent[0].person.assignedTo,undefined);assert.ok(sent[0].person.tags.includes('PRIME-Web:Class:farms_land'));assert.equal((await read()).channels.followup.taskId,707);
 }));
 test('completed outbox removes inquiry content after duplicate window and retires receipts after thirty days',async()=>scenario(async({opts,read,sent})=>{
  const first=await acceptLead(lead,opts);await retryPending({...opts,now:opts.now+300001});

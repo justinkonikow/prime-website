@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { SaveSearch } from './SaveSearch';
 
-type Specialist = { name: string; email: string; slug: string; placeholder: boolean };
+type Specialist = { label: string; email: string; contact: string };
 
 const FAVOURITES = 'prime-favourites';
 
@@ -111,11 +111,11 @@ export function ListingActions({
   return (
     <div className="listing-actions">
       <section className="specialist-card">
-        <div className="eyebrow">Your specialist</div>
-        <h2>{specialist.name}</h2>
-        {specialist.placeholder ? <p>This class is waiting on an owner from Justin. {specialist.name} is the backup contact.</p> : <p>Assigned from the PRIME routing table for this property class.</p>}
+        <div className="eyebrow">{specialist.label}</div>
+        <h2>{specialist.contact}</h2>
+        <p>Showing requests and questions go to PRIME intake.</p>
         <p><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
-        <p><a href={'/agents/' + specialist.slug + '/'}>View profile</a></p>
+        <p><a href="/our-team/">Meet the team</a></p>
       </section>
       <section>
         <h2>Book a showing</h2>

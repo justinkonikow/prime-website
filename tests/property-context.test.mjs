@@ -13,7 +13,9 @@ test('land and farm subtypes keep their Farm & Land intake even under Commercial
     const asset = propertyAssetClass(property);
     const inquiry = validateLead({name:'PRIME synthetic QA',email:'info+site-context-qa@primebrokerage.ca',consent:true,kind:'showing',intent:'buy',asset});
     assert.equal(asset, 'farm');
-    assert.equal(routeLead(inquiry).owner, 'Ryan McLean');
+    assert.equal(routeLead(inquiry).owner, undefined);
+    assert.equal(leadEvent(inquiry).person.assignedTo, undefined);
+    assert.ok(routeLead(inquiry).tags.includes('PRIME-Web:Class:farms_land'));
     assert(leadEvent(inquiry).person.tags.includes('PRIME-Web:Asset:farm'));
   }
 });

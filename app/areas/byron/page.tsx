@@ -1,7 +1,7 @@
 import { pageMeta } from '../../../components/seo';
 import { AreaPilot } from '../../../components/AreaPilot';
 import { activeAreaSnapshot } from '../../../lib/area-stats.mjs';
-import { resolveSpecialist } from '../../../lib/specialist-routing.mjs';
+import { specialistArea } from '../../../lib/specialist-routing.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +14,7 @@ export const metadata = pageMeta(
 
 export default async function ByronPage() {
   const snapshot = await activeAreaSnapshot([{ q: 'Byron' }], { env: process.env });
-  const specialist = resolveSpecialist('residential', 'Byron');
+  const specialist = specialistArea('residential');
   return (
     <AreaPilot
       image="/images/homepage/asset-residential.jpg"
