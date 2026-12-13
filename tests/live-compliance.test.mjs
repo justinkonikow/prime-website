@@ -160,9 +160,19 @@ test('active residential listings stay on the AMPRE host and fail closed', async
   assert.equal(calls, 0);
   assert.equal(unconfigured.available, false);
   assert.equal(unconfigured.live, false);
+  assert.equal(unconfigured.count, 0);
+  assert.equal(unconfigured.reason, 'missing_idx_token');
   assert.equal(unconfigured.listings.length, 0);
+  const vowOnly = await searchActiveResidential({}, {
+    env: { TREB_VOW_TOKEN: 'vow-token-must-not-be-used', TREB_VOW_BASE_URL: 'https://evil.example/odata' },
+    fetchImpl: async () => { calls += 1; throw new Error('called'); },
+    now: NOW,
+  });
+  assert.equal(calls, 0);
+  assert.equal(vowOnly.reason, 'missing_idx_token');
+  assert.equal(vowOnly.live, false);
   const skipped = await searchActiveResidential({ asset: 'commercial' }, {
-    env: { TREB_VOW_TOKEN: 'synthetic-token', TREB_VOW_BASE_URL: 'https://evil.example/odata' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token', TREB_VOW_TOKEN: 'vow-token-must-not-be-used' },
     fetchImpl: async () => { calls += 1; throw new Error('called'); },
     now: NOW,
   });
@@ -175,7 +185,7 @@ test('active residential listings stay on the AMPRE host and fail closed', async
     listing({ ListingKey: 'LEASE1', TransactionType: 'For Lease' }),
   ]);
   const result = await searchActiveResidential({ city: 'London' }, {
-    env: { TREB_VOW_TOKEN: 'synthetic-token', TREB_VOW_BASE_URL: 'https://evil.example/odata' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token', TREB_VOW_TOKEN: 'vow-token-must-not-be-used', TREB_VOW_BASE_URL: 'https://evil.example/odata' },
     fetchImpl: impl,
     now: NOW,
   });
@@ -183,16 +193,18 @@ test('active residential listings stay on the AMPRE host and fail closed', async
   assert.equal(called.hostname, 'query.ampre.ca');
   assert.equal(called.pathname, '/odata/Property');
   assert.equal(called.protocol, 'https:');
-  assert.equal(impl.last.init.headers.Authorization, 'Bearer synthetic-token');
+  assert.equal(impl.last.init.headers.Authorization, 'Bearer idx-token');
+  assert.equal(impl.last.init.headers.Authorization.includes('vow-token'), false);
   assert.equal(impl.last.init.redirect, 'error');
   assert.equal(impl.last.init.cache, 'no-store');
   assert.equal(result.live, true);
   assert.equal(result.listings.length, 1);
   assert.equal(result.listings[0].listOfficeName, 'Example Brokerage');
-  assert.equal(JSON.stringify(result).includes('synthetic-token'), false);
+  assert.equal(JSON.stringify(result).includes('idx-token'), false);
+  assert.equal(JSON.stringify(result).includes('vow-token'), false);
   assert.equal(JSON.stringify(result).includes('COMMERCIAL1'), false);
   const stale = await searchActiveResidential({}, {
-    env: { TREB_VOW_TOKEN: 'synthetic-token' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([listing()], { date: new Date(NOW - 25 * 60 * 60 * 1000).toUTCString() }),
     now: NOW,
   });
@@ -200,25 +212,61 @@ test('active residential listings stay on the AMPRE host and fail closed', async
   assert.equal(stale.live, false);
   const tooMany = Array.from({ length: 101 }, (_, index) => listing({ ListingKey: 'ROW' + index }));
   const overflow = await searchActiveResidential({}, {
-    env: { TREB_VOW_TOKEN: 'synthetic-token' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed(tooMany),
     now: NOW,
   });
   assert.equal(overflow.listings.length, 0);
   assert.equal(overflow.live, false);
   const detail = await getActiveResidentialListing('SYNTHETIC1', {
-    env: { TREB_VOW_TOKEN: 'synthetic-token' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([listing()]),
     now: NOW,
   });
   assert.equal(detail.listing.listOfficeName, 'Example Brokerage');
   const hidden = await getActiveResidentialListing('NOOFFICE', {
-    env: { TREB_VOW_TOKEN: 'synthetic-token' },
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([listing({ ListingKey: 'NOOFFICE', ListOfficeName: ' ' })]),
     now: NOW,
   });
   assert.equal(hidden.listing, null);
   assert.equal(hidden.live, false);
+});
+
+test('idx upstream failures log status and odata error without tokens or rows', async () => {
+  const errors = [];
+  const original = console.error;
+  console.error = (...args) => { errors.push(args.map(String).join(' ')); };
+  try {
+    const failed = await searchActiveResidential({}, {
+      env: { AMPRE_IDX_TOKEN: 'idx-secret-token', TREB_VOW_TOKEN: 'vow-secret-token' },
+      fetchImpl: async () => ({
+        ok: false,
+        status: 401,
+        headers: { get: () => null },
+        json: async () => ({
+          error: { code: 'AuthDenied', message: 'Token rejected' },
+          value: [{ UnparsedAddress: '9 Secret Road', ListingKey: 'SECRETROW' }],
+        }),
+      }),
+      now: NOW,
+    });
+    assert.equal(failed.available, false);
+    assert.equal(failed.live, false);
+    assert.equal(failed.count, 0);
+    assert.equal(failed.reason, 'upstream');
+    const log = errors.join('\n');
+    assert.match(log, /"status":401/);
+    assert.match(log, /AuthDenied/);
+    assert.match(log, /Token rejected/);
+    assert.equal(log.includes('idx-secret-token'), false);
+    assert.equal(log.includes('vow-secret-token'), false);
+    assert.equal(log.includes('9 Secret Road'), false);
+    assert.equal(log.includes('SECRETROW'), false);
+    assert.equal(log.includes('Authorization'), false);
+  } finally {
+    console.error = original;
+  }
 });
 
 test('sold detail and blocked export audits keep keys and drop secrets', async () => {
@@ -246,6 +294,17 @@ test('sold detail and blocked export audits keep keys and drop secrets', async (
   assert.match(exported, /clientAddress/);
   assert.doesNotMatch(home, /fetched live/);
   assert.doesNotMatch(home, /Real MLS/);
+  assert.match(home, /VOW_RELIABLE_NOTICE/);
+  assert.match(home, /VOW_BONA_FIDE_NOTICE/);
+  assert.match(home, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(home, /VOW_COPYRIGHT_NOTICE/);
+  const listings = await fs.readFile('lib/active-listings.mjs', 'utf8');
+  assert.equal(listings.includes('TREB_VOW_TOKEN'), false);
+  assert.match(listings, /AMPRE_IDX_TOKEN/);
+  const example = await fs.readFile('.env.example', 'utf8');
+  const compliance = await fs.readFile('docs/vow-compliance.md', 'utf8');
+  assert.match(example, /^AMPRE_IDX_TOKEN=$/m);
+  assert.match(compliance, /AMPRE_IDX_TOKEN/);
   assert.doesNotMatch(search, /fetched live/);
   assert.doesNotMatch(search, /Real MLS/);
   await fs.rm(directory, { recursive: true, force: true });

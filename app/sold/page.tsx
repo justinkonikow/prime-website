@@ -3,7 +3,7 @@ import { pageMeta } from '../../components/seo';
 import { SoldView } from '../../components/SoldView';
 import { VowSessionTouch } from '../../components/VowSessionTouch';
 import { clientAddress } from '../../lib/client-address.mjs';
-import { readMemberSession } from '../../lib/member-session.mjs';
+import { readActiveMemberSession } from '../../lib/member-session.mjs';
 import { memberSoldResult } from '../../lib/member-sold.mjs';
 import { VowError } from '../../lib/vow-client.mjs';
 import { appendVowAudit, auditDirectory } from '../../lib/vow-audit.mjs';
@@ -23,7 +23,7 @@ type Query = Record<string, string | undefined>;
 export default async function SoldPage({ searchParams }: { searchParams: Promise<Query> }) {
   const query = await searchParams;
   const jar = await cookies();
-  const session = readMemberSession(jar.get('prime_member')?.value, process.env, Date.now());
+  const session = await readActiveMemberSession(jar.get('prime_member')?.value, process.env, Date.now());
   const input = { city: 'London', preset: '90', ...query };
 
   return (

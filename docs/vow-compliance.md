@@ -6,6 +6,8 @@ Site this audit covers: the Next.js app on `cursor/nextjs-frontend-f4e4`, which 
 
 Phase 1, which this build implements: sold search is a password-protected area for PRIME Members (brokers and salespersons) and for a PropTx reviewer account. It is residential only. It uses sample fixtures unless a live feed is explicitly approved. This audit did not call the live feed and did not use feed records.
 
+Public active listings and authenticated sold search use different tokens. `AMPRE_IDX_TOKEN` is the only credential for unauthenticated residential listing calls to `https://query.ampre.ca/odata/Property` (`/`, `/listings/`, `/listings/[key]/`, `/api/listings`). `TREB_VOW_TOKEN` is limited to signed-in VOW routes (`/sold/`, `/api/sold`). If `AMPRE_IDX_TOKEN` is unset, public listing pages fail closed with `reason: missing_idx_token` and do not show sample rows. Upstream IDX failures log the HTTP status and a short OData error code and message. They do not log the token, request headers, or listing rows. Logout stores the session id until its expiry under `MEMBER_DIRECTORY` or `VOW_AUDIT_DIRECTORY` (memory only when neither directory is set), so a replayed `prime_member` cookie is rejected before the 60-minute timeout.
+
 Phase 2, which is specified below and not switched on: consumer registration under Appendix B.
 
 `consumerRegistrationEnabled()` in `lib/vow-policy.mjs` always returns false, including when `VOW_CONSUMER_REGISTRATION=1` is set. Test: `reviewer access comes only from the environment and consumer registration stays off`.

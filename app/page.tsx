@@ -3,9 +3,20 @@ import { pageMeta } from '../components/seo';
 import { HomeSearch } from '../components/HomeSearch';
 import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
-import { VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
+import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
+
+function PropTxNotices() {
+  return (
+    <>
+      <p className="notice">{VOW_RELIABLE_NOTICE}</p>
+      <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
+      <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+      <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+    </>
+  );
+}
 
 export const metadata = pageMeta(
   'PRIME Real Estate | Southwestern Ontario',
@@ -68,11 +79,12 @@ export default async function HomePage() {
           </div>
           <div className="home-property-message" role="status">
             {feed.live ? (
-              <p>{feed.count.toLocaleString('en-CA')} displayable active residential listing{feed.count === 1 ? '' : 's'}. {VOW_NOT_FULL_ACCESS_NOTICE}</p>
+              <p>{feed.count.toLocaleString('en-CA')} displayable active residential listing{feed.count === 1 ? '' : 's'}.</p>
             ) : (
               <p>Active residential listings are not loaded. The page is not showing sample listings and is not claiming a live MLS® feed. Try property search or call PRIME.</p>
             )}
           </div>
+          <PropTxNotices />
           <div className="home-property-preview-footer">
             <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
             <Link className="home-property-primary" href="/listings">Open property search →</Link>
@@ -135,11 +147,11 @@ export default async function HomePage() {
                 </div>
               </article>
             ))}
-            <p className="notice">{VOW_RELIABLE_NOTICE}</p>
           </div>
         ) : (
           <p role="status">No displayable residential listings are loaded. This section does not use sample listings.</p>
         )}
+        <PropTxNotices />
       </section>
 
       <section className="hc-coverage">
