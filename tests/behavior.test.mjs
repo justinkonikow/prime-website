@@ -131,7 +131,7 @@ test("test mode is labelled and repeated submissions are deduplicated", async ()
     assert.equal(b.body.reference, a.body.reference);
     assert.equal(b.body.duplicate, true);
     assert.equal(calls, 0);
-    assert.equal((await fs.readdir(dir)).length, 1);
+    assert.equal((await fs.readdir(dir)).filter(name => name.endsWith('.json')).length, 1);
   } finally {
     await fs.rm(dir, { recursive: true });
   }

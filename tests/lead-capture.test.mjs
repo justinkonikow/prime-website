@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { appRedirects, isPublicListingKey, lookupRedirect, nextRedirects } from '../lib/seo-catalog.mjs';
+import { classifyAssetClass, resolveSpecialist, ROUTING_TABLE } from '../lib/specialist-routing.mjs';
+import { leadMeasurement } from '../lib/lead-events.mjs';
+import { routeLead, validateLead } from '../lib/leads.mjs';
+import { saveAlert } from '../lib/alerts.mjs';
+import { listingMediaRequestUrl, publicPhotoUrls } from '../lib/active-listings.mjs';
+
+test('internal redirects stay on the request host and listing keys still render', () => {
+  for (const rule of nextRedirects()) {
+    assert.equal(rule.destination.startsWith('/'), true, rule.source);
+    assert.equal(rule.destination.includes('primebrokerage.ca'), false, rule.source);
+  }
+  assert.equal(lookupRedirect('/agents'), '/our-team/');
+  assert.equal(lookupRedirect('/communities/exeter'), '/exeter/');
+  assert.equal(lookupRedirect('/listings/W1234567'), null);
+  assert.equal(isPublicListingKey('W1234567'), true);
+  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
+  assert.equal(appRedirects().some(rule => rule.source === '/listings/:slug'), false);
+  assert.equal(nextRedirects().some(rule => rule.source === '/listings/:slug'), true);
+});
+
+test('middleware redirects path aliases with the request origin', async () => {
+  const source = await fs.readFile('middleware.ts', 'utf8');
+  assert.match(source, /getRequestOrigin\(request\) \+ destination/);
+  assert.doesNotMatch(source, /SITE \+ destination/);
+  const agents = await fs.readFile('app/agents/page.tsx', 'utf8');
+  assert.doesNotMatch(agents, /permanentRedirect/);
+  assert.match(agents, /TeamGrid/);
+});
+
+test('specialist table keeps named owners and leaves the rest as backups', () => {
+  assert.equal(resolveSpecialist('farms_land', 'Huron County').name, 'Ryan McLean');
+  assert.equal(resolveSpecialist('seller').name, 'Justin Konikow');
+  assert.equal(resolveSpecialist('seller').email, 'info@primebrokerage.ca');
+  assert.equal(resolveSpecialist('residential', 'Byron').name, 'Alex Bejenaru');
+  for (const assetClass of ['waterfront', 'commercial', 'luxury', 'new_development']) {
+    const row = ROUTING_TABLE.find(entry => entry.assetClass === assetClass);
+    assert.equal(row.placeholder, true);
+    const resolved = resolveSpecialist(assetClass, 'Grand Bend');
+    assert.equal(resolved.name, 'Alex Bejenaru');
+    assert.equal(resolved.placeholder, true);
+  }
+  const farm = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, asset: 'farm' });
+  assert.equal(routeLead(farm).owner, 'Ryan McLean');
+  assert.ok(routeLead(farm).tags.includes('PRIME-Web:Class:farms_land'));
+  assert.ok(routeLead(farm).tags.includes('PRIME-Web:Specialist:ryan-mclean'));
+  const seller = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, kind: 'walkthrough', city: 'London', sourcePage: '/home-valuation/' });
+  assert.equal(routeLead(seller).owner, 'Justin Konikow');
+  assert.ok(routeLead(seller).tags.includes('PRIME-Web:Class:seller'));
+  assert.ok(routeLead(seller).tags.includes('PRIME-Web:Area:london'));
+  assert.ok(routeLead(seller).tags.includes('PRIME-Web:Source:home-valuation'));
+  const shore = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, assetClass: 'waterfront', city: 'Bayfield', sourcePage: '/waterfront/' });
+  assert.equal(routeLead(shore).owner, 'Alex Bejenaru');
+  assert.ok(routeLead(shore).tags.includes('PRIME-Web:Specialist-Pending:waterfront'));
+  assert.equal(classifyAssetClass({ kind: 'recruiting', asset: 'farm' }), 'residential');
+  assert.equal(routeLead(validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, kind: 'recruiting', asset: 'farm' })).owner, 'Justin Konikow');
+});
+
+test('alert sign-up stores an email without an account and the measurement log stays aggregate', async () => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'prime-alerts-'));
+  const secret = 'LISTING-KEY-SECRET-99';
+  try {
+    const lead = validateLead({ email: 'subscriber@example.invalid', consent: true, kind: 'alert', city: 'Byron', message: 'Byron homes', frequency: 'weekly', sourcePage: '/alerts/' });
+    assert.equal(lead.name, 'PRIME subscriber');
+    const event = leadMeasurement({ ...lead, listingId: secret, listingAddr: '1 Secret Street', propertyAddress: '1 Secret Street' });
+    assert.equal(event.type, 'alert_signup');
+    assert.equal(JSON.stringify(event).includes(secret), false);
+    assert.equal(JSON.stringify(event).includes('Secret Street'), false);
+    assert.equal(event.area, 'Byron');
+    assert.equal(event.specialist, 'Alex Bejenaru');
+    const saved = await saveAlert({
+      email: 'subscriber@example.invalid',
+      consent: true,
+      city: 'Byron',
+      message: 'Byron homes',
+      frequency: 'weekly',
+      alertKind: 'saved_search',
+      sourcePage: '/alerts/',
+      listingId: secret,
+    }, {
+      directory,
+      env: { PRIME_TEST_MODE: '1', FUB_API_KEY: 'synthetic', SMTP_HOST: 'test.invalid', SMTP_USER: 'synthetic', SMTP_PASS: 'synthetic', MAIL_FROM: 'website@primebrokerage.ca' },
+      fetcher: async () => Response.json({ people: [] }),
+      sendMail: async () => ({ accepted: ['info@primebrokerage.ca'] }),
+    });
+    assert.equal(saved.body.stored, true);
+    assert.equal(saved.body.recurringEmail, false);
+    const log = await fs.readFile(path.join(directory, 'lead-events.jsonl'), 'utf8');
+    assert.equal(log.includes(secret), false);
+    assert.match(log, /alert_signup/);
+    const alerts = await fs.readdir(path.join(directory, 'alerts'));
+    assert.equal(alerts.length, 1);
+  } finally {
+    await fs.rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('listing media urls stay encoded and drop unsafe photo values', () => {
+  const url = listingMediaRequestUrl('W1234567');
+  assert.equal(url.includes('+'), false);
+  assert.match(url, /\$filter=/);
+  assert.match(url, /\$expand=/);
+  assert.doesNotMatch(url, /%24filter|%24expand|%24select=ListingKey|%24top=1/);
+  assert.deepEqual(publicPhotoUrls([
+    { MediaURL: 'https://cdn.example/photo.jpg' },
+    { MediaURL: 'http://cdn.example/photo.jpg' },
+    { MediaURL: 'https://cdn.example/a b.jpg' },
+  ]), ['https://cdn.example/photo.jpg']);
+});
+
+test('lead capture pages keep the promise, the review copy, and the compliance lines', async () => {
+  const valuation = await fs.readFile('components/ValuationForm.tsx', 'utf8');
+  assert.match(valuation, /A PRIME specialist prepares your value within one business day/);
+  assert.match(valuation, /Address or rural parcel location/);
+  assert.match(valuation, /Step/);
+  const pilots = await Promise.all([
+    fs.readFile('app/areas/byron/page.tsx', 'utf8'),
+    fs.readFile('app/areas/lake-huron-waterfront/page.tsx', 'utf8'),
+    fs.readFile('app/areas/huron-county-farms/page.tsx', 'utf8'),
+  ]);
+  const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
+  assert.match(pilot, /data-copy-review="justin"/);
+  assert.match(pilot, /Draft for Justin/);
+  assert.match(pilot, /VOW_RELIABLE_NOTICE/);
+  assert.match(pilot, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.doesNotMatch(pilots.join('\n') + pilot, /average price|median|days on market|Brucefield|Driftwood|Pinetree|HULS/i);
+  assert.match(pilots[2], /does not borrow a residential count/);
+  const listings = await fs.readFile('app/listings/page.tsx', 'utf8');
+  assert.match(listings, /offFeed/);
+  assert.match(listings, /reason: 'kept'/);
+  const browser = await fs.readFile('components/ListingsBrowser.tsx', 'utf8');
+  assert.match(browser, /Nothing was widened/);
+  assert.match(browser, /Widen this search/);
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
+  assert.match(chrome, /\['\/alerts', 'Property Portal'\]/);
+  assert.match(chrome, /\['Saved searches', '\/alerts'\]/);
+  const home = await fs.readFile('app/page.tsx', 'utf8');
+  assert.match(home, /Set up listing alerts', '\/alerts'/);
+  assert.match(home, /href="\/commercial\/"/);
+  assert.match(home, /href="\/farms\/"/);
+  assert.match(home, /href="\/waterfront\/"/);
+  assert.doesNotMatch(home, /asset=commercial|asset=farm|asset=recreational/);
+  const detail = await fs.readFile('app/listings/[key]/page.tsx', 'utf8');
+  assert.match(detail, /Book a showing|ListingActions/);
+  assert.match(detail, /Similar active listings/);
+  assert.match(detail, /fetchListingPhotos/);
+});

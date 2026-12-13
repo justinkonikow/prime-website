@@ -28,7 +28,7 @@ export const metadata = pageMeta(
 const tiles = [
   ['01 · BUY', 'Search homes.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'Browse listings', '/listings', ''],
   ['02 · SELL', "What's my home worth?", 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', 'Request a valuation', '/home-valuation', 'navy'],
-  ['03 · MLS', 'Get property updates.', 'Choose your criteria and set up property updates in PRIME’s existing portal.', 'Set up listing alerts', '/sold', ''],
+  ['03 · MLS', 'Get property updates.', 'Save a search with your email. No account is required, and this is not full MLS® access.', 'Set up listing alerts', '/alerts', ''],
   ['04 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
@@ -137,9 +137,9 @@ export default async function HomePage() {
           <div className="home-property-types">
             <Link href="/listings">All properties →</Link>
             <Link href="/listings?asset=residential">Residential →</Link>
-            <Link href="/listings?asset=commercial">Commercial →</Link>
-            <Link href="/listings?asset=farm">Farm & land →</Link>
-            <Link href="/listings?asset=recreational">Recreational →</Link>
+            <Link href="/commercial/">Commercial →</Link>
+            <Link href="/farms/">Farm & land →</Link>
+            <Link href="/waterfront/">Recreational →</Link>
           </div>
           <div className="home-property-message" role="status">
             {feed.live ? (

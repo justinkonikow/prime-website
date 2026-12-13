@@ -10,14 +10,14 @@ const LINKS = [
   ['/communities', 'Communities'],
   ['/market-insights', 'Market Insights'],
   ['/sellers', 'Sellers'],
-  ['/sold', 'Property Portal'],
+  ['/alerts', 'Property Portal'],
   ['/our-team', 'Our Team'],
   ['/join', 'Join PRIME'],
 ];
 
 const FOOTER = [
-  ['Buy', [['Listings', '/listings'], ['Saved searches', '/sold'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
-  ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/sold']]],
+  ['Buy', [['Listings', '/listings'], ['Saved searches', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/alerts']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
 ];

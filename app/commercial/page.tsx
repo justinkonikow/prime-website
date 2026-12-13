@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
+import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 
 export const metadata = pageMeta(
@@ -28,6 +29,7 @@ export default function CommercialPage() {
         { title: 'Dedicated specialists', body: 'Commercial work stays with people who know retail, industrial, multi-family, and income property.' },
       ]}
     >
+      <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" />
       <h2>Where to go next</h2>
       <ul className="platform-links">
         {related.map((href: string) => (

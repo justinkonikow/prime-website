@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getRequestOrigin } from './lib/request-origin.mjs';
-import { SITE, hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
+import { hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
 
 export function middleware(request: Request) {
   const url = new URL(request.url);
@@ -8,7 +8,7 @@ export function middleware(request: Request) {
   const folded = hostRedirectTarget(host, url.pathname, process.env);
   if (folded) return NextResponse.redirect(folded, 301);
   const destination = lookupRedirect(url.pathname);
-  if (destination) return NextResponse.redirect(SITE + destination, 301);
+  if (destination) return NextResponse.redirect(getRequestOrigin(request) + destination, 301);
   if (url.pathname === '/api/health') {
     url.pathname = '/api/health/';
     return NextResponse.rewrite(url);

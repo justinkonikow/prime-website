@@ -14,7 +14,12 @@ export const metadata = pageMeta(
 export default async function ListingsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] || '' : value || '']));
-  const feed = await searchActiveResidential({ ...initial, asset: 'residential', transaction: 'sale' }, { env: process.env });
+  const asset = initial.asset || 'residential';
+  const transaction = initial.transaction || 'sale';
+  const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';
+  const feed = offFeed
+    ? { available: true, live: false, count: 0, listings: [], error: null, capped: false, reason: 'kept' }
+    : await searchActiveResidential({ ...initial, asset: 'residential', transaction: 'sale' }, { env: process.env });
   return (
     <main className="page">
       <div className="eyebrow">Residential listings</div>

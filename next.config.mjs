@@ -1,4 +1,4 @@
-import { nextRedirects } from './lib/seo-catalog.mjs';
+import { appRedirects } from './lib/seo-catalog.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -8,7 +8,7 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     const rules = [];
-    for (const rule of nextRedirects()) {
+    for (const rule of appRedirects()) {
       rules.push(rule);
       if (!rule.source.includes(':') && rule.source !== '/') {
         rules.push({ ...rule, source: rule.source + '/' });

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
+import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 
 export const metadata = pageMeta(
   'Farms & Land | PRIME Real Estate',
@@ -27,7 +28,8 @@ export default function FarmsPage() {
       ]}
     >
       <p className="asset-lead">Tell us the township, the acreage, and whether you are buying or selling. A PRIME specialist follows up. An inquiry does not create a representation agreement.</p>
-      <Link href="/listings/">Search available properties</Link>
+      <p><Link href="/areas/huron-county-farms/">Huron County farms</Link></p>
+      <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" />
     </PlatformLanding>
   );
 }
