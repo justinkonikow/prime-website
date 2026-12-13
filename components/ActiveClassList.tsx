@@ -13,11 +13,12 @@ function money(value: number | null) {
   return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
 }
 
-export function ActiveClassList({ listings, heading }: { listings: Card[]; heading: string }) {
+export function ActiveClassList({ listings, heading, selection = false }: { listings: Card[]; heading: string; selection?: boolean }) {
   if (!listings.length) return null;
   return (
     <section className="pilot-listings-wrap">
       <h2>{heading}</h2>
+      {selection ? <p className="pilot-note">A selection of current listings.</p> : null}
       <div className="pilot-listings">
         {listings.map(listing => (
           <article key={listing.id} className="pilot-listing">

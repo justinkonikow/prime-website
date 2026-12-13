@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { activeListingRequestUrl, classListingRequestUrl, typeCountRequestUrl, countFromPayload } from '../lib/active-listings.mjs';
+import { activeListingRequestUrl, classListingRequestUrl, typeCountRequestUrl, countFromPayload, searchActiveClass } from '../lib/active-listings.mjs';
 
 function assertODataUrl(url) {
   const parsed = new URL(url);
@@ -40,6 +40,7 @@ test('farm and commercial counts stay aggregate and the class query does not ask
   assertODataUrl(farm);
   assert.match(farm, /PropertyType%20eq%20'Farm'/);
   assert.match(farm, /PropertySubType%20eq%20'Vacant%20Land'/);
+  assert.match(farm, /PropertySubType%20eq%20'Land'/);
   assert.match(farm, /City%20eq%20'Goderich'/);
   assert.match(farm, /City%20eq%20'South%20Huron'/);
   assert.doesNotMatch(farm, /Sold/);
@@ -59,4 +60,47 @@ test('farm and commercial counts stay aggregate and the class query does not ask
   });
   assert.equal(summary, 4);
   assert.equal(countFromPayload({ value: [{ UnparsedAddress: '1 Secret Street' }] }), null);
+});
+
+test('a class search hides an incomplete total and keeps a land subtype row', async () => {
+  const now = Date.parse('2026-12-13T15:00:00Z');
+  function row(key, sub) {
+    return {
+      ListingKey: key,
+      StandardStatus: 'Active',
+      TransactionType: 'For Sale',
+      PropertyType: 'Residential',
+      PropertySubType: sub,
+      InternetEntireListingDisplayYN: true,
+      InternetAddressDisplayYN: false,
+      ListOfficeName: 'Example Brokerage',
+      City: 'Goderich',
+      ModificationTimestamp: new Date(now).toISOString(),
+    };
+  }
+  function feed(count, rows) {
+    return async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => new Date(now).toUTCString() },
+      json: async () => ({ '@odata.count': count, value: rows }),
+    });
+  }
+  const partial = await searchActiveClass('farm', {}, {
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
+    now,
+    fetchImpl: feed(12, [row('A', 'Land'), row('B', 'Vacant Land'), row('C', 'Retail')]),
+  });
+  assert.equal(partial.available, true);
+  assert.equal(partial.count, 2);
+  assert.equal(partial.capped, true);
+  assert.equal(partial.listings.length, 2);
+  assert.equal(JSON.stringify(partial).includes('idx-token'), false);
+  const complete = await searchActiveClass('farm', {}, {
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
+    now,
+    fetchImpl: feed(1, [row('A', 'Farm')]),
+  });
+  assert.equal(complete.count, 1);
+  assert.equal(complete.capped, false);
 });

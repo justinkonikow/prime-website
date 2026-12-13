@@ -33,6 +33,7 @@ export default async function HuronFarmsPage() {
         label: 'active farm and land listings in Huron County.',
       } : null}
       listings={hasListings ? snapshot.listings : []}
+      selection={Boolean(hasListings && snapshot.capped)}
       sourcePage="/areas/huron-county-farms/"
       assetClass="farms_land"
       area="Huron County"

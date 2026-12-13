@@ -362,6 +362,7 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
 .copy-placeholder strong { display: block; margin-bottom: 4px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; color: #6b7a99; }
 .pilot-stat { margin: 40px 0 8px; font-size: 18px; color: #3c4560; }
 .pilot-stat strong { display: block; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; color: #10173f; line-height: 1; margin-bottom: 4px; }
+.pilot-note { margin: 28px 0 0; color: #3c4560; }
 .pilot-listings-wrap { margin-top: 28px; }
 .pilot-listings-wrap h2 { margin: 0 0 18px; }
 .pilot-listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }

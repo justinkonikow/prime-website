@@ -38,6 +38,7 @@ export function AreaPilot({
   alertHeading,
   inquiryHeading,
   listingsHeading = 'Active listings',
+  selection = false,
 }: {
   image: string;
   imageAlt: string;
@@ -57,8 +58,9 @@ export function AreaPilot({
   alertHeading: string;
   inquiryHeading: string;
   listingsHeading?: string;
+  selection?: boolean;
 }) {
-  const showStats = Boolean(stats && stats.available && stats.count != null && stats.count > 0);
+  const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   return (
     <>
       <section className="hc-hero platform-hero pilot-hero">
@@ -98,7 +100,7 @@ export function AreaPilot({
         {showStats && stats && stats.count != null ? (
           <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}
-        <ActiveClassList listings={listings} heading={listingsHeading} />
+        <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
         <div className="pilot-notices">
           <p className="notice">{VOW_RELIABLE_NOTICE}</p>
           <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>

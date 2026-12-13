@@ -34,8 +34,8 @@ export default async function FarmsPage() {
     >
       <p className="asset-lead">Tell us the township, the acreage, and whether you are buying or selling. A PRIME farm and land specialist follows up. An inquiry does not create a representation agreement.</p>
       <p><Link href="/areas/huron-county-farms/">Huron County farms</Link></p>
-      {snapshot.count > 0 ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings.</p> : null}
-      <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" />
+      {snapshot.count > 0 && !snapshot.capped ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings.</p> : null}
+      <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" selection={snapshot.count > 0 && snapshot.capped} />
       <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" />
     </PlatformLanding>
   );
