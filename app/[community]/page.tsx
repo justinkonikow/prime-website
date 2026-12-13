@@ -3,8 +3,12 @@ import { dynamicPages } from '../../lib/seo-catalog.mjs';
 
 export const dynamicParams = false;
 
+const dedicatedLandings = new Set(['farms', 'commercial', 'waterfront']);
+
 export function generateStaticParams() {
-  return dynamicPages(1).map(page => ({ community: page.segments[0] }));
+  return dynamicPages(1)
+    .filter(page => !dedicatedLandings.has(page.segments[0]))
+    .map(page => ({ community: page.segments[0] }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ community: string }> }) {

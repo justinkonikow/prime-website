@@ -1,0 +1,33 @@
+import Link from 'next/link';
+import { pageMeta } from '../../components/seo';
+import { PlatformLanding } from '../../components/PlatformLanding';
+
+export const metadata = pageMeta(
+  'Farms & Land | PRIME Real Estate',
+  'Buy or sell agricultural acreage, rural estates, and working farmland with PRIME specialists across Southwestern Ontario.',
+  '/farms',
+);
+
+export default function FarmsPage() {
+  return (
+    <PlatformLanding
+      image="/images/homepage/asset-farms.jpg"
+      imageAlt="Aerial view of rural acreage photographed by PRIME Media"
+      eyebrow="The PRIME platform"
+      title="Farms and land, with specialists who know the ground."
+      lede="More than an agent or a traditional brokerage. PRIME is locally owned, with global reach, for people buying or selling agricultural acreage, rural estates, and working farmland."
+      actions={[
+        { href: '/contact/', label: 'Talk with a farm and land specialist' },
+        { href: '/home-valuation/', label: 'Request a valuation', secondary: true },
+      ]}
+      points={[
+        { title: 'Better pricing', body: 'Pricing starts from the land, the operation, and the local market, not a generic city average.' },
+        { title: 'Better marketing', body: 'Acreage, rural estates, and working farms are presented with photography and a story buyers can actually use.' },
+        { title: 'Dedicated specialists', body: 'You work with people who handle farms and land, whether you are buying the next property or selling one.' },
+      ]}
+    >
+      <p className="asset-lead">Tell us the township, the acreage, and whether you are buying or selling. A PRIME specialist follows up. An inquiry does not create a representation agreement.</p>
+      <Link href="/listings/">Search available properties</Link>
+    </PlatformLanding>
+  );
+}

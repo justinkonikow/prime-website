@@ -145,6 +145,17 @@
 .hc-hero:has(#hero-class-4:checked) .hero-dot-4,
 .hc-hero:has(#hero-class-5:checked) .hero-dot-5 { background: #fff; opacity: 1; }
 .hero-proof { margin: 18px 0 0; color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 1px 10px rgba(16, 23, 63, 0.55); }
+.platform-hero { min-height: 640px; }
+.platform-hero .hc-hero-photo { opacity: 1; animation: none; }
+.platform-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.platform-cta .secondary { background: #fff; }
+.platform-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.platform-points h2 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.02em; }
+.platform-points p, .platform-project p { color: #3c4560; line-height: 1.55; }
+.platform-project { margin-top: 36px; padding-top: 28px; border-top: 1px solid #e3dfd6; }
+.platform-links { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 0; list-style: none; }
+.platform-links a { color: #10173f; font-weight: 600; }
+.platform-notices { max-width: 1180px; margin: 0 auto; padding: 8px 48px 64px; }
 .asset-class { padding: 72px 48px 64px; background: #f6f4ef; }
 .asset-class-inner { max-width: 1180px; margin: 0 auto; }
 .asset-class h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -0.03em; line-height: 1.05; color: #10173f; }
@@ -298,7 +309,7 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
 .banner { background: #fff6e8; border: 1px solid #f0d7a8; padding: 12px 14px; }
 
 @media (max-width: 1100px) {
-  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .agent-grid, .asset-grid { grid-template-columns: repeat(2, 1fr); }
+  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .agent-grid, .asset-grid, .platform-points { grid-template-columns: repeat(2, 1fr); }
   .hc-coverage-head, .hc-cta-inner, .join-pillars, .join-cta, .agent-profile, .sold-stage, .footer-grid { grid-template-columns: 1fr; }
   .sold-filter-grid { grid-template-columns: repeat(2, 1fr); }
   .sold-map-pane { position: relative; top: 0; height: 320px; }
@@ -307,7 +318,8 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
   .proto-mobile-bar { display: flex; }
   .topbar, .hc-hero-content, .hc-pulse, .hc-tiles, .hc-section, .hc-coverage, .hc-trust, .hc-cta, .agent-hero, .agent-grid, .join-pillars, .join-cta, .asset-class { padding-left: 20px; padding-right: 20px; }
   .agent-hero, .agent-grid { padding-left: 20px; padding-right: 20px; }
-  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .hc-trust-grid, .agent-grid, .asset-grid { grid-template-columns: 1fr; }
+  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .hc-trust-grid, .agent-grid, .asset-grid, .platform-points { grid-template-columns: 1fr; }
+  .platform-notices { padding-left: 20px; padding-right: 20px; }
   .hc-region { grid-template-columns: 36px 1fr; }
   .hc-region-meta, .hc-region-arrow { display: none; }
   .hc-hero { min-height: 680px; }

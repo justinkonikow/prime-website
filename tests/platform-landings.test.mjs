@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+
+const pages = [
+  ['app/farms/page.tsx', '/images/homepage/asset-farms.jpg', 'Farms and land'],
+  ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
+  ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront and recreational'],
+  ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
+  ['app/sellers/page.tsx', '/images/homepage/hero-glendon-twilight.jpg', 'Sell with better pricing'],
+];
+
+test('asset-class landings use PRIME photography and platform voice', async () => {
+  const landing = await fs.readFile('components/PlatformLanding.tsx', 'utf8');
+  assert.match(landing, /VOW_RELIABLE_NOTICE/);
+  assert.match(landing, /VOW_BONA_FIDE_NOTICE/);
+  assert.match(landing, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(landing, /VOW_COPYRIGHT_NOTICE/);
+  assert.match(landing, /Better pricing · Better marketing · Better negotiation · Better results/);
+  for (const [file, image, title] of pages) {
+    const source = await fs.readFile(file, 'utf8');
+    assert.match(source, new RegExp(image.replace(/[.]/g, '\\.')));
+    assert.match(source, new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(source, /PlatformLanding/);
+    assert.doesNotMatch(source, /lorem|Brucefield|Driftwood|Pinetree|HULS/i);
+    assert.doesNotMatch(source, /fetched live|Real MLS/);
+  }
+  const development = await fs.readFile('app/new-development/page.tsx', 'utf8');
+  assert.match(development, /id="crown-sunningdale"/);
+  assert.match(development, /id="landings-port-stanley"/);
+  assert.match(development, /custom new builds/i);
+  assert.match(development, /subdivisions/i);
+  assert.match(development, /condo developments/i);
+  const sellers = await fs.readFile('app/sellers/page.tsx', 'utf8');
+  assert.match(sellers, /\/home-valuation\//);
+  assert.match(sellers, /\/contact\//);
+});
