@@ -14,13 +14,28 @@ const images = [
 
 test('homepage hero and asset cards use the approved PRIME Media photos', async () => {
   const page = await fs.readFile('app/page.tsx', 'utf8');
+  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
+  const source = page + '\n' + slides;
   for (const name of images) {
-    assert.match(page, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
+    assert.match(source, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
     await fs.access('public/images/homepage/' + name);
   }
-  assert.match(page, /<h1>Southwestern Ontario\. Every property class\.<\/h1>/);
-  assert.doesNotMatch(page, /<h1>[^<]*(Residential|Luxury|Recreational|Farms|Commercial|New Development)/);
+  assert.match(page, /<h1>A better way to buy, sell, and invest\.<\/h1>/);
+  assert.match(page, /Locally owned · Global reach/);
+  assert.match(page, /More than an agent or a traditional brokerage/);
+  assert.match(page, /Better pricing · Better marketing · Better negotiation · Better results/);
+  assert.match(page, /The PRIME platform/);
+  assert.match(page, /Every asset class\. Dedicated specialists\./);
+  assert.match(page, /specialists who know your property class cold/);
+  assert.match(slides, /asset-residential\.jpg/);
+  assert.match(slides, /hero-glendon-twilight\.jpg/);
+  assert.match(slides, /label: 'Luxury'/);
+  assert.match(slides, /label: 'Farms & Land'/);
+  assert.match(slides, /label: 'Commercial & Investments'/);
+  assert.match(slides, /label: 'Recreational'/);
+  assert.match(slides, /label: 'New Development'/);
+  assert.doesNotMatch(slides, /asset-luxury\.jpg/);
   assert.match(page, /href: '\/listings\/'/);
   assert.match(page, /href: '\/waterfront\/'/);
   assert.match(page, /href: '\/farms\/'/);
@@ -33,6 +48,9 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.doesNotMatch(page, /fetched live/);
   assert.doesNotMatch(page, /Real MLS/);
   assert.match(css, /brightness\(0\.63\)/);
+  assert.match(css, /hero-crossfade 36s/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /animation: none/);
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /aspect-ratio: 3 \/ 2/);
   assert.match(css, /object-fit: cover/);
