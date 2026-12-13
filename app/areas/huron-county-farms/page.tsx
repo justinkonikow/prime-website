@@ -1,17 +1,14 @@
-import { Suspense } from 'react';
 import { pageMeta } from '../../../components/seo';
 import { AreaPilot } from '../../../components/AreaPilot';
-import { ActiveClassList } from '../../../components/ActiveClassList';
-import { activeClassSnapshot, HURON_FARM_CITIES } from '../../../lib/area-stats.mjs';
+import { DeferredListings } from '../../../components/DeferredListings';
 import { areaHero } from '../../../lib/area-heroes.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
-
-export const dynamic = 'force-dynamic';
+import { TITLES } from '../../../lib/page-titles.mjs';
 
 const hero = areaHero('huron-farms');
 
 export const metadata = pageMeta(
-  'Huron County Farms | PRIME Real Estate',
+  TITLES.huronFarms,
   'Farms, acreage, and rural land in Huron County. Ask the PRIME team to watch the search, or ask what a property could be worth.',
   '/areas/huron-county-farms',
   false,
@@ -43,7 +40,7 @@ export default function HuronFarmsPage() {
       specialist={specialistArea('farms_land')}
       stats={null}
       listings={[]}
-      listingsSlot={<Suspense fallback={null}><HuronListings /></Suspense>}
+      listingsSlot={<DeferredListings area="huron-farms" heading="Active farm and land listings" statLabel="active farm and land listings in Huron County." emptyNote="New Huron County farm and land listings are not in this search right now. Leave your email and a PRIME farm and land specialist will watch the county with you." />}
       sourcePage="/areas/huron-county-farms/"
       assetClass="farms_land"
       area="Huron County"
@@ -53,18 +50,5 @@ export default function HuronFarmsPage() {
       listingsHeading="Active farm and land listings"
       typeLinks={typeLinks}
     />
-  );
-}
-
-async function HuronListings() {
-  const snapshot = await activeClassSnapshot('farm', { cities: HURON_FARM_CITIES }, { env: process.env });
-  if (!snapshot.available || snapshot.count < 1) {
-    return <p className="pilot-empty">New Huron County farm and land listings are not in this search right now. Leave your email and a PRIME farm and land specialist will watch the county with you.</p>;
-  }
-  return (
-    <>
-      {!snapshot.capped ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings in Huron County.</p> : <p className="pilot-note">A selection of current listings.</p>}
-      <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" selection={snapshot.capped} />
-    </>
   );
 }

@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { ActiveClassList } from '../../components/ActiveClassList';
@@ -10,7 +11,7 @@ import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
-  'Farms & Land | PRIME Real Estate',
+  TITLES.farms,
   'Buy or sell agricultural acreage, rural estates, and working farmland with a PRIME farm and land specialist across Southwestern Ontario.',
   '/farms',
 );
@@ -29,6 +30,8 @@ export default function FarmsPage() {
       ]}
       valueHref="/home-valuation/?type=farms_land&area=Huron%20County"
       notices={false}
+      path="/farms/"
+      crumb="Farms and land"
       points={[
         { title: 'Better pricing', body: 'Pricing starts from the land, the operation, and the local market, not a generic city average.' },
         { title: 'Better marketing', body: 'Acreage, rural estates, and working farms are presented with photography and a story buyers can actually use.' },

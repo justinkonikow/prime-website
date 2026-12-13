@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 
 export const metadata = pageMeta(
-  'New Development | PRIME Real Estate',
+  TITLES.newDevelopment,
   'Custom new builds, subdivisions, and condo developments with PRIME, including Crown Homes in London and Landings in Port Stanley.',
   '/new-development',
 );
@@ -21,6 +22,8 @@ export default function NewHomesPage() {
         { href: '/home-valuation/?type=residential&area=London', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=residential&area=London"
+      path="/new-development/"
+      crumb="New development"
       points={[
         { title: 'Custom new builds', body: 'Start with how you want to live. Compare design, setting, and timing with a specialist before you commit to a home.' },
         { title: 'Subdivisions', body: 'New communities are explained as places to buy into, or to sell within, with the current details checked before you make plans.' },

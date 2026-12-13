@@ -4,6 +4,7 @@ import './claude.css';
 import { Chrome } from '../components/Chrome';
 import { JsonLd } from '../components/JsonLd';
 import { Analytics } from '../components/Analytics';
+import { MeasureEvents } from '../components/MeasureEvents';
 import { organizationJsonLd, websiteJsonLd } from '../lib/structured-data.mjs';
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <Analytics />
+        <MeasureEvents />
         <Chrome>{children}</Chrome>
       </body>
     </html>

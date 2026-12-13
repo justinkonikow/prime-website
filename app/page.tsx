@@ -138,14 +138,29 @@ export default function HomePage() {
             <Link href="/farms/">Farm & land →</Link>
             <Link href="/waterfront/">Recreational →</Link>
           </div>
-          <nav className="area-types" aria-label="Featured areas">
-            <h2>Areas to start with</h2>
+          <section className="start-areas" aria-labelledby="start-areas-heading">
+            <h2 id="start-areas-heading">Areas to start with</h2>
             <ul>
-              <li><Link href="/areas/byron/">Byron, London</Link></li>
-              <li><Link href="/areas/lake-huron-waterfront/">Lake Huron waterfront</Link></li>
-              <li><Link href="/areas/huron-county-farms/">Huron County farms</Link></li>
+              <li>
+                <Link href="/areas/byron/">
+                  <img src="/images/homepage/asset-luxury.jpg" alt="Estate home photographed by PRIME Media" />
+                  <strong>Byron</strong>
+                </Link>
+              </li>
+              <li>
+                <Link href="/areas/lake-huron-waterfront/">
+                  <img src="/images/homepage/asset-recreational.jpg" alt="Waterfront property at dusk photographed by PRIME Media" />
+                  <strong>Lake Huron shore</strong>
+                </Link>
+              </li>
+              <li>
+                <Link href="/areas/huron-county-farms/">
+                  <img src="/images/homepage/asset-farms.jpg" alt="Aerial view of rural acreage photographed by PRIME Media" />
+                  <strong>Huron County farms</strong>
+                </Link>
+              </li>
             </ul>
-          </nav>
+          </section>
           <div className="home-property-preview-footer">
             <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
             <Link className="home-property-primary" href="/listings">Open property search →</Link>
@@ -155,7 +170,6 @@ export default function HomePage() {
 
       <section className="hc-pulse">
         <div className="hc-pulse-inner">
-          <div className="hc-pulse-label">Property search</div>
           <div className="hc-pulse-grid">
             {[
               ['Property search', 'MLS®', 'Public active listings'],

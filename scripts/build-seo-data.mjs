@@ -133,38 +133,40 @@ export function buildSeoData() {
     const asset = ['residential', 'waterfront', 'vacant-land', 'commercial'].includes(segments.at(-1))
       && (row.page_type === 'Community x asset class' || (segments.length === 1 && row.page_type.startsWith('Asset class hub')))
       ? segments.at(-1) : '';
+    const brand = ' | PRIME Real Estate';
+    const withBrand = subject => (subject + brand).replace(/\s+/g, ' ').trim();
     let h1 = titleCase(keywordPhrase(row.primary_keyword || 'PRIME Real Estate'));
     let title = h1 + ' - PRIME Real Estate';
     if (row.page_type === 'Community hub') {
       h1 = communityName + ' Real Estate';
-      title = communityName + ' | PRIME Real Estate';
+      title = withBrand(communityName + ' Homes for Sale');
     } else if (row.page_type === 'Community x asset class' && asset === 'residential') {
       h1 = communityName + ' Homes for Sale';
-      title = communityName + ' Homes | PRIME Real Estate';
+      title = withBrand(communityName + ' Resale Homes');
     } else if (row.page_type === 'Community x asset class' && asset === 'waterfront') {
       h1 = communityName + ' Waterfront Homes and Cottages for Sale';
-      title = communityName + ' Waterfront | PRIME Real Estate';
+      title = withBrand(communityName + ' Waterfront Homes');
     } else if (row.page_type === 'Community x asset class' && asset === 'vacant-land') {
       h1 = communityName + ' Vacant Land for Sale';
-      title = communityName + ' Land | PRIME Real Estate';
+      title = withBrand(communityName + ' Land for Sale');
     } else if (row.page_type === 'Community x asset class' && asset === 'commercial') {
       h1 = communityName + ' Commercial Real Estate';
-      title = communityName + ' Commercial | PRIME Real Estate';
+      title = withBrand(communityName + ' Commercial Property');
     } else if (url === '/residential/') {
       h1 = 'Homes for Sale in Southwestern Ontario';
-      title = 'Southwestern Ontario Homes for Sale - PRIME';
+      title = withBrand('Southwestern Ontario Homes for Sale');
     } else if (url === '/waterfront/') {
       h1 = 'Lake Huron Waterfront Homes for Sale';
-      title = 'Lake Huron Waterfront Homes for Sale - PRIME';
+      title = withBrand('Lake Huron Waterfront Homes');
     } else if (url === '/vacant-land/') {
       h1 = 'Vacant Land for Sale in Southwestern Ontario';
-      title = 'Southwestern Ontario Vacant Land for Sale - PRIME';
+      title = withBrand('Southwestern Ontario Land for Sale');
     } else if (url === '/commercial/') {
       h1 = 'Commercial Real Estate in Southwestern Ontario';
-      title = 'Southwestern Ontario Commercial Real Estate - PRIME';
+      title = withBrand('Commercial Real Estate');
     } else if (url === '/farms/') {
       h1 = 'Farms';
-      title = 'Farms - PRIME Real Estate';
+      title = withBrand('Farms and Land for Sale');
     } else if (url === '/') {
       h1 = 'Find your next home in southwestern Ontario.';
       title = 'PRIME Real Estate Brokerage | Southwestern Ontario';

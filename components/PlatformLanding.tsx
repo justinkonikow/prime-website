@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
+import { JsonLd } from './JsonLd';
+import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
 type Action = { href: string; label: string; secondary?: boolean };
 type Point = { title: string; body: string };
@@ -19,6 +21,9 @@ export function PlatformLanding({
   valueHref = '/home-valuation/',
   alertsHref = '#area-alert',
   notices = true,
+  path = '',
+  crumb = '',
+  teamSlugs,
 }: {
   image: string;
   imageAlt: string;
@@ -31,9 +36,13 @@ export function PlatformLanding({
   valueHref?: string;
   alertsHref?: string;
   notices?: boolean;
+  path?: string;
+  crumb?: string;
+  teamSlugs?: string[];
 }) {
   return (
     <>
+      {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}
       <section className="hc-hero platform-hero">
         <img className="hc-hero-photo" src={image} alt={imageAlt} />
         <div className="hc-hero-grad" />
@@ -61,7 +70,7 @@ export function PlatformLanding({
             ))}
           </div>
           <div id="area-alert">{children}</div>
-          <TeamStrip />
+          <TeamStrip slugs={teamSlugs} />
         </div>
       </section>
       {notices ? <section className="page platform-notices"><LegalFinePrint /></section> : null}

@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { ActiveClassList } from '../../components/ActiveClassList';
@@ -11,7 +12,7 @@ import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
-  'Commercial & Investments | PRIME Real Estate',
+  TITLES.commercial,
   'Buy, sell, or invest in retail, industrial, multi-family, and income-producing property with a PRIME commercial specialist in Southwestern Ontario.',
   '/commercial',
 );
@@ -31,6 +32,8 @@ export default function CommercialPage() {
       ]}
       valueHref="/home-valuation/?type=commercial&area=Southwestern%20Ontario"
       notices={false}
+      path="/commercial/"
+      crumb="Commercial"
       points={[
         { title: 'Better pricing', body: 'Income, use, and location are priced in the open, for owners selling and for people buying or investing.' },
         { title: 'Better marketing', body: 'The property is presented to the right buyers, tenants, and investors, not buried in a generic listing.' },

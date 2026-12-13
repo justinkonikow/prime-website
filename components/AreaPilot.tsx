@@ -7,6 +7,8 @@ import { SalesRequest } from './SalesRequest';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
+import { JsonLd } from './JsonLd';
+import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
 type Card = {
   id: string;
@@ -77,6 +79,8 @@ export function AreaPilot({
   selection = false,
   salesArea = '',
   typeLinks = [],
+  teamSlugs,
+  breadcrumb = true,
 }: {
   image: string;
   imageAlt: string;
@@ -103,11 +107,14 @@ export function AreaPilot({
   selection?: boolean;
   salesArea?: string;
   typeLinks?: TypeLink[];
+  teamSlugs?: string[];
+  breadcrumb?: boolean;
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
   return (
     <>
+      {breadcrumb ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: area || title, path: sourcePage }], sourcePage)} /> : null}
       <section className="hc-hero platform-hero pilot-hero">
         <img className="hc-hero-photo" src={image} alt={imageAlt} />
         <div className="hc-hero-grad" />
@@ -161,7 +168,7 @@ export function AreaPilot({
         <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
         {listingsSlot}
         {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
-        <TeamStrip />
+        <TeamStrip slugs={teamSlugs} />
         <LegalFinePrint />
       </section>
       <MobileActionBar valueHref={valueHref} />

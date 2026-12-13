@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 
 export const metadata = pageMeta(
-  'Waterfront & Recreational | PRIME Real Estate',
+  TITLES.waterfront,
   'Buy or sell cottages, waterfront retreats, and four-season escapes with a PRIME waterfront specialist from Grand Bend to Bayfield.',
   '/waterfront',
 );
@@ -24,6 +25,8 @@ export default function WaterfrontPage() {
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
+      path="/waterfront/"
+      crumb="Waterfront"
       points={[
         { title: 'Better pricing', body: 'Shoreline, season, and setting are priced for the people buying and the people selling, not treated like an ordinary house.' },
         { title: 'Better marketing', body: 'Retreats and cottages are shown the way a buyer actually experiences them, including the light at the end of the day.' },

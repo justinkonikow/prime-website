@@ -115,7 +115,7 @@ test('alert sign-up stores an email without an account and the measurement log s
     assert.match(mail.text, /Page: \/areas\/huron-county-farms\//);
     assert.doesNotMatch(mail.text, /assignedTo|assignedUserId/);
     const event = leadMeasurement({ ...lead, listingId: secret, listingAddr: '1 Secret Street', propertyAddress: '1 Secret Street' });
-    assert.equal(event.type, 'alert_signup');
+    assert.equal(event.type, 'watch_request');
     assert.equal(JSON.stringify(event).includes(secret), false);
     assert.equal(JSON.stringify(event).includes('Secret Street'), false);
     assert.equal(event.area, 'Byron');
@@ -140,7 +140,7 @@ test('alert sign-up stores an email without an account and the measurement log s
     assert.equal(saved.body.recurringEmail, false);
     const log = await fs.readFile(path.join(directory, 'lead-events.jsonl'), 'utf8');
     assert.equal(log.includes(secret), false);
-    assert.match(log, /alert_signup/);
+    assert.match(log, /watch_request/);
     const alerts = await fs.readdir(path.join(directory, 'alerts'));
     assert.equal(alerts.length, 1);
   } finally {

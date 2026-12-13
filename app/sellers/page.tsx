@@ -1,9 +1,10 @@
 import { pageMeta } from '../../components/seo';
+import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
 
 export const metadata = pageMeta(
-  'Sellers | PRIME Real Estate',
+  TITLES.sellers,
   'Sell a home, farm, waterfront property, or commercial asset with PRIME. Ask what your property is worth and hear back within one business day.',
   '/sellers',
 );
@@ -21,6 +22,8 @@ export default function SellersPage() {
         { href: '/contact/', label: 'Talk with a selling specialist', secondary: true },
       ]}
       valueHref="#seller-value"
+      path="/sellers/"
+      crumb="Sellers"
       points={[
         { title: 'Better pricing', body: 'Your price is built from the property, the class it belongs to, and the market a buyer will actually compare it with.' },
         { title: 'Better marketing', body: 'Photography, positioning, and launch are fitted to the property, whether it is a home, land, a commercial asset, or a new build.' },
@@ -35,7 +38,7 @@ export default function SellersPage() {
           <li>A specialist through showings, offers, and closing.</li>
           <li>A follow-up within one business day after you send the form.</li>
         </ul>
-        <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} />
+        <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
       </section>
     </PlatformLanding>
   );

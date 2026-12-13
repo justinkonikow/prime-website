@@ -1,6 +1,8 @@
 import { AreaPilot } from './AreaPilot';
 import { areaHero } from '../lib/area-heroes.mjs';
 import { specialistArea } from '../lib/specialist-routing.mjs';
+import { allPages } from '../lib/seo-catalog.mjs';
+import { communityTypeLinks } from '../lib/community-links.mjs';
 
 type CommunityPage = {
   path: string;
@@ -9,29 +11,6 @@ type CommunityPage = {
   communityName: string;
   assetClass: string;
   related: string[];
-};
-
-const TYPE_LABELS: Record<string, string> = {
-  residential: 'Homes',
-  waterfront: 'Waterfront',
-  'vacant-land': 'Vacant land',
-  commercial: 'Commercial',
-};
-
-const EXTRA: Record<string, { href: string; label: string }[]> = {
-  london: [
-    { href: '/areas/byron/', label: 'Byron, London' },
-    { href: '/areas/lake-huron-waterfront/', label: 'Lake Huron waterfront' },
-    { href: '/areas/huron-county-farms/', label: 'Huron County farms' },
-  ],
-  'huron-county': [
-    { href: '/areas/huron-county-farms/', label: 'Huron County farms' },
-    { href: '/areas/lake-huron-waterfront/', label: 'Lake Huron waterfront' },
-    { href: '/areas/byron/', label: 'Byron, London' },
-  ],
-  'grand-bend': [{ href: '/areas/lake-huron-waterfront/', label: 'Lake Huron waterfront' }],
-  bayfield: [{ href: '/areas/lake-huron-waterfront/', label: 'Lake Huron waterfront' }],
-  exeter: [{ href: '/areas/huron-county-farms/', label: 'Huron County farms' }],
 };
 
 function assetKey(assetClass: string) {
@@ -47,25 +26,7 @@ function typeQuery(assetClass: string) {
 }
 
 function typeLinks(page: CommunityPage) {
-  const prefix = '/' + page.community + '/';
-  const fromRelated = (page.related || [])
-    .map(href => {
-      if (!href.startsWith(prefix)) return null;
-      const part = href.split('/').filter(Boolean).pop() || '';
-      if (!TYPE_LABELS[part]) return null;
-      return { href, label: (page.communityName || 'Area') + ' ' + TYPE_LABELS[part].toLowerCase() };
-    })
-    .filter((link): link is { href: string; label: string } => Boolean(link));
-  const extra = EXTRA[page.community] || [];
-  const seenHref = new Set<string>();
-  const seenLabel = new Set<string>();
-  return [...fromRelated, ...extra].filter(link => {
-    const label = link.label.toLowerCase();
-    if (seenHref.has(link.href) || seenLabel.has(label) || link.href === page.path) return false;
-    seenHref.add(link.href);
-    seenLabel.add(label);
-    return true;
-  });
+  return communityTypeLinks(page, allPages());
 }
 
 export function CommunityPilot({ page }: { page: CommunityPage }) {
@@ -95,6 +56,7 @@ export function CommunityPilot({ page }: { page: CommunityPage }) {
       inquiryHeading="Ask the PRIME team"
       salesArea={name}
       typeLinks={typeLinks(page)}
+      breadcrumb={false}
     />
   );
 }

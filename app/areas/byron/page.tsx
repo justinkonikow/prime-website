@@ -1,17 +1,14 @@
-import { Suspense } from 'react';
 import { pageMeta } from '../../../components/seo';
 import { AreaPilot } from '../../../components/AreaPilot';
-import { ActiveClassList } from '../../../components/ActiveClassList';
-import { activeAreaSnapshot } from '../../../lib/area-stats.mjs';
+import { DeferredListings } from '../../../components/DeferredListings';
 import { areaHero } from '../../../lib/area-heroes.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
-
-export const dynamic = 'force-dynamic';
+import { TITLES } from '../../../lib/page-titles.mjs';
 
 const hero = areaHero('byron');
 
 export const metadata = pageMeta(
-  'Byron, London | PRIME Real Estate',
+  TITLES.byron,
   'Homes for sale in Byron, London. Ask the PRIME team to watch the search, or ask what a Byron property could be worth.',
   '/areas/byron',
   false,
@@ -41,7 +38,7 @@ export default function ByronPage() {
       specialist={specialistArea('residential')}
       stats={null}
       listings={[]}
-      listingsSlot={<Suspense fallback={null}><ByronListings /></Suspense>}
+      listingsSlot={<DeferredListings area="byron" heading="Active listings in Byron" statLabel="active listings in Byron." emptyNote="New Byron listings are not in this search right now. Leave your email and the PRIME team will watch Byron with you." />}
       sourcePage="/areas/byron/"
       assetClass="residential"
       area="Byron"
@@ -51,19 +48,5 @@ export default function ByronPage() {
       listingsHeading="Active listings in Byron"
       typeLinks={typeLinks}
     />
-  );
-}
-
-async function ByronListings() {
-  const snapshot = await activeAreaSnapshot([{ q: 'Byron' }], { env: process.env });
-  const count = snapshot.count ?? 0;
-  if (!snapshot.available || count < 1) {
-    return <p className="pilot-empty">New Byron listings are not in this search right now. Leave your email and the PRIME team will watch Byron with you.</p>;
-  }
-  return (
-    <>
-      {!snapshot.capped ? <p className="pilot-stat"><strong>{count.toLocaleString('en-CA')}</strong> active listings in Byron.</p> : null}
-      <ActiveClassList listings={snapshot.listings} heading="Active listings in Byron" selection={Boolean(snapshot.capped)} />
-    </>
   );
 }
