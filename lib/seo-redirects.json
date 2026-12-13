@@ -1,0 +1,552 @@
+[
+  {
+    "source": "/aios-custom-idx-broker-details-page",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-custom-idx-broker-global-page",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-custom-idx-broker-saved-link-page",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/all-residential",
+    "destination": "https://www.primebrokerage.ca/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/author/agentimage",
+    "destination": "https://www.primebrokerage.ca/blog/",
+    "statusCode": 301
+  },
+  {
+    "source": "/author/justinkonilow",
+    "destination": "https://www.primebrokerage.ca/blog/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/choose-a-real-estate-agent",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/deciding-to-buy",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/escrow-inspections-appraisals",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/moving-in",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/preparing-to-buy",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/buyer/time-to-go-shopping",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/category/blog",
+    "destination": "https://www.primebrokerage.ca/blog/",
+    "statusCode": 301
+  },
+  {
+    "source": "/commercial/commercial-lease",
+    "destination": "https://www.primebrokerage.ca/commercial/leasing/",
+    "statusCode": 301
+  },
+  {
+    "source": "/connect-with-us-to-find-the-right-agent",
+    "destination": "https://www.primebrokerage.ca/contact-us/",
+    "statusCode": 301
+  },
+  {
+    "source": "/details-page",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/development-details-template",
+    "destination": "https://www.primebrokerage.ca/new-development/",
+    "statusCode": 301
+  },
+  {
+    "source": "/exclusive-listing",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/applications-processing",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/funding",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/get-pre-approved",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/getting-started",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/know-the-numbers",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/finance/shop-for-a-loan",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/financing",
+    "destination": "https://www.primebrokerage.ca/buyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/find-an-agent",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/find-my-dream-home",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/help-me-relocate",
+    "destination": "https://www.primebrokerage.ca/communities/",
+    "statusCode": 301
+  },
+  {
+    "source": "/idx-map-search",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/idx-wrapper/idx-wrapper",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/idx-wrapper/properties",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/10-poole-crescent-st-thomas-on",
+    "destination": "https://www.primebrokerage.ca/st-thomas/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/10223-pinetree-drive-grand-bend-ontario-n0m-1t0",
+    "destination": "https://www.primebrokerage.ca/grand-bend/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/10224-lakeview-avenue",
+    "destination": "https://www.primebrokerage.ca/grand-bend/waterfront/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/10607-glendon-drive-komoka-ontario-n0l-1r0",
+    "destination": "https://www.primebrokerage.ca/middlesex-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/134-lake-margaret-trail",
+    "destination": "https://www.primebrokerage.ca/st-thomas/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/1963-whippoorwill-place-london-on-n6g-5l7",
+    "destination": "https://www.primebrokerage.ca/london/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/3442-silverleaf-chase-london-on",
+    "destination": "https://www.primebrokerage.ca/london/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/3497-singleton-avenue-london-on-n6l-0c5",
+    "destination": "https://www.primebrokerage.ca/london/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/42-scottsdale-street-london-on-n6p-1c7",
+    "destination": "https://www.primebrokerage.ca/london/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/49-compass-trail-port-stanley",
+    "destination": "https://www.primebrokerage.ca/port-stanley/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/49-gill-road",
+    "destination": "https://www.primebrokerage.ca/grand-bend/waterfront/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/558-crumlin-sideroad",
+    "destination": "https://www.primebrokerage.ca/london/vacant-land/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/61-deer-ridge-lane-huron-bluewater-ontario",
+    "destination": "https://www.primebrokerage.ca/new-development/the-chase-at-deer-ridge-bayfield/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/7292-leighton-drive-port-franks-on-n0m-2l0",
+    "destination": "https://www.primebrokerage.ca/port-franks/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4",
+    "destination": "https://www.primebrokerage.ca/london/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/83707-bowers-lane-port-albert-on",
+    "destination": "https://www.primebrokerage.ca/huron-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/94-mill-pond-crescent-dorchester-ontario-n0l-1g5",
+    "destination": "https://www.primebrokerage.ca/middlesex-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/9791-elviage-drive-middlesex-centre-ontario-n6p-1p2",
+    "destination": "https://www.primebrokerage.ca/middlesex-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/halcyon-homes-heathwoods-lambeth",
+    "destination": "https://www.primebrokerage.ca/new-development/halcyon-homes-heathwoods-lambeth/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/halcyon-homes",
+    "destination": "https://www.primebrokerage.ca/new-development/halcyon-homes-heathwoods-lambeth/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/landings-port-stanley-2",
+    "destination": "https://www.primebrokerage.ca/new-development/landings-port-stanley/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/landings-port-stanley",
+    "destination": "https://www.primebrokerage.ca/new-development/landings-port-stanley/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/new-development-sample-2",
+    "destination": "https://www.primebrokerage.ca/new-development/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/new-development-sample",
+    "destination": "https://www.primebrokerage.ca/new-development/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/south-of-main-beach-town-villas-grand-bend",
+    "destination": "https://www.primebrokerage.ca/new-development/south-of-main-grand-bend/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/sunningdale-court",
+    "destination": "https://www.primebrokerage.ca/new-development/sunningdale-court/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/wasko-lucan-townhomes-kent-villas",
+    "destination": "https://www.primebrokerage.ca/new-development/kent-villas-lucan/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/westwood-estates-subdivision",
+    "destination": "https://www.primebrokerage.ca/new-development/westwood-estates-parkhill/",
+    "statusCode": 301
+  },
+  {
+    "source": "/moving-to-sarnia-lambton-shores-with-kids-a-parents-guide-to-the-best-neighborhoods",
+    "destination": "https://www.primebrokerage.ca/blog/moving-to-sarnia-and-lambton-shores-family-relocation-guide/",
+    "statusCode": 301
+  },
+  {
+    "source": "/neighborhood",
+    "destination": "https://www.primebrokerage.ca/communities/",
+    "statusCode": 301
+  },
+  {
+    "source": "/new-development-template",
+    "destination": "https://www.primebrokerage.ca/new-development/",
+    "statusCode": 301
+  },
+  {
+    "source": "/our-agents",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-states/canada",
+    "destination": "https://www.primebrokerage.ca/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-states/ontario",
+    "destination": "https://www.primebrokerage.ca/communities/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-statuses/for-sale",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-statuses/sold",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-types/new-development",
+    "destination": "https://www.primebrokerage.ca/new-development/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-types/residential",
+    "destination": "https://www.primebrokerage.ca/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-types/single-family",
+    "destination": "https://www.primebrokerage.ca/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-types/townhouse",
+    "destination": "https://www.primebrokerage.ca/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/remodeling-projects-that-will-boost-your-homes-value",
+    "destination": "https://www.primebrokerage.ca/blog/remodeling-projects-that-will-boost-your-homes-value/",
+    "statusCode": 301
+  },
+  {
+    "source": "/schedule-your-investment-strategy-appointment",
+    "destination": "https://www.primebrokerage.ca/investing/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/accepting-an-offer",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/close-of-escrow",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/deciding-to-sell",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/escrow-inspections-appraisals",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/prepare-to-sell",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/seller/select-an-agent-price",
+    "destination": "https://www.primebrokerage.ca/sellers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/signs-that-now-is-the-time-to-sell-your-home",
+    "destination": "https://www.primebrokerage.ca/blog/signs-that-now-is-the-time-to-sell-your-home/",
+    "statusCode": 301
+  },
+  {
+    "source": "/sitemap",
+    "destination": "https://www.primebrokerage.ca/",
+    "statusCode": 301
+  },
+  {
+    "source": "/tips-for-first-time-homebuyers",
+    "destination": "https://www.primebrokerage.ca/blog/tips-for-first-time-homebuyers/",
+    "statusCode": 301
+  },
+  {
+    "source": "/what-is-my-home-worth",
+    "destination": "https://www.primebrokerage.ca/home-valuation/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/grand-bend",
+    "destination": "https://www.primebrokerage.ca/grand-bend/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/lambton-shores",
+    "destination": "https://www.primebrokerage.ca/lambton-shores/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/bayfield",
+    "destination": "https://www.primebrokerage.ca/bayfield/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/huron-county",
+    "destination": "https://www.primebrokerage.ca/huron-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/long-point",
+    "destination": "https://www.primebrokerage.ca/long-point/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/port-franks",
+    "destination": "https://www.primebrokerage.ca/port-franks/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/exeter",
+    "destination": "https://www.primebrokerage.ca/exeter/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/london",
+    "destination": "https://www.primebrokerage.ca/london/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/sarnia",
+    "destination": "https://www.primebrokerage.ca/sarnia/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/st-thomas",
+    "destination": "https://www.primebrokerage.ca/st-thomas/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/port-stanley",
+    "destination": "https://www.primebrokerage.ca/port-stanley/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/elgin-county",
+    "destination": "https://www.primebrokerage.ca/elgin-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/middlesex-county",
+    "destination": "https://www.primebrokerage.ca/middlesex-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/oxford-county",
+    "destination": "https://www.primebrokerage.ca/oxford-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/perth-county",
+    "destination": "https://www.primebrokerage.ca/perth-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/norfolk-county",
+    "destination": "https://www.primebrokerage.ca/norfolk-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/chatham-kent",
+    "destination": "https://www.primebrokerage.ca/chatham-kent/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/lucan",
+    "destination": "https://www.primebrokerage.ca/lucan/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/ilderton",
+    "destination": "https://www.primebrokerage.ca/ilderton/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/ailsa-craig",
+    "destination": "https://www.primebrokerage.ca/ailsa-craig/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/chatham",
+    "destination": "https://www.primebrokerage.ca/chatham-kent/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/woodstock",
+    "destination": "https://www.primebrokerage.ca/oxford-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/contact",
+    "destination": "https://www.primebrokerage.ca/contact-us/",
+    "statusCode": 301
+  },
+  {
+    "source": "/privacy",
+    "destination": "https://www.primebrokerage.ca/prime-privacy-policy/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/amanda-pittao",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/listings/:slug",
+    "destination": "https://www.primebrokerage.ca/listings/",
+    "statusCode": 301
+  }
+]

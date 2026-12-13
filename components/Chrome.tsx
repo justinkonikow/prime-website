@@ -1,0 +1,111 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+
+const LINKS = [
+  ['/', 'Home'],
+  ['/listings', 'Listings'],
+  ['/communities', 'Communities'],
+  ['/market-insights', 'Market Insights'],
+  ['/sellers', 'Sellers'],
+  ['/sold', 'Property Portal'],
+  ['/our-team', 'Our Team'],
+  ['/join', 'Join PRIME'],
+];
+
+const FOOTER = [
+  ['Buy', [['Listings', '/listings'], ['Saved searches', '/sold'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/sold']]],
+  ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
+  ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
+];
+
+const MOBILE = [
+  ['/', 'Home', 'M3 11l9-8 9 8M5 9.5V21h14V9.5'],
+  ['/listings', 'Browse', 'M4 6h16M4 12h16M4 18h16'],
+  ['/sold', 'MLS', 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.5-4.5'],
+  ['/home-valuation', 'Sell', 'M3 21V8l9-5 9 5v13M9 21v-7h6v7'],
+  ['/our-team', 'Agents', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
+];
+
+export function Chrome({ children }: { children: React.ReactNode }) {
+  const path = usePathname() || '/';
+  const [open, setOpen] = useState(false);
+  const year = new Date().getFullYear();
+  const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
+  const showTop = bare === '/' || bare.startsWith('/agents') || bare.startsWith('/our-team') || bare.startsWith('/join') || bare.startsWith('/about');
+  const top = bare.startsWith('/agents') || bare.startsWith('/our-team')
+    ? ['MEET THE PRIME TEAM', 'PRIME REAL ESTATE BROKERAGE']
+    : path.startsWith('/join') || path.startsWith('/about')
+      ? ['SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE', `JOIN PRIME · ${year}`]
+      : null;
+  const current = (href: string) => {
+    const target = href.length > 1 ? href.replace(/\/$/, '') : href;
+    return target === '/' ? bare === '/' : bare === target || bare.startsWith(target + '/');
+  };
+
+  return (
+    <div className="prime-app-shell">
+      <a className="prime-skip-link" href="#main">Skip to content</a>
+      {showTop && (
+        <div className="topbar">
+          <span>{top ? top[0] : 'SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE'}</span>
+          {top ? <span>{top[1]}</span> : (
+            <span className="topbar-right">
+              <span className="topbar-accent">SEARCH TEMPORARILY UNAVAILABLE</span>
+              <a href="tel:+15194739992">519 473 9992</a>
+            </span>
+          )}
+        </div>
+      )}
+      <nav className="prime-nav" aria-label="Main navigation">
+        <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
+        <button className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" onClick={() => setOpen(value => !value)}>Menu</button>
+        <div id="primary-navigation-links" className={open ? 'nav-links open' : 'nav-links'}>
+          {LINKS.map(([href, label]) => (
+            <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
+          <Link className="button" href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
+        </div>
+      </nav>
+      <span id="main" tabIndex={-1} />
+      {children}
+      <footer className="site-footer">
+        <div className="footer-grid">
+          <div>
+            <img src="/shared/assets/prime-logo-white.png" alt="PRIME Real Estate Brokerage" />
+            <p className="footer-blurb">PRIME Real Estate, Brokerage. Serving property buyers and sellers in southwestern Ontario. Contact our team to discuss your area and requirements.</p>
+          </div>
+          {FOOTER.map(([heading, links]) => (
+            <div key={String(heading)}>
+              <div className="footer-heading">{heading}</div>
+              <div className="footer-links">
+                {(links as [string, string][]).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent. An inquiry does not create a representation agreement.</p>
+        <div className="footer-rule" />
+        <div className="footer-mls">
+          <div className="footer-heading">MLS® data · deemed reliable but not guaranteed</div>
+          <p>The information provided herein must only be used by consumers that have a bona fide interest in the purchase, sale or lease of real estate and may not be used for any commercial purpose or any other purpose. Listing information is courtesy of the listing brokerage. Information deemed reliable but not guaranteed accurate by the Toronto Regional Real Estate Board. For property history or detailed market information, contact a PRIME agent. © Toronto Regional Real Estate Board. All rights reserved.</p>
+        </div>
+        <div className="footer-base">
+          <span>primebrokerage.ca · <a href="tel:+15194739992">519 473 9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
+          <span>© {year} PRIME Real Estate Brokerage</span>
+        </div>
+      </footer>
+      <nav className="proto-mobile-bar" aria-label="Mobile">
+        {MOBILE.map(([href, label, icon]) => (
+          <Link key={label} href={href}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2562" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}

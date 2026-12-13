@@ -1,0 +1,31 @@
+import { NextResponse } from 'next/server';
+import { SITE, hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
+
+export function middleware(request: Request) {
+  const url = new URL(request.url);
+  const host = request.headers.get('host') || url.host;
+  const folded = hostRedirectTarget(host, url.pathname, process.env);
+  if (folded) return NextResponse.redirect(folded, 301);
+  const destination = lookupRedirect(url.pathname);
+  if (destination) return NextResponse.redirect(SITE + destination, 301);
+  if (url.pathname === '/api/health') {
+    url.pathname = '/api/health/';
+    return NextResponse.rewrite(url);
+  }
+  const last = url.pathname.split('/').pop() || '';
+  if (request.method === 'GET' && !url.pathname.endsWith('/') && !last.includes('.')) {
+    url.pathname += '/';
+    return NextResponse.redirect(url, 308);
+  }
+  const response = NextResponse.next();
+  const keys = [...url.searchParams.keys()];
+  const filtered = keys.some(key => key === 'sid' || key.startsWith('utm_') || ['sort', 'price', 'bedrooms', 'baths', 'bounds'].includes(key));
+  if (filtered || !publiclyIndexable(url.pathname, process.env)) {
+    response.headers.set('X-Robots-Tag', filtered && process.env.PRIME_PUBLIC === '1' ? 'noindex, follow' : 'noindex, nofollow');
+  }
+  return response;
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|shared/|content/).*)'],
+};

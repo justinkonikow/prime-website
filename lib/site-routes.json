@@ -1,0 +1,45 @@
+{
+  "agents": [
+    "/agents/justin-konikow",
+    "/agents/alex-bejenaru",
+    "/agents/kimberley-depencier",
+    "/agents/nolan-edmonds",
+    "/agents/betty-fordyce",
+    "/agents/sam-gerofsky",
+    "/agents/lynette-gonyou",
+    "/agents/kyle-henry",
+    "/agents/roger-horvath",
+    "/agents/ryan-mclean",
+    "/agents/kellan-paniccia",
+    "/agents/alana-pawlaszyk",
+    "/agents/rob-james-pelchat",
+    "/agents/sandra-chenier",
+    "/agents/adnan-selimovic",
+    "/agents/nathan-smith",
+    "/agents/rob-sutherland",
+    "/agents/trevor-tyson",
+    "/agents/julie-varley"
+  ],
+  "communities": [
+    "/communities/london",
+    "/communities/grand-bend",
+    "/communities/lucan",
+    "/communities/exeter",
+    "/communities/ailsa-craig",
+    "/communities/ilderton",
+    "/communities/sarnia",
+    "/communities/st-thomas",
+    "/communities/bayfield",
+    "/communities/chatham",
+    "/communities/woodstock",
+    "/communities/norfolk-county",
+    "/communities/oxford-county",
+    "/communities/perth-county"
+  ],
+  "articles": [
+    "/blog/moving-to-sarnia-and-lambton-shores-family-relocation-guide",
+    "/blog/signs-that-now-is-the-time-to-sell-your-home",
+    "/blog/remodeling-projects-that-will-boost-your-homes-value",
+    "/blog/tips-for-first-time-homebuyers"
+  ]
+}

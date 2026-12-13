@@ -1,0 +1,127 @@
+[
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/",
+    "destination": "https://www.primebrokerage.ca/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/sell-commercial-property",
+    "destination": "https://www.primebrokerage.ca/commercial/sell/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/buy-commercial-property",
+    "destination": "https://www.primebrokerage.ca/commercial/buy/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/commercial-leasing",
+    "destination": "https://www.primebrokerage.ca/commercial/leasing/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/industrial-real-estate",
+    "destination": "https://www.primebrokerage.ca/commercial/industrial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/land-development",
+    "destination": "https://www.primebrokerage.ca/commercial/land-development/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/properties",
+    "destination": "https://www.primebrokerage.ca/commercial/properties/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/southwestern-ontario",
+    "destination": "https://www.primebrokerage.ca/commercial/southwestern-ontario/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/st-thomas-elgin",
+    "destination": "https://www.primebrokerage.ca/elgin-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/woodstock-oxford",
+    "destination": "https://www.primebrokerage.ca/oxford-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/strathroy-middlesex",
+    "destination": "https://www.primebrokerage.ca/middlesex-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/sarnia-lambton",
+    "destination": "https://www.primebrokerage.ca/sarnia/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/huron-county",
+    "destination": "https://www.primebrokerage.ca/huron-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/perth-county",
+    "destination": "https://www.primebrokerage.ca/perth-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/markets/norfolk-county",
+    "destination": "https://www.primebrokerage.ca/norfolk-county/commercial/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/guides",
+    "destination": "https://www.primebrokerage.ca/commercial/guides/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/guides/commercial-property-sale-preparation",
+    "destination": "https://www.primebrokerage.ca/commercial/guides/commercial-property-sale-preparation/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/guides/commercial-acquisition-checklist",
+    "destination": "https://www.primebrokerage.ca/commercial/guides/commercial-acquisition-checklist/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/guides/commercial-lease-comparison",
+    "destination": "https://www.primebrokerage.ca/commercial/guides/commercial-lease-comparison/"
+  },
+  {
+    "host": "commercial.primebrokerage.ca",
+    "source": "/guides/london-industrial-location",
+    "destination": "https://www.primebrokerage.ca/commercial/guides/london-industrial-location/"
+  },
+  {
+    "host": "www.longpointliving.ca",
+    "source": "/",
+    "destination": "https://www.primebrokerage.ca/long-point/bb-ranch-estates/"
+  },
+  {
+    "host": "www.longpointliving.ca",
+    "source": "/blog",
+    "destination": "https://www.primebrokerage.ca/long-point/guides/"
+  },
+  {
+    "host": "www.longpointliving.ca",
+    "source": "/blog/long-point-real-estate",
+    "destination": "https://www.primebrokerage.ca/long-point/"
+  },
+  {
+    "host": "www.longpointliving.ca",
+    "source": "/blog/living-in-long-point-ontario",
+    "destination": "https://www.primebrokerage.ca/long-point/living-in-long-point/"
+  },
+  {
+    "host": "www.longpointliving.ca",
+    "source": "/blog/long-point-homes-for-sale",
+    "destination": "https://www.primebrokerage.ca/long-point/residential/"
+  }
+]

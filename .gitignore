@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+data/leads/
+data/vow-audit/
+.env
+.env.*
+!.env.example
+src/main.jsx
+
+data/qa-leads/

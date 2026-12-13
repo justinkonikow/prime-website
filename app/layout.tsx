@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+import '../src/responsive.css';
+import './claude.css';
+import { Chrome } from '../components/Chrome';
+import { JsonLd } from '../components/JsonLd';
+import { Analytics } from '../components/Analytics';
+import { organizationJsonLd, websiteJsonLd } from '../lib/structured-data.mjs';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.primebrokerage.ca'),
+  title: { default: 'PRIME Real Estate Brokerage | Southwestern Ontario', template: '%s' },
+  description: 'Search available Southwestern Ontario properties and contact PRIME about buying, selling or a home valuation.',
+  robots: process.env.PRIME_PUBLIC === '1' ? { index: true, follow: true } : { index: false, follow: false },
+  verification: process.env.GSC_VERIFICATION ? { google: process.env.GSC_VERIFICATION } : undefined,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-CA">
+      <body>
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
+        <Analytics />
+        <Chrome>{children}</Chrome>
+      </body>
+    </html>
+  );
+}

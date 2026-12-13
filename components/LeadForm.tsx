@@ -1,0 +1,88 @@
+'use client';
+
+import { useState } from 'react';
+
+type Props = {
+  sourcePage: string;
+  intent?: string;
+  agentEmail?: string;
+  subject?: string;
+  kind?: string;
+  asset?: string;
+};
+
+export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject = 'Website inquiry', kind = 'contact', asset = 'residential' }: Props) {
+  const [status, setStatus] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (form.get('consent') !== 'yes') {
+      setStatus('Please agree to be contacted about this inquiry.');
+      return;
+    }
+    setPending(true);
+    setStatus(null);
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: form.get('name'),
+          email: form.get('email'),
+          phone: form.get('phone'),
+          message: form.get('message'),
+          city: form.get('city'),
+          intent: form.get('intent'),
+          subject,
+          kind,
+          agentEmail,
+          sourcePage,
+          asset,
+          consent: true,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || data.ok === false) {
+        setStatus(data.error || 'Your inquiry could not be saved. Please call 519 473 9992.');
+      } else if (data.testOnly) {
+        setStatus('This preview saved the inquiry locally. Nothing was sent to the PRIME inbox. Reference ' + data.reference);
+      } else if (data.queued) {
+        setStatus('Your inquiry is saved and awaiting delivery. If it is urgent, call 519 473 9992. Reference ' + data.reference);
+      } else {
+        setStatus('Thank you. Your inquiry has been sent to PRIME. Reference ' + data.reference);
+      }
+    } catch {
+      setStatus('Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <form className="inquiry-form" onSubmit={onSubmit}>
+      <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
+      <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
+      <label className="field"><span>Phone (optional)</span><input name="phone" autoComplete="tel" maxLength={40} /></label>
+      <label className="field"><span>I am interested in</span>
+        <select name="intent" defaultValue={intent}>
+          <option value="buy">Buying</option>
+          <option value="sell">Selling</option>
+          <option value="rent">Renting</option>
+          <option value="invest">Investing</option>
+          <option value="recruiting">Joining the team</option>
+          <option value="general">A general question</option>
+        </select>
+      </label>
+      <label className="field"><span>Area</span><input name="city" placeholder="London, Grand Bend, Exeter…" maxLength={120} /></label>
+      <label className="field"><span>Message</span><textarea name="message" rows={5} maxLength={4000} /></label>
+      <label className="check">
+        <input name="consent" type="checkbox" value="yes" required />
+        <span>I agree to be contacted about this inquiry. PRIME will store it in Follow Up Boss and email info@primebrokerage.ca. This is not a newsletter signup.</span>
+      </label>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to PRIME'}</button>
+      {status && <p className="notice" role="status">{status}</p>}
+    </form>
+  );
+}
