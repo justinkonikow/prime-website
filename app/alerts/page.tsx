@@ -12,8 +12,8 @@ export default function AlertsPage() {
   return (
     <main className="page narrow">
       <div className="eyebrow">Email only · no account</div>
-      <h1>Save a search or get a market update.</h1>
-      <p>Property Portal and saved-search buttons land here. Sold records stay behind member sign-in.</p>
+      <h1>Save a search. Hear about it first.</h1>
+      <p>Leave your email and the area you care about. The PRIME team follows up. Sold search stays with signed-in members.</p>
       <SaveSearch open sourcePage="/alerts/" criteria="Active residential listings" buttonLabel="Save this search" />
       <section>
         <h2>Free market update by area</h2>

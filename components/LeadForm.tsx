@@ -79,7 +79,7 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
       <label className="field"><span>Message</span><textarea name="message" rows={5} maxLength={4000} /></label>
       <label className="check">
         <input name="consent" type="checkbox" value="yes" required />
-        <span>I agree to be contacted about this inquiry. PRIME will store it in Follow Up Boss and email info@primebrokerage.ca. This is not a newsletter signup.</span>
+        <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email. This is not a newsletter signup.</span>
       </label>
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to PRIME'}</button>
       {status && <p className="notice" role="status">{status}</p>}

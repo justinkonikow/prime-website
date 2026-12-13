@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Byron, London | PRIME Real Estate',
-  'Active residential listings and a Byron alert with a PRIME specialist. This is not full MLS® access.',
+  'Byron, London. Active listings, and an alert with the PRIME team.',
   '/areas/byron',
   false,
 );
@@ -15,27 +15,33 @@ export const metadata = pageMeta(
 export default async function ByronPage() {
   const snapshot = await activeAreaSnapshot([{ q: 'Byron' }], { env: process.env });
   const specialist = specialistArea('residential');
+  const count = snapshot.count ?? 0;
+  const hasListings = snapshot.available && count > 0;
   return (
     <AreaPilot
       image="/images/homepage/asset-residential.jpg"
       imageAlt="Neighbourhood home exterior photographed by PRIME Media"
       eyebrow="Locally owned · Global reach"
       title="Byron, London."
-      lede="A London neighbourhood page for people buying or selling in Byron, with active residential listings. Questions go to PRIME intake."
-      hook="The useful next step is a Byron alert, not a citywide London search."
-      guide="Replace this note with PRIME's approved Byron description. No market statistics were written here."
+      lede="A London neighbourhood for people buying or selling in Byron. See what is active, or have the PRIME team watch it with you."
+      hook="Start with Byron. Widen the search only if you mean to."
+      cta={{ href: '#area-alert', label: 'Get new Byron listings first' }}
+      guide="Replace this note with PRIME's approved Byron description."
       specialist={specialist}
-      stats={snapshot.available ? {
+      stats={hasListings ? {
         available: true,
-        count: snapshot.count,
+        count,
         capped: snapshot.capped,
-        label: 'displayable active residential listings whose public address or city text matches Byron. This is not every London listing.',
+        label: 'active listings in Byron.',
       } : null}
-      listings={snapshot.listings}
+      listings={hasListings ? snapshot.listings : []}
       sourcePage="/areas/byron/"
       assetClass="residential"
       area="Byron"
-      criteria="Active residential listings matching Byron."
+      criteria="Active listings in Byron, London."
+      alertHeading="Get new Byron listings first"
+      inquiryHeading="Ask the PRIME team"
+      listingsHeading="Active listings in Byron"
     />
   );
 }

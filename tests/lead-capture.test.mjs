@@ -37,10 +37,12 @@ test('website leads keep triage labels and do not assign an agent', () => {
   for (const assetClass of ['residential', 'waterfront', 'commercial', 'luxury', 'new_development', 'farms_land', 'seller']) {
     const card = specialistArea(assetClass);
     assert.equal(card.email, INTAKE_EMAIL);
-    assert.equal(card.contact, 'PRIME intake');
+    assert.equal(card.contact.includes('PRIME'), true);
     assert.equal(JSON.stringify(card).includes('Ryan'), false);
     assert.equal(JSON.stringify(card).includes('Alex'), false);
   }
+  assert.equal(specialistArea('farms_land').contact, 'A PRIME farm and land specialist');
+  assert.equal(specialistArea('residential').contact, 'The PRIME team');
   const farm = validateLead({ name: 'Synthetic QA', email: 'qa@example.invalid', consent: true, asset: 'farm', city: 'Exeter', sourcePage: '/farms/' });
   const farmRoute = routeLead(farm);
   assert.equal(farmRoute.intake, INTAKE_EMAIL);
@@ -134,16 +136,18 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(pilot, /VOW_RELIABLE_NOTICE/);
   assert.match(pilot, /VOW_NOT_FULL_ACCESS_NOTICE/);
   assert.doesNotMatch(pilots.join('\n') + pilot, /average price|median|days on market|Brucefield|Driftwood|Pinetree|HULS/i);
-  assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@/i);
+  assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@|PRIME intake|does not borrow|stand-in|This count is not available|filters were not/i);
   assert.match(pilot, /specialist\.email/);
-  assert.match(pilot, /PRIME intake/);
-  assert.match(pilots[2], /does not borrow a residential count/);
+  assert.match(pilots.join('\n'), /the PRIME team|a PRIME farm and land specialist/i);
+  assert.match(pilots[2], /Get new Huron County farms first/);
+  assert.match(pilot, /copy-placeholder/);
   const listings = await fs.readFile('app/listings/page.tsx', 'utf8');
   assert.match(listings, /offFeed/);
   assert.match(listings, /reason: 'kept'/);
   const browser = await fs.readFile('components/ListingsBrowser.tsx', 'utf8');
-  assert.match(browser, /Nothing was widened/);
+  assert.match(browser, /We kept this search as you set it/);
   assert.match(browser, /Widen this search/);
+  assert.doesNotMatch(browser, /Nothing was widened|filters were not/i);
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
   assert.match(chrome, /\['\/alerts', 'Property Portal'\]/);
   assert.match(chrome, /\['Saved searches', '\/alerts'\]/);

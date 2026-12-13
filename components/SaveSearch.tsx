@@ -12,6 +12,8 @@ type Props = {
   listingAddr?: string;
   open?: boolean;
   buttonLabel?: string;
+  inline?: boolean;
+  heading?: string;
 };
 
 export function SaveSearch({
@@ -24,6 +26,8 @@ export function SaveSearch({
   listingAddr = '',
   open = false,
   buttonLabel = 'Save this search',
+  inline = false,
+  heading = '',
 }: Props) {
   const [visible, setVisible] = useState(open);
   const [status, setStatus] = useState<string | null>(null);
@@ -63,8 +67,8 @@ export function SaveSearch({
       } else {
         const delivery = data.emailed
           ? ' A confirmation email was sent. Recurring listing emails are not sent yet.'
-          : ' It is stored for Follow Up Boss. Recurring listing emails are not sent yet.';
-        setStatus('Saved. PRIME intake has this request.' + delivery);
+          : ' Recurring listing emails are not sent yet.';
+        setStatus('Saved. The PRIME team has this alert.' + delivery);
       }
     } catch {
       setStatus('The alert was not saved. Call 519 473 9992 or email info@primebrokerage.ca.');
@@ -73,15 +77,11 @@ export function SaveSearch({
     }
   }
 
-  return (
-    <div className="save-search">
-      {visible ? null : <button type="button" onClick={() => setVisible(true)}>{buttonLabel}</button>}
-      {visible ? (
-        <dialog className="lead-modal" open aria-labelledby="save-search-title">
+  const form = (
           <form className="inquiry-form" onSubmit={onSubmit}>
             <div className="eyebrow">Email only · no account</div>
-            <h2 id="save-search-title">{title}</h2>
-            <p>Tell us what the alert covers and how often you want it. This does not create an account or a representation agreement.</p>
+            <h2 id="save-search-title">{heading || title}</h2>
+            <p>Leave your email and the area you care about. The PRIME team watches it with you. No account, and this is not a representation agreement.</p>
             <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
             <label className="field"><span>Area</span><input name="city" defaultValue={area} maxLength={120} /></label>
             <label className="field"><span>What this alert covers</span><textarea name="criteria" required rows={4} maxLength={4000} defaultValue={criteria} /></label>
@@ -95,11 +95,28 @@ export function SaveSearch({
             <input type="hidden" name="assetClass" value={assetClass} />
             <label className="check">
               <input name="consent" type="checkbox" value="yes" required />
-              <span>I agree to be contacted about this alert. PRIME will store it and route it to Follow Up Boss.</span>
+              <span>I agree to be contacted about this alert.</span>
             </label>
             <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save alert'}</button>
-            {open ? null : <button type="button" className="button secondary" onClick={() => setVisible(false)}>Close</button>}
+            {inline || open ? null : <button type="button" className="button secondary" onClick={() => setVisible(false)}>Close</button>}
           </form>
+  );
+
+  if (inline) {
+    return (
+      <div className="save-search">
+        {form}
+        {status ? <p role="status">{status}</p> : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="save-search">
+      {visible ? null : <button type="button" onClick={() => setVisible(true)}>{buttonLabel}</button>}
+      {visible ? (
+        <dialog className="lead-modal" open aria-labelledby="save-search-title">
+          {form}
           {status ? <p role="status">{status}</p> : null}
         </dialog>
       ) : null}

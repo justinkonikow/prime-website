@@ -74,11 +74,11 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         <input type="hidden" name="transaction" value={offFeed ? transaction : 'sale'} />
         <button type="submit">Search</button>
       </form>
-      <p>Active residential sales only. One search shows at most 100 listings. Commercial, farm, recreational and lease listings are not on this feed.</p>
+      <p>This page shows active homes for sale. Farms, land, and commercial listings have their own pages.</p>
       {offFeed ? (
         <div role="status" className="notice">
-          <h2>Your search stays as you set it.</h2>
-          <p>Commercial, farm, recreational, and lease searches are not filled with residential results. Nothing was widened.</p>
+          <h2>We kept this search as you set it.</h2>
+          <p>Farm, commercial, and waterfront searches stay on their own pages. Residential listings are a separate choice.</p>
           <p><Link href={landing}>Continue to the specialist page</Link></p>
           <p><Link href={'/listings/?' + widen.toString()}>Show residential listings instead</Link></p>
           <SaveSearch sourcePage="/listings/" assetClass={asset === 'farm' ? 'farms_land' : asset === 'recreational' ? 'waterfront' : asset === 'commercial' ? 'commercial' : 'residential'} area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria} buttonLabel="Save this search" />

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Lake Huron waterfront | PRIME Real Estate',
-  'Grand Bend to Bayfield, across Lambton and Huron. Active residential counts only, with a waterfront alert.',
+  'From Grand Bend to Bayfield. Active listings on the Lambton and Huron shore, and an alert when new ones arrive.',
   '/areas/lake-huron-waterfront',
   false,
 );
@@ -15,27 +15,33 @@ export const metadata = pageMeta(
 export default async function LakeHuronPage() {
   const snapshot = await activeAreaSnapshot([{ city: 'Grand Bend' }, { city: 'Bayfield' }], { env: process.env });
   const specialist = specialistArea('waterfront');
+  const count = snapshot.count ?? 0;
+  const hasListings = snapshot.available && count > 0;
   return (
     <AreaPilot
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
       eyebrow="Locally owned · Global reach"
       title="Lake Huron waterfront: Grand Bend to Bayfield."
-      lede="One page for the Lambton and Huron shore between Grand Bend and Bayfield. The public feed here is active residential listings in those municipalities, not a waterfront-only extract."
-      hook="One alert covers Grand Bend through Bayfield. Questions go to PRIME intake."
-      guide="Replace this note with PRIME's approved shore description for Grand Bend, Bayfield, and the communities between them. No market statistics were written here."
+      lede="From Grand Bend to Bayfield, one page for the Lambton and Huron shore."
+      hook="Homes for sale in both towns, with one alert that covers the shore."
+      cta={{ href: '#area-alert', label: 'Get new shoreline listings first' }}
+      guide="Replace this note with PRIME's approved shore description for Grand Bend, Bayfield, and the communities between them."
       specialist={specialist}
-      stats={snapshot.available ? {
+      stats={hasListings ? {
         available: true,
-        count: snapshot.count,
+        count,
         capped: snapshot.capped,
-        label: 'displayable active residential listings in Grand Bend and Bayfield combined. This is not a waterfront-only count.',
+        label: 'active listings in Grand Bend and Bayfield.',
       } : null}
-      listings={snapshot.listings}
+      listings={hasListings ? snapshot.listings : []}
       sourcePage="/areas/lake-huron-waterfront/"
       assetClass="waterfront"
       area="Grand Bend to Bayfield"
-      criteria="Active residential listings in Grand Bend and Bayfield. Waterfront interest."
+      criteria="Active listings in Grand Bend and Bayfield."
+      alertHeading="Get new shoreline listings first"
+      inquiryHeading="Ask a PRIME waterfront specialist"
+      listingsHeading="Active listings"
     />
   );
 }

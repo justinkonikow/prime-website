@@ -103,7 +103,7 @@ export function ValuationForm() {
           </label>
           <label className="check">
             <input name="consent" type="checkbox" value="yes" required />
-            <span>I agree to be contacted about this valuation. PRIME will store it in Follow Up Boss and email info@primebrokerage.ca.</span>
+            <span>I agree to be contacted about this valuation. The PRIME team will follow up by email.</span>
           </label>
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Request my value'}</button>
           <button type="button" className="button secondary" onClick={() => setStep(1)}>Back</button>

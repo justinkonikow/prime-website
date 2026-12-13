@@ -46,7 +46,7 @@ export function SpecialistInquiry({
       const data = await response.json();
       setStatus(!response.ok || data.ok === false
         ? (data.error || 'The inquiry was not saved. Call 519 473 9992.')
-        : 'Thank you. PRIME intake has this request. Reference ' + data.reference);
+        : 'Thank you. The PRIME team has your question. Reference ' + data.reference);
     } catch {
       setStatus('The inquiry was not saved. Call 519 473 9992 or email info@primebrokerage.ca.');
     } finally {
@@ -63,9 +63,9 @@ export function SpecialistInquiry({
       <label className="field"><span>What do you need?</span><textarea name="message" required rows={4} maxLength={4000} /></label>
       <label className="check">
         <input name="consent" type="checkbox" value="yes" required />
-        <span>I agree to be contacted about this inquiry. PRIME will store it in Follow Up Boss and email info@primebrokerage.ca.</span>
+        <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email.</span>
       </label>
-      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to PRIME intake'}</button>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to the PRIME team'}</button>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

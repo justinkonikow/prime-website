@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SaveSearch } from './SaveSearch';
 import { SpecialistInquiry } from './SpecialistInquiry';
+import { ActiveClassList } from './ActiveClassList';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
 
 type Card = {
@@ -25,6 +26,7 @@ export function AreaPilot({
   title,
   lede,
   hook,
+  cta,
   guide,
   specialist,
   stats,
@@ -33,13 +35,17 @@ export function AreaPilot({
   assetClass,
   area,
   criteria,
+  alertHeading,
+  inquiryHeading,
+  listingsHeading = 'Active listings',
 }: {
   image: string;
   imageAlt: string;
   eyebrow: string;
   title: string;
   lede: string;
-  hook: string;
+  hook?: string;
+  cta?: { href: string; label: string };
   guide: string;
   specialist: { label: string; email: string; contact: string };
   stats: Stats;
@@ -48,7 +54,11 @@ export function AreaPilot({
   assetClass: string;
   area: string;
   criteria: string;
+  alertHeading: string;
+  inquiryHeading: string;
+  listingsHeading?: string;
 }) {
+  const showStats = Boolean(stats && stats.available && stats.count != null && stats.count > 0);
   return (
     <>
       <section className="hc-hero platform-hero pilot-hero">
@@ -58,48 +68,43 @@ export function AreaPilot({
           <div className="hc-kicker">{eyebrow}</div>
           <h1>{title}</h1>
           <p className="hc-lede">{lede}</p>
-          <p className="hero-proof">{hook}</p>
+          {cta ? (
+            <div className="platform-cta">
+              <a className="button" href={cta.href}>{cta.label}</a>
+            </div>
+          ) : null}
+          {hook ? <p className="hero-proof">{hook}</p> : null}
         </div>
       </section>
       <section className="page pilot-body">
-        <aside className="stat-box" aria-label="Active listing count">
-          <h2>Active listings</h2>
-          {stats && stats.available && stats.count != null ? (
-            <p><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}{stats.capped ? ' Each search returns at most 100 rows.' : ''}</p>
-          ) : (
-            <p>This count is not available.</p>
-          )}
-          <p>Active listings only. This is not a sold figure and not full MLS® access.</p>
-        </aside>
-        <aside className="notice" data-copy-review="justin">
-          <p><strong>Draft for Justin&apos;s review.</strong> {guide}</p>
-        </aside>
-        <section className="specialist-card">
-          <div className="eyebrow">{specialist.label}</div>
-          <h2>{specialist.contact}</h2>
-          <p>Questions about this area go to PRIME intake. The team follows up from there.</p>
-          <p><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
-          <p><Link href="/our-team/">Meet the team</Link></p>
-        </section>
-        <SaveSearch sourcePage={sourcePage} assetClass={assetClass} area={area} criteria={criteria} buttonLabel="Save this search" />
-        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading="Ask about this area" />
-        <section>
-          <h2>Active listings for this page</h2>
-          {listings.length ? listings.map(listing => (
-            <article key={listing.id} className="sold-card">
-              <div>
-                <p className="sold-price">{listing.listPrice == null ? 'Price not reported' : new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(listing.listPrice)}</p>
-                <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address withheld by the seller'}</Link></p>
-                <p>Listing brokerage: {listing.listOfficeName}</p>
-                <p>{listing.city}</p>
-              </div>
-            </article>
-          )) : <p>No displayable active listings of this type were returned. The filters were not widened.</p>}
-        </section>
-        <p className="notice">{VOW_RELIABLE_NOTICE}</p>
-        <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
-        <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-        <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+        <div className="pilot-columns" id="area-alert">
+          <div className="pilot-panel">
+            <SaveSearch
+              inline
+              heading={alertHeading}
+              sourcePage={sourcePage}
+              assetClass={assetClass}
+              area={area}
+              criteria={criteria}
+              buttonLabel={alertHeading}
+            />
+          </div>
+          <div className="pilot-panel">
+            <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={inquiryHeading} />
+            <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a> · <Link href="/our-team/">Meet the team</Link></p>
+          </div>
+        </div>
+        <p className="copy-placeholder" data-copy-review="justin"><strong>Draft for Justin&apos;s review.</strong> {guide}</p>
+        {showStats && stats && stats.count != null ? (
+          <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
+        ) : null}
+        <ActiveClassList listings={listings} heading={listingsHeading} />
+        <div className="pilot-notices">
+          <p className="notice">{VOW_RELIABLE_NOTICE}</p>
+          <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
+          <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+          <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+        </div>
       </section>
     </>
   );

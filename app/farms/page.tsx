@@ -2,6 +2,10 @@ import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
+import { ActiveClassList } from '../../components/ActiveClassList';
+import { activeClassSnapshot } from '../../lib/area-stats.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Farms & Land | PRIME Real Estate',
@@ -9,7 +13,8 @@ export const metadata = pageMeta(
   '/farms',
 );
 
-export default function FarmsPage() {
+export default async function FarmsPage() {
+  const snapshot = await activeClassSnapshot('farm', {}, { env: process.env });
   return (
     <PlatformLanding
       image="/images/homepage/asset-farms.jpg"
@@ -27,8 +32,10 @@ export default function FarmsPage() {
         { title: 'Dedicated specialists', body: 'You work with people who handle farms and land, whether you are buying the next property or selling one.' },
       ]}
     >
-      <p className="asset-lead">Tell us the township, the acreage, and whether you are buying or selling. A PRIME specialist follows up. An inquiry does not create a representation agreement.</p>
+      <p className="asset-lead">Tell us the township, the acreage, and whether you are buying or selling. A PRIME farm and land specialist follows up. An inquiry does not create a representation agreement.</p>
       <p><Link href="/areas/huron-county-farms/">Huron County farms</Link></p>
+      {snapshot.count > 0 ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings.</p> : null}
+      <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" />
       <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" />
     </PlatformLanding>
   );

@@ -2,7 +2,11 @@ import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
+import { ActiveClassList } from '../../components/ActiveClassList';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
+import { activeClassSnapshot } from '../../lib/area-stats.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Commercial & Investments | PRIME Real Estate',
@@ -10,8 +14,9 @@ export const metadata = pageMeta(
   '/commercial',
 );
 
-export default function CommercialPage() {
+export default async function CommercialPage() {
   const related = pageByPath('/commercial/')?.related || [];
+  const snapshot = await activeClassSnapshot('commercial', {}, { env: process.env });
   return (
     <PlatformLanding
       image="/images/homepage/asset-commercial.jpg"
@@ -29,6 +34,8 @@ export default function CommercialPage() {
         { title: 'Dedicated specialists', body: 'Commercial work stays with people who know retail, industrial, multi-family, and income property.' },
       ]}
     >
+      {snapshot.count > 0 ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active commercial listings.</p> : null}
+      <ActiveClassList listings={snapshot.listings} heading="Active commercial listings" />
       <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" />
       <h2>Where to go next</h2>
       <ul className="platform-links">

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { activeListingRequestUrl } from '../lib/active-listings.mjs';
+import { activeListingRequestUrl, classListingRequestUrl, typeCountRequestUrl, countFromPayload } from '../lib/active-listings.mjs';
 
 function assertODataUrl(url) {
   const parsed = new URL(url);
@@ -33,4 +33,30 @@ test('the IDX request uses literal dollar parameters and percent-encoded spaces'
   assert.match(detail, /ListingKey%20eq%20'ABC-123'/);
   assert.match(detail, /\$top=1/);
   assert.doesNotMatch(detail, /\$orderby=/);
+});
+
+test('farm and commercial counts stay aggregate and the class query does not ask for sold rows', () => {
+  const farm = classListingRequestUrl('farm', { cities: ['Goderich', 'South Huron'] });
+  assertODataUrl(farm);
+  assert.match(farm, /PropertyType%20eq%20'Farm'/);
+  assert.match(farm, /PropertySubType%20eq%20'Vacant%20Land'/);
+  assert.match(farm, /City%20eq%20'Goderich'/);
+  assert.match(farm, /City%20eq%20'South%20Huron'/);
+  assert.doesNotMatch(farm, /Sold/);
+  const commercial = classListingRequestUrl('commercial');
+  assertODataUrl(commercial);
+  assert.match(commercial, /startswith\(PropertyType%2C'Commercial'\)/);
+  const countUrl = typeCountRequestUrl('PropertySubType', 'Vacant Land');
+  assert.equal(countUrl.includes('%24filter'), false);
+  assert.match(countUrl, /\$filter=/);
+  assert.match(countUrl, /\$count=true/);
+  assert.match(countUrl, /\$top=1/);
+  assert.match(countUrl, /PropertySubType%20eq%20'Vacant%20Land'/);
+  assert.match(countUrl, /StandardStatus%20eq%20'Active'/);
+  const summary = countFromPayload({
+    '@odata.count': 4,
+    value: [{ PropertySubType: 'Vacant Land', UnparsedAddress: '1 Secret Street', ListingKey: 'SECRET-KEY', ListPrice: 10 }],
+  });
+  assert.equal(summary, 4);
+  assert.equal(countFromPayload({ value: [{ UnparsedAddress: '1 Secret Street' }] }), null);
 });

@@ -309,16 +309,16 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
 .banner { background: #fff6e8; border: 1px solid #f0d7a8; padding: 12px 14px; }
 
 @media (max-width: 1100px) {
-  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .agent-grid, .asset-grid, .platform-points { grid-template-columns: repeat(2, 1fr); }
+  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .agent-grid, .asset-grid, .platform-points, .pilot-listings { grid-template-columns: repeat(2, 1fr); }
   .hc-coverage-head, .hc-cta-inner, .join-pillars, .join-cta, .agent-profile, .sold-stage, .footer-grid { grid-template-columns: 1fr; }
   .sold-filter-grid { grid-template-columns: repeat(2, 1fr); }
   .sold-map-pane { position: relative; top: 0; height: 320px; }
 }
 @media (max-width: 760px) {
   .proto-mobile-bar { display: flex; }
-  .topbar, .hc-hero-content, .hc-pulse, .hc-tiles, .hc-section, .hc-coverage, .hc-trust, .hc-cta, .agent-hero, .agent-grid, .join-pillars, .join-cta, .asset-class { padding-left: 20px; padding-right: 20px; }
+  .topbar, .hc-hero-content, .hc-pulse, .hc-tiles, .hc-section, .hc-coverage, .hc-trust, .hc-cta, .agent-hero, .agent-grid, .join-pillars, .join-cta, .asset-class, .pilot-body { padding-left: 20px; padding-right: 20px; }
   .agent-hero, .agent-grid { padding-left: 20px; padding-right: 20px; }
-  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .hc-trust-grid, .agent-grid, .asset-grid, .platform-points { grid-template-columns: 1fr; }
+  .hc-tile-grid, .hc-pulse-grid, .hc-asset-strip, .hc-trust-grid, .agent-grid, .asset-grid, .platform-points, .pilot-columns, .pilot-listings { grid-template-columns: 1fr; }
   .platform-notices { padding-left: 20px; padding-right: 20px; }
   .hc-region { grid-template-columns: 36px 1fr; }
   .hc-region-meta, .hc-region-arrow { display: none; }
@@ -349,7 +349,25 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
 .listing-gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
 .specialist-card, .stat-box { background: #f6f4ef; padding: 22px; margin: 0 0 22px; }
 .specialist-card h2, .stat-box h2 { margin: 0 0 8px; }
-.pilot-body { max-width: 860px; }
+.pilot-body { max-width: 1180px; padding: 72px 48px 48px; background: #f6f4ef; }
+.pilot-hero .platform-cta { margin: 0 0 28px; }
+.pilot-hero .platform-cta .button { background: #fff; color: #10173f; border-color: #fff; }
+.pilot-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.pilot-panel { background: #fff; border: 1px solid #e3dfd6; padding: 28px 28px 32px; }
+.pilot-panel .inquiry-form, .pilot-panel .save-search { max-width: none; }
+.pilot-panel h2 { margin: 0 0 8px; font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.1; }
+.pilot-contact { margin: 18px 0 0; font-size: 15px; }
+.pilot-contact a { color: #10173f; font-weight: 600; }
+.copy-placeholder { margin: 28px 0 0; max-width: 68ch; font-size: 13px; line-height: 1.5; color: #8b93a7; }
+.copy-placeholder strong { display: block; margin-bottom: 4px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 11px; color: #6b7a99; }
+.pilot-stat { margin: 40px 0 8px; font-size: 18px; color: #3c4560; }
+.pilot-stat strong { display: block; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; color: #10173f; line-height: 1; margin-bottom: 4px; }
+.pilot-listings-wrap { margin-top: 28px; }
+.pilot-listings-wrap h2 { margin: 0 0 18px; }
+.pilot-listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.pilot-listing { background: #fff; border: 1px solid #e3dfd6; padding: 18px 18px 22px; }
+.pilot-listing p { margin: 4px 0; }
+.pilot-notices { margin-top: 40px; }
 .valuation-steps { margin: 12px 0 28px; }
 .button.secondary, button.secondary { background: #fff; color: #10173f; border: 1px solid #10173f; }
 nav[aria-label="Breadcrumb"] ol { display: flex; flex-wrap: wrap; margin: 0 0 18px; padding: 0; list-style: none; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #39b2f8; }

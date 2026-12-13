@@ -113,7 +113,7 @@ export function ListingActions({
       <section className="specialist-card">
         <div className="eyebrow">{specialist.label}</div>
         <h2>{specialist.contact}</h2>
-        <p>Showing requests and questions go to PRIME intake.</p>
+        <p>Showing requests and questions go to the PRIME team.</p>
         <p><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
         <p><a href="/our-team/">Meet the team</a></p>
       </section>
