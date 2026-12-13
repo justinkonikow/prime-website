@@ -193,6 +193,10 @@ test('active residential listings stay on the AMPRE host and fail closed', async
   assert.equal(called.hostname, 'query.ampre.ca');
   assert.equal(called.pathname, '/odata/Property');
   assert.equal(called.protocol, 'https:');
+  assert.equal(impl.last.url.includes('+'), false);
+  assert.equal(impl.last.url.includes('%24'), false);
+  assert.match(impl.last.url, /\$filter=/);
+  assert.match(impl.last.url, /%20/);
   assert.equal(impl.last.init.headers.Authorization, 'Bearer idx-token');
   assert.equal(impl.last.init.headers.Authorization.includes('vow-token'), false);
   assert.equal(impl.last.init.redirect, 'error');
