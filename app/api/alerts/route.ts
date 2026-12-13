@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { saveAlert } from '../../../../lib/alerts.mjs';
+import { saveAlert } from '../../../lib/alerts.mjs';
 
 export async function POST(request: Request) {
   const length = Number(request.headers.get('content-length') || 0);
