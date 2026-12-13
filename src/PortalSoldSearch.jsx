@@ -90,8 +90,8 @@ export default function PortalSoldSearch({ onSessionExpired, memberCase = null }
       <div className="sold-results-heading">
         <h3>Reported sales in {query.city}</h3>
         {Number.isSafeInteger(result.matchingCount) && result.matchingCount>=0 && <p className="sold-matching-count"><strong>{result.matchingCount.toLocaleString('en-CA')} feed matches</strong> for these filters. Up to 100 listings can be displayed per inquiry. Some records may be withheld by display checks; this is not a count of every sale in the market.</p>}
-        <p role="status">{result.listings.length ? `Showing records ${(query.page-1)*24+1}–${(query.page-1)*24+result.listings.length} · Page ${query.page}` : `No displayable sold records were returned for ${query.city}. This does not establish that no sales occurred.`}</p>
-        <p>{result.hasNext ? 'More matches are available. Use Next page to continue.' : query.page*24>=100 ? 'You have reached the 100-listing display limit for this inquiry. This is not a count of all local sales.' : 'No further page was returned by the connected feed.'} The number shown is this page’s records, not the total number of sales in the market.</p>
+        <p role="status">{result.listings.length ? `Showing records ${(query.page-1)*24+1}–${(query.page-1)*24+result.listings.length} · Page ${query.page}` : `No sold records were returned for ${query.city}. This does not establish that no sales occurred.`}</p>
+        <p>{result.hasNext ? 'More matches are available. Use Next page to continue.' : query.page*24>=100 ? 'You have reached the 100-listing display limit for this inquiry. This is not a count of all local sales.' : 'No further page was returned.'} The number shown is this page’s records, not the total number of sales in the market.</p>
       </div>
       {!result.listings.length&&<p>Try a wider sold-date range or clear the category filter, then search again. Your approved search area stays the same.</p>}
       {[0,1].map(position=><React.Fragment key={position}>

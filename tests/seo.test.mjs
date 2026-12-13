@@ -75,9 +75,8 @@ test('server html includes the h1, listings module, canonical and noindex gate',
   assert.match(html, /<h1>Grand Bend Real Estate<\/h1>/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.primebrokerage\.ca\/grand-bend\/"/);
   assert.match(html, /noindex, nofollow/);
-  assert.match(html, /data-todo-copy="true"/);
-  assert.match(html, /id="listings"/);
-  assert.match(html, /id="sold-summary"/);
+  assert.match(html, /Ask for recent Grand Bend sales/);
+  assert.doesNotMatch(html, /data-todo-copy|id="listings"|id="sold-summary"|connected feed|TODO: approved/);
   assert.match(html, /href="\/home-valuation\/"/);
   assert.match(html, /BreadcrumbList/);
   assert.doesNotMatch(html, /\$[0-9]/);

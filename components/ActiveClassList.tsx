@@ -21,7 +21,7 @@ export function ActiveClassList({ listings, heading, selection = false }: { list
       {selection ? <p className="pilot-note">A selection of current listings.</p> : null}
       <div className="pilot-listings">
         {listings.map(listing => (
-          <article key={listing.id} className="pilot-listing">
+          <article key={listing.id} className="pilot-listing" data-listing-card="true">
             <p className="sold-price">{money(listing.listPrice)}</p>
             <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address on request'}</Link></p>
             <p>{listing.city}</p>

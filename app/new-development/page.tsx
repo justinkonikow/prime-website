@@ -18,8 +18,9 @@ export default function NewHomesPage() {
       lede="More than an agent or a traditional brokerage. Buy a new build, or bring a subdivision or condo development to market, with specialists for custom homes and new communities."
       actions={[
         { href: '#crown-sunningdale', label: 'Crown Homes · Sunningdale' },
-        { href: '#landings-port-stanley', label: 'Landings · Port Stanley', secondary: true },
+        { href: '/home-valuation/?type=residential&area=London', label: "What's my property worth?", secondary: true },
       ]}
+      valueHref="/home-valuation/?type=residential&area=London"
       points={[
         { title: 'Custom new builds', body: 'Start with how you want to live. Compare design, setting, and timing with a specialist before you commit to a home.' },
         { title: 'Subdivisions', body: 'New communities are explained as places to buy into, or to sell within, with the current details checked before you make plans.' },
@@ -38,8 +39,9 @@ export default function NewHomesPage() {
         <h2>Your next chapter at Landings Port Stanley.</h2>
         <p>The Landings Condos is a Domus Developments community in Port Stanley. Its bungalow townhome designs put everyday living on the main floor, with basement space offering flexibility. Compare the layout, garage, and storage with the way you want to use your home, whether you are buying or preparing to sell.</p>
         <Link className="button" href="/contact/">Ask PRIME about Landings</Link>
+        <p className="representation-note">An inquiry does not reserve a property or create a representation agreement.</p>
       </section>
-      <p>Prices, available homes, and completion dates can change. Contact PRIME for the current details of a specific home or lot before making plans. An inquiry does not reserve a property or create a representation agreement.</p>
+      <p className="fine-print">Prices, available homes, and completion dates can change. Contact PRIME for the current details of a specific home or lot before making plans.</p>
     </PlatformLanding>
   );
 }

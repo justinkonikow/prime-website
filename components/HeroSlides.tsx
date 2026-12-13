@@ -1,10 +1,10 @@
 const slides = [
-  { src: '/images/homepage/asset-residential.jpg', label: 'Residential' },
-  { src: '/images/homepage/hero-glendon-twilight.jpg', label: 'Luxury' },
-  { src: '/images/homepage/asset-farms.jpg', label: 'Farms & Land' },
-  { src: '/images/homepage/asset-commercial.jpg', label: 'Commercial & Investments' },
-  { src: '/images/homepage/asset-recreational.jpg', label: 'Recreational' },
-  { src: '/images/homepage/asset-new-development.jpg', label: 'New Development' },
+  { src: '/images/homepage/asset-residential.jpg', label: 'Residential', alt: 'Neighbourhood home exterior photographed by PRIME Media' },
+  { src: '/images/homepage/hero-glendon-twilight.jpg', label: 'Luxury', alt: 'Estate home at twilight photographed by PRIME Media' },
+  { src: '/images/homepage/asset-farms.jpg', label: 'Farms & Land', alt: 'Aerial view of rural acreage photographed by PRIME Media' },
+  { src: '/images/homepage/asset-commercial.jpg', label: 'Commercial & Investments', alt: 'Commercial property photographed by PRIME Media' },
+  { src: '/images/homepage/asset-recreational.jpg', label: 'Recreational', alt: 'Waterfront property at dusk photographed by PRIME Media' },
+  { src: '/images/homepage/asset-new-development.jpg', label: 'New Development', alt: 'New-build model home photographed by PRIME Media' },
 ];
 
 export function HeroSlides() {
@@ -12,7 +12,7 @@ export function HeroSlides() {
     <>
       <div className="hc-hero-slides">
         {slides.map((slide, index) => (
-          <img key={slide.src} className={'hc-hero-photo hc-hero-photo-' + index} src={slide.src} alt="" />
+          <img key={slide.src} className={'hc-hero-photo hc-hero-photo-' + index} src={slide.src} alt={slide.alt} />
         ))}
       </div>
       <div className="hero-indicator">

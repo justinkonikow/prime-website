@@ -85,12 +85,12 @@ function fitTitle(title) {
   return (space >= 40 ? cut.slice(0, space) : cut).replace(/[-|]\s*$/, '').trim();
 }
 
-function fitDescription(text) {
+export function fitDescription(text) {
   let value = text.replace(/\s+/g, ' ').trim();
   const pads = [
     ' Call PRIME at 519 473 9992.',
     ' Email info@primebrokerage.ca.',
-    ' The page is on primebrokerage.ca.',
+    ' Ask the PRIME team.',
   ];
   for (const pad of pads) {
     if (value.length >= 130) break;
@@ -174,14 +174,14 @@ export function buildSeoData() {
     const place = communityName || 'Southwestern Ontario';
     const assetName = asset ? assetLabel(asset).toLowerCase() : 'real estate';
     const description = fitDescription(
-      h1 + '. ' + place + ' ' + assetName + ' with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.',
+      h1 + '. Ask the PRIME team about ' + place + ' ' + assetName + '.',
     );
     const needsCopy = row.priority === 'P1' && 'ABCDE'.includes(row.group);
     const copyApproved = row.priority !== 'HOLD' && !needsCopy;
     const crumbs = [{ name: 'Home', path: '/' }];
     let built = '';
     segments.forEach((segment, index) => {
-      built += '/' + segment + '/';
+      built = (built.endsWith('/') ? built : built + '/') + segment + '/';
       const hubName = hubs.get(segment);
       const name = index === 0 && hubName ? hubName : assetLabel(segment);
       crumbs.push({ name, path: built });

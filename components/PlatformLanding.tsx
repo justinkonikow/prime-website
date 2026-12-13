@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
+import type { ReactNode } from 'react';
+import { LegalFinePrint } from './LegalFinePrint';
+import { MobileActionBar } from './MobileActionBar';
 
 type Action = { href: string; label: string; secondary?: boolean };
 type Point = { title: string; body: string };
@@ -13,6 +15,9 @@ export function PlatformLanding({
   actions,
   points,
   children,
+  valueHref = '/home-valuation/',
+  alertsHref = '#area-alert',
+  notices = true,
 }: {
   image: string;
   imageAlt: string;
@@ -21,7 +26,10 @@ export function PlatformLanding({
   lede: string;
   actions: Action[];
   points: Point[];
-  children?: React.ReactNode;
+  children?: ReactNode;
+  valueHref?: string;
+  alertsHref?: string;
+  notices?: boolean;
 }) {
   return (
     <>
@@ -50,15 +58,11 @@ export function PlatformLanding({
               </article>
             ))}
           </div>
-          {children}
+          <div id="area-alert">{children}</div>
         </div>
       </section>
-      <section className="page platform-notices">
-        <p className="notice">{VOW_RELIABLE_NOTICE}</p>
-        <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
-        <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-        <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
-      </section>
+      {notices ? <section className="page platform-notices"><LegalFinePrint /></section> : null}
+      <MobileActionBar alertsHref={alertsHref} valueHref={valueHref} />
     </>
   );
 }

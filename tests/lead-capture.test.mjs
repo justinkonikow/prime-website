@@ -123,7 +123,7 @@ test('listing media urls stay encoded and drop unsafe photo values', () => {
 test('lead capture pages keep the promise, the review copy, and the compliance lines', async () => {
   const valuation = await fs.readFile('components/ValuationForm.tsx', 'utf8');
   assert.match(valuation, /A PRIME specialist prepares your value within one business day/);
-  assert.match(valuation, /Address or rural parcel location/);
+  assert.match(valuation, /rural parcel, lot, or concession/);
   assert.match(valuation, /Step/);
   const pilots = await Promise.all([
     fs.readFile('app/areas/byron/page.tsx', 'utf8'),
@@ -131,16 +131,18 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
     fs.readFile('app/areas/huron-county-farms/page.tsx', 'utf8'),
   ]);
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
-  assert.match(pilot, /data-copy-review="justin"/);
-  assert.match(pilot, /Draft for Justin/);
-  assert.match(pilot, /VOW_RELIABLE_NOTICE/);
-  assert.match(pilot, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(pilot, /copyApproved && guide/);
+  assert.doesNotMatch(pilot, /Draft for Justin|copy-placeholder/);
+  assert.match(pilot, /LegalFinePrint/);
   assert.doesNotMatch(pilots.join('\n') + pilot, /average price|median|days on market|Brucefield|Driftwood|Pinetree|HULS/i);
   assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@|PRIME intake|does not borrow|stand-in|This count is not available|filters were not/i);
   assert.match(pilot, /specialist\.email/);
   assert.match(pilots.join('\n'), /the PRIME team|a PRIME farm and land specialist/i);
   assert.match(pilots[2], /Get new Huron County farms first/);
-  assert.match(pilot, /copy-placeholder/);
+  assert.match(pilots[0], /Approved Byron description/);
+  assert.match(pilots[1], /Lambton Shores/);
+  assert.match(pilots[1], /Bluewater/);
+  assert.doesNotMatch(pilots.join('\n'), /Draft for Justin|displayable active|connected feed|community hub page/);
   const listings = await fs.readFile('app/listings/page.tsx', 'utf8');
   assert.match(listings, /offFeed/);
   assert.match(listings, /reason: 'kept'/);

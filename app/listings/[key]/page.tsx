@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Listing | PRIME Real Estate',
-  'An active residential listing from the licensed feed. This is not full MLS® access.',
+  'An active residential listing. This is not full MLS® access.',
   '/listings',
   false,
 );
@@ -75,7 +75,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
       <section>
         <h2>Similar active listings</h2>
         {similar.length ? similar.map((row: { id: string; address: string | null; city: string | null; listPrice: number | null; listOfficeName: string }) => (
-          <article key={row.id} className="sold-card">
+          <article key={row.id} className="sold-card" data-listing-card="true">
             <div>
               <p className="sold-price">{money(row.listPrice)}</p>
               <p><Link href={'/listings/' + row.id + '/'}>{row.address || 'Address withheld by the seller'}</Link></p>
@@ -83,7 +83,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
               <p>{row.city}</p>
             </div>
           </article>
-        )) : <p>No other displayable active listings were returned for this area.</p>}
+        )) : <p>No other active listings were returned for this area.</p>}
       </section>
       <Notices />
     </main>

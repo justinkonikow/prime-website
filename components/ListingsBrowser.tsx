@@ -85,9 +85,9 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         </div>
       ) : feed.live ? (
         <div>
-          <p><strong>{feed.count.toLocaleString('en-CA')}</strong> displayable residential listing{feed.count === 1 ? '' : 's'}. This is not full MLS® access.{feed.capped ? ' Results are limited to 100 listings.' : ''}</p>
+          <p>{feed.capped ? 'A selection of active residential listings. This is not full MLS® access. Results are limited to 100 listings.' : <><strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'}. This is not full MLS® access.</>}</p>
           {feed.listings.map(listing => (
-            <article key={listing.id} className="sold-card">
+            <article key={listing.id} className="sold-card" data-listing-card="true">
               <div>
                 <p className="sold-price">{money(listing.listPrice)}</p>
                 <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address withheld by the seller'}</Link></p>
@@ -99,8 +99,8 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         </div>
       ) : (
         <div role="alert" className="notice">
-          <h2>{feed.available ? 'No displayable residential listings.' : 'Active residential listings are unavailable.'}</h2>
-          <p>{feed.error || 'The licensed feed did not return displayable rows. This page is not showing sample listings and is not claiming a live MLS® feed.'}</p>
+          <h2>{feed.available ? 'No active residential listings in this search.' : 'Active residential listings are unavailable.'}</h2>
+          <p>{feed.error || 'This search did not return listings to show. This page is not showing sample listings.'}</p>
           {feed.available ? (
             <>
               <p>These filters are unchanged. You can save them, or choose a wider residential search.</p>

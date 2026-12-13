@@ -4,26 +4,49 @@ import { useState } from 'react';
 
 const TYPES = [
   ['residential', 'Residential'],
-  ['luxury', 'Luxury'],
   ['waterfront', 'Waterfront'],
-  ['farms_land', 'Farm or land'],
+  ['farms_land', 'Farm and land'],
   ['commercial', 'Commercial'],
-  ['new_development', 'New development'],
+  ['recreational', 'Recreational'],
 ];
 
-export function ValuationForm() {
+const PLACES = ['London', 'Byron', 'Grand Bend', 'Bayfield', 'Exeter', 'Lambton Shores', 'Bluewater', 'Goderich', 'South Huron', 'St. Thomas', 'Sarnia', 'Lucan', 'Ilderton', 'Woodstock', 'Port Stanley', 'Huron County', 'Southwestern Ontario'];
+
+const ALLOWED = new Set(TYPES.map(([value]) => value));
+
+export function ValuationForm({
+  initialType = 'residential',
+  initialArea = '',
+  showAgreement = false,
+  intro = true,
+}: {
+  initialType?: string;
+  initialArea?: string;
+  showAgreement?: boolean;
+  intro?: boolean;
+}) {
+  const starting = ALLOWED.has(initialType) ? initialType : 'residential';
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [draft, setDraft] = useState({ address: '', assetClass: 'residential', email: '' });
+  const [rural, setRural] = useState(false);
+  const [draft, setDraft] = useState({ address: '', assetClass: starting, email: '', area: initialArea });
 
   function remember(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const lot = String(form.get('lot') || '').trim();
+    const concession = String(form.get('concession') || '').trim();
+    const township = String(form.get('township') || '').trim();
+    const street = String(form.get('address') || '').trim();
+    const address = rural
+      ? ['Lot ' + lot, concession ? 'Concession ' + concession : '', township].filter(Boolean).join(', ')
+      : street;
     setDraft({
-      address: String(form.get('address') || ''),
-      assetClass: String(form.get('assetClass') || 'residential'),
+      address,
+      assetClass: String(form.get('assetClass') || starting),
       email: String(form.get('email') || ''),
+      area: String(form.get('area') || initialArea),
     });
     setStep(2);
   }
@@ -36,7 +59,7 @@ export function ValuationForm() {
       return;
     }
     const local = draft.email.split('@')[0].replace(/[^A-Za-z]/g, '');
-    const asset = draft.assetClass === 'farms_land' ? 'farm' : draft.assetClass === 'waterfront' ? 'recreational' : draft.assetClass === 'commercial' ? 'commercial' : 'residential';
+    const asset = draft.assetClass === 'farms_land' ? 'farm' : draft.assetClass === 'commercial' ? 'commercial' : draft.assetClass === 'waterfront' || draft.assetClass === 'recreational' ? 'recreational' : 'residential';
     setPending(true);
     setStatus(null);
     try {
@@ -48,7 +71,8 @@ export function ValuationForm() {
           email: draft.email,
           phone: form.get('phone'),
           propertyAddress: draft.address,
-          message: 'Property type: ' + draft.assetClass + '. Timing: ' + String(form.get('timing') || 'not specified'),
+          city: draft.area,
+          message: 'Property type: ' + draft.assetClass + '. Area: ' + (draft.area || 'not specified') + '. Timing: ' + String(form.get('timing') || 'not specified'),
           intent: 'sell',
           kind: 'walkthrough',
           asset,
@@ -76,11 +100,41 @@ export function ValuationForm() {
 
   return (
     <div className="valuation-steps" data-step={step}>
+      {intro ? (
+        <div className="value-block">
+          <h2>What a value request includes</h2>
+          <ul className="what-you-get">
+            <li>A look at the property and the class it belongs to.</li>
+            <li>A follow-up from a PRIME specialist within one business day.</li>
+            <li>A next step you can use, whether you are selling now or later.</li>
+          </ul>
+        </div>
+      ) : null}
       <p className="asset-lead">A PRIME specialist prepares your value within one business day.</p>
       <p className="eyebrow">Step {step} of 2</p>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>
-          <label className="field"><span>Address or rural parcel location</span><input name="address" required autoComplete="street-address" maxLength={240} /></label>
+          <label className="check">
+            <input type="checkbox" checked={rural} onChange={event => setRural(event.target.checked)} />
+            <span>This is a rural parcel, lot, or concession</span>
+          </label>
+          {rural ? (
+            <>
+              <label className="field"><span>Lot</span><input name="lot" required maxLength={40} /></label>
+              <label className="field"><span>Concession</span><input name="concession" required maxLength={40} /></label>
+              <label className="field"><span>Township</span><input name="township" required maxLength={80} /></label>
+            </>
+          ) : (
+            <label className="field"><span>Address</span>
+              <input name="address" required autoComplete="street-address" list="prime-places" maxLength={240} placeholder="Start typing a street or community" />
+            </label>
+          )}
+          <datalist id="prime-places">
+            {PLACES.map(place => <option key={place} value={place} />)}
+          </datalist>
+          <label className="field"><span>Area</span>
+            <input name="area" list="prime-places" defaultValue={draft.area} maxLength={120} />
+          </label>
           <label className="field"><span>Property type</span>
             <select name="assetClass" defaultValue={draft.assetClass}>
               {TYPES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
@@ -105,6 +159,7 @@ export function ValuationForm() {
             <input name="consent" type="checkbox" value="yes" required />
             <span>I agree to be contacted about this valuation. The PRIME team will follow up by email.</span>
           </label>
+          {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Request my value'}</button>
           <button type="button" className="button secondary" onClick={() => setStep(1)}>Back</button>
         </form>

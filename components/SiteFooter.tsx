@@ -7,7 +7,7 @@ export function SiteFooter() {
         <div>
           <strong>PRIME Real Estate Brokerage</strong>
           <p><a href="tel:+15194739992">519 473 9992</a><br /><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
-          <p className="fine">An inquiry on this website asks for a conversation. It does not create a representation agreement. <a href="https://infoguide.reco.on.ca/">Read the RECO Information Guide</a>.</p>
+          <p className="fine">An inquiry on this website asks for a conversation. <a href="https://infoguide.reco.on.ca/">Read the RECO Information Guide</a>.</p>
         </div>
         <div>
           <strong>Explore</strong>

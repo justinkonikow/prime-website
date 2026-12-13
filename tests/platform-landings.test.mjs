@@ -7,15 +7,17 @@ const pages = [
   ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
   ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront and recreational'],
   ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
-  ['app/sellers/page.tsx', '/images/homepage/hero-glendon-twilight.jpg', 'Sell with better pricing'],
+  ['app/sellers/page.tsx', '/images/homepage/asset-luxury.jpg', 'Sell with better pricing'],
 ];
 
 test('asset-class landings use PRIME photography and platform voice', async () => {
   const landing = await fs.readFile('components/PlatformLanding.tsx', 'utf8');
-  assert.match(landing, /VOW_RELIABLE_NOTICE/);
-  assert.match(landing, /VOW_BONA_FIDE_NOTICE/);
-  assert.match(landing, /VOW_NOT_FULL_ACCESS_NOTICE/);
-  assert.match(landing, /VOW_COPYRIGHT_NOTICE/);
+  const notices = await fs.readFile('components/LegalFinePrint.tsx', 'utf8');
+  assert.match(landing, /LegalFinePrint/);
+  assert.match(notices, /VOW_RELIABLE_NOTICE/);
+  assert.match(notices, /VOW_BONA_FIDE_NOTICE/);
+  assert.match(notices, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(notices, /VOW_COPYRIGHT_NOTICE/);
   assert.match(landing, /Better pricing · Better marketing · Better negotiation · Better results/);
   for (const [file, image, title] of pages) {
     const source = await fs.readFile(file, 'utf8');
@@ -32,6 +34,7 @@ test('asset-class landings use PRIME photography and platform voice', async () =
   assert.match(development, /subdivisions/i);
   assert.match(development, /condo developments/i);
   const sellers = await fs.readFile('app/sellers/page.tsx', 'utf8');
-  assert.match(sellers, /\/home-valuation\//);
+  assert.match(sellers, /ValuationForm/);
+  assert.match(sellers, /What you get/);
   assert.match(sellers, /\/contact\//);
 });

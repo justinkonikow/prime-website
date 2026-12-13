@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { pageMeta } from '../components/seo';
 import { HeroSlides } from '../components/HeroSlides';
 import { HomeSearch } from '../components/HomeSearch';
 import { searchActiveResidential } from '../lib/active-listings.mjs';
+import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
 
@@ -10,12 +12,12 @@ export const dynamic = 'force-dynamic';
 
 function PropTxNotices() {
   return (
-    <>
-      <p className="notice">{VOW_RELIABLE_NOTICE}</p>
-      <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
-      <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-      <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
-    </>
+    <div className="fine-print">
+      <p>{VOW_RELIABLE_NOTICE}</p>
+      <p>{VOW_BONA_FIDE_NOTICE}</p>
+      <p>{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+      <p>{VOW_COPYRIGHT_NOTICE}</p>
+    </div>
   );
 }
 
@@ -84,13 +86,9 @@ const assetClasses = [
   },
 ];
 
-export default async function HomePage() {
+export default function HomePage() {
   const today = new Date().toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' }).toUpperCase();
-  const feed = await searchActiveResidential({ asset: 'residential', transaction: 'sale' }, { env: process.env });
-  const status = feed.live
-    ? feed.count + ' active residential listing' + (feed.count === 1 ? '' : 's') + ' from the licensed feed. This is not full MLS® access.'
-    : 'Active residential counts appear when the licensed feed returns displayable rows. This is not full MLS® access.';
-  const featured = feed.live ? feed.listings.slice(0, 6) : [];
+  const status = 'Search by address or area, or ask the PRIME team to look with you. This is not full MLS® access.';
   return (
     <>
       <section className="hc-hero">
@@ -142,13 +140,16 @@ export default async function HomePage() {
             <Link href="/waterfront/">Recreational →</Link>
           </div>
           <div className="home-property-message" role="status">
-            {feed.live ? (
-              <p>{feed.count.toLocaleString('en-CA')} displayable active residential listing{feed.count === 1 ? '' : 's'}.</p>
-            ) : (
-              <p>Active residential listings are not loaded. The page is not showing sample listings and is not claiming a live MLS® feed. Try property search or call PRIME.</p>
-            )}
+            <p>Search by address or area, or ask the PRIME team to look with you.</p>
           </div>
-          <PropTxNotices />
+          <nav className="area-types" aria-label="Featured areas">
+            <h2>Areas to start with</h2>
+            <ul>
+              <li><Link href="/areas/byron/">Byron, London</Link></li>
+              <li><Link href="/areas/lake-huron-waterfront/">Lake Huron waterfront</Link></li>
+              <li><Link href="/areas/huron-county-farms/">Huron County farms</Link></li>
+            </ul>
+          </nav>
           <div className="home-property-preview-footer">
             <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
             <Link className="home-property-primary" href="/listings">Open property search →</Link>
@@ -162,7 +163,7 @@ export default async function HomePage() {
           <div className="hc-pulse-grid">
             {[
               ['Property search', 'MLS®', 'Public active listings'],
-              ['Residential listings', feed.live ? feed.count.toLocaleString('en-CA') : '—', feed.live ? 'Displayable active rows' : 'Not loaded'],
+              ['Residential listings', '—', 'Active homes in London'],
               ['PRIME', 'Local', 'Agents across the region'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
               ['Your next move', 'Let’s talk', '519 473 9992'],
@@ -200,22 +201,9 @@ export default async function HomePage() {
           </div>
           <Link className="hc-rail-link" href="/listings">All listings →</Link>
         </div>
-        {featured.length ? (
-          <div>
-            {featured.map((listing: { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null }) => (
-              <article key={listing.id} className="sold-card">
-                <div>
-                  <p>{listing.address || 'Address withheld by the seller'}</p>
-                  <p>Listing brokerage: {listing.listOfficeName}</p>
-                  <p>{[listing.city, listing.propertyType].filter(Boolean).join(' · ')}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <p role="status">No displayable residential listings are loaded. This section does not use sample listings.</p>
-        )}
-        <PropTxNotices />
+        <Suspense fallback={<p role="status">London homes will appear here when the search returns them.</p>}>
+          <FeaturedHomes />
+        </Suspense>
       </section>
 
       <section className="hc-coverage">
@@ -225,7 +213,7 @@ export default async function HomePage() {
             <h2>Local experts. Broad reach.</h2>
             <div className="accent-rule" />
           </div>
-          <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Available listings depend on the connected feed; ask PRIME about properties you cannot find here.</p>
+          <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here.</p>
         </div>
         <div className="hc-asset-strip">
           {assets.map(([name, sub]) => <div key={name}><strong>{name}</strong><span>{sub}</span></div>)}
@@ -256,7 +244,7 @@ export default async function HomePage() {
           <div><strong>PRIME</strong><b>real estate brokerage</b><span>southwestern Ontario</span></div>
           <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
           <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
-          <div><strong>{feed.live ? feed.count.toLocaleString('en-CA') : '—'}</strong><b>residential listings</b><span>{feed.live ? 'displayable rows' : 'not loaded'}</span></div>
+          <div><strong>—</strong><b>residential listings</b><span>Active homes in London</span></div>
         </div>
       </section>
 
@@ -274,6 +262,35 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+async function FeaturedHomes() {
+  const feed = await searchActiveResidential({ city: 'London', asset: 'residential', transaction: 'sale' }, { env: process.env });
+  const mix = featuredMix(feed.listings);
+  const featured = feed.live ? mix.listings : [];
+  return (
+    <>
+      {feed.live && !feed.capped && feed.count > 0 ? (
+        <p><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in London.</p>
+      ) : null}
+      {featured.length ? (
+        <div>
+          {featured.map((listing: { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null }) => (
+            <article key={listing.id} className="sold-card" data-listing-card="true">
+              <div>
+                <p>{listing.address || 'Address withheld by the seller'}</p>
+                <p>Listing brokerage: {listing.listOfficeName}</p>
+                <p>{[listing.city, listing.propertyType].filter(Boolean).join(' · ')}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p role="status">London homes will appear here when the search returns them.</p>
+      )}
+      <PropTxNotices />
     </>
   );
 }

@@ -325,7 +325,7 @@ function ProductionListings({ go, params = {} }) {
             <p>Each search displays up to 100 listings. Narrow your location, price or property filters to find more matches.</p>
             {!result.listings.length ? (
               <div className="notice">
-                <h2>{result.count === 0 ? "No matching properties." : "No displayable properties on this page."}</h2>
+                <h2>{result.count === 0 ? "No matching properties." : "No matching properties on this page."}</h2>
                 <p>{result.count === 0 ? "Try another location or broaden your filters." : "Some provider matches may no longer be available for display. Try another page or narrow your search."}</p>
                 <button onClick={() => setFilters({ page: 1 })}>
                   Clear filters

@@ -48,8 +48,8 @@ test('signed-out search is refused and public pages do not carry sold records', 
   );
   assert.equal(calls, 0);
   const html = renderSeoPageHtml(pageByPath('/grand-bend/'));
-  assert.match(html, /Individual sold listings and prices are not published/);
-  assert.doesNotMatch(html, /Synthetic \d+/);
+  assert.match(html, /Ask for recent Grand Bend sales/);
+  assert.doesNotMatch(html, /sold-summary|TODO: approved|connected feed|Synthetic \d+/);
   assert.equal(sitemapEntries('listings').includes('/sold/'), false);
   assert.equal(sitemapEntries('core').includes('/sold/'), false);
   assert.equal(listingJsonLd({

@@ -2,7 +2,7 @@
   "49-gill-road": {
     "checkedAt": "2026-10-10T20:19:49.160Z",
     "status": "corroborated listing data; no physical inspection",
-    "note": "Checked October 10: both REALTOR.ca MLS records (X12882008 and 40811336) show one above-grade plus three below-grade bedrooms, and the connected feed reports BedroomsTotal 4. Four total bedrooms is corroborated; the cause of the old three-bedroom summary is unknown. Current queried feed price is $1,395,000 and listing brokerage is RE/MAX TWIN CITY REALTY INC.; do not reuse the old $2,000,000 price or PRIME agent attribution as current. Publication/display approval remains separate.",
+    "note": "Checked October 10: both REALTOR.ca MLS records (X12882008 and 40811336) show one above-grade plus three below-grade bedrooms, and a member record reports BedroomsTotal 4. Four total bedrooms is corroborated; the cause of the old three-bedroom summary is unknown. Current queried feed price is $1,395,000 and listing brokerage is RE/MAX TWIN CITY REALTY INC.; do not reuse the old $2,000,000 price or PRIME agent attribution as current. Publication/display approval remains separate.",
     "sources": [
       "https://www.realtor.ca/real-estate/29469832/49-gill-road-lambton-shores-grand-bend",
       "https://www.realtor.ca/real-estate/29469559/49-gill-road-grand-bend"

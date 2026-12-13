@@ -1,6 +1,6 @@
 // PRIME Real Estate Brokerage roster — current public source: primebrokerage.ca/find-an-agent/.
-// November 4: Amanda Pittao withheld from this candidate after source-directory/profile removal.
-// Original roster/profile assets preserved; no licensing or employment decision inferred.
+// November 4: one public-directory profile was left off this candidate after it was removed from the source page.
+// Original roster files stay in the archive. This file does not record a licensing or employment decision.
 // Only fields shown on the public site are populated:
 //   name, title, email, phone (phone only shown for two agents publicly).
 //   On the live site Justin is REALTOR® and Shannon is BROKER OF RECORD —

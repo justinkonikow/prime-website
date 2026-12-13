@@ -7,11 +7,13 @@ export function SpecialistInquiry({
   assetClass,
   heading,
   area = '',
+  showAgreement = false,
 }: {
   sourcePage: string;
   assetClass: string;
   heading: string;
   area?: string;
+  showAgreement?: boolean;
 }) {
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -57,7 +59,7 @@ export function SpecialistInquiry({
   return (
     <form className="inquiry-form" onSubmit={onSubmit}>
       <h2>{heading}</h2>
-      <p>Three details are enough. An inquiry does not create a representation agreement.</p>
+      <p>Three details are enough. The PRIME team follows up by email.</p>
       <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
       <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
       <label className="field"><span>What do you need?</span><textarea name="message" required rows={4} maxLength={4000} /></label>
@@ -65,6 +67,7 @@ export function SpecialistInquiry({
         <input name="consent" type="checkbox" value="yes" required />
         <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email.</span>
       </label>
+      {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to the PRIME team'}</button>
       {status ? <p role="status">{status}</p> : null}
     </form>

@@ -6,7 +6,7 @@ import { pageByPath } from '../../lib/seo-catalog.mjs';
 
 export const metadata = pageMeta(
   'Waterfront & Recreational | PRIME Real Estate',
-  'Buy or sell cottages, waterfront retreats, and four-season escapes with PRIME specialists across Southwestern Ontario.',
+  'Buy or sell cottages, waterfront retreats, and four-season escapes with a PRIME waterfront specialist from Grand Bend to Bayfield.',
   '/waterfront',
 );
 
@@ -20,16 +20,18 @@ export default function WaterfrontPage() {
       title="Waterfront and recreational property, with people who know the shore."
       lede="More than an agent or a traditional brokerage. Buy or sell cottages, waterfront retreats, and four-season escapes with specialists who live in this market."
       actions={[
-        { href: '/contact/', label: 'Talk with a waterfront specialist' },
-        { href: '/areas/lake-huron-waterfront/', label: 'Grand Bend to Bayfield', secondary: true },
+        { href: '#area-alert', label: 'Talk with a waterfront specialist' },
+        { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
       ]}
+      valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
       points={[
         { title: 'Better pricing', body: 'Shoreline, season, and setting are priced for the people buying and the people selling, not treated like an ordinary house.' },
         { title: 'Better marketing', body: 'Retreats and cottages are shown the way a buyer actually experiences them, including the light at the end of the day.' },
         { title: 'Dedicated specialists', body: 'Recreational property stays with people who know the lakes and the communities along them.' },
       ]}
     >
-      <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" />
+      <p><Link href="/areas/lake-huron-waterfront/">Grand Bend to Bayfield</Link></p>
+      <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement />
       <h2>Waterfront communities</h2>
       <ul className="platform-links">
         {related.map((href: string) => (

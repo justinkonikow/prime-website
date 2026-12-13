@@ -81,6 +81,7 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
         <input name="consent" type="checkbox" value="yes" required />
         <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email. This is not a newsletter signup.</span>
       </label>
+      <p className="representation-note">An inquiry does not create a representation agreement.</p>
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to PRIME'}</button>
       {status && <p className="notice" role="status">{status}</p>}
     </form>

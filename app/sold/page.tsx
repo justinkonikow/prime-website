@@ -13,7 +13,7 @@ import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE,
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
   'Member sold search | PRIME Real Estate',
-  'Signed-in PRIME members can review displayable residential sales. This is not a public search and it is not a bulk export.',
+  'Signed-in PRIME members can review residential sales. This is not a public search and it is not a bulk export.',
   '/sold',
   false,
 );

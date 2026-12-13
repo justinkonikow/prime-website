@@ -26,10 +26,12 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
       <h1>Find your place in Southwestern Ontario.</h1>
       <p>Search active residential listings by address, city or postal code. Rows without a listing brokerage are hidden.</p>
       <ListingsBrowser initial={initial} feed={feed} />
-      <p className="notice">{VOW_RELIABLE_NOTICE}</p>
-      <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
-      <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-      <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+      <div className="fine-print">
+        <p>{VOW_RELIABLE_NOTICE}</p>
+        <p>{VOW_BONA_FIDE_NOTICE}</p>
+        <p>{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+        <p>{VOW_COPYRIGHT_NOTICE}</p>
+      </div>
     </main>
   );
 }

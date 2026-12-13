@@ -9,7 +9,7 @@
     "primaryKeyword": "homes for sale southwestern ontario",
     "h1": "Homes for Sale in Southwestern Ontario",
     "title": "Southwestern Ontario Homes for Sale - PRIME",
-    "description": "Homes for Sale in Southwestern Ontario. Southwestern Ontario residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Homes for Sale in Southwestern Ontario. Ask the PRIME team about Southwestern Ontario residential. Call PRIME at 519 473 9992. Email.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -53,7 +53,7 @@
     "primaryKeyword": "lake huron waterfront homes for sale",
     "h1": "Lake Huron Waterfront Homes for Sale",
     "title": "Lake Huron Waterfront Homes for Sale - PRIME",
-    "description": "Lake Huron Waterfront Homes for Sale. Southwestern Ontario waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Lake Huron Waterfront Homes for Sale. Ask the PRIME team about Southwestern Ontario waterfront. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -97,7 +97,7 @@
     "primaryKeyword": "vacant land for sale southwestern ontario",
     "h1": "Vacant Land for Sale in Southwestern Ontario",
     "title": "Southwestern Ontario Vacant Land for Sale - PRIME",
-    "description": "Vacant Land for Sale in Southwestern Ontario. Southwestern Ontario vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Vacant Land for Sale in Southwestern Ontario. Ask the PRIME team about Southwestern Ontario vacant land. Call PRIME at 519 473 9992.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -141,7 +141,7 @@
     "primaryKeyword": "commercial real estate southwestern ontario",
     "h1": "Commercial Real Estate in Southwestern Ontario",
     "title": "Southwestern Ontario Commercial Real Estate - PRIME",
-    "description": "Commercial Real Estate in Southwestern Ontario. Southwestern Ontario commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed.",
+    "description": "Commercial Real Estate in Southwestern Ontario. Ask the PRIME team about Southwestern Ontario commercial. Call PRIME at 519 473 9992.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -185,7 +185,7 @@
     "primaryKeyword": "n/a",
     "h1": "Farms",
     "title": "Farms - PRIME Real Estate",
-    "description": "Farms. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "Farms. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -221,7 +221,7 @@
     "primaryKeyword": "sell commercial property ontario",
     "h1": "Sell Commercial Property Ontario",
     "title": "Sell Commercial Property Ontario - PRIME Real Estate",
-    "description": "Sell Commercial Property Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Sell Commercial Property Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -237,7 +237,7 @@
       },
       {
         "name": "Sell",
-        "path": "/commercial//sell/"
+        "path": "/commercial/sell/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -266,7 +266,7 @@
     "primaryKeyword": "buy commercial property london ontario",
     "h1": "Buy Commercial Property London Ontario",
     "title": "Buy Commercial Property London Ontario - PRIME Real Estate",
-    "description": "Buy Commercial Property London Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Buy Commercial Property London Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -282,7 +282,7 @@
       },
       {
         "name": "Buy",
-        "path": "/commercial//buy/"
+        "path": "/commercial/buy/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -311,7 +311,7 @@
     "primaryKeyword": "commercial leasing london ontario",
     "h1": "Commercial Leasing London Ontario",
     "title": "Commercial Leasing London Ontario - PRIME Real Estate",
-    "description": "Commercial Leasing London Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Commercial Leasing London Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -327,7 +327,7 @@
       },
       {
         "name": "Leasing",
-        "path": "/commercial//leasing/"
+        "path": "/commercial/leasing/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -356,7 +356,7 @@
     "primaryKeyword": "industrial real estate london ontario",
     "h1": "Industrial Real Estate London Ontario",
     "title": "Industrial Real Estate London Ontario - PRIME Real Estate",
-    "description": "Industrial Real Estate London Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Industrial Real Estate London Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -372,7 +372,7 @@
       },
       {
         "name": "Industrial",
-        "path": "/commercial//industrial/"
+        "path": "/commercial/industrial/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -401,7 +401,7 @@
     "primaryKeyword": "commercial development land london ontario",
     "h1": "Commercial Development Land London Ontario",
     "title": "Commercial Development Land London Ontario - PRIME",
-    "description": "Commercial Development Land London Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Development Land London Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -417,7 +417,7 @@
       },
       {
         "name": "Land Development",
-        "path": "/commercial//land-development/"
+        "path": "/commercial/land-development/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -446,7 +446,7 @@
     "primaryKeyword": "commercial property for sale london ontario",
     "h1": "Commercial Property for Sale London Ontario",
     "title": "Commercial Property for Sale London Ontario - PRIME",
-    "description": "Commercial Property for Sale London Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Property for Sale London Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": false,
     "community": "",
     "communityName": "",
@@ -462,7 +462,7 @@
       },
       {
         "name": "Properties",
-        "path": "/commercial//properties/"
+        "path": "/commercial/properties/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -490,7 +490,7 @@
     "primaryKeyword": "commercial real estate southwestern ontario",
     "h1": "Commercial Real Estate Southwestern Ontario",
     "title": "Commercial Real Estate Southwestern Ontario - PRIME",
-    "description": "Commercial Real Estate Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Real Estate Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -506,7 +506,7 @@
       },
       {
         "name": "Southwestern Ontario",
-        "path": "/commercial//southwestern-ontario/"
+        "path": "/commercial/southwestern-ontario/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -535,7 +535,7 @@
     "primaryKeyword": "commercial real estate guides ontario",
     "h1": "Commercial Real Estate Guides Ontario",
     "title": "Commercial Real Estate Guides Ontario - PRIME Real Estate",
-    "description": "Commercial Real Estate Guides Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Real Estate Guides Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -551,7 +551,7 @@
       },
       {
         "name": "Guides",
-        "path": "/commercial//guides/"
+        "path": "/commercial/guides/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -580,7 +580,7 @@
     "primaryKeyword": "commercial property sale preparation checklist",
     "h1": "Commercial Property Sale Preparation Checklist",
     "title": "Commercial Property Sale Preparation Checklist - PRIME",
-    "description": "Commercial Property Sale Preparation Checklist. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed.",
+    "description": "Commercial Property Sale Preparation Checklist. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -596,11 +596,11 @@
       },
       {
         "name": "Guides",
-        "path": "/commercial//guides/"
+        "path": "/commercial/guides/"
       },
       {
         "name": "Commercial Property Sale Preparation",
-        "path": "/commercial//guides//commercial-property-sale-preparation/"
+        "path": "/commercial/guides/commercial-property-sale-preparation/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -630,7 +630,7 @@
     "primaryKeyword": "commercial property acquisition checklist",
     "h1": "Commercial Property Acquisition Checklist",
     "title": "Commercial Property Acquisition Checklist - PRIME",
-    "description": "Commercial Property Acquisition Checklist. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Property Acquisition Checklist. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -646,11 +646,11 @@
       },
       {
         "name": "Guides",
-        "path": "/commercial//guides/"
+        "path": "/commercial/guides/"
       },
       {
         "name": "Commercial Acquisition Checklist",
-        "path": "/commercial//guides//commercial-acquisition-checklist/"
+        "path": "/commercial/guides/commercial-acquisition-checklist/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -680,7 +680,7 @@
     "primaryKeyword": "commercial lease comparison checklist",
     "h1": "Commercial Lease Comparison Checklist",
     "title": "Commercial Lease Comparison Checklist - PRIME Real Estate",
-    "description": "Commercial Lease Comparison Checklist. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Commercial Lease Comparison Checklist. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -696,11 +696,11 @@
       },
       {
         "name": "Guides",
-        "path": "/commercial//guides/"
+        "path": "/commercial/guides/"
       },
       {
         "name": "Commercial Lease Comparison",
-        "path": "/commercial//guides//commercial-lease-comparison/"
+        "path": "/commercial/guides/commercial-lease-comparison/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -730,7 +730,7 @@
     "primaryKeyword": "london ontario industrial property location guide",
     "h1": "London Ontario Industrial Property Location Guide",
     "title": "London Ontario Industrial Property Location Guide - PRIME",
-    "description": "London Ontario Industrial Property Location Guide. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved.",
+    "description": "A location guide for industrial property in London, Ontario. Ask the PRIME team about the site, the area, and a sensible next step.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -746,11 +746,11 @@
       },
       {
         "name": "Guides",
-        "path": "/commercial//guides/"
+        "path": "/commercial/guides/"
       },
       {
         "name": "London Industrial Location",
-        "path": "/commercial//guides//london-industrial-location/"
+        "path": "/commercial/guides/london-industrial-location/"
       }
     ],
     "pageTemplate": "commercial_service",
@@ -780,7 +780,7 @@
     "primaryKeyword": "grand bend real estate",
     "h1": "Grand Bend Real Estate",
     "title": "Grand Bend Real Estate and Homes for Sale - PRIME",
-    "description": "Grand Bend Real Estate. Grand Bend real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Grand Bend real estate with the PRIME team. Ask about homes and waterfront in Lambton Shores, or what a property there could be worth.",
     "copyApproved": false,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -825,7 +825,7 @@
     "primaryKeyword": "grand bend homes for sale",
     "h1": "Grand Bend Homes for Sale",
     "title": "Grand Bend Homes for Sale - PRIME Real Estate",
-    "description": "Grand Bend Homes for Sale. Grand Bend residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Grand Bend Homes for Sale. Ask the PRIME team about Grand Bend residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -841,7 +841,7 @@
       },
       {
         "name": "Residential",
-        "path": "/grand-bend//residential/"
+        "path": "/grand-bend/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -873,7 +873,7 @@
     "primaryKeyword": "grand bend waterfront homes for sale",
     "h1": "Grand Bend Waterfront Homes and Cottages for Sale",
     "title": "Grand Bend Waterfront Homes and Cottages - PRIME",
-    "description": "Grand Bend Waterfront Homes and Cottages for Sale. Grand Bend waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Grand Bend Waterfront Homes and Cottages for Sale. Ask the PRIME team about Grand Bend waterfront. Call PRIME at 519 473 9992. Email.",
     "copyApproved": false,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -889,7 +889,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/grand-bend//waterfront/"
+        "path": "/grand-bend/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -921,7 +921,7 @@
     "primaryKeyword": "grand bend vacant land for sale",
     "h1": "Grand Bend Vacant Land for Sale",
     "title": "Grand Bend Vacant Land and Lots for Sale - PRIME",
-    "description": "Grand Bend Vacant Land for Sale. Grand Bend vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Grand Bend Vacant Land for Sale. Ask the PRIME team about Grand Bend vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -937,7 +937,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/grand-bend//vacant-land/"
+        "path": "/grand-bend/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -969,7 +969,7 @@
     "primaryKeyword": "grand bend commercial real estate",
     "h1": "Grand Bend Commercial Real Estate",
     "title": "Grand Bend Commercial Real Estate - PRIME Commercial",
-    "description": "Grand Bend Commercial Real Estate. Grand Bend commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Grand Bend Commercial Real Estate. Ask the PRIME team about Grand Bend commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -985,7 +985,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/grand-bend//commercial/"
+        "path": "/grand-bend/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1017,7 +1017,7 @@
     "primaryKeyword": "lambton shores real estate",
     "h1": "Lambton Shores Real Estate",
     "title": "Lambton Shores Real Estate and Homes for Sale - PRIME",
-    "description": "Lambton Shores Real Estate. Lambton Shores real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Lambton Shores Real Estate. Ask the PRIME team about Lambton Shores property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "lambton-shores",
     "communityName": "Lambton Shores",
@@ -1062,7 +1062,7 @@
     "primaryKeyword": "lambton shores homes for sale",
     "h1": "Lambton Shores Homes for Sale",
     "title": "Lambton Shores Homes for Sale - PRIME Real Estate",
-    "description": "Lambton Shores Homes for Sale. Lambton Shores residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Lambton Shores Homes for Sale. Ask the PRIME team about Lambton Shores residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "lambton-shores",
     "communityName": "Lambton Shores",
@@ -1078,7 +1078,7 @@
       },
       {
         "name": "Residential",
-        "path": "/lambton-shores//residential/"
+        "path": "/lambton-shores/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1110,7 +1110,7 @@
     "primaryKeyword": "lambton shores waterfront homes for sale",
     "h1": "Lambton Shores Waterfront Homes and Cottages for Sale",
     "title": "Lambton Shores Waterfront Homes and Cottages - PRIME",
-    "description": "Lambton Shores Waterfront Homes and Cottages for Sale. Lambton Shores waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed.",
+    "description": "Lambton Shores Waterfront Homes and Cottages for Sale. Ask the PRIME team about Lambton Shores waterfront. Call PRIME at 519 473 9992.",
     "copyApproved": true,
     "community": "lambton-shores",
     "communityName": "Lambton Shores",
@@ -1126,7 +1126,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/lambton-shores//waterfront/"
+        "path": "/lambton-shores/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1158,7 +1158,7 @@
     "primaryKeyword": "lambton shores vacant land for sale",
     "h1": "Lambton Shores Vacant Land for Sale",
     "title": "Lambton Shores Vacant Land and Lots for Sale - PRIME",
-    "description": "Lambton Shores Vacant Land for Sale. Lambton Shores vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Lambton Shores Vacant Land for Sale. Ask the PRIME team about Lambton Shores vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "lambton-shores",
     "communityName": "Lambton Shores",
@@ -1174,7 +1174,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/lambton-shores//vacant-land/"
+        "path": "/lambton-shores/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1206,7 +1206,7 @@
     "primaryKeyword": "lambton shores commercial real estate",
     "h1": "Lambton Shores Commercial Real Estate",
     "title": "Lambton Shores Commercial Real Estate - PRIME Commercial",
-    "description": "Lambton Shores Commercial Real Estate. Lambton Shores commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Lambton Shores Commercial Real Estate. Ask the PRIME team about Lambton Shores commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "lambton-shores",
     "communityName": "Lambton Shores",
@@ -1222,7 +1222,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/lambton-shores//commercial/"
+        "path": "/lambton-shores/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1254,7 +1254,7 @@
     "primaryKeyword": "bayfield real estate",
     "h1": "Bayfield Real Estate",
     "title": "Bayfield Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "Bayfield Real Estate. Bayfield real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473.",
+    "description": "Bayfield real estate with the PRIME team. Ask about homes and waterfront in Bluewater, or what a Bayfield property could be worth.",
     "copyApproved": false,
     "community": "bayfield",
     "communityName": "Bayfield",
@@ -1299,7 +1299,7 @@
     "primaryKeyword": "bayfield homes for sale",
     "h1": "Bayfield Homes for Sale",
     "title": "Bayfield Homes for Sale - PRIME Real Estate",
-    "description": "Bayfield Homes for Sale. Bayfield residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Bayfield homes for sale with the PRIME team. Ask about residential listings in Bluewater, or what a Bayfield home could be worth now.",
     "copyApproved": true,
     "community": "bayfield",
     "communityName": "Bayfield",
@@ -1315,7 +1315,7 @@
       },
       {
         "name": "Residential",
-        "path": "/bayfield//residential/"
+        "path": "/bayfield/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1347,7 +1347,7 @@
     "primaryKeyword": "bayfield waterfront homes for sale",
     "h1": "Bayfield Waterfront Homes and Cottages for Sale",
     "title": "Bayfield Waterfront Homes and Cottages - PRIME",
-    "description": "Bayfield Waterfront Homes and Cottages for Sale. Bayfield waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Bayfield Waterfront Homes and Cottages for Sale. Ask the PRIME team about Bayfield waterfront. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "bayfield",
     "communityName": "Bayfield",
@@ -1363,7 +1363,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/bayfield//waterfront/"
+        "path": "/bayfield/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1395,7 +1395,7 @@
     "primaryKeyword": "bayfield vacant land for sale",
     "h1": "Bayfield Vacant Land for Sale",
     "title": "Bayfield Vacant Land and Lots for Sale - PRIME",
-    "description": "Bayfield Vacant Land for Sale. Bayfield vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Bayfield Vacant Land for Sale. Ask the PRIME team about Bayfield vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "bayfield",
     "communityName": "Bayfield",
@@ -1411,7 +1411,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/bayfield//vacant-land/"
+        "path": "/bayfield/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1443,7 +1443,7 @@
     "primaryKeyword": "bayfield commercial real estate",
     "h1": "Bayfield Commercial Real Estate",
     "title": "Bayfield Commercial Real Estate - PRIME Commercial",
-    "description": "Bayfield Commercial Real Estate. Bayfield commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Bayfield Commercial Real Estate. Ask the PRIME team about Bayfield commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "bayfield",
     "communityName": "Bayfield",
@@ -1459,7 +1459,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/bayfield//commercial/"
+        "path": "/bayfield/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1491,7 +1491,7 @@
     "primaryKeyword": "huron county real estate",
     "h1": "Huron County Real Estate",
     "title": "Huron County Real Estate and Homes for Sale - PRIME",
-    "description": "Huron County Real Estate. Huron County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Huron County Real Estate. Ask the PRIME team about Huron County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "huron-county",
     "communityName": "Huron County",
@@ -1536,7 +1536,7 @@
     "primaryKeyword": "huron county homes for sale",
     "h1": "Huron County Homes for Sale",
     "title": "Huron County Homes for Sale - PRIME Real Estate",
-    "description": "Huron County Homes for Sale. Huron County residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Huron County Homes for Sale. Ask the PRIME team about Huron County residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "huron-county",
     "communityName": "Huron County",
@@ -1552,7 +1552,7 @@
       },
       {
         "name": "Residential",
-        "path": "/huron-county//residential/"
+        "path": "/huron-county/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1584,7 +1584,7 @@
     "primaryKeyword": "huron county waterfront homes for sale",
     "h1": "Huron County Waterfront Homes and Cottages for Sale",
     "title": "Huron County Waterfront Homes and Cottages - PRIME",
-    "description": "Huron County Waterfront Homes and Cottages for Sale. Huron County waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Huron County Waterfront Homes and Cottages for Sale. Ask the PRIME team about Huron County waterfront. Call PRIME at 519 473 9992.",
     "copyApproved": true,
     "community": "huron-county",
     "communityName": "Huron County",
@@ -1600,7 +1600,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/huron-county//waterfront/"
+        "path": "/huron-county/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1632,7 +1632,7 @@
     "primaryKeyword": "huron county vacant land for sale",
     "h1": "Huron County Vacant Land for Sale",
     "title": "Huron County Vacant Land and Lots for Sale - PRIME",
-    "description": "Huron County Vacant Land for Sale. Huron County vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Huron County Vacant Land for Sale. Ask the PRIME team about Huron County vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "huron-county",
     "communityName": "Huron County",
@@ -1648,7 +1648,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/huron-county//vacant-land/"
+        "path": "/huron-county/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1680,7 +1680,7 @@
     "primaryKeyword": "huron county commercial real estate",
     "h1": "Huron County Commercial Real Estate",
     "title": "Huron County Commercial Real Estate - PRIME Commercial",
-    "description": "Huron County Commercial Real Estate. Huron County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Huron County Commercial Real Estate. Ask the PRIME team about Huron County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "huron-county",
     "communityName": "Huron County",
@@ -1696,7 +1696,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/huron-county//commercial/"
+        "path": "/huron-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1728,7 +1728,7 @@
     "primaryKeyword": "long point real estate",
     "h1": "Long Point Real Estate",
     "title": "Long Point Real Estate and Homes for Sale - PRIME",
-    "description": "Long Point Real Estate. Long Point real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Long Point real estate with the PRIME team. Ask about homes and waterfront along the point, or what a property there could be worth.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -1772,7 +1772,7 @@
     "primaryKeyword": "long point homes for sale",
     "h1": "Long Point Homes for Sale",
     "title": "Long Point Homes for Sale - PRIME Real Estate",
-    "description": "Long Point Homes for Sale. Long Point residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Long Point Homes for Sale. Ask the PRIME team about Long Point residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -1788,7 +1788,7 @@
       },
       {
         "name": "Residential",
-        "path": "/long-point//residential/"
+        "path": "/long-point/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1818,7 +1818,7 @@
     "primaryKeyword": "long point cottages for sale",
     "h1": "Long Point Waterfront Homes and Cottages for Sale",
     "title": "Long Point Waterfront Homes and Cottages - PRIME",
-    "description": "Long Point Waterfront Homes and Cottages for Sale. Long Point waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Long Point Waterfront Homes and Cottages for Sale. Ask the PRIME team about Long Point waterfront. Call PRIME at 519 473 9992. Email.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -1834,7 +1834,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/long-point//waterfront/"
+        "path": "/long-point/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1864,7 +1864,7 @@
     "primaryKeyword": "long point vacant land for sale",
     "h1": "Long Point Vacant Land for Sale",
     "title": "Long Point Vacant Land and Lots for Sale - PRIME",
-    "description": "Long Point Vacant Land for Sale. Long Point vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Long Point Vacant Land for Sale. Ask the PRIME team about Long Point vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -1880,7 +1880,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/long-point//vacant-land/"
+        "path": "/long-point/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1910,7 +1910,7 @@
     "primaryKeyword": "long point commercial real estate",
     "h1": "Long Point Commercial Real Estate",
     "title": "Long Point Commercial Real Estate - PRIME Commercial",
-    "description": "Long Point Commercial Real Estate. Long Point commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Long Point Commercial Real Estate. Ask the PRIME team about Long Point commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "long-point",
     "communityName": "Long Point",
@@ -1926,7 +1926,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/long-point//commercial/"
+        "path": "/long-point/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -1957,7 +1957,7 @@
     "primaryKeyword": "port franks real estate",
     "h1": "Port Franks Real Estate",
     "title": "Port Franks Real Estate and Homes for Sale - PRIME",
-    "description": "Port Franks Real Estate. Port Franks real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Port Franks real estate with the PRIME team. Ask about homes and waterfront in Lambton Shores, or what a property there could be worth.",
     "copyApproved": true,
     "community": "port-franks",
     "communityName": "Port Franks",
@@ -2001,7 +2001,7 @@
     "primaryKeyword": "port franks homes for sale",
     "h1": "Port Franks Homes for Sale",
     "title": "Port Franks Homes for Sale - PRIME Real Estate",
-    "description": "Port Franks Homes for Sale. Port Franks residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Port Franks Homes for Sale. Ask the PRIME team about Port Franks residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "port-franks",
     "communityName": "Port Franks",
@@ -2017,7 +2017,7 @@
       },
       {
         "name": "Residential",
-        "path": "/port-franks//residential/"
+        "path": "/port-franks/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2049,7 +2049,7 @@
     "primaryKeyword": "port franks waterfront homes for sale",
     "h1": "Port Franks Waterfront Homes and Cottages for Sale",
     "title": "Port Franks Waterfront Homes and Cottages - PRIME",
-    "description": "Port Franks Waterfront Homes and Cottages for Sale. Port Franks waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Port Franks Waterfront Homes and Cottages for Sale. Ask the PRIME team about Port Franks waterfront. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "port-franks",
     "communityName": "Port Franks",
@@ -2065,7 +2065,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/port-franks//waterfront/"
+        "path": "/port-franks/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2097,7 +2097,7 @@
     "primaryKeyword": "port franks vacant land for sale",
     "h1": "Port Franks Vacant Land for Sale",
     "title": "Port Franks Vacant Land and Lots for Sale - PRIME",
-    "description": "Port Franks Vacant Land for Sale. Port Franks vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Port Franks Vacant Land for Sale. Ask the PRIME team about Port Franks vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "port-franks",
     "communityName": "Port Franks",
@@ -2113,7 +2113,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/port-franks//vacant-land/"
+        "path": "/port-franks/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2145,7 +2145,7 @@
     "primaryKeyword": "exeter real estate",
     "h1": "Exeter Real Estate",
     "title": "Exeter Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "Exeter Real Estate. Exeter real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "Exeter Real Estate. Ask the PRIME team about Exeter property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": true,
     "community": "exeter",
     "communityName": "Exeter",
@@ -2190,7 +2190,7 @@
     "primaryKeyword": "exeter homes for sale",
     "h1": "Exeter Homes for Sale",
     "title": "Exeter Homes for Sale - PRIME Real Estate",
-    "description": "Exeter Homes for Sale. Exeter residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473.",
+    "description": "Exeter homes for sale with the PRIME team. Ask about residential listings in South Huron, or what an Exeter home could be worth now.",
     "copyApproved": true,
     "community": "exeter",
     "communityName": "Exeter",
@@ -2206,7 +2206,7 @@
       },
       {
         "name": "Residential",
-        "path": "/exeter//residential/"
+        "path": "/exeter/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2238,7 +2238,7 @@
     "primaryKeyword": "exeter vacant land for sale",
     "h1": "Exeter Vacant Land for Sale",
     "title": "Exeter Vacant Land and Lots for Sale - PRIME",
-    "description": "Exeter Vacant Land for Sale. Exeter vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Exeter Vacant Land for Sale. Ask the PRIME team about Exeter vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "exeter",
     "communityName": "Exeter",
@@ -2254,7 +2254,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/exeter//vacant-land/"
+        "path": "/exeter/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2286,7 +2286,7 @@
     "primaryKeyword": "exeter commercial real estate",
     "h1": "Exeter Commercial Real Estate",
     "title": "Exeter Commercial Real Estate - PRIME Commercial",
-    "description": "Exeter Commercial Real Estate. Exeter commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Exeter Commercial Real Estate. Ask the PRIME team about Exeter commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "exeter",
     "communityName": "Exeter",
@@ -2302,7 +2302,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/exeter//commercial/"
+        "path": "/exeter/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2334,7 +2334,7 @@
     "primaryKeyword": "london real estate",
     "h1": "London Real Estate",
     "title": "London Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "London Real Estate. London real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "London Real Estate. Ask the PRIME team about London property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": false,
     "community": "london",
     "communityName": "London",
@@ -2378,7 +2378,7 @@
     "primaryKeyword": "london homes for sale",
     "h1": "London Homes for Sale",
     "title": "London Homes for Sale - PRIME Real Estate",
-    "description": "London Homes for Sale. London residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473.",
+    "description": "London homes for sale with the PRIME team. Ask about residential listings in the city, or what a London home could be worth today.",
     "copyApproved": false,
     "community": "london",
     "communityName": "London",
@@ -2394,7 +2394,7 @@
       },
       {
         "name": "Residential",
-        "path": "/london//residential/"
+        "path": "/london/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2426,7 +2426,7 @@
     "primaryKeyword": "london vacant land for sale",
     "h1": "London Vacant Land for Sale",
     "title": "London Vacant Land and Lots for Sale - PRIME",
-    "description": "London Vacant Land for Sale. London vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "London Vacant Land for Sale. Ask the PRIME team about London vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "london",
     "communityName": "London",
@@ -2442,7 +2442,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/london//vacant-land/"
+        "path": "/london/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2472,7 +2472,7 @@
     "primaryKeyword": "london commercial real estate",
     "h1": "London Commercial Real Estate",
     "title": "London Commercial Real Estate - PRIME Commercial",
-    "description": "London Commercial Real Estate. London commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "London Commercial Real Estate. Ask the PRIME team about London commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "london",
     "communityName": "London",
@@ -2488,7 +2488,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/london//commercial/"
+        "path": "/london/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2519,7 +2519,7 @@
     "primaryKeyword": "sarnia real estate",
     "h1": "Sarnia Real Estate",
     "title": "Sarnia Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "Sarnia Real Estate. Sarnia real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "Sarnia Real Estate. Ask the PRIME team about Sarnia property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": true,
     "community": "sarnia",
     "communityName": "Sarnia",
@@ -2562,7 +2562,7 @@
     "primaryKeyword": "sarnia homes for sale",
     "h1": "Sarnia Homes for Sale",
     "title": "Sarnia Homes for Sale - PRIME Real Estate",
-    "description": "Sarnia Homes for Sale. Sarnia residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473.",
+    "description": "Sarnia homes for sale with the PRIME team. Ask about residential listings in the city, or what a Sarnia home could be worth today.",
     "copyApproved": true,
     "community": "sarnia",
     "communityName": "Sarnia",
@@ -2578,7 +2578,7 @@
       },
       {
         "name": "Residential",
-        "path": "/sarnia//residential/"
+        "path": "/sarnia/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2609,7 +2609,7 @@
     "primaryKeyword": "sarnia vacant land for sale",
     "h1": "Sarnia Vacant Land for Sale",
     "title": "Sarnia Vacant Land and Lots for Sale - PRIME",
-    "description": "Sarnia Vacant Land for Sale. Sarnia vacant land with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Sarnia Vacant Land for Sale. Ask the PRIME team about Sarnia vacant land. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "sarnia",
     "communityName": "Sarnia",
@@ -2625,7 +2625,7 @@
       },
       {
         "name": "Vacant Land",
-        "path": "/sarnia//vacant-land/"
+        "path": "/sarnia/vacant-land/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2656,7 +2656,7 @@
     "primaryKeyword": "sarnia commercial real estate",
     "h1": "Sarnia Commercial Real Estate",
     "title": "Sarnia Commercial Real Estate - PRIME Commercial",
-    "description": "Sarnia Commercial Real Estate. Sarnia commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Sarnia Commercial Real Estate. Ask the PRIME team about Sarnia commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "sarnia",
     "communityName": "Sarnia",
@@ -2672,7 +2672,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/sarnia//commercial/"
+        "path": "/sarnia/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2703,7 +2703,7 @@
     "primaryKeyword": "st. thomas real estate",
     "h1": "St. Thomas Real Estate",
     "title": "St. Thomas Real Estate and Homes for Sale - PRIME",
-    "description": "St. Thomas Real Estate. St. Thomas real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "St. Thomas real estate with the PRIME team. Ask about homes in the city, or what a St. Thomas property could be worth to you today.",
     "copyApproved": true,
     "community": "st-thomas",
     "communityName": "St. Thomas",
@@ -2746,7 +2746,7 @@
     "primaryKeyword": "st. thomas homes for sale",
     "h1": "St. Thomas Homes for Sale",
     "title": "St. Thomas Homes for Sale - PRIME Real Estate",
-    "description": "St. Thomas Homes for Sale. St. Thomas residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "St. Thomas Homes for Sale. Ask the PRIME team about St. Thomas residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "st-thomas",
     "communityName": "St. Thomas",
@@ -2762,7 +2762,7 @@
       },
       {
         "name": "Residential",
-        "path": "/st-thomas//residential/"
+        "path": "/st-thomas/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2791,7 +2791,7 @@
     "primaryKeyword": "port stanley real estate",
     "h1": "Port Stanley Real Estate",
     "title": "Port Stanley Real Estate and Homes for Sale - PRIME",
-    "description": "Port Stanley Real Estate. Port Stanley real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Port Stanley Real Estate. Ask the PRIME team about Port Stanley property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "port-stanley",
     "communityName": "Port Stanley",
@@ -2833,7 +2833,7 @@
     "primaryKeyword": "port stanley waterfront homes for sale",
     "h1": "Port Stanley Waterfront Homes and Cottages for Sale",
     "title": "Port Stanley Waterfront Homes and Cottages - PRIME",
-    "description": "Port Stanley Waterfront Homes and Cottages for Sale. Port Stanley waterfront with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Port Stanley Waterfront Homes and Cottages for Sale. Ask the PRIME team about Port Stanley waterfront. Call PRIME at 519 473 9992.",
     "copyApproved": true,
     "community": "port-stanley",
     "communityName": "Port Stanley",
@@ -2849,7 +2849,7 @@
       },
       {
         "name": "Waterfront",
-        "path": "/port-stanley//waterfront/"
+        "path": "/port-stanley/waterfront/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2877,7 +2877,7 @@
     "primaryKeyword": "elgin county real estate",
     "h1": "Elgin County Real Estate",
     "title": "Elgin County Real Estate and Homes for Sale - PRIME",
-    "description": "Elgin County Real Estate. Elgin County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Elgin County Real Estate. Ask the PRIME team about Elgin County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "elgin-county",
     "communityName": "Elgin County",
@@ -2919,7 +2919,7 @@
     "primaryKeyword": "elgin county commercial real estate",
     "h1": "Elgin County Commercial Real Estate",
     "title": "Elgin County Commercial Real Estate - PRIME Commercial",
-    "description": "Elgin County Commercial Real Estate. Elgin County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Elgin County Commercial Real Estate. Ask the PRIME team about Elgin County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "elgin-county",
     "communityName": "Elgin County",
@@ -2935,7 +2935,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/elgin-county//commercial/"
+        "path": "/elgin-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -2963,7 +2963,7 @@
     "primaryKeyword": "middlesex county real estate",
     "h1": "Middlesex County Real Estate",
     "title": "Middlesex County Real Estate and Homes for Sale - PRIME",
-    "description": "Middlesex County Real Estate. Middlesex County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Middlesex County Real Estate. Ask the PRIME team about Middlesex County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "middlesex-county",
     "communityName": "Middlesex County",
@@ -3005,7 +3005,7 @@
     "primaryKeyword": "middlesex county homes for sale",
     "h1": "Middlesex County Homes for Sale",
     "title": "Middlesex County Homes for Sale - PRIME Real Estate",
-    "description": "Middlesex County Homes for Sale. Middlesex County residential with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Middlesex County Homes for Sale. Ask the PRIME team about Middlesex County residential. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "middlesex-county",
     "communityName": "Middlesex County",
@@ -3021,7 +3021,7 @@
       },
       {
         "name": "Residential",
-        "path": "/middlesex-county//residential/"
+        "path": "/middlesex-county/residential/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -3051,7 +3051,7 @@
     "primaryKeyword": "middlesex county commercial real estate",
     "h1": "Middlesex County Commercial Real Estate",
     "title": "Middlesex County Commercial Real Estate - PRIME Commercial",
-    "description": "Middlesex County Commercial Real Estate. Middlesex County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Middlesex County Commercial Real Estate. Ask the PRIME team about Middlesex County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "middlesex-county",
     "communityName": "Middlesex County",
@@ -3067,7 +3067,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/middlesex-county//commercial/"
+        "path": "/middlesex-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -3097,7 +3097,7 @@
     "primaryKeyword": "oxford county real estate",
     "h1": "Oxford County Real Estate",
     "title": "Oxford County Real Estate and Homes for Sale - PRIME",
-    "description": "Oxford County Real Estate. Oxford County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Oxford County Real Estate. Ask the PRIME team about Oxford County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "oxford-county",
     "communityName": "Oxford County",
@@ -3139,7 +3139,7 @@
     "primaryKeyword": "oxford county commercial real estate",
     "h1": "Oxford County Commercial Real Estate",
     "title": "Oxford County Commercial Real Estate - PRIME Commercial",
-    "description": "Oxford County Commercial Real Estate. Oxford County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Oxford County Commercial Real Estate. Ask the PRIME team about Oxford County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "oxford-county",
     "communityName": "Oxford County",
@@ -3155,7 +3155,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/oxford-county//commercial/"
+        "path": "/oxford-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -3185,7 +3185,7 @@
     "primaryKeyword": "perth county real estate",
     "h1": "Perth County Real Estate",
     "title": "Perth County Real Estate and Homes for Sale - PRIME",
-    "description": "Perth County Real Estate. Perth County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Perth County Real Estate. Ask the PRIME team about Perth County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "perth-county",
     "communityName": "Perth County",
@@ -3227,7 +3227,7 @@
     "primaryKeyword": "perth county commercial real estate",
     "h1": "Perth County Commercial Real Estate",
     "title": "Perth County Commercial Real Estate - PRIME Commercial",
-    "description": "Perth County Commercial Real Estate. Perth County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Perth County Commercial Real Estate. Ask the PRIME team about Perth County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "perth-county",
     "communityName": "Perth County",
@@ -3243,7 +3243,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/perth-county//commercial/"
+        "path": "/perth-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -3273,7 +3273,7 @@
     "primaryKeyword": "norfolk county real estate",
     "h1": "Norfolk County Real Estate",
     "title": "Norfolk County Real Estate and Homes for Sale - PRIME",
-    "description": "Norfolk County Real Estate. Norfolk County real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Norfolk County Real Estate. Ask the PRIME team about Norfolk County property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "norfolk-county",
     "communityName": "Norfolk County",
@@ -3314,7 +3314,7 @@
     "primaryKeyword": "norfolk county commercial real estate",
     "h1": "Norfolk County Commercial Real Estate",
     "title": "Norfolk County Commercial Real Estate - PRIME Commercial",
-    "description": "Norfolk County Commercial Real Estate. Norfolk County commercial with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Norfolk County Commercial Real Estate. Ask the PRIME team about Norfolk County commercial. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "norfolk-county",
     "communityName": "Norfolk County",
@@ -3330,7 +3330,7 @@
       },
       {
         "name": "Commercial",
-        "path": "/norfolk-county//commercial/"
+        "path": "/norfolk-county/commercial/"
       }
     ],
     "pageTemplate": "community_asset",
@@ -3359,7 +3359,7 @@
     "primaryKeyword": "chatham-kent real estate",
     "h1": "Chatham-Kent Real Estate",
     "title": "Chatham-Kent Real Estate and Homes for Sale - PRIME",
-    "description": "Chatham-Kent Real Estate. Chatham-Kent real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Chatham-Kent Real Estate. Ask the PRIME team about Chatham-Kent property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "chatham-kent",
     "communityName": "Chatham-Kent",
@@ -3399,7 +3399,7 @@
     "primaryKeyword": "lucan real estate",
     "h1": "Lucan Real Estate",
     "title": "Lucan Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "Lucan Real Estate. Lucan real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "Lucan Real Estate. Ask the PRIME team about Lucan property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": true,
     "community": "lucan",
     "communityName": "Lucan",
@@ -3440,7 +3440,7 @@
     "primaryKeyword": "ilderton real estate",
     "h1": "Ilderton Real Estate",
     "title": "Ilderton Real Estate and Homes for Sale - PRIME Real Estate",
-    "description": "Ilderton Real Estate. Ilderton real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473.",
+    "description": "Ilderton real estate with the PRIME team. Ask about homes and land in the community, or what an Ilderton property could be worth now.",
     "copyApproved": true,
     "community": "ilderton",
     "communityName": "Ilderton",
@@ -3481,7 +3481,7 @@
     "primaryKeyword": "ailsa craig real estate",
     "h1": "Ailsa Craig Real Estate",
     "title": "Ailsa Craig Real Estate and Homes for Sale - PRIME",
-    "description": "Ailsa Craig Real Estate. Ailsa Craig real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Ailsa Craig real estate with the PRIME team. Ask about homes and land in the community, or what a property there could be worth now.",
     "copyApproved": true,
     "community": "ailsa-craig",
     "communityName": "Ailsa Craig",
@@ -3522,7 +3522,7 @@
     "primaryKeyword": "living in long point ontario",
     "h1": "Living in Long Point Ontario",
     "title": "Living in Long Point Ontario - PRIME Real Estate",
-    "description": "Living in Long Point Ontario. Long Point real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Living in Long Point Ontario. Ask the PRIME team about Long Point property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -3538,7 +3538,7 @@
       },
       {
         "name": "Living In Long Point",
-        "path": "/long-point//living-in-long-point/"
+        "path": "/long-point/living-in-long-point/"
       }
     ],
     "pageTemplate": "guide",
@@ -3568,7 +3568,7 @@
     "primaryKeyword": "bb ranch estates",
     "h1": "Bb Ranch Estates",
     "title": "Bb Ranch Estates - PRIME Real Estate",
-    "description": "Bb Ranch Estates. Long Point real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected. Call PRIME at 519 473 9992.",
+    "description": "Bb Ranch Estates. Ask the PRIME team about Long Point property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca. The page is on primebrokerage.ca.",
     "copyApproved": false,
     "community": "long-point",
     "communityName": "Long Point",
@@ -3584,7 +3584,7 @@
       },
       {
         "name": "Bb Ranch Estates",
-        "path": "/long-point//bb-ranch-estates/"
+        "path": "/long-point/bb-ranch-estates/"
       }
     ],
     "pageTemplate": "guide",
@@ -3614,7 +3614,7 @@
     "primaryKeyword": "long point real estate guides",
     "h1": "Long Point Real Estate Guides",
     "title": "Long Point Real Estate Guides - PRIME Real Estate",
-    "description": "Long Point Real Estate Guides. Long Point real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Long Point Real Estate Guides. Ask the PRIME team about Long Point property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "long-point",
     "communityName": "Long Point",
@@ -3630,7 +3630,7 @@
       },
       {
         "name": "Guides",
-        "path": "/long-point//guides/"
+        "path": "/long-point/guides/"
       }
     ],
     "pageTemplate": "guide",
@@ -3657,7 +3657,7 @@
     "primaryKeyword": "living in grand bend ontario",
     "h1": "Living in Grand Bend Ontario",
     "title": "Living in Grand Bend Ontario - PRIME Real Estate",
-    "description": "Living in Grand Bend Ontario. Grand Bend real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Living in Grand Bend Ontario. Ask the PRIME team about Grand Bend property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "grand-bend",
     "communityName": "Grand Bend",
@@ -3673,7 +3673,7 @@
       },
       {
         "name": "Living In Grand Bend",
-        "path": "/grand-bend//living-in-grand-bend/"
+        "path": "/grand-bend/living-in-grand-bend/"
       }
     ],
     "pageTemplate": "guide",
@@ -3703,7 +3703,7 @@
     "primaryKeyword": "buying waterfront property in ontario",
     "h1": "Buying Waterfront Property in Ontario",
     "title": "Buying Waterfront Property in Ontario - PRIME Real Estate",
-    "description": "Buying Waterfront Property in Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Buying Waterfront Property in Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3719,7 +3719,7 @@
       },
       {
         "name": "Buying Waterfront Property Ontario",
-        "path": "/waterfront//buying-waterfront-property-ontario/"
+        "path": "/waterfront/buying-waterfront-property-ontario/"
       }
     ],
     "pageTemplate": "guide",
@@ -3746,7 +3746,7 @@
     "primaryKeyword": "buying vacant land in ontario",
     "h1": "Buying Vacant Land in Ontario",
     "title": "Buying Vacant Land in Ontario - PRIME Real Estate",
-    "description": "Buying Vacant Land in Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Buying Vacant Land in Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3762,7 +3762,7 @@
       },
       {
         "name": "Buying Vacant Land Ontario",
-        "path": "/vacant-land//buying-vacant-land-ontario/"
+        "path": "/vacant-land/buying-vacant-land-ontario/"
       }
     ],
     "pageTemplate": "guide",
@@ -3789,7 +3789,7 @@
     "primaryKeyword": "southwestern ontario real estate market",
     "h1": "Southwestern Ontario Real Estate Market",
     "title": "Southwestern Ontario Real Estate Market - PRIME Real Estate",
-    "description": "Southwestern Ontario Real Estate Market. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Southwestern Ontario Real Estate Market. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3825,7 +3825,7 @@
     "primaryKeyword": "prime real estate brokerage",
     "h1": "Find your next home in southwestern Ontario.",
     "title": "PRIME Real Estate Brokerage | Southwestern Ontario",
-    "description": "Find your next home in southwestern Ontario.. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Find your next home in southwestern Ontario.. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3858,7 +3858,7 @@
     "primaryKeyword": "southwestern ontario communities real estate",
     "h1": "Southwestern Ontario Communities Real Estate",
     "title": "Southwestern Ontario Communities Real Estate - PRIME",
-    "description": "Southwestern Ontario Communities Real Estate. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Southwestern Ontario Communities Real Estate. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3894,7 +3894,7 @@
     "primaryKeyword": "homes for sale southwestern ontario",
     "h1": "Homes for Sale Southwestern Ontario",
     "title": "Homes for Sale Southwestern Ontario - PRIME Real Estate",
-    "description": "Homes for Sale Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Homes for Sale Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3930,7 +3930,7 @@
     "primaryKeyword": "new homes southwestern ontario",
     "h1": "New Homes Southwestern Ontario",
     "title": "New Homes Southwestern Ontario - PRIME Real Estate",
-    "description": "New Homes Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "New Homes Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -3966,7 +3966,7 @@
     "primaryKeyword": "sell my home southwestern ontario",
     "h1": "Sell My Home Southwestern Ontario",
     "title": "Sell My Home Southwestern Ontario - PRIME Real Estate",
-    "description": "Sell My Home Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Sell My Home Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4004,7 +4004,7 @@
     "primaryKeyword": "buying a home in southwestern ontario",
     "h1": "Buying a Home in Southwestern Ontario",
     "title": "Buying a Home in Southwestern Ontario - PRIME Real Estate",
-    "description": "Buying a Home in Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Buying a Home in Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4040,7 +4040,7 @@
     "primaryKeyword": "home valuation southwestern ontario",
     "h1": "Home Valuation Southwestern Ontario",
     "title": "Home Valuation Southwestern Ontario - PRIME Real Estate",
-    "description": "Home Valuation Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Home Valuation Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4078,7 +4078,7 @@
     "primaryKeyword": "investment properties southwestern ontario",
     "h1": "Investment Properties Southwestern Ontario",
     "title": "Investment Properties Southwestern Ontario - PRIME",
-    "description": "Investment Properties Southwestern Ontario. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is.",
+    "description": "Investment Properties Southwestern Ontario. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4116,7 +4116,7 @@
     "primaryKeyword": "prime real estate team",
     "h1": "PRIME Real Estate Team",
     "title": "PRIME Real Estate Team - PRIME Real Estate",
-    "description": "PRIME Real Estate Team. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "PRIME Real Estate Team. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4152,7 +4152,7 @@
     "primaryKeyword": "contact prime real estate",
     "h1": "Contact PRIME Real Estate",
     "title": "Contact PRIME Real Estate - PRIME Real Estate",
-    "description": "Contact PRIME Real Estate. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "Contact PRIME Real Estate. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4188,7 +4188,7 @@
     "primaryKeyword": "prime real estate reviews",
     "h1": "PRIME Real Estate Reviews",
     "title": "PRIME Real Estate Reviews - PRIME Real Estate",
-    "description": "PRIME Real Estate Reviews. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "PRIME Real Estate Reviews. Ask the PRIME team about Southwestern Ontario property. Call PRIME at 519 473 9992. Email info@primebrokerage.ca.",
     "copyApproved": true,
     "community": "",
     "communityName": "",
@@ -4224,7 +4224,7 @@
     "primaryKeyword": "privacy policy",
     "h1": "Privacy Policy",
     "title": "Privacy Policy - PRIME Real Estate",
-    "description": "Privacy Policy. Southwestern Ontario real estate with PRIME Real Estate Brokerage. Listings appear when the approved feed is connected.",
+    "description": "How PRIME Real Estate, Brokerage handles personal information on this site, and how to contact the office with a privacy question.",
     "copyApproved": true,
     "community": "",
     "communityName": "",

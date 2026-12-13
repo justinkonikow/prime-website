@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { TopBarSearch } from './TopBarSearch';
 
 const LINKS = [
   ['/', 'Home'],
@@ -16,7 +17,7 @@ const LINKS = [
 ];
 
 const FOOTER = [
-  ['Buy', [['Listings', '/listings'], ['Saved searches', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Buy', [['Listings', '/listings'], ['Byron', '/areas/byron/'], ['Lake Huron waterfront', '/areas/lake-huron-waterfront/'], ['Huron County farms', '/areas/huron-county-farms/'], ['Saved searches', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/alerts']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
@@ -51,13 +52,8 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       <a className="prime-skip-link" href="#main">Skip to content</a>
       {showTop && (
         <div className="topbar">
-          <span>{top ? top[0] : 'SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE'}</span>
-          {top ? <span>{top[1]}</span> : (
-            <span className="topbar-right">
-              <span className="topbar-accent">SEARCH TEMPORARILY UNAVAILABLE</span>
-              <a href="tel:+15194739992">519 473 9992</a>
-            </span>
-          )}
+          <span className="topbar-lead">{top ? top[0] : 'SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE'}</span>
+          {top ? <span>{top[1]}</span> : <TopBarSearch />}
         </div>
       )}
       <nav className="prime-nav" aria-label="Main navigation">
@@ -87,7 +83,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
             </div>
           ))}
         </div>
-        <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent. An inquiry does not create a representation agreement.</p>
+        <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent.</p>
         <div className="footer-rule" />
         <div className="footer-mls">
           <div className="footer-heading">MLS® data · deemed reliable but not guaranteed</div>

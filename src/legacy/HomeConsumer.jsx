@@ -89,7 +89,7 @@ function HomeConsumer({ go }) {
       <div style={hcStyles.topBar}>
         <span>SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE</span>
         <span style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
-          <span style={{ color: '#39B2F8' }}>{feed.loading ? 'CONNECTING…' : feed.error ? 'SEARCH TEMPORARILY UNAVAILABLE' : `${(totalActive||0).toLocaleString()} PROVIDER MATCHES`}</span>
+          <span style={{ color: '#39B2F8' }}>{feed.loading ? 'CONNECTING…' : feed.error ? 'ASK PRIME TO SEARCH' : `${(totalActive||0).toLocaleString()} PROVIDER MATCHES`}</span>
           <span>519 473 9992</span>
         </span>
       </div>
@@ -240,7 +240,7 @@ function HomeConsumer({ go }) {
             <h2 style={hcStyles.h2Dark}>Local experts. Broad reach.</h2>
             <div style={{ width: 60, height: 3, background: '#39B2F8', marginTop: 14 }}></div>
           </div>
-          <p style={hcStyles.coverageLede}>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Available listings depend on the connected feed; ask PRIME about properties you cannot find here.</p>
+          <p style={hcStyles.coverageLede}>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here.</p>
         </div>
 
         {/* Asset class strip */}

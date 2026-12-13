@@ -8,7 +8,7 @@ export default function BuyersPage() {
     <main className="page narrow">
       <div className="eyebrow">Buyers</div>
       <h1>Buying in Southwestern Ontario.</h1>
-      <p>Start with the trips you make every week, the space you need, and what a lender still has to confirm. PRIME can help organize the property questions. A website inquiry does not create a representation agreement.</p>
+      <p>Start with the trips you make every week, the space you need, and what a lender still has to confirm. PRIME can help organize the property questions.</p>
       <LeadForm sourcePage="/buyers" intent="buy" subject="Buyer inquiry" />
     </main>
   );

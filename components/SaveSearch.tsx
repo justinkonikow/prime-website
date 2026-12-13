@@ -50,7 +50,12 @@ export function SaveSearch({
         body: JSON.stringify({
           email: form.get('email'),
           city: form.get('city') || area,
-          message: form.get('criteria'),
+          message: [
+            String(form.get('criteria') || criteria || ''),
+            form.get('minPrice') || form.get('maxPrice') ? 'Price: ' + (form.get('minPrice') || 'any') + ' to ' + (form.get('maxPrice') || 'any') : '',
+            form.get('beds') ? 'Bedrooms: ' + String(form.get('beds')) : '',
+            form.get('acreage') ? 'Acreage: ' + String(form.get('acreage')) : '',
+          ].filter(Boolean).join('. '),
           frequency: form.get('frequency'),
           assetClass: form.get('assetClass') || assetClass,
           alertKind,
@@ -81,13 +86,23 @@ export function SaveSearch({
           <form className="inquiry-form" onSubmit={onSubmit}>
             <div className="eyebrow">Email only · no account</div>
             <h2 id="save-search-title">{heading || title}</h2>
-            <p>Leave your email and the area you care about. The PRIME team watches it with you. No account, and this is not a representation agreement.</p>
+            <p>Leave your email. The PRIME team watches this with you. No account is required.</p>
+            <p className="alert-covers">This alert covers {criteria || area || 'the area on this page'}.</p>
             <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
-            <label className="field"><span>Area</span><input name="city" defaultValue={area} maxLength={120} /></label>
-            <label className="field"><span>What this alert covers</span><textarea name="criteria" required rows={4} maxLength={4000} defaultValue={criteria} /></label>
+            <input type="hidden" name="city" value={area} />
+            <input type="hidden" name="criteria" value={criteria} />
+            <div className="alert-optional">
+              <label className="field"><span>Minimum price, optional</span><input name="minPrice" inputMode="numeric" maxLength={12} /></label>
+              <label className="field"><span>Maximum price, optional</span><input name="maxPrice" inputMode="numeric" maxLength={12} /></label>
+              {assetClass === 'farms_land' || assetClass === 'farm' ? (
+                <label className="field"><span>Acreage, optional</span><input name="acreage" inputMode="decimal" maxLength={12} /></label>
+              ) : (
+                <label className="field"><span>Bedrooms, optional</span><input name="beds" inputMode="numeric" maxLength={2} /></label>
+              )}
+            </div>
             <label className="field"><span>Frequency</span>
               <select name="frequency" defaultValue="weekly">
-                <option value="instant">As soon as we can review it</option>
+                <option value="instant">Instantly</option>
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
               </select>
