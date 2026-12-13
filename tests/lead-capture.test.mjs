@@ -134,6 +134,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(pilot, /VOW_RELIABLE_NOTICE/);
   assert.match(pilot, /VOW_NOT_FULL_ACCESS_NOTICE/);
   assert.doesNotMatch(pilots.join('\n') + pilot, /average price|median|days on market|Brucefield|Driftwood|Pinetree|HULS/i);
+  assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@/i);
+  assert.match(pilot, /specialist\.email/);
+  assert.match(pilot, /PRIME intake/);
   assert.match(pilots[2], /does not borrow a residential count/);
   const listings = await fs.readFile('app/listings/page.tsx', 'utf8');
   assert.match(listings, /offFeed/);

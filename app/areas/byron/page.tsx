@@ -21,7 +21,7 @@ export default async function ByronPage() {
       imageAlt="Neighbourhood home exterior photographed by PRIME Media"
       eyebrow="Locally owned · Global reach"
       title="Byron, London."
-      lede="A London neighbourhood page for people buying or selling in Byron, with active residential listings and a specialist from the PRIME routing table."
+      lede="A London neighbourhood page for people buying or selling in Byron, with active residential listings. Questions go to PRIME intake."
       hook="The useful next step is a Byron alert, not a citywide London search."
       guide="Replace this note with PRIME's approved Byron description. No market statistics were written here."
       specialist={specialist}
