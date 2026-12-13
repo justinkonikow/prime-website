@@ -7,7 +7,7 @@ const pages = [
   ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
   ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront and recreational'],
   ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
-  ['app/sellers/page.tsx', '/images/homepage/asset-luxury.jpg', 'Sell with better pricing'],
+  ['app/sellers/page.tsx', '/images/homepage/asset-residential.jpg', 'Sell with better pricing'],
 ];
 
 test('asset-class landings use PRIME photography and platform voice', async () => {

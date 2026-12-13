@@ -30,7 +30,7 @@ export const metadata = pageMeta(
 const tiles = [
   ['01 · BUY', 'Search homes.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'Browse listings', '/listings', ''],
   ['02 · SELL', "What's my home worth?", 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', 'Request a valuation', '/home-valuation', 'navy'],
-  ['03 · MLS', 'Get property updates.', 'Save a search with your email. No account is required, and this is not full MLS® access.', 'Set up listing alerts', '/alerts', ''],
+  ['03 · MLS', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you are looking for. A specialist follows up. This is not an automated alert, and it is not full MLS® access.', 'Ask PRIME to watch this', '/alerts', ''],
   ['04 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
@@ -87,7 +87,6 @@ const assetClasses = [
 ];
 
 export default function HomePage() {
-  const today = new Date().toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' }).toUpperCase();
   const status = 'Search by address or area, or ask the PRIME team to look with you. This is not full MLS® access.';
   return (
     <>
@@ -139,9 +138,6 @@ export default function HomePage() {
             <Link href="/farms/">Farm & land →</Link>
             <Link href="/waterfront/">Recreational →</Link>
           </div>
-          <div className="home-property-message" role="status">
-            <p>Search by address or area, or ask the PRIME team to look with you.</p>
-          </div>
           <nav className="area-types" aria-label="Featured areas">
             <h2>Areas to start with</h2>
             <ul>
@@ -159,11 +155,10 @@ export default function HomePage() {
 
       <section className="hc-pulse">
         <div className="hc-pulse-inner">
-          <div className="hc-pulse-label">PROPERTY SEARCH · TRREB · {today}</div>
+          <div className="hc-pulse-label">Property search</div>
           <div className="hc-pulse-grid">
             {[
               ['Property search', 'MLS®', 'Public active listings'],
-              ['Residential listings', '—', 'Active homes in London'],
               ['PRIME', 'Local', 'Agents across the region'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
               ['Your next move', 'Let’s talk', '519 473 9992'],
@@ -201,9 +196,15 @@ export default function HomePage() {
           </div>
           <Link className="hc-rail-link" href="/listings">All listings →</Link>
         </div>
-        <Suspense fallback={<p role="status">London homes will appear here when the search returns them.</p>}>
-          <FeaturedHomes />
-        </Suspense>
+        <details className="home-fold">
+          <summary>Show featured London homes</summary>
+          <div className="home-fold-body">
+            <Suspense fallback={<p role="status">London homes will appear here when the search returns them.</p>}>
+              <FeaturedHomes />
+            </Suspense>
+          </div>
+        </details>
+        <PropTxNotices />
       </section>
 
       <section className="hc-coverage">
@@ -215,24 +216,29 @@ export default function HomePage() {
           </div>
           <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here.</p>
         </div>
-        <div className="hc-asset-strip">
-          {assets.map(([name, sub]) => <div key={name}><strong>{name}</strong><span>{sub}</span></div>)}
-        </div>
-        {SWO_REGIONS.map((region, index) => (
-          <Link className="hc-region" key={region.id} href={region.community ? '/communities/' + region.community : '/communities'}>
-            <div className="hc-region-index">{String(index + 1).padStart(2, '0')}</div>
-            <div>
-              <h3>{region.name} <span className="hc-region-anchor">{region.anchor}</span></h3>
-              <div className="hc-towns">
-                {region.towns.map((town: string, townIndex: number) => (
-                  <span key={town}>{townIndex > 0 && <i>·</i>}{town}</span>
-                ))}
-              </div>
+        <details className="home-fold">
+          <summary>Explore areas in Southwestern Ontario</summary>
+          <div className="home-fold-body">
+            <div className="hc-asset-strip">
+              {assets.map(([name, sub]) => <div key={name}><strong>{name}</strong><span>{sub}</span></div>)}
             </div>
-            <div className="hc-region-meta">Explore this area</div>
-            <div className="hc-region-arrow">→</div>
-          </Link>
-        ))}
+            {SWO_REGIONS.map((region, index) => (
+              <Link className="hc-region" key={region.id} href={region.community ? '/communities/' + region.community : '/communities'}>
+                <div className="hc-region-index">{String(index + 1).padStart(2, '0')}</div>
+                <div>
+                  <h3>{region.name} <span className="hc-region-anchor">{region.anchor}</span></h3>
+                  <div className="hc-towns">
+                    {region.towns.map((town: string, townIndex: number) => (
+                      <span key={town}>{townIndex > 0 && <i>·</i>}{town}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="hc-region-meta">Explore this area</div>
+                <div className="hc-region-arrow">→</div>
+              </Link>
+            ))}
+          </div>
+        </details>
         <div className="hc-coverage-foot">
           <span>Looking in another community? Ask us about local availability.</span>
           <Link href="/agents">Talk to a PRIME agent →</Link>
@@ -244,7 +250,6 @@ export default function HomePage() {
           <div><strong>PRIME</strong><b>real estate brokerage</b><span>southwestern Ontario</span></div>
           <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
           <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
-          <div><strong>—</strong><b>residential listings</b><span>Active homes in London</span></div>
         </div>
       </section>
 
@@ -290,7 +295,6 @@ async function FeaturedHomes() {
       ) : (
         <p role="status">London homes will appear here when the search returns them.</p>
       )}
-      <PropTxNotices />
     </>
   );
 }

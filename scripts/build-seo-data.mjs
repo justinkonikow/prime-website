@@ -137,19 +137,19 @@ export function buildSeoData() {
     let title = h1 + ' - PRIME Real Estate';
     if (row.page_type === 'Community hub') {
       h1 = communityName + ' Real Estate';
-      title = communityName + ' Real Estate and Homes for Sale - PRIME Real Estate';
+      title = communityName + ' | PRIME Real Estate';
     } else if (row.page_type === 'Community x asset class' && asset === 'residential') {
       h1 = communityName + ' Homes for Sale';
-      title = communityName + ' Homes for Sale - PRIME Real Estate';
+      title = communityName + ' Homes | PRIME Real Estate';
     } else if (row.page_type === 'Community x asset class' && asset === 'waterfront') {
       h1 = communityName + ' Waterfront Homes and Cottages for Sale';
-      title = communityName + ' Waterfront Homes and Cottages - PRIME';
+      title = communityName + ' Waterfront | PRIME Real Estate';
     } else if (row.page_type === 'Community x asset class' && asset === 'vacant-land') {
       h1 = communityName + ' Vacant Land for Sale';
-      title = communityName + ' Vacant Land and Lots for Sale - PRIME';
+      title = communityName + ' Land | PRIME Real Estate';
     } else if (row.page_type === 'Community x asset class' && asset === 'commercial') {
       h1 = communityName + ' Commercial Real Estate';
-      title = communityName + ' Commercial Real Estate - PRIME Commercial';
+      title = communityName + ' Commercial | PRIME Real Estate';
     } else if (url === '/residential/') {
       h1 = 'Homes for Sale in Southwestern Ontario';
       title = 'Southwestern Ontario Homes for Sale - PRIME';

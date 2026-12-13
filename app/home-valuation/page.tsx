@@ -12,7 +12,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
   const type = typeof query.type === 'string' ? query.type : 'residential';
   const area = typeof query.area === 'string' ? query.area : '';
   return (
-    <main className="page narrow" data-page-template="home_valuation" data-community="" data-asset-class="seller">
+    <main className="page narrow valuation-page" data-page-template="home_valuation" data-community="" data-asset-class="seller">
       <nav aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>

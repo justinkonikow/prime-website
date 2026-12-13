@@ -2,27 +2,28 @@ import { pageMeta } from '../../components/seo';
 import { SaveSearch } from '../../components/SaveSearch';
 
 export const metadata = pageMeta(
-  'Saved searches | PRIME Real Estate',
-  'Save a search, watch a property, or request a free area update with your email. No account is required.',
+  'Watch a search | PRIME Real Estate',
+  'Ask the PRIME team to watch a search or a property. A specialist emails matching properties. This is not an automated alert.',
   '/alerts',
   false,
 );
 
 export default function AlertsPage() {
   return (
-    <main className="page narrow">
+    <main className="page narrow valuation-page">
       <div className="eyebrow">Email only · no account</div>
-      <h1>Save a search. Hear about it first.</h1>
-      <p>Leave your email and the area you care about. The PRIME team follows up. Sold search stays with signed-in members.</p>
-      <SaveSearch open sourcePage="/alerts/" criteria="Active residential listings" buttonLabel="Save this search" />
+      <h1>Ask PRIME to watch a search.</h1>
+      <p>Leave your email and the area you care about. A PRIME specialist follows up. This is not an automated alert. Sold search stays with signed-in members.</p>
+      <SaveSearch open sourcePage="/alerts/" criteria="Active residential listings" heading="Ask PRIME to watch this search" buttonLabel="Ask PRIME to watch this" />
       <section>
-        <h2>Free market update by area</h2>
+        <h2>Ask for an area update</h2>
         <SaveSearch
           sourcePage="/alerts/"
           alertKind="market_update"
           assetClass="residential"
-          criteria="A free market update for this area, using active listings only."
-          buttonLabel="Get the area update"
+          criteria="A market update for this area, using active listings only"
+          heading="Ask PRIME for an area update"
+          buttonLabel="Ask PRIME to watch this"
         />
       </section>
     </main>

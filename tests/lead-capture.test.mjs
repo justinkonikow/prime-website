@@ -6,7 +6,7 @@ import path from 'node:path';
 import { appRedirects, isPublicListingKey, lookupRedirect, nextRedirects } from '../lib/seo-catalog.mjs';
 import { classifyAssetClass, specialistArea, INTAKE_EMAIL } from '../lib/specialist-routing.mjs';
 import { leadMeasurement } from '../lib/lead-events.mjs';
-import { routeLead, validateLead } from '../lib/leads.mjs';
+import { routeLead, validateLead, leadEvent, notification } from '../lib/leads.mjs';
 import { saveAlert } from '../lib/alerts.mjs';
 import { listingMediaRequestUrl, publicPhotoUrls } from '../lib/active-listings.mjs';
 
@@ -73,6 +73,47 @@ test('alert sign-up stores an email without an account and the measurement log s
   try {
     const lead = validateLead({ email: 'subscriber@example.invalid', consent: true, kind: 'alert', city: 'Byron', message: 'Byron homes', frequency: 'weekly', sourcePage: '/alerts/' });
     assert.equal(lead.name, 'PRIME subscriber');
+    assert.equal(lead.frequency, 'weekly_summary');
+    const watch = validateLead({
+      name: 'Synthetic QA',
+      email: 'qa@example.invalid',
+      consent: true,
+      kind: 'alert',
+      city: 'Huron County',
+      assetClass: 'farms_land',
+      frequency: 'as_they_come',
+      minPrice: '400000',
+      maxPrice: '900000',
+      beds: '3',
+      acreage: '50',
+      sourcePage: '/areas/huron-county-farms/',
+    });
+    const watchRoute = routeLead(watch);
+    assert.equal(watchRoute.owner, undefined);
+    assert.equal(watch.assignedTo, undefined);
+    assert.ok(watchRoute.tags.includes('PRIME-Web:Watch:as-they-come-up'));
+    assert.ok(watchRoute.tags.includes('PRIME-Web:Price:400000-900000'));
+    assert.ok(watchRoute.tags.includes('PRIME-Web:Beds:3'));
+    assert.ok(watchRoute.tags.includes('PRIME-Web:Acreage:50'));
+    assert.equal(watchRoute.tags.some(tag => tag.startsWith('PRIME-Web:Alert')), false);
+    const note = leadEvent(watch).message;
+    assert.match(note, /Preference: As they come up/);
+    assert.match(note, /Price range: 400000 to 900000/);
+    assert.match(note, /Bedrooms: 3/);
+    assert.match(note, /Acreage: 50/);
+    assert.match(note, /area: Huron County/);
+    assert.match(note, /Asset class: farms_land/);
+    assert.match(note, /Source page: \/areas\/huron-county-farms\//);
+    const mail = notification({ id: 'synthetic-watch', lead: watch, channels: { crm: { done: false } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
+    assert.equal(mail.to, 'info@primebrokerage.ca');
+    assert.match(mail.text, /Preference: As they come up/);
+    assert.match(mail.text, /Price range: 400000 to 900000/);
+    assert.match(mail.text, /Bedrooms: 3/);
+    assert.match(mail.text, /Acreage: 50/);
+    assert.match(mail.text, /Asset class: farms_land/);
+    assert.match(mail.text, /Area: Huron County/);
+    assert.match(mail.text, /Page: \/areas\/huron-county-farms\//);
+    assert.doesNotMatch(mail.text, /assignedTo|assignedUserId/);
     const event = leadMeasurement({ ...lead, listingId: secret, listingAddr: '1 Secret Street', propertyAddress: '1 Secret Street' });
     assert.equal(event.type, 'alert_signup');
     assert.equal(JSON.stringify(event).includes(secret), false);
@@ -138,7 +179,7 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@|PRIME intake|does not borrow|stand-in|This count is not available|filters were not/i);
   assert.match(pilot, /specialist\.email/);
   assert.match(pilots.join('\n'), /the PRIME team|a PRIME farm and land specialist/i);
-  assert.match(pilots[2], /Get new Huron County farms first/);
+  assert.match(pilots[2], /Ask PRIME to watch this/);
   assert.match(pilots[0], /Approved Byron description/);
   assert.match(pilots[1], /Lambton Shores/);
   assert.match(pilots[1], /Bluewater/);
@@ -152,9 +193,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.doesNotMatch(browser, /Nothing was widened|filters were not/i);
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
   assert.match(chrome, /\['\/alerts', 'Property Portal'\]/);
-  assert.match(chrome, /\['Saved searches', '\/alerts'\]/);
+  assert.match(chrome, /\['Watch a search', '\/alerts'\]/);
   const home = await fs.readFile('app/page.tsx', 'utf8');
-  assert.match(home, /Set up listing alerts', '\/alerts'/);
+  assert.match(home, /Ask PRIME to watch this', '\/alerts'/);
   assert.match(home, /href="\/commercial\/"/);
   assert.match(home, /href="\/farms\/"/);
   assert.match(home, /href="\/waterfront\/"/);

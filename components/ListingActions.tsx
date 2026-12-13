@@ -174,7 +174,7 @@ export function ListingActions({
         {questionStatus ? <p role="status">{questionStatus}</p> : null}
       </section>
       <section>
-        <h2>Save this property</h2>
+        <h2>Ask PRIME to watch this property</h2>
         <button type="button" onClick={toggleFavourite}>{saved ? 'Saved on this device' : 'Save on this device'}</button>
         <SaveSearch
           sourcePage="/listings/"
@@ -184,7 +184,7 @@ export function ListingActions({
           criteria={city ? 'Watch a saved property in ' + city : 'Watch a saved property'}
           listingId={listingId}
           listingAddr={address}
-          buttonLabel="Email me about this property"
+          buttonLabel="Ask PRIME to watch this"
         />
       </section>
     </div>

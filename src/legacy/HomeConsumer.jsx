@@ -167,7 +167,7 @@ function HomeConsumer({ go }) {
           {[
             { kicker: '01 · BUY', t: 'Search the MLS®.', body: 'Search active listings by location, price and property type. Connect with an agent for guidance.', cta: 'Browse listings', route: 'listings', bg: '#fff', accent: '#1B2562' },
             { kicker: '02 · SELL', t: "What's my home worth?", body: 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', cta: 'Request a valuation', route: 'valuation', bg: '#1B2562', accent: '#39B2F8', dark: true },
-            { kicker: '03 · MLS', t: 'Get property updates.', body: "Choose your criteria and set up property updates in PRIME’s existing portal.", cta: 'Set up listing alerts', route: 'vow', bg: '#fff', accent: '#1B2562' },
+            { kicker: '03 · MLS', t: 'Get property updates.', body: "Choose your criteria and set up property updates in PRIME’s existing portal.", cta: 'Ask PRIME to watch a search', route: 'vow', bg: '#fff', accent: '#1B2562' },
             { kicker: '04 · READ', t: 'Market Insights.', body: 'Read PRIME’s published articles or ask a local agent for a market update.', cta: 'Read the brief', route: 'brief', bg: '#10173F', accent: '#39B2F8', dark: true },
           ].map(t => (
             <div key={t.kicker} style={{ ...hcStyles.tile, background: t.bg, color: t.dark ? '#fff' : '#1B2562' }}>

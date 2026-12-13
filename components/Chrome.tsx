@@ -17,7 +17,7 @@ const LINKS = [
 ];
 
 const FOOTER = [
-  ['Buy', [['Listings', '/listings'], ['Byron', '/areas/byron/'], ['Lake Huron waterfront', '/areas/lake-huron-waterfront/'], ['Huron County farms', '/areas/huron-county-farms/'], ['Saved searches', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Buy', [['Listings', '/listings'], ['Byron', '/areas/byron/'], ['Lake Huron waterfront', '/areas/lake-huron-waterfront/'], ['Huron County farms', '/areas/huron-county-farms/'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/alerts']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
@@ -75,12 +75,12 @@ export function Chrome({ children }: { children: React.ReactNode }) {
             <p className="footer-blurb">PRIME Real Estate, Brokerage. Serving property buyers and sellers in southwestern Ontario. Contact our team to discuss your area and requirements.</p>
           </div>
           {FOOTER.map(([heading, links]) => (
-            <div key={String(heading)}>
-              <div className="footer-heading">{heading}</div>
+            <details className="footer-fold" key={String(heading)}>
+              <summary className="footer-heading">{heading}</summary>
               <div className="footer-links">
                 {(links as [string, string][]).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
               </div>
-            </div>
+            </details>
           ))}
         </div>
         <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent.</p>

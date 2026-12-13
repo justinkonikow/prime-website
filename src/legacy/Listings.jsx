@@ -221,7 +221,7 @@ function ListingsPage({ go, initialParams, consumeParams }) {
           }}>{c}</button>
         ))}
         <div style={{ flex: 1 }}></div>
-        <button onClick={() => go('vow')} style={{ padding: '8px 14px', fontFamily: 'inherit', background: 'transparent', color: '#1780C8', border: '1px solid #39B2F8', fontSize: 13, fontWeight: 600, cursor: 'pointer', borderRadius: 2 }}>＋ Save this search</button>
+        <button onClick={() => go('vow')} style={{ padding: '8px 14px', fontFamily: 'inherit', background: 'transparent', color: '#1780C8', border: '1px solid #39B2F8', fontSize: 13, fontWeight: 600, cursor: 'pointer', borderRadius: 2 }}>＋ Ask PRIME to watch this</button>
         <button onClick={drawMode || savedPolygon ? cancelDraw : startDraw} style={{ padding: '8px 14px', fontFamily: 'inherit', background: drawMode ? '#39B2F8' : (savedPolygon ? '#1B2562' : 'transparent'), color: drawMode ? '#1B2562' : (savedPolygon ? '#fff' : '#3F4A6B'), border: drawMode ? '1px solid #39B2F8' : (savedPolygon ? '1px solid #1B2562' : '1px solid #E8EDF5'), fontSize: 13, fontWeight: 700, cursor: 'pointer', borderRadius: 2, letterSpacing: '0.04em' }}>
           {drawMode ? '✕ Cancel draw' : (savedPolygon ? `◆ Polygon saved · ${filtered.length} inside` : '◆ Draw on map')}
         </button>

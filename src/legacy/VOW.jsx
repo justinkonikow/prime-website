@@ -277,7 +277,7 @@ function VowRegister({ onSubmit, onCancel }) {
 
           <label style={{ display: 'flex', gap: 10, marginTop: 22, cursor: 'pointer', alignItems: 'flex-start' }}>
             <input type="checkbox" checked={comms} onChange={e => setComms(e.target.checked)} style={{ marginTop: 3, width: 16, height: 16, accentColor: '#1B2562' }} />
-            <span style={{ fontSize: 12.5, fontWeight: 300, color: '#3F4A6B', lineHeight: 1.5 }}>Also send me listing alerts and the SWO Capital Markets Brief. Optional, change any time.</span>
+            <span style={{ fontSize: 12.5, fontWeight: 300, color: '#3F4A6B', lineHeight: 1.5 }}>Also ask the PRIME team to follow up. This is not an automated alert. Optional, change any time.</span>
           </label>
 
           <div style={{ marginTop: 22, paddingTop: 16, borderTop: '1px solid #E8EDF5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

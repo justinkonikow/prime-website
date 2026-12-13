@@ -13,7 +13,7 @@ const SHORE_CITIES = ['Lambton Shores', 'Bluewater'];
 
 export const metadata = pageMeta(
   'Lake Huron Waterfront | PRIME Real Estate',
-  'Waterfront and homes from Grand Bend in Lambton Shores to Bayfield in Bluewater. Get new shoreline listings first, or ask the PRIME team.',
+  'Waterfront and homes from Grand Bend in Lambton Shores to Bayfield in Bluewater. Ask the PRIME team to watch the shore.',
   '/areas/lake-huron-waterfront',
   false,
 );
@@ -36,8 +36,8 @@ export default function LakeHuronPage() {
       eyebrow="Locally owned · Global reach"
       title="Lake Huron waterfront: Grand Bend to Bayfield."
       lede="Grand Bend is in Lambton Shores. Bayfield is in Bluewater. One page for the Lambton and Huron shore."
-      hook="Homes for sale along the shore, with one alert that covers both municipalities."
-      cta={{ href: '#area-alert', label: 'Get new shoreline listings first' }}
+      hook="Homes for sale along the shore. Ask the PRIME team to watch both municipalities."
+      cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
       guide="Approved shore description for Grand Bend, Bayfield, and the communities between them."
       copyApproved={false}
@@ -48,8 +48,8 @@ export default function LakeHuronPage() {
       sourcePage="/areas/lake-huron-waterfront/"
       assetClass="waterfront"
       area="Grand Bend to Bayfield"
-      criteria="Active listings in Lambton Shores and Bluewater, from Grand Bend to Bayfield."
-      alertHeading="Get new shoreline listings first"
+      criteria="Active listings in Lambton Shores and Bluewater, from Grand Bend to Bayfield"
+      alertHeading="Ask PRIME to watch the shore"
       inquiryHeading="Ask a PRIME waterfront specialist"
       listingsHeading="Active shoreline listings"
       typeLinks={typeLinks}

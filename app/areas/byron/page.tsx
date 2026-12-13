@@ -12,7 +12,7 @@ const hero = areaHero('byron');
 
 export const metadata = pageMeta(
   'Byron, London | PRIME Real Estate',
-  'Homes for sale in Byron, London. Get new listings first, or ask the PRIME team what a Byron property could be worth.',
+  'Homes for sale in Byron, London. Ask the PRIME team to watch the search, or ask what a Byron property could be worth.',
   '/areas/byron',
   false,
 );
@@ -34,8 +34,7 @@ export default function ByronPage() {
       eyebrow="Locally owned · Global reach"
       title="Byron, London."
       lede="A London neighbourhood for people buying or selling in Byron. See what is active, or have the PRIME team watch it with you."
-      hook="Start with Byron. Widen the search only if you mean to."
-      cta={{ href: '#area-alert', label: 'Get new Byron listings first' }}
+      cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=residential&area=Byron"
       guide="Approved Byron description."
       copyApproved={false}
@@ -46,8 +45,8 @@ export default function ByronPage() {
       sourcePage="/areas/byron/"
       assetClass="residential"
       area="Byron"
-      criteria="Active listings in Byron, London."
-      alertHeading="Get new Byron listings first"
+      criteria="Active listings in Byron, London"
+      alertHeading="Ask PRIME to watch Byron"
       inquiryHeading="Ask the PRIME team"
       listingsHeading="Active listings in Byron"
       typeLinks={typeLinks}

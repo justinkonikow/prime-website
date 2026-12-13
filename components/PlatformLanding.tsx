@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
+import { TeamStrip } from './TeamStrip';
 
 type Action = { href: string; label: string; secondary?: boolean };
 type Point = { title: string; body: string };
@@ -44,6 +45,7 @@ export function PlatformLanding({
             {actions.map(action => (
               <Link className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
             ))}
+            <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
           </div>
           <p className="hero-proof">Better pricing · Better marketing · Better negotiation · Better results</p>
         </div>
@@ -59,6 +61,7 @@ export function PlatformLanding({
             ))}
           </div>
           <div id="area-alert">{children}</div>
+          <TeamStrip />
         </div>
       </section>
       {notices ? <section className="page platform-notices"><LegalFinePrint /></section> : null}

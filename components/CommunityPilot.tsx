@@ -41,19 +41,29 @@ function assetKey(assetClass: string) {
   return 'residential';
 }
 
+function typeQuery(assetClass: string) {
+  if (assetClass === 'farms_land') return 'farm';
+  return assetClass;
+}
+
 function typeLinks(page: CommunityPage) {
+  const prefix = '/' + page.community + '/';
   const fromRelated = (page.related || [])
     .map(href => {
+      if (!href.startsWith(prefix)) return null;
       const part = href.split('/').filter(Boolean).pop() || '';
       if (!TYPE_LABELS[part]) return null;
       return { href, label: (page.communityName || 'Area') + ' ' + TYPE_LABELS[part].toLowerCase() };
     })
     .filter((link): link is { href: string; label: string } => Boolean(link));
   const extra = EXTRA[page.community] || [];
-  const seen = new Set<string>();
+  const seenHref = new Set<string>();
+  const seenLabel = new Set<string>();
   return [...fromRelated, ...extra].filter(link => {
-    if (seen.has(link.href) || link.href === page.path) return false;
-    seen.add(link.href);
+    const label = link.label.toLowerCase();
+    if (seenHref.has(link.href) || seenLabel.has(label) || link.href === page.path) return false;
+    seenHref.add(link.href);
+    seenLabel.add(label);
     return true;
   });
 }
@@ -70,8 +80,8 @@ export function CommunityPilot({ page }: { page: CommunityPage }) {
       eyebrow="The PRIME platform"
       title={page.h1}
       lede={'Ask the PRIME team about ' + name + '.'}
-      cta={{ href: '#area-alert', label: 'Get new ' + name + ' listings first' }}
-      worthHref={'/home-valuation/?type=' + encodeURIComponent(assetClass) + '&area=' + encodeURIComponent(name)}
+      cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
+      worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
       guide=""
       copyApproved={false}
       specialist={specialist}
@@ -80,8 +90,8 @@ export function CommunityPilot({ page }: { page: CommunityPage }) {
       sourcePage={page.path}
       assetClass={assetClass}
       area={name}
-      criteria={'Active listings in ' + name + '.'}
-      alertHeading={'Get new ' + name + ' listings first'}
+      criteria={'Active listings in ' + name}
+      alertHeading={'Ask PRIME to watch ' + name}
       inquiryHeading="Ask the PRIME team"
       salesArea={name}
       typeLinks={typeLinks(page)}

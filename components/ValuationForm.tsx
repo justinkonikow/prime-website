@@ -12,7 +12,24 @@ const TYPES = [
 
 const PLACES = ['London', 'Byron', 'Grand Bend', 'Bayfield', 'Exeter', 'Lambton Shores', 'Bluewater', 'Goderich', 'South Huron', 'St. Thomas', 'Sarnia', 'Lucan', 'Ilderton', 'Woodstock', 'Port Stanley', 'Huron County', 'Southwestern Ontario'];
 
-const ALLOWED = new Set(TYPES.map(([value]) => value));
+const TYPE_ALIASES: Record<string, string> = {
+  residential: 'residential',
+  home: 'residential',
+  homes: 'residential',
+  waterfront: 'waterfront',
+  recreational: 'recreational',
+  recreation: 'recreational',
+  commercial: 'commercial',
+  farm: 'farms_land',
+  farms: 'farms_land',
+  farms_land: 'farms_land',
+  land: 'farms_land',
+};
+
+export function valuationType(value?: string) {
+  const key = String(value || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return TYPE_ALIASES[key] || 'residential';
+}
 
 export function ValuationForm({
   initialType = 'residential',
@@ -25,7 +42,7 @@ export function ValuationForm({
   showAgreement?: boolean;
   intro?: boolean;
 }) {
-  const starting = ALLOWED.has(initialType) ? initialType : 'residential';
+  const starting = valuationType(initialType);
   const [step, setStep] = useState(1);
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -96,7 +113,15 @@ export function ValuationForm({
     }
   }
 
-  if (step === 3) return <p className="notice" role="status">{status}</p>;
+  if (step === 3) {
+    return (
+      <div className="thank-you" role="status">
+        <p>Thanks. A PRIME specialist prepares your value within one business day.</p>
+        <p>Prefer to talk now?</p>
+        <p><a className="button" href="tel:+15194739992">Call 519 473 9992</a></p>
+      </div>
+    );
+  }
 
   return (
     <div className="valuation-steps" data-step={step}>
@@ -111,6 +136,10 @@ export function ValuationForm({
         </div>
       ) : null}
       <p className="asset-lead">A PRIME specialist prepares your value within one business day.</p>
+      <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
+        <span className={step > 1 ? 'is-done' : 'is-current'}>1. Property</span>
+        <span className={step === 2 ? 'is-current' : ''}>2. Contact</span>
+      </div>
       <p className="eyebrow">Step {step} of 2</p>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>

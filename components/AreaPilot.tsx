@@ -6,6 +6,7 @@ import { ActiveClassList } from './ActiveClassList';
 import { SalesRequest } from './SalesRequest';
 import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
+import { TeamStrip } from './TeamStrip';
 
 type Card = {
   id: string;
@@ -23,6 +24,32 @@ type Stats = {
 } | null;
 
 type TypeLink = { href: string; label: string };
+
+function valuationTypeParam(assetClass: string) {
+  if (assetClass === 'farms_land') return 'farm';
+  return assetClass;
+}
+
+function TypeIcon({ label }: { label: string }) {
+  const text = label.toLowerCase();
+  const kind = text.includes('water') || text.includes('shore') ? 'wave'
+    : text.includes('farm') || text.includes('land') || text.includes('acre') ? 'field'
+    : text.includes('commercial') ? 'building'
+    : text.includes('home') || text.includes('residential') ? 'house' : 'pin';
+  if (kind === 'house') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 3 11h2v9h6v-6h2v6h6v-9h2L12 3z" /></svg>;
+  }
+  if (kind === 'wave') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v2c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2v-2zm0-6c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2v2c-2 0-2 2-4 2s-2-2-4-2-2 2-4 2-2-2-4-2-2 2-4 2V9z" /></svg>;
+  }
+  if (kind === 'field') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 18h16v2H4v-2zm2-3 6-10 6 10H6z" /></svg>;
+  }
+  if (kind === 'building') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V6h8v14H4zm2-2h4V8H6v10zm8 2V3h8v17h-8zm2-2h4V5h-4v13z" /></svg>;
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" /></svg>;
+}
 
 export function AreaPilot({
   image,
@@ -78,7 +105,7 @@ export function AreaPilot({
   typeLinks?: TypeLink[];
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
-  const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(assetClass) + '&area=' + encodeURIComponent(area);
+  const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
   return (
     <>
       <section className="hc-hero platform-hero pilot-hero">
@@ -90,6 +117,7 @@ export function AreaPilot({
           <p className="hc-lede">{lede}</p>
           <div className="platform-cta">
             {cta ? <a className="button" href={cta.href}>{cta.label}</a> : null}
+            <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
             <a className="button secondary" href={valueHref}>What&apos;s my property worth?</a>
           </div>
           {hook ? <p className="hero-proof">{hook}</p> : null}
@@ -117,8 +145,12 @@ export function AreaPilot({
         {typeLinks.length ? (
           <nav className="area-types" aria-label="Property types">
             <h2>Browse by property type</h2>
-            <ul>
-              {typeLinks.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+            <ul className="type-chips">
+              {typeLinks.map(link => (
+                <li key={link.href}>
+                  <Link className="type-chip" href={link.href}><TypeIcon label={link.label} />{link.label}</Link>
+                </li>
+              ))}
             </ul>
           </nav>
         ) : null}
@@ -129,6 +161,7 @@ export function AreaPilot({
         <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
         {listingsSlot}
         {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
+        <TeamStrip />
         <LegalFinePrint />
       </section>
       <MobileActionBar valueHref={valueHref} />

@@ -9,8 +9,8 @@ export function MobileActionBar({
 }) {
   return (
     <nav className="page-mobile-actions" aria-label="Page actions">
-      <a href={alertsHref}>Get alerts</a>
-      <a href={PHONE}>Contact PRIME</a>
+      <a href={alertsHref}>Watch this</a>
+      <a href={PHONE}>Call 519 473 9992</a>
       <a href={valueHref}>Value my property</a>
     </nav>
   );

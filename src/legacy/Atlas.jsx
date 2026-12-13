@@ -407,7 +407,7 @@ function AtlasCommunity({ id, go }) {
               <div style={{ fontSize: 16, fontWeight: 700, color: '#fff', marginBottom: 4 }}>New listings in {c.name}, in your inbox.</div>
               <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.7)', fontWeight: 300, lineHeight: 1.5 }}>Saved {c.name} search, alerted the moment anything inside hits MLS. {broker.name.split(' ')[0]} sees the same alert.</div>
             </div>
-            <button onClick={() => go('vow')} style={{ padding: '14px 22px', background: '#39B2F8', color: '#1B2562', border: 'none', fontSize: 13, fontWeight: 700, cursor: 'pointer', letterSpacing: '0.04em', fontFamily: 'inherit', borderRadius: 4 }}>Save this search →</button>
+            <button onClick={() => go('vow')} style={{ padding: '14px 22px', background: '#39B2F8', color: '#1B2562', border: 'none', fontSize: 13, fontWeight: 700, cursor: 'pointer', letterSpacing: '0.04em', fontFamily: 'inherit', borderRadius: 4 }}>Ask PRIME to watch this →</button>
           </div>
         </div>
       </section>

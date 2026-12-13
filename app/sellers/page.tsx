@@ -11,8 +11,8 @@ export const metadata = pageMeta(
 export default function SellersPage() {
   return (
     <PlatformLanding
-      image="/images/homepage/asset-luxury.jpg"
-      imageAlt="Estate home photographed by PRIME Media"
+      image="/images/homepage/asset-residential.jpg"
+      imageAlt="Neighbourhood street photographed by PRIME Media"
       eyebrow="Locally owned · Global reach"
       title="Sell with better pricing, marketing, and negotiation."
       lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: local specialists, a wider reach, and a plan for price, presentation, and negotiation."

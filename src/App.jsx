@@ -417,7 +417,7 @@ function ProductionListings({ go, params = {} }) {
             className="button"
             href="https://primebrokerage.idxbroker.com/idx/search/emailupdatesignup"
           >
-            Set up listing alerts
+            Ask PRIME to watch a search
           </a>
         </div>
       </main>
@@ -954,7 +954,7 @@ function AccountPortal({ go }) {
       {status?.enabled && !status.signedIn && !token && !registrationReady && <p className="notice">Account registration is awaiting the portal documents. Contact PRIME for assistance.</p>}
       <section className="portal-existing"><h2>Existing listing portal</h2>
         <p>Continue browsing and setting up property alerts through PRIME’s existing service.</p>
-        <a className="button" href="https://primebrokerage.idxbroker.com/idx/search/emailupdatesignup">Set up listing alerts</a>
+        <a className="button" href="https://primebrokerage.idxbroker.com/idx/search/emailupdatesignup">Ask PRIME to watch a search</a>
         <a className="button secondary" href="https://primebrokerage.idxbroker.com/idx/search/advanced">Browse property portal</a>
         <button className="secondary" onClick={()=>window.openContactModal({kind:"contact",subject:"Portal and property history assistance"})}>Ask an agent for help</button>
       </section>

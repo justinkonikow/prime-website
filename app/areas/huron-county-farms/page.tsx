@@ -12,7 +12,7 @@ const hero = areaHero('huron-farms');
 
 export const metadata = pageMeta(
   'Huron County Farms | PRIME Real Estate',
-  'Farms, acreage, and rural land in Huron County. Get new listings first, or ask a PRIME farm and land specialist what a property could be worth.',
+  'Farms, acreage, and rural land in Huron County. Ask the PRIME team to watch the search, or ask what a property could be worth.',
   '/areas/huron-county-farms',
   false,
 );
@@ -36,8 +36,8 @@ export default function HuronFarmsPage() {
       eyebrow="The PRIME platform"
       title="Huron County farms."
       lede="Acreage, working farms, and rural land across Huron County, with a PRIME farm and land specialist when you are ready to talk."
-      cta={{ href: '#area-alert', label: 'Get new Huron County farms first' }}
-      worthHref="/home-valuation/?type=farms_land&area=Huron%20County"
+      cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
+      worthHref="/home-valuation/?type=farm&area=Huron%20County"
       guide="Approved Huron County farm description."
       copyApproved={false}
       specialist={specialistArea('farms_land')}
@@ -47,8 +47,8 @@ export default function HuronFarmsPage() {
       sourcePage="/areas/huron-county-farms/"
       assetClass="farms_land"
       area="Huron County"
-      criteria="Huron County farms, acreage, and rural land."
-      alertHeading="Get new Huron County farms first"
+      criteria="Huron County farms, acreage, and rural land"
+      alertHeading="Ask PRIME to watch Huron County farms"
       inquiryHeading="Ask a PRIME farm and land specialist"
       listingsHeading="Active farm and land listings"
       typeLinks={typeLinks}

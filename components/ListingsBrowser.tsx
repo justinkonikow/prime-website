@@ -81,7 +81,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
           <p>Farm, commercial, and waterfront searches stay on their own pages. Residential listings are a separate choice.</p>
           <p><Link href={landing}>Continue to the specialist page</Link></p>
           <p><Link href={'/listings/?' + widen.toString()}>Show residential listings instead</Link></p>
-          <SaveSearch sourcePage="/listings/" assetClass={asset === 'farm' ? 'farms_land' : asset === 'recreational' ? 'waterfront' : asset === 'commercial' ? 'commercial' : 'residential'} area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria} buttonLabel="Save this search" />
+          <SaveSearch sourcePage="/listings/" assetClass={asset === 'farm' ? 'farms_land' : asset === 'recreational' ? 'waterfront' : asset === 'commercial' ? 'commercial' : 'residential'} area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria} buttonLabel="Ask PRIME to watch this" />
         </div>
       ) : feed.live ? (
         <div>
@@ -105,7 +105,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
             <>
               <p>These filters are unchanged. You can save them, or choose a wider residential search.</p>
               <p><Link href={'/listings/?' + widen.toString()}>Widen this search</Link></p>
-              <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Save this search" />
+              <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Ask PRIME to watch this" />
             </>
           ) : null}
         </div>
