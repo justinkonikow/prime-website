@@ -38,6 +38,51 @@ const assets = [
   ['Recreational', 'Cottage, waterfront, seasonal, hobby'],
 ];
 
+const assetClasses = [
+  {
+    title: 'Residential',
+    body: 'Neighbourhood homes and resale properties across Southwestern Ontario.',
+    href: '/listings/',
+    image: '/images/homepage/asset-residential.jpg',
+    alt: 'Neighbourhood home exterior photographed by PRIME Media',
+  },
+  {
+    title: 'Luxury',
+    body: 'Custom estates and premier properties marketed with editorial reach.',
+    href: '/listings/',
+    image: '/images/homepage/asset-luxury.jpg',
+    alt: 'Estate home at twilight photographed by PRIME Media',
+  },
+  {
+    title: 'Recreational',
+    body: 'Waterfront retreats, cottages, and four-season escapes.',
+    href: '/waterfront/',
+    image: '/images/homepage/asset-recreational.jpg',
+    alt: 'Waterfront property at dusk photographed by PRIME Media',
+  },
+  {
+    title: 'Farms & Land',
+    body: 'Agricultural acreage, rural estates, and working farmland.',
+    href: '/farms/',
+    image: '/images/homepage/asset-farms.jpg',
+    alt: 'Aerial view of rural acreage photographed by PRIME Media',
+  },
+  {
+    title: 'Commercial & Investments',
+    body: 'Retail, industrial, multi-family, and income-producing assets.',
+    href: '/commercial/',
+    image: '/images/homepage/asset-commercial.jpg',
+    alt: 'Commercial property photographed by PRIME Media',
+  },
+  {
+    title: 'New Development',
+    body: 'Custom new builds, subdivisions, and condo developments.',
+    href: '/new-development/',
+    image: '/images/homepage/asset-new-development.jpg',
+    alt: 'New-build model home photographed by PRIME Media',
+  },
+];
+
 export default async function HomePage() {
   const today = new Date().toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' }).toUpperCase();
   const feed = await searchActiveResidential({ asset: 'residential', transaction: 'sale' }, { env: process.env });
@@ -48,15 +93,31 @@ export default async function HomePage() {
   return (
     <>
       <section className="hc-hero">
-        <div className="photo-slot" role="img" aria-label="Placeholder. Photo needed: a Southwestern Ontario home exterior in London or Lambton Shores.">
-          <span>Placeholder · Photo needed: Southwestern Ontario home exterior</span>
-        </div>
+        <img className="hc-hero-photo" src="/images/homepage/hero-glendon-twilight.jpg" alt="" />
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">
-          <div className="hc-kicker">PRIME Real Estate Brokerage · London + SWO</div>
-          <h1>Find your next home in southwestern Ontario.</h1>
-          <p className="hc-lede">Explore available properties across Southwestern Ontario, including Norfolk, Oxford and Perth counties. Search by address or area, or ask PRIME about a property you cannot find here.</p>
+          <div className="hc-kicker">PRIME Real Estate Brokerage · Southwestern Ontario</div>
+          <h1>Southwestern Ontario. Every property class.</h1>
+          <p className="hc-lede">PRIME is the local brokerage for the whole region. Search by address, city, or postal code.</p>
           <HomeSearch status={status} />
+        </div>
+      </section>
+
+      <section className="asset-class" aria-labelledby="asset-class-heading">
+        <div className="asset-class-inner">
+          <div className="eyebrow">What PRIME handles</div>
+          <h2 id="asset-class-heading">Six ways to work with the region.</h2>
+          <div className="asset-grid">
+            {assetClasses.map(item => (
+              <Link className="asset-card" href={item.href} key={item.title}>
+                <img src={item.image} alt={item.alt} />
+                <div className="asset-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
