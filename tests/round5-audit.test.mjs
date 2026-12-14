@@ -139,7 +139,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
     '5.0 from 140+ Google reviews',
     'Full-service brokerage since 2015',
-    'London Inc. Best Places to Work 2021',
+    'London Inc. Best Places to Work 2021, an accreditation PRIME won',
     'McGillivray Trusted Agents',
     'As seen on Lakefront Luxury',
   ]);
@@ -157,7 +157,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   });
   assert.equal(live.rating, '4.8');
   assert.equal(live.reviews[0].text, 'Exact words.');
-  assert.equal(live.reviews[0].authorName, 'A R.');
+  assert.equal(live.reviews[0].authorName, 'A Reviewer');
   const source = await fs.readFile('lib/google-place.mjs', 'utf8');
   assert.doesNotMatch(source, /writeFile|appendFile|aggregateRating/);
   assert.equal(analyticsEnabled({}), false);

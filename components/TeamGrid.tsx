@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AGENTS } from '../lib/roster.mjs';
+import { Founders } from './Founders';
 import { LeadForm } from './LeadForm';
 
 export function TeamGrid() {
@@ -11,6 +12,7 @@ export function TeamGrid() {
         <div className="bar" />
         <p>Meet the people at PRIME Real Estate, Brokerage. Open a profile to contact someone directly, or call <a href="tel:+15194739992">519 473 9992</a> for help finding the right person for your property plans.</p>
       </section>
+      <Founders />
       <section className="page team-heading">
         <h2 id="team-heading">The team</h2>
       </section>

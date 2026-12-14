@@ -8,7 +8,6 @@ import { MobileActionBar } from './MobileActionBar';
 import { AreaCount } from './AreaCount';
 import { listingCountPlan } from '../lib/area-count-line.mjs';
 import { AreaFaq } from './AreaFaq';
-import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
@@ -84,7 +83,6 @@ export function AreaPilot({
   salesArea = '',
   soldCity = '',
   typeLinks = [],
-  teamSlugs,
   breadcrumb = true,
   countArea = '',
   faqs = [],
@@ -116,7 +114,6 @@ export function AreaPilot({
   salesArea?: string;
   soldCity?: string;
   typeLinks?: TypeLink[];
-  teamSlugs?: string[];
   breadcrumb?: boolean;
   countArea?: string;
   faqs?: { q: string; a: string }[];
@@ -177,7 +174,6 @@ export function AreaPilot({
         {listingsSlot}
         {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
         {faqs.length ? <AreaFaq items={faqs} /> : null}
-        <TeamStrip slugs={teamSlugs} />
       </section>
       <MobileActionBar alertsHref="#specialist" primaryLabel={ask} />
     </>

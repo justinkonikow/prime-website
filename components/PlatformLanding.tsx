@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { MobileActionBar } from './MobileActionBar';
-import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
@@ -22,7 +21,6 @@ export function PlatformLanding({
   alertsHref = '#area-alert',
   path = '',
   crumb = '',
-  teamSlugs,
 }: {
   image: string;
   imageAlt: string;
@@ -36,7 +34,6 @@ export function PlatformLanding({
   alertsHref?: string;
   path?: string;
   crumb?: string;
-  teamSlugs?: string[];
 }) {
   return (
     <>
@@ -68,7 +65,6 @@ export function PlatformLanding({
           </div>
           <div id="area-alert">{children}</div>
           <ReviewsBlock />
-          <TeamStrip slugs={teamSlugs} />
         </div>
       </section>
       <MobileActionBar alertsHref={(actions.find(action => !action.secondary) || actions[0])?.href || alertsHref} primaryLabel={(actions.find(action => !action.secondary) || actions[0])?.label || 'Ask'} />

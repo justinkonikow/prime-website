@@ -1,5 +1,6 @@
 import JoinPage from '../join/page';
 import { pageMeta } from '../../components/seo';
+import { Founders } from '../../components/Founders';
 
 export const metadata = pageMeta(
   'About PRIME | PRIME Real Estate',
@@ -7,4 +8,11 @@ export const metadata = pageMeta(
   '/about',
 );
 
-export default JoinPage;
+export default function AboutPage() {
+  return (
+    <>
+      <JoinPage />
+      <Founders />
+    </>
+  );
+}
