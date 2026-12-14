@@ -6,6 +6,7 @@ import { communityTypeLinks } from '../lib/community-links.mjs';
 import { assetPageCopy } from '../lib/asset-page-copy.mjs';
 import { visibleHeading } from '../lib/page-heading.mjs';
 import { areaFaqs, countKeyFor } from '../lib/area-faqs.mjs';
+import { areaLede } from '../lib/area-lede.mjs';
 
 type CommunityPage = {
   path: string;
@@ -49,7 +50,7 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
       imageAlt={hero.alt}
       eyebrow="The PRIME platform"
       title={visibleHeading(page)}
-      lede={name + ' listings, with one way to ask a specialist.'}
+      lede={areaLede(name)}
       cta={{ href: '#specialist', label: 'Ask a ' + name + ' specialist' }}
       worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
       guide=""

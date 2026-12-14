@@ -8,13 +8,15 @@ export const metadata = pageMeta(
   false,
 );
 
-export default function AlertsPage() {
+export default async function AlertsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const query = await searchParams;
+  const area = typeof query.area === 'string' ? query.area.replace(/[\r\n]/g, ' ').trim().slice(0, 120) : '';
   return (
     <main className="page narrow valuation-page">
       <div className="eyebrow">One request · no automated emails</div>
       <h1>Ask PRIME to watch a search.</h1>
       <p>Leave your email and the area you care about. A PRIME specialist follows up, including when you want an area update. This is not an automated alert.</p>
-      <SaveSearch open sourcePage="/alerts/" criteria="Active residential listings" heading="Ask PRIME to watch this search" buttonLabel="Ask PRIME to watch this" />
+      <SaveSearch open sourcePage="/alerts/" area={area} criteria={area ? 'Active listings in ' + area : 'Active residential listings'} heading="Ask PRIME to watch this search" buttonLabel="Ask PRIME to watch this" />
     </main>
   );
 }

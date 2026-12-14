@@ -8,11 +8,14 @@ import {
   PHONE_TEL,
   PROPERTY_TYPES,
   SELLER_CONSENT,
+  CALL_PROMISE,
+  PICKER_NOTE,
   SESSION_OFFER,
   TIMELINES,
   VALUE_RANGE_PROMISE,
   valuationType,
 } from '../lib/seller-copy.mjs';
+import { areaWatchHref } from '../lib/area-watch.mjs';
 import { businessDays } from '../lib/call-times.mjs';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 
@@ -247,8 +250,8 @@ export function ValuationForm({
       <div className="thank-you" role="status" data-valuation-preview={preview || undefined} data-value-path={path}>
         {path === 'soon' ? (
           <>
-            <h2>You&apos;re moving soon. We&apos;ll call you today.</h2>
-            <p>Thanks, {firstName || 'there'}. Because your timeline is short, a PRIME specialist will call you today during business hours, or first thing the next business morning.</p>
+            <h2>You&apos;re moving soon.</h2>
+            <p>Thanks, {firstName || 'there'}. {CALL_PROMISE}</p>
           </>
         ) : null}
         {path === 'plan' ? (
@@ -258,11 +261,19 @@ export function ValuationForm({
           </>
         ) : null}
         <p>{VALUE_RANGE_PROMISE}</p>
+        {path === 'curious' ? (
+          <p>
+            <a href={areaWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>
+            {' or call '}
+            <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.
+          </p>
+        ) : null}
         {session ? <SessionOffer /> : null}
         {booked ? (
           <p>You&apos;re booked for {booked}. You&apos;ll get a confirmation email from info@primebrokerage.ca with what to have handy.</p>
         ) : null}
         {session && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
+        {session && !booked ? <p>{PICKER_NOTE}</p> : null}
         {session ? <p>Or call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p> : null}
         {status ? <p role="alert">{status}</p> : null}
       </div>

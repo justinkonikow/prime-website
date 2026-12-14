@@ -4,7 +4,17 @@ This is an isolated replacement candidate recovered from the Claude Design previ
 
 ## Run
 
-Requires Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Build regenerates src/main.jsx from the selected source modules. Tests: `npm test`.
+Requires Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Build regenerates src/main.jsx from the selected source modules. Tests: `npm test`. Prototype checks: `npm run smoke` (set `SMOKE_BASE` to point it at another origin).
+
+## Valuation preview flags
+
+These query flags render the home valuation form without sending a lead. A real submit ignores them and still posts only when the visitor completes the form with no preview flag.
+
+- `?preview=contact` shows step 2.
+- `?preview=session` shows step 2 with the 3 to 12 month timeline selected.
+- `?preview=soon`, `?preview=plan`, and `?preview=curious` show that thank-you.
+- `?preview=thanks` shows the just curious thank-you.
+- `?preview=thanks&timeline=soon`, `?preview=thanks&timeline=plan`, and `?preview=thanks&timeline=curious` are aliases for `?preview=soon`, `?preview=plan`, and `?preview=curious`.
 
 Supply server settings through the hosting environment or Node’s `--env-file` option. Never put credentials in public files or frontend build variables. The server does not load .env automatically.
 

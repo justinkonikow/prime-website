@@ -41,7 +41,7 @@ test('area and asset titles use one descriptive pattern', () => {
   const exeter = allPages().find(page => page.path === '/exeter/');
   const london = allPages().find(page => page.path === '/london/');
   assert.equal(exeter.title, TITLES.exeter);
-  assert.equal(london.title, 'London Homes for Sale: Homes and Commercial');
+  assert.equal(london.title, 'London Homes for Sale and Commercial Property');
 });
 
 test('every community page can browse property types as labelled links', () => {

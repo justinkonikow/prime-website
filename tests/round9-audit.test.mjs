@@ -121,9 +121,9 @@ test('hub headings use the homes-for-sale phrase and keep the old titles only wh
   const bend = allPages().find(page => page.path === '/grand-bend/');
   const london = allPages().find(page => page.path === '/london/');
   assert.equal(bend.h1, 'Grand Bend Homes for Sale');
-  assert.equal(bend.title, 'Grand Bend Homes for Sale: Homes, Waterfront and Land');
+  assert.equal(bend.title, 'Grand Bend Homes for Sale: Waterfront and Land');
   assert.match(bend.description, /Grand Bend real estate on Lake Huron/);
   assert.equal(london.h1, 'London Homes for Sale');
-  assert.equal(london.title, 'London Homes for Sale: Homes and Commercial');
+  assert.equal(london.title, 'London Homes for Sale and Commercial Property');
   assert.match(london.description, /London, Ontario real estate/);
 });

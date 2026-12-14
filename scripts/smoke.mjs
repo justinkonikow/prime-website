@@ -1,0 +1,122 @@
+import { pathToFileURL } from 'node:url';
+
+const PROMISE = 'A PRIME specialist will email your value range within one business day.';
+const CALL = 'A PRIME specialist will call you within one business day.';
+const PICKER_NOTE = "No time works? We'll email your value range either way.";
+const WATCH = 'Ask PRIME to watch this area';
+
+export function visibleHtml(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/&#x27;|&#39;|&apos;/gi, "'");
+}
+
+function hasAnalytics(html) {
+  return /gtag|googletagmanager|G-VJ35R91YHD/i.test(String(html || ''));
+}
+
+function hasNoindex(sample) {
+  return /noindex/i.test(sample.robots || '') || /noindex/i.test(sample.body || '');
+}
+
+function soldRows(html) {
+  const visible = visibleHtml(html);
+  return /sold-card|data-listing-card|ClosePrice|ListingKey|UnparsedAddress|\$[0-9]/.test(visible);
+}
+
+export function smokeFindings(samples) {
+  const errors = [];
+  const need = (ok, message) => { if (!ok) errors.push(message); };
+  const health = samples.health || {};
+  need(health.status === 200, 'health is 200');
+  need(hasNoindex(health), 'health sends noindex');
+  need(!hasAnalytics(health.body), 'health has no analytics tag');
+
+  for (const name of ['home', 'soldPage']) {
+    const sample = samples[name] || {};
+    need(sample.status === 200, name + ' is 200');
+    need(hasNoindex(sample), name + ' sends noindex');
+    need(!hasAnalytics(sample.body), name + ' has no analytics tag');
+  }
+
+  for (const name of ['soldApi', 'soldApiSlash']) {
+    const sample = samples[name] || {};
+    need(sample.status === 401, name + ' is 401');
+    need(!/ClosePrice|ListingKey|UnparsedAddress/.test(sample.body || ''), name + ' has no sold fields');
+  }
+
+  need(!soldRows((samples.soldPage || {}).body), 'signed-out /sold/ has zero sold rows');
+
+  const previews = samples.previews || {};
+  for (const [flag, path] of [['soon', 'soon'], ['plan', 'plan'], ['curious', 'curious'], ['thanksSoon', 'soon'], ['thanksPlan', 'plan'], ['thanksCurious', 'curious']]) {
+    const sample = previews[flag] || {};
+    const visible = visibleHtml(sample.body);
+    need(sample.status === 200, flag + ' preview is 200');
+    need(hasNoindex(sample), flag + ' preview sends noindex');
+    need(!hasAnalytics(sample.body), flag + ' preview has no analytics tag');
+    need(visible.includes('data-value-path="' + path + '"'), flag + ' renders ' + path);
+    need(visible.includes(PROMISE), flag + ' renders the email promise');
+    if (path === 'soon' || path === 'plan') {
+      need(visible.includes(PICKER_NOTE), flag + ' renders the picker note');
+      need(visible.includes('Book a free Pricing Strategy Session'), flag + ' renders the session button');
+    }
+    if (path === 'soon') {
+      need(visible.includes(CALL), flag + ' renders the one-business-day call');
+      need(!/call you today|business morning/i.test(visible), flag + ' does not promise a same-day call');
+    }
+    if (path === 'curious') {
+      need(visible.includes(WATCH), flag + ' renders the area watch link');
+      need(visible.includes('tel:+15194739992'), flag + ' renders the office phone link');
+      need(!visible.includes('Pick a time for your call'), flag + ' does not open the picker');
+      need(!visible.includes('Book a free Pricing Strategy Session'), flag + ' does not offer a session');
+    }
+  }
+  return errors;
+}
+
+async function grab(base, pathname) {
+  const response = await fetch(base + pathname, {
+    headers: { 'user-agent': 'prime-smoke-check', accept: 'text/html' },
+    redirect: 'manual',
+  });
+  return {
+    status: response.status,
+    robots: response.headers.get('x-robots-tag') || '',
+    body: await response.text(),
+  };
+}
+
+async function main() {
+  const base = String(process.env.SMOKE_BASE || 'https://prototype.primebrokerage.ca').replace(/\/$/, '');
+  const samples = {
+    health: await grab(base, '/api/health'),
+    home: await grab(base, '/'),
+    soldApi: await grab(base, '/api/sold'),
+    soldApiSlash: await grab(base, '/api/sold/'),
+    soldPage: await grab(base, '/sold/'),
+    previews: {
+      soon: await grab(base, '/home-valuation/?preview=soon'),
+      plan: await grab(base, '/home-valuation/?preview=plan'),
+      curious: await grab(base, '/home-valuation/?preview=curious'),
+      thanksSoon: await grab(base, '/home-valuation/?preview=thanks&timeline=soon'),
+      thanksPlan: await grab(base, '/home-valuation/?preview=thanks&timeline=plan'),
+      thanksCurious: await grab(base, '/home-valuation/?preview=thanks&timeline=curious'),
+    },
+  };
+  const errors = smokeFindings(samples);
+  if (errors.length) {
+    for (const error of errors) console.error('FAIL ' + error);
+    process.exitCode = 1;
+    return;
+  }
+  console.log('smoke ok ' + base);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(error => {
+    console.error('FAIL smoke request');
+    console.error(error instanceof Error ? error.message : 'request failed');
+    process.exitCode = 1;
+  });
+}
