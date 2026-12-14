@@ -71,8 +71,9 @@ test('Places details uses a 24 hour cache and the review field mask only', async
   let calls = 0;
   let mask = '';
   let revalidate = 0;
-  const fetchImpl = async (_url, init) => {
+  const fetchImpl = async (url, init) => {
     calls += 1;
+    assert.match(String(url), /https:\/\/places\.googleapis\.com\/v1\/places\/ChIJvWzs9QDyLogRB9YT58bQLWQ\?languageCode=en$/);
     mask = init.headers['X-Goog-FieldMask'];
     revalidate = init.next.revalidate;
     assert.equal(JSON.stringify(init).includes('places-test-key'), true);

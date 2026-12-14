@@ -35,10 +35,10 @@ test('area pages keep a single count source above the listing grid', async () =>
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   const deferred = await fs.readFile('components/DeferredListings.tsx', 'utf8');
   const countAt = pilot.indexOf('<AreaCount');
-  const gridAt = pilot.indexOf('<ActiveClassList');
-  const slotAt = pilot.indexOf('{listingsSlot}');
+  const gridAt = pilot.indexOf('<AreaBoard');
+  const aboutAt = pilot.indexOf('data-area-about');
   assert.equal((pilot.match(/<AreaCount/g) || []).length, 1);
-  assert.ok(countAt > -1 && countAt < gridAt && gridAt < slotAt);
+  assert.ok(countAt > -1 && gridAt > countAt && aboutAt > gridAt);
   assert.match(pilot, /listingCountPlan/);
   assert.doesNotMatch(deferred, /pilot-stat/);
   const byron = await fs.readFile('components/pilots/byron.tsx', 'utf8');

@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { SpecialistInquiry } from './SpecialistInquiry';
-import { ActiveClassList } from './ActiveClassList';
+import { AreaBoard } from './AreaBoard';
 import { SoldNearby } from './SoldNearby';
-import { specialistAsk } from '../lib/cta.mjs';
 import { MobileActionBar } from './MobileActionBar';
 import { AreaCount } from './AreaCount';
 import { listingCountPlan } from '../lib/area-count-line.mjs';
@@ -86,6 +85,8 @@ export function AreaPilot({
   breadcrumb = true,
   countArea = '',
   faqs = [],
+  boardCity = '',
+  boardCommunity = '',
 }: {
   image: string;
   imageAlt: string;
@@ -117,65 +118,63 @@ export function AreaPilot({
   breadcrumb?: boolean;
   countArea?: string;
   faqs?: { q: string; a: string }[];
+  boardCity?: string;
+  boardCommunity?: string;
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const countPlan = listingCountPlan({ countArea: Boolean(countArea), statsCount: showStats });
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
-  const ask = specialistAsk(area);
+  const boardType = assetClass === 'commercial' ? 'commercial' : assetClass === 'farms_land' ? 'land' : assetClass === 'waterfront' ? 'waterfront' : 'residential';
   return (
     <>
       {breadcrumb ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: area || title, path: sourcePage }], sourcePage)} /> : null}
-      <section className="hc-hero platform-hero pilot-hero">
-        <img className="hc-hero-photo" src={image} alt={imageAlt} />
-        <div className="hc-hero-grad" />
-        <div className="hc-hero-content">
-          <div className="hc-kicker">{eyebrow}</div>
-          <h1>{title}</h1>
-          <p className="hc-lede">{lede}</p>
-          <div className="platform-cta" data-cta-group="hero">
-            <a data-cta="primary" data-hero-primary="" className="button" href="#specialist">{ask}</a>
-            <a data-cta="secondary" className="button secondary" href={valueHref}>What&apos;s my property worth?</a>
-          </div>
-          {hook ? <p className="hero-proof">{hook}</p> : null}
-        </div>
-      </section>
-      <section className="page pilot-body">
-        <div className="pilot-columns" id="area-alert">
-          <div className="pilot-panel" id="specialist">
-            <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={ask} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} />
-            <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
-          </div>
-        </div>
-        <SoldNearby city={soldCity || area} area={area} />
-        {intro ? <p className="area-intro">{intro}</p> : null}
-        {copyApproved && guide ? (
-          <div className="area-copy">
-            {guide.split(/\n\n+/).map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
-          </div>
-        ) : null}
-        <ReviewsBlock />
-        {typeLinks.length ? (
-          <nav className="area-types" aria-label="Property types">
-            <h2>Browse by property type</h2>
-            <ul className="type-chips">
-              {typeLinks.map(link => (
-                <li key={link.href}>
-                  <Link className="type-chip" href={link.href}><TypeIcon label={link.label} />{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
+      <section className="area-fold">
+        <p className="hc-kicker">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="hc-lede">{lede}</p>
         {countPlan.includes('server') && countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
         {countPlan.includes('stats') && stats && stats.count != null ? (
           <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}
-        <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
-        {listingsSlot}
-        {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
+        <AreaBoard board={{ area: countArea, city: boardCity || area, community: boardCommunity, type: boardType }} />
+      </section>
+      <section className="area-actions" data-cta-group="hero">
+        <a data-cta="primary" data-hero-primary="" className="button" href={valueHref}>What&apos;s my property worth?</a>
+        <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
+      </section>
+      <section className="page" id="area-alert">
+        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={alertHeading || 'Ask PRIME to watch this area'} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} />
+        <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
+      </section>
+      <section className="area-about" data-area-about="true">
+        <h2>About {area}</h2>
+        <details>
+          <summary>Read about {area}</summary>
+          <img src={image} alt={imageAlt} />
+          {intro ? <p className="area-intro">{intro}</p> : null}
+          {copyApproved && guide ? (
+            <div className="area-copy">
+              {guide.split(/\n\n+/).map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+            </div>
+          ) : null}
+          {typeLinks.length ? (
+            <nav className="area-types" aria-label="Property types">
+              <h2>Browse by property type</h2>
+              <ul className="type-chips">
+                {typeLinks.map(link => (
+                  <li key={link.href}>
+                    <Link className="type-chip" href={link.href}><TypeIcon label={link.label} />{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+        </details>
         {faqs.length ? <AreaFaq items={faqs} /> : null}
       </section>
-      <MobileActionBar alertsHref="#specialist" primaryLabel={ask} />
+      <SoldNearby city={soldCity || area} area={area} />
+      <ReviewsBlock />
+      <MobileActionBar alertsHref="#area-alert" primaryLabel="Ask PRIME to watch this area" />
     </>
   );
 }

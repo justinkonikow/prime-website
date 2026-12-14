@@ -21,6 +21,7 @@ export function PlatformLanding({
   alertsHref = '#area-alert',
   path = '',
   crumb = '',
+  listingsFirst = false,
 }: {
   image: string;
   imageAlt: string;
@@ -34,7 +35,34 @@ export function PlatformLanding({
   alertsHref?: string;
   path?: string;
   crumb?: string;
+  listingsFirst?: boolean;
 }) {
+  if (listingsFirst) {
+    return (
+      <>
+        {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}
+        <section className="area-fold">
+          <p className="hc-kicker">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="hc-lede">{lede}</p>
+        </section>
+        {children}
+        <section className="area-about">
+          <img className="hc-hero-photo" src={image} alt={imageAlt} />
+          <div className="platform-points">
+            {points.map(point => (
+              <article key={point.title}>
+                <h2>{point.title}</h2>
+                <p>{point.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <ReviewsBlock />
+        <MobileActionBar alertsHref="#area-alert" primaryLabel="Ask PRIME to watch this area" />
+      </>
+    );
+  }
   return (
     <>
       {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}

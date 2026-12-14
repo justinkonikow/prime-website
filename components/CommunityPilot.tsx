@@ -64,6 +64,8 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
       faqs={hidden ? [] : areaFaqs(name)}
       assetClass={assetClass}
       area={name}
+      boardCity={page.containedIn && page.containedIn !== name ? page.containedIn : name}
+      boardCommunity={page.containedIn && page.containedIn !== name ? name : ''}
       criteria={'Active listings in ' + name}
       alertHeading={'Ask PRIME to watch ' + name}
       inquiryHeading={'Ask a ' + name + ' specialist'}

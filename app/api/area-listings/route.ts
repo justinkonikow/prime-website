@@ -1,27 +1,31 @@
 import { NextResponse } from 'next/server';
 import { AREA_LOADERS } from '../../../lib/area-loaders.mjs';
+import { loadAreaBoard } from '../../../lib/area-board.mjs';
 
-function card(listing: { id: string; address: string | null; city: string | null; listPrice: number | null; listOfficeName: string }) {
-  return {
-    id: listing.id,
-    address: listing.address,
-    city: listing.city,
-    listPrice: listing.listPrice,
-    listOfficeName: listing.listOfficeName,
-  };
-}
+const EMPTY = { available: false, capped: false, listings: [], hasCoordinates: false };
 
 export async function GET(request: Request) {
-  const area = new URL(request.url).searchParams.get('area') || '';
-  const load = AREA_LOADERS[area as keyof typeof AREA_LOADERS];
-  if (!load) return NextResponse.json({ available: false, count: null, capped: false, listings: [] }, { status: 404 });
-  const snapshot = await load(process.env);
-  const listings = Array.isArray(snapshot.listings) ? snapshot.listings.slice(0, 6).map(card) : [];
+  const url = new URL(request.url);
+  const area = url.searchParams.get('area') || '';
+  const city = url.searchParams.get('city') || '';
+  const known = Boolean(area && area in AREA_LOADERS);
+  if (!known && !/^[A-Za-z][A-Za-z .'-]{0,60}$/.test(city)) {
+    return NextResponse.json(EMPTY, { status: 404, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  }
+  const snapshot = await loadAreaBoard({
+    area: known ? area : '',
+    city,
+    community: url.searchParams.get('community') || '',
+    type: url.searchParams.get('type') || 'residential',
+    minPrice: url.searchParams.get('minPrice') || '',
+    maxPrice: url.searchParams.get('maxPrice') || '',
+    beds: url.searchParams.get('beds') || '',
+  }, { env: process.env });
   return NextResponse.json({
     available: Boolean(snapshot.available),
-    count: snapshot.count,
     capped: Boolean(snapshot.capped),
-    listings,
+    listings: Array.isArray(snapshot.listings) ? snapshot.listings : [],
+    hasCoordinates: Boolean(snapshot.hasCoordinates),
   }, {
     headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' },
   });

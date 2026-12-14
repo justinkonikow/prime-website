@@ -5,7 +5,7 @@ export async function ProofBar() {
   const place = await placeDetails();
   const items = proofItems(place);
   return (
-    <section className="proof-bar" data-proof-bar="true" data-reviews={place.live ? 'live' : 'fallback'} data-review-count={place.reviews.length} aria-label="PRIME proof">
+    <section className="proof-bar" data-proof-bar="true" data-reviews={place.live ? 'live' : 'fallback'} data-review-count={place.reviews.length} data-review-returned={place.returned || 0} aria-label="PRIME proof">
       <ul>
         {items.map(item => <li key={item}>{item}</li>)}
       </ul>

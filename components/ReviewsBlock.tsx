@@ -11,7 +11,7 @@ export async function ReviewsBlock() {
   const place = await placeDetails();
   if (!place.live) {
     return (
-      <section className="reviews-block" data-reviews="fallback" data-review-count="0" aria-label="Google reviews">
+      <section className="reviews-block" data-reviews="fallback" data-review-count="0" data-review-returned="0" aria-label="Google reviews">
         <p className="reviews-score">5.0 from 140+ Google reviews</p>
         <p><a href={place.mapsUrl}>Read our reviews on Google</a></p>
       </section>
@@ -19,7 +19,7 @@ export async function ReviewsBlock() {
   }
   const line = scoreLine(place);
   return (
-    <section className="reviews-block" data-reviews="live" data-review-count={place.reviews.length} aria-label="Google reviews">
+    <section className="reviews-block" data-reviews="live" data-review-count={place.reviews.length} data-review-returned={place.returned || 0} aria-label="Google reviews">
       {line ? <p className="reviews-score">{line}</p> : null}
       <ReviewsMarquee reviews={place.reviews} mapsUrl={place.mapsUrl} />
       <p><a href={place.mapsUrl}>See all reviews on Google</a></p>

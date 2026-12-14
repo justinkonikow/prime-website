@@ -527,6 +527,32 @@ nav[aria-label="Related"] a { color: #1b2562; }
   .reviews-track { animation: none; transform: none; width: 100%; }
   .reviews-track ul { flex-wrap: wrap; }
 }
+.area-fold, .area-actions, .area-about { padding: 20px 48px; }
+.area-fold h1 { margin: 4px 0 8px; color: #10173f; }
+.area-fold .hc-lede { color: #3c4560; margin-bottom: 8px; max-width: none; }
+.area-fold .pilot-stat { margin: 0 0 8px; font-size: 15px; }
+.area-fold .pilot-stat strong { display: inline; font-size: inherit; letter-spacing: 0; }
+.area-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+.area-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
+.area-search input, .area-search select { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
+.area-view { display: flex; gap: 8px; margin: 0 0 12px; }
+.area-view button { min-height: 44px; padding: 8px 14px; }
+.area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.area-card { display: grid; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e3dfd6; }
+.area-card img, .area-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #d7d3c8; display: block; }
+.area-card-body { display: grid; gap: 4px; padding: 12px; }
+.area-card-body strong { font-size: 1.25rem; }
+.area-badge { justify-self: start; background: #10173f; color: #fff; font-size: 12px; padding: 2px 8px; }
+.area-map { position: relative; height: 420px; background: #e7efe8; border: 1px solid #d7d3c8; }
+.area-pin { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #10173f; }
+.area-attribution, .pilot-empty { margin: 12px 0; }
+.area-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.area-about details { margin: 8px 0 16px; }
+.area-about img { width: min(100%, 420px); height: auto; margin: 8px 0; }
+@media (max-width: 800px) {
+  .area-fold, .area-actions, .area-about { padding: 16px; }
+  .area-search, .area-cards { grid-template-columns: 1fr; }
+}
 .area-copy p, .asset-intro { max-width: 68ch; line-height: 1.6; }
 .call-picker fieldset { border: 1px solid #d7d3c8; margin: 0 0 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .call-picker legend { font-weight: 700; padding: 0 6px; }

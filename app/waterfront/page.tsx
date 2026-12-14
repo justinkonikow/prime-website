@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
+import { AreaBoard } from '../../components/AreaBoard';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { SoldNearby } from '../../components/SoldNearby';
@@ -28,6 +29,7 @@ export default function WaterfrontPage() {
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
+      listingsFirst
       path="/waterfront/"
       crumb="Waterfront"
       points={[
@@ -36,13 +38,26 @@ export default function WaterfrontPage() {
         { title: 'Dedicated specialists', body: 'Recreational property stays with people who know the lakes and the communities along them.' },
       ]}
     >
-      <p className="asset-intro">Waterfront property is about more than the view. From the beaches of Grand Bend and Bayfield to the bluffs near Goderich, every stretch of Lake Huron shoreline is different, and so are the rules that come with it. PRIME helps buyers and sellers understand documented lake access, erosion and setbacks, year-round or seasonal roads, and municipal services or well and septic. When you sell, our in-house media team shows the property and its setting the way buyers want to see it, from the water and from the air. Tell us what you&apos;re looking for, and we&apos;ll watch the shore for you.</p>
-      <p>The Lake Huron shore from Grand Bend to Bayfield runs through Lambton Shores, a short stretch of South Huron, and Bluewater. Grand Bend Beach and the marina sit at the south end. Bayfield sits at the mouth of the Bayfield River. On Lake Erie, <Link href="/long-point/waterfront/">Long Point waterfront</Link> is the other shore PRIME covers, near Port Rowan.</p>
-      <p><Link href="/grand-bend/">Grand Bend</Link> · <Link href="/bayfield/">Bayfield</Link> · <Link href="/goderich/waterfront/">Goderich</Link> · <Link href="/long-point/waterfront/">Long Point</Link> · <Link href="/recreational/">Recreational property</Link></p>
-      <SoldNearby city="Lambton Shores" area="Lake Huron" />
       <AreaCount area="lake-huron" label="active listings along this shore." />
-      <AreaFaq items={areaFaqs('Waterfront')} />
-      <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" />
+      <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} />
+      <section className="area-actions" data-cta-group="shore">
+        <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my property worth?</a>
+        <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
+      </section>
+      <section className="page" id="area-alert">
+        <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Ask PRIME to watch this area" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" />
+      </section>
+      <section className="area-about" data-area-about="true">
+        <h2>About this shore</h2>
+        <details>
+          <summary>Read about this shore</summary>
+          <p className="asset-intro">Waterfront property is about more than the view. From the beaches of Grand Bend and Bayfield to the bluffs near Goderich, every stretch of Lake Huron shoreline is different, and so are the rules that come with it. PRIME helps buyers and sellers understand documented lake access, erosion and setbacks, year-round or seasonal roads, and municipal services or well and septic. When you sell, our in-house media team shows the property and its setting the way buyers want to see it, from the water and from the air. Tell us what you&apos;re looking for, and we&apos;ll watch the shore for you.</p>
+          <p>The Lake Huron shore from Grand Bend to Bayfield runs through Lambton Shores, a short stretch of South Huron, and Bluewater. Grand Bend Beach and the marina sit at the south end. Bayfield sits at the mouth of the Bayfield River. On Lake Erie, <Link href="/long-point/waterfront/">Long Point waterfront</Link> is the other shore PRIME covers, near Port Rowan.</p>
+          <p><Link href="/grand-bend/">Grand Bend</Link> · <Link href="/bayfield/">Bayfield</Link> · <Link href="/goderich/waterfront/">Goderich</Link> · <Link href="/long-point/waterfront/">Long Point</Link> · <Link href="/recreational/">Recreational property</Link></p>
+        </details>
+        <AreaFaq items={areaFaqs('Waterfront')} />
+      </section>
+      <SoldNearby city="Lambton Shores" area="Lake Huron" />
       <h2>Waterfront communities</h2>
       <ul className="platform-links">
         {related.map((href: string) => (
