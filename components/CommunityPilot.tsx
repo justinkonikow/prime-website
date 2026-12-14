@@ -7,6 +7,7 @@ import { assetPageCopy } from '../lib/asset-page-copy.mjs';
 import { visibleHeading } from '../lib/page-heading.mjs';
 import { areaFaqs, countKeyFor } from '../lib/area-faqs.mjs';
 import { areaLede } from '../lib/area-lede.mjs';
+import { listingTypeFor } from '../lib/listing-type.mjs';
 
 type CommunityPage = {
   path: string;
@@ -38,7 +39,7 @@ function typeLinks(page: CommunityPage, qualified: string[] | null) {
 
 export function CommunityPilot({ page, qualified = null }: { page: CommunityPage; qualified?: string[] | null }) {
   const name = page.communityName || page.h1;
-  const hero = areaHero(page.community, page.assetClass);
+  const hero = areaHero(page.community, listingTypeFor(page.path, assetKey(page.assetClass)));
   const assetClass = assetKey(page.assetClass);
   const specialist = specialistArea(assetClass === 'farms_land' ? 'farms_land' : assetClass);
   const copy = assetPageCopy(page);

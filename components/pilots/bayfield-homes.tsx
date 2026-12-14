@@ -7,7 +7,7 @@ import { TITLES } from '../../lib/page-titles.mjs';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { visibleHeading } from '../../lib/page-heading.mjs';
 
-const hero = areaHero('bayfield');
+const hero = areaHero('bayfield', 'residential');
 const copy = `Bayfield is one of the prettiest villages on Lake Huron, and its history shows. It was founded in 1832, declared a heritage conservation district in 1982, and today its historic Main Street is lined with well-kept old buildings, boutique shops, galleries and restaurants, including the Little Inn, which has welcomed travellers since the 1800s.
 
 The village sits at the mouth of the Bayfield River, with a harbour and marina, and Pier Beach is a summer favourite, with a lifesaving station, parking and washrooms. Clan Gregor Square and the restored Town Hall are at the heart of community life.

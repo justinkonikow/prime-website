@@ -6,7 +6,7 @@ import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { farmFaqs } from '../../lib/area-faqs.mjs';
 
-const hero = areaHero('huron-farms');
+const hero = areaHero('huron-farms', 'land');
 const copy = `Huron County is one of Ontario's great farming counties. According to the Ontario Federation of Agriculture's 2024 county snapshot, it has about 2,560 farms on roughly 681,000 acres of farmland, led by grains and oilseeds, hogs, and poultry and eggs. Hensall, in Bluewater, calls itself the White Bean Capital of Canada and is home to Hensall Co-op, a global name in edible beans.
 
 No two Huron farms are the same, starting with the ground. Soils range from heavier clay loams, such as Brookston clay loam, which drains slowly and usually relies on tile drainage, to lighter sandy loams. That's why the tile drainage map, the soil types and the condition of the buildings matter as much as the acreage.

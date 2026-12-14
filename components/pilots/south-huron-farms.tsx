@@ -6,7 +6,7 @@ import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { farmFaqs } from '../../lib/area-faqs.mjs';
 
-const hero = areaHero('huron-farms');
+const hero = areaHero('huron-farms', 'land');
 const copy = `South Huron sits at the southern edge of Huron County, one of Ontario's leading farm counties. The municipality was formed in 2001 from the Town of Exeter and the townships of Stephen and Usborne, and its farmland surrounds communities like Crediton, Centralia, Dashwood, Kirkton and Huron Park.
 
 Exeter is the hub. The "Home of the White Squirrel" sits on the Ausable River, with a Main Street of shops and services and South Huron Hospital, part of the Huron Health System. It's an easy drive to London and to the lake at Grand Bend.

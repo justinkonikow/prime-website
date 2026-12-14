@@ -5,7 +5,7 @@ import { areaHero } from '../../lib/area-heroes.mjs';
 import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
 
-const hero = areaHero('grand-bend');
+const hero = areaHero('grand-bend', 'residential');
 const copy = `Grand Bend is Lake Huron's classic beach town. It began as a mill village on the Ausable River and is now part of the Municipality of Lambton Shores, with a main beach and a main strip of shops, restaurants and nightlife that comes alive every summer. Grand Bend Beach and Grand Bend Marina have held Blue Flag certification for 18 years running.
 
 Life here goes well beyond July. The Huron Country Playhouse brings live theatre to the edge of town, and Pinery Provincial Park, just to the south, offers 10 km of beach, forest trails, a 14 km bike trail and groomed cross-country ski trails in winter.
