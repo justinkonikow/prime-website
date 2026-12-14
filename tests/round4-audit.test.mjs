@@ -41,7 +41,7 @@ test('area and asset titles use one descriptive pattern', () => {
   const exeter = allPages().find(page => page.path === '/exeter/');
   const london = allPages().find(page => page.path === '/london/');
   assert.equal(exeter.title, TITLES.exeter);
-  assert.equal(london.title, 'London Ontario Real Estate: Homes and Commercial');
+  assert.equal(london.title, 'London Homes for Sale: Homes and Commercial');
 });
 
 test('every community page can browse property types as labelled links', () => {
@@ -119,7 +119,8 @@ test('homepage, valuation, and Byron pages carry the round 4 visitor changes', a
   assert.doesNotMatch(search, /tel:\+15194739992/);
   assert.match(valuation, /role="combobox"/);
   assert.match(valuation, /rural parcel, lot, or concession/);
-  assert.match(valuation, /A PRIME specialist replies within one business day/);
+  assert.match(valuation, /\{VALUE_RANGE_PROMISE\}/);
+  assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /A PRIME specialist will email your value range within one business day/);
   assert.match(valuation, /Call 519 473 9992/);
   assert.match(valuation, /preview === 'thanks'/);
   assert.match(byron, /DeferredListings/);

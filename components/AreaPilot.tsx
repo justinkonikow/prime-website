@@ -6,6 +6,7 @@ import { SoldNearby } from './SoldNearby';
 import { specialistAsk } from '../lib/cta.mjs';
 import { MobileActionBar } from './MobileActionBar';
 import { AreaCount } from './AreaCount';
+import { listingCountPlan } from '../lib/area-count-line.mjs';
 import { AreaFaq } from './AreaFaq';
 import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
@@ -121,6 +122,7 @@ export function AreaPilot({
   faqs?: { q: string; a: string }[];
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
+  const countPlan = listingCountPlan({ countArea: Boolean(countArea), statsCount: showStats });
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
   const ask = specialistAsk(area);
   return (
@@ -167,13 +169,13 @@ export function AreaPilot({
             </ul>
           </nav>
         ) : null}
-        {showStats && stats && stats.count != null ? (
+        {countPlan.includes('server') && countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
+        {countPlan.includes('stats') && stats && stats.count != null ? (
           <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}
         <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
         {listingsSlot}
         {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
-        {countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
         {faqs.length ? <AreaFaq items={faqs} /> : null}
         <TeamStrip slugs={teamSlugs} />
       </section>

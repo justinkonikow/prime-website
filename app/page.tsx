@@ -7,7 +7,6 @@ import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { ProofBar } from '../components/ProofBar';
-import { ReviewsBlock } from '../components/ReviewsBlock';
 import { MobileActionBar } from '../components/MobileActionBar';
 
 export const dynamic = 'force-dynamic';
@@ -19,8 +18,8 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01 · BUY', 'Buying a home.', 'Search PRIME\'s current listings, or ask our team to look for you.', 'For buyers', '/buyers/', ''],
-  ['02 · MLS', 'Ask PRIME to watch a search.', 'Search PRIME\'s current listings, or ask our team to look for you. A specialist follows up. This is not an automated alert.', 'Ask PRIME to watch this', '/alerts', ''],
+  ['01 · BUY', 'Buying a home.', 'Search PRIME\'s current listings, or ask our team to look for you.', '', '', ''],
+  ['02 · MLS', 'Ask PRIME to watch a search.', 'Search PRIME\'s current listings, or ask our team to look for you. A specialist follows up. This is not an automated alert.', '', '', ''],
   ['03 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
@@ -91,7 +90,6 @@ export default function HomePage() {
         </div>
       </section>
       <ProofBar />
-      <ReviewsBlock />
 
       <section className="asset-class" aria-labelledby="asset-class-heading">
         <div className="asset-class-inner">
@@ -177,7 +175,7 @@ export default function HomePage() {
               <div className="rule" />
               <h3>{title}</h3>
               <p>{body}</p>
-              <Link href={href}>{cta} →</Link>
+              {href ? <Link href={href}>{cta} →</Link> : null}
             </article>
           ))}
         </div>

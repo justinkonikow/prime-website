@@ -73,7 +73,7 @@ test('server html includes the h1, listings module, canonical and noindex gate',
   const html = await fetch('http://127.0.0.1:' + port + '/grand-bend/').then(result => result.text());
   server.close();
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.match(html, /<h1>Grand Bend Real Estate<\/h1>/);
+  assert.match(html, /<h1>Grand Bend Homes for Sale<\/h1>/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.primebrokerage\.ca\/grand-bend\/"/);
   assert.match(html, /noindex, nofollow/);
   assert.match(html, /Ask for recent Grand Bend sales/);

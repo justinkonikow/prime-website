@@ -196,7 +196,8 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(chrome, /\['\/account', 'Free account'\]/);
   assert.match(chrome, /\['Watch a search', '\/alerts'\]/);
   const home = await fs.readFile('app/page.tsx', 'utf8');
-  assert.match(home, /Ask PRIME to watch this', '\/alerts'/);
+  assert.doesNotMatch(home, /For buyers/);
+  assert.doesNotMatch(home, /Ask PRIME to watch this/);
   assert.match(home, /\/commercial\//);
   assert.match(home, /\/farms\//);
   assert.match(home, /\/waterfront\//);

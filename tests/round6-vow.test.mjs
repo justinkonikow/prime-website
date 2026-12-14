@@ -11,7 +11,7 @@ import { routeLead } from '../lib/leads.mjs';
 import { assetPageCopy } from '../lib/asset-page-copy.mjs';
 import { qualifiedAssetPaths, resetQualifiedAssetCache } from '../lib/asset-qualify.mjs';
 import { allPages } from '../lib/seo-catalog.mjs';
-import { auditCtaGroups, duplicateDestinationsInSections } from '../lib/cta-audit.mjs';
+import { auditCtaGroups, buyerSellerCtaErrors, duplicateDestinationsInSections } from '../lib/cta-audit.mjs';
 
 const PASSWORD = 'Local-preview-1';
 
@@ -93,7 +93,8 @@ test('a verified account is tagged for follow up without an owner', () => {
 
 test('signed-out sold markup and the soft gate do not carry sold records', async () => {
   const nearby = await fs.readFile('components/SoldNearby.tsx', 'utf8');
-  const placeholder = nearby.slice(nearby.indexOf('function SoldPlaceholder'), nearby.indexOf('export async function SoldNearby'));
+  const placeholder = await fs.readFile('lib/sold-gate.mjs', 'utf8');
+  assert.match(nearby, /SoldGatePlaceholder/);
   assert.match(placeholder, /Sign in free to see sold prices nearby/);
   assert.match(placeholder, /See what similar homes sold for/);
   assert.doesNotMatch(placeholder, /soldPrice|ClosePrice|\$[0-9]/);
@@ -154,11 +155,18 @@ test('area templates keep one contact form and CTA groups do not repeat a destin
     'app/recreational/page.tsx',
   ];
   const repeated = [];
+  const roleErrors = [];
   for (const file of templates) {
-    const found = duplicateDestinationsInSections(await fs.readFile(file, 'utf8'));
+    const source = await fs.readFile(file, 'utf8');
+    const found = duplicateDestinationsInSections(source);
     repeated.push(...found.map(error => file + ' ' + error));
+    roleErrors.push(...buyerSellerCtaErrors(source).map(error => file + ' ' + error));
   }
   assert.deepEqual(repeated, []);
+  assert.deepEqual(roleErrors, []);
+  const home = await fs.readFile('app/page.tsx', 'utf8');
+  assert.doesNotMatch(home, /For buyers/);
+  assert.doesNotMatch(home, /Ask PRIME to watch this/);
 });
 
 test('templated area pages use unique titles and only count aggregate matches', async () => {

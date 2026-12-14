@@ -51,7 +51,8 @@ test('town page headings follow the spec row or the title phrase', async () => {
     else assert.equal(heading, page.title.split('|')[0].trim(), page.path);
   }
   assert.equal(visibleHeading(allPages().find(page => page.path === '/bayfield/residential/')), 'Bayfield Resale Homes');
-  assert.equal(visibleHeading(allPages().find(page => page.path === '/grand-bend/')), 'Grand Bend Real Estate');
+  assert.equal(visibleHeading(allPages().find(page => page.path === '/grand-bend/')), 'Grand Bend Homes for Sale');
+  assert.equal(visibleHeading(allPages().find(page => page.path === '/london/')), 'London Homes for Sale');
   assert.equal(visibleHeading(allPages().find(page => page.path === '/exeter/')), 'Exeter Homes for Sale');
 });
 
@@ -70,17 +71,18 @@ test('signed-out sold routes and area markup carry no feed rows', async () => {
     assert.equal(body.includes('data-listing-card'), false);
     assert.equal(/\$[0-9]/.test(body), false);
   }
-  const nearby = await fs.readFile('components/SoldNearby.tsx', 'utf8');
-  const placeholder = nearby.slice(nearby.indexOf('function SoldPlaceholder'), nearby.indexOf('export async function SoldNearby'));
+  const nearby = await fs.readFile('lib/sold-gate.mjs', 'utf8');
+  const placeholder = nearby.slice(nearby.indexOf('function SoldGatePlaceholder'));
+  assert.match(await fs.readFile('components/SoldNearby.tsx', 'utf8'), /return <SoldGatePlaceholder/);
   for (const banned of ['ClosePrice', 'ListingKey', 'data-listing-card', 'UnparsedAddress', 'StreetNumber', 'ListPrice', 'sold-price']) {
     assert.equal(placeholder.includes(banned), false, banned);
   }
-  assert.match(placeholder, /data-sold-gate="signed-out"/);
+  assert.match(placeholder, /data-sold-gate': 'signed-out'/);
   assert.match(placeholder, /Recently sold nearby/);
   assert.doesNotMatch(placeholder, /\$[0-9]/);
   const sold = await fs.readFile('app/sold/page.tsx', 'utf8');
-  assert.match(sold, /!session \? <Login/);
-  const login = sold.slice(sold.indexOf('function Login'), sold.indexOf('async function Results'));
+  assert.match(sold, /!session \? <MemberSoldSignIn/);
+  const login = sold.slice(0, sold.indexOf('async function Results'));
   assert.doesNotMatch(login, /sold-card|ClosePrice|data-listing-card|ListingKey/);
   const areaFiles = [
     'components/AreaPilot.tsx',
@@ -160,13 +162,14 @@ test('round 8 visitor copy stays on the decided words', async () => {
   assert.match(reviews, /5\.0 from 140\+ Google reviews/);
   assert.match(reviews, /Read our reviews on Google/);
   assert.match(form, /Send me my value range/);
-  assert.match(form, /Want a full pricing plan instead\? Book a free session/);
+  assert.doesNotMatch(form, /Want a full pricing plan instead/);
   assert.match(form, /Book a free Pricing Strategy Session/);
   assert.match(form, /call_time_selected/);
   assert.doesNotMatch(form, /session-step/);
   assert.match(form, /A PRIME specialist prepares your value within one business day/);
-  assert.match(form, /A PRIME specialist replies within one business day/);
+  assert.match(form, /\{VALUE_RANGE_PROMISE\}/);
   const offer = await fs.readFile('lib/seller-copy.mjs', 'utf8');
+  assert.match(offer, /A PRIME specialist will email your value range within one business day/);
   assert.match(offer, /A proper opinion of value/);
   assert.match(offer, /Your pricing strategy/);
   assert.match(offer, /Your timeline and net proceeds estimate/);

@@ -76,7 +76,7 @@ test('signed-out sold search is refused', async () => {
   const response = await soldGet(new Request('https://prototype.primebrokerage.ca/api/sold'));
   assert.ok(response.status === 401 || response.status === 403);
   const sold = fs.readFileSync('app/sold/page.tsx', 'utf8');
-  assert.match(sold, /!session \? <Login/);
+  assert.match(sold, /!session \? <MemberSoldSignIn/);
   assert.match(sold, /: <Results/);
   assert.match(fs.readFileSync('components/ValuationForm.tsx', 'utf8'), /Book a free Pricing Strategy Session/);
   assert.match(fs.readFileSync('components/ValuationForm.tsx', 'utf8'), /Pick a time for your call/);

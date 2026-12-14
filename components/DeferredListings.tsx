@@ -21,12 +21,11 @@ type Payload = {
 export function DeferredListings({
   area,
   heading,
-  statLabel,
   emptyNote,
 }: {
   area: string;
   heading: string;
-  statLabel: string;
+  statLabel?: string;
   emptyNote: string;
 }) {
   const [payload, setPayload] = useState<Payload | null>(null);
@@ -54,7 +53,7 @@ export function DeferredListings({
   if (!payload.available || count < 1) return <p className="pilot-empty">{emptyNote}</p>;
   return (
     <>
-      {!payload.capped ? <p className="pilot-stat"><strong>{count.toLocaleString('en-CA')}</strong> {statLabel}</p> : <p className="pilot-note">A selection of current listings.</p>}
+      {payload.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
       <ActiveClassList listings={payload.listings} heading={heading} selection={Boolean(payload.capped)} />
     </>
   );

@@ -78,11 +78,11 @@ test('visitor confirmation emails use the seller and buyer copy once per submit'
   assert.equal(message.from.name, 'PRIME Real Estate Brokerage');
   assert.match(message.subject, /Got it, Preview\. Your value range is on its way/);
   assert.match(message.text, /1 Sample Street/);
-  assert.match(message.text, /Within one business day/);
-  assert.match(message.text, /Every month you'll get a short home value update/);
-  assert.match(message.text, /Seller Prep Checklist/);
-  assert.match(message.text, /Before you spend a dollar/);
-  assert.match(message.text, /https:\/\/prototype\.primebrokerage\.ca\/seller-prep-checklist\//);
+  assert.match(message.text, /A PRIME specialist will email your value range within one business day/);
+  assert.doesNotMatch(message.text, /Every month you'll get a short home value update/);
+  assert.doesNotMatch(message.text, /Seller Prep Checklist/);
+  assert.doesNotMatch(message.text, /market snapshot/);
+  assert.doesNotMatch(message.text, /seller-prep-checklist/);
   assert.match(message.text, /Unsubscribe/);
   assert.match(message.text, /519 473 9992/);
   assert.match(message.text, /N5X 0A6/);
@@ -190,7 +190,7 @@ test('new area filters, copy, and pages stay on the published words', async () =
   const text = (await Promise.all(pages.map(file => fs.readFile(file, 'utf8')))).join('\n');
   assert.match(text, /Byron homes for sale: village feel, London address/);
   assert.match(text, /Lake Huron living, from Grand Bend to Bayfield/);
-  assert.match(text, /Huron County farms, sold by people who understand farming/);
+  assert.match(text, /Huron County farms, with people who understand farming/);
   assert.match(text, /who knows the shore/);
   assert.doesNotMatch(text, /works the shore every week/);
   assert.doesNotMatch(text, /9 million|most trusted|team of \d+/i);

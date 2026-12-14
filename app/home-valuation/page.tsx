@@ -26,11 +26,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
         </ol>
       </nav>
       <h1>What Is My Home Worth?</h1>
-      <p>No robot estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation.</p>
-      <ValuationForm initialType={type} initialArea={area} showAgreement intro={false} preview={preview} />
-      <ul className="what-you-get">
-        {VALUE_BULLETS.map(item => <li key={item}>{item}</li>)}
-      </ul>
+      <ValuationForm initialType={type} initialArea={area} showAgreement intro={false} preview={preview} bullets={VALUE_BULLETS} leadIn="No robot estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation." />
       <ReviewsBlock />
       <p><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>

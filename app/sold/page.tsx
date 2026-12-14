@@ -9,6 +9,7 @@ import { VowError } from '../../lib/vow-client.mjs';
 import { appendVowAudit, auditDirectory } from '../../lib/vow-audit.mjs';
 import { assertVowRateLimit } from '../../lib/vow-rate-limit.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
+import { MemberSoldSignIn } from '../../lib/sold-gate.mjs';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
@@ -33,25 +34,12 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
       <p>Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden. A missing price stays missing. One search returns at most 100 listings.</p>
       {session && <VowSessionTouch />}
       {session && <form action="/api/member/logout" method="post"><button type="submit">Sign out {session.name}</button></form>}
-      {!session ? <Login error={query.error} /> : <Results session={session} input={input} query={query} />}
+      {!session ? <MemberSoldSignIn error={query.error} /> : <Results session={session} input={input} query={query} />}
       <p className="notice">{VOW_RELIABLE_NOTICE}</p>
       <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
       <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
       <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
     </main>
-  );
-}
-
-function Login({ error }: { error?: string }) {
-  return (
-    <form className="notice" action="/api/member/login" method="post">
-      <h2>Member sign-in</h2>
-      <p>Sold search stays behind a member session. Sign in with your PRIME work email and the password issued for your account. The session ends after 60 minutes without activity. A PropTx reviewer uses the separate account configured on this server.</p>
-      {error && <p className="notice" role="alert">{error}</p>}
-      <label>Work email<input name="email" type="email" required autoComplete="username" /></label>
-      <label>Password<input name="password" type="password" required autoComplete="current-password" /></label>
-      <button type="submit">Sign in</button>
-    </form>
   );
 }
 

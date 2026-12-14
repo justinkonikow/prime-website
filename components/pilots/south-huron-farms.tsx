@@ -4,6 +4,7 @@ import { DeferredListings } from '../DeferredListings';
 import { areaHero } from '../../lib/area-heroes.mjs';
 import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
+import { farmFaqs } from '../../lib/area-faqs.mjs';
 
 const hero = areaHero('huron-farms');
 const copy = `South Huron sits at the southern edge of Huron County, one of Ontario's leading farm counties. The municipality was formed in 2001 from the Town of Exeter and the townships of Stephen and Usborne, and its farmland surrounds communities like Crediton, Centralia, Dashwood, Kirkton and Huron Park.
@@ -41,6 +42,8 @@ export default function SouthHuronFarmsPage() {
       listings={[]}
       listingsSlot={<DeferredListings area="south-huron-farms" heading="Active South Huron farm listings" statLabel="active farm and land listings in South Huron." emptyNote="New South Huron farm listings are not in this search right now. Leave your email and a PRIME farm and land specialist will watch the area with you." />}
       sourcePage="/south-huron/farms/"
+      countArea="south-huron-farms"
+      faqs={farmFaqs('South Huron')}
       assetClass="farms_land"
       area="South Huron"
       criteria="Exeter and South Huron farms and agricultural land"

@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { SoldGatePlaceholder } from '../lib/sold-gate.mjs';
 import { createVowClient } from '../lib/vow-client.mjs';
 import { consumerAccounts, consumerSoldEnabled } from '../lib/consumer-portal.mjs';
 import { appendVowAudit, auditDirectory } from '../lib/vow-audit.mjs';
@@ -11,15 +11,7 @@ function money(value: number | null) {
 }
 
 export function SoldPlaceholder({ area }: { area: string }) {
-  const place = area || 'this area';
-  return (
-    <aside className="sold-nearby sold-nearby-locked" data-sold-gate="signed-out">
-      <h2>Recently sold nearby</h2>
-      <p>See what similar homes sold for.</p>
-      <div className="sold-blur" aria-hidden="true"><span /><span /><span /></div>
-      <p><Link className="button" href={'/account/?intent=sold&area=' + encodeURIComponent(place)}>Sign in free to see sold prices nearby</Link></p>
-    </aside>
-  );
+  return <SoldGatePlaceholder area={area} />;
 }
 
 export async function SoldNearby({ city, area }: { city: string; area: string }) {

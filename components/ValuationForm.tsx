@@ -10,6 +10,7 @@ import {
   SELLER_CONSENT,
   SESSION_OFFER,
   TIMELINES,
+  VALUE_RANGE_PROMISE,
   valuationType,
 } from '../lib/seller-copy.mjs';
 import { businessDays } from '../lib/call-times.mjs';
@@ -66,8 +67,9 @@ function CallPicker({
 }) {
   const days = useMemo(() => businessDays(new Date(), 5), []);
   const [choice, setChoice] = useState('');
+  const [note, setNote] = useState('');
   return (
-    <form className="call-picker" onSubmit={event => { event.preventDefault(); if (choice) onBook(choice); }}>
+    <form className="call-picker" onSubmit={event => { event.preventDefault(); if (!choice) { setNote('Pick a morning, afternoon, or evening.'); return; } onBook(choice); }}>
       <h2>Pick a time for your call</h2>
       <p>The next 5 business days. Morning, afternoon, or evening. This sends your preferred time to the PRIME team. It does not book a calendar.</p>
       {days.map(day => (
@@ -84,7 +86,8 @@ function CallPicker({
           })}
         </fieldset>
       ))}
-      <button type="submit" disabled={pending || !choice}>{pending ? 'Sending…' : 'Book my call'}</button>
+      <button className="button" type="submit" disabled={pending}>{pending ? 'Sending…' : 'Book a free Pricing Strategy Session'}</button>
+      {note ? <p role="alert">{note}</p> : null}
     </form>
   );
 }
@@ -96,6 +99,8 @@ export function ValuationForm({
   intro = true,
   sourcePage = '/home-valuation/',
   preview = '',
+  leadIn = '',
+  bullets = [],
 }: {
   initialType?: string;
   initialArea?: string;
@@ -103,6 +108,8 @@ export function ValuationForm({
   intro?: boolean;
   sourcePage?: string;
   preview?: '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
+  leadIn?: string;
+  bullets?: string[];
 }) {
   const starting = valuationType(initialType);
   const previewPath = preview === 'thanks' || preview === 'curious' ? 'curious' : preview === 'plan' ? 'plan' : preview === 'soon' ? 'soon' : '';
@@ -118,7 +125,6 @@ export function ValuationForm({
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [booked, setBooked] = useState('');
-  const [showPicker, setShowPicker] = useState(previewPath === 'plan' || previewPath === 'soon');
   const [draft, setDraft] = useState({
     address: preview ? 'Sample property, Southwestern Ontario' : '',
     assetClass: starting,
@@ -198,7 +204,6 @@ export function ValuationForm({
     }
     if (preview) {
       setStep(3);
-      setShowPicker(timeline !== 'curious');
       return;
     }
     const form = new FormData(event.currentTarget);
@@ -211,7 +216,6 @@ export function ValuationForm({
     try {
       await sendLead('');
       setStep(3);
-      setShowPicker(timeline !== 'curious');
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The request was not saved. Call ' + PHONE_DISPLAY + ' or email info@primebrokerage.ca.');
     } finally {
@@ -238,45 +242,28 @@ export function ValuationForm({
 
   if (step === 3) {
     const path = timeline === '0-3' ? 'soon' : timeline === '3-12' ? 'plan' : 'curious';
+    const session = path === 'soon' || path === 'plan';
     return (
       <div className="thank-you" role="status" data-valuation-preview={preview || undefined} data-value-path={path}>
-        {path === 'curious' ? (
+        {path === 'soon' ? (
           <>
-            <h2>You&apos;re in. Your market snapshot is on its way.</h2>
-            <p>Thanks, {firstName || 'there'}. Here&apos;s what happens next:</p>
-            <ol>
-              <li><strong>Today:</strong> we email your free market snapshot for your area, plus the PRIME Seller Prep Checklist.</li>
-              <li><strong>Your range:</strong> a PRIME specialist emails your property&apos;s value range.</li>
-              <li><strong>Every month:</strong> you&apos;ll get a short home value update so you always know where you stand. Unsubscribe any time.</li>
-            </ol>
+            <h2>You&apos;re moving soon. We&apos;ll call you today.</h2>
+            <p>Thanks, {firstName || 'there'}. Because your timeline is short, a PRIME specialist will call you today during business hours, or first thing the next business morning.</p>
           </>
         ) : null}
         {path === 'plan' ? (
           <>
             <h2>Your range is coming. Now let&apos;s build your plan.</h2>
-            <p>Thanks, {firstName || 'there'}. Because you&apos;re planning a move in the next year, pick a time for a free Pricing Strategy Session.</p>
-            <SessionOffer />
+            <p>Thanks, {firstName || 'there'}. Pick a time for a free Pricing Strategy Session.</p>
           </>
         ) : null}
-        {path === 'soon' ? (
-          <>
-            <h2>You&apos;re moving soon. We&apos;ll call you today.</h2>
-            <p>Thanks, {firstName || 'there'}. Because your timeline is short, a PRIME specialist will call you today during business hours, or first thing the next business morning.</p>
-            <SessionOffer />
-          </>
-        ) : null}
-        <p>A PRIME specialist replies within one business day.</p>
+        <p>{VALUE_RANGE_PROMISE}</p>
+        {session ? <SessionOffer /> : null}
         {booked ? (
           <p>You&apos;re booked for {booked}. You&apos;ll get a confirmation email from info@primebrokerage.ca with what to have handy.</p>
         ) : null}
-        {path === 'curious' && !showPicker && !booked ? (
-          <p className="soft-offer"><button type="button" className="text-link" onClick={() => setShowPicker(true)}>Want a full pricing plan instead? Book a free session</button></p>
-        ) : null}
-        {path !== 'curious' && !showPicker && !booked ? (
-          <button type="button" className="button" onClick={() => setShowPicker(true)}>Book a free Pricing Strategy Session</button>
-        ) : null}
-        {showPicker && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
-        <p>Or call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p>
+        {session && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
+        {session ? <p>Or call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p> : null}
         {status ? <p role="alert">{status}</p> : null}
       </div>
     );
@@ -284,6 +271,12 @@ export function ValuationForm({
 
   return (
     <div className="valuation-steps" data-step={step} data-valuation-preview={preview || undefined}>
+      {leadIn ? <p>{leadIn}</p> : null}
+      {bullets.length ? (
+        <ul className="what-you-get">
+          {bullets.map(item => <li key={item}>{item}</li>)}
+        </ul>
+      ) : null}
       {step === 1 && intro ? (
         <div className="value-block">
           <h2>What a value request includes</h2>
