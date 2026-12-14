@@ -34,6 +34,12 @@ test('only four and five star reviews with text are shown', () => {
   assert.equal(place.reviews[0].authorUrl, 'https://www.google.com/maps/contrib/9');
   assert.equal(place.reviews[0].authorPhoto, 'https://lh3.googleusercontent.com/a/example');
   assert.equal(place.reviews[1].rating, 4);
+  const original = normalizePlace({
+    rating: 5,
+    userRatingCount: 2,
+    reviews: [{ rating: 5, originalText: { text: 'Original wording.' }, authorAttribution: { displayName: 'Pat Example' } }],
+  });
+  assert.equal(original.reviews[0].text, 'Original wording.');
   assert.equal(trimReviewText('x'.repeat(300)).endsWith('...'), true);
   assert.ok(trimReviewText('x'.repeat(300)).length <= 283);
 });
