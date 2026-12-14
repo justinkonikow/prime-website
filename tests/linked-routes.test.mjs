@@ -19,6 +19,7 @@ const FILES = [
   'app/not-found.tsx',
   'app/our-team/page.tsx',
   'app/alerts/page.tsx',
+  'components/AccountDesk.tsx',
   'components/AreaPilot.tsx',
   'components/pilots/byron.tsx',
   'app/waterfront/page.tsx',
@@ -57,7 +58,7 @@ test('every linked route renders on this site', () => {
     for (const match of source.matchAll(/href[=:]\s*\{?["'](\/[^"'#?]*)/g)) hrefs.add(match[1]);
     for (const match of source.matchAll(/\[['"](\/[^'"#?]+)['"]/g)) hrefs.add(match[1]);
   }
-  assert.ok(hrefs.has('/alerts'));
+  assert.ok(hrefs.has('/alerts') || hrefs.has('/alerts/'));
   assert.ok(hrefs.has('/commercial/'));
   const failures = [];
   for (const href of hrefs) {

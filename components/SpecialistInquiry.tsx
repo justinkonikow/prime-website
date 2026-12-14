@@ -41,7 +41,7 @@ export function SpecialistInquiry({
         body: JSON.stringify({
           name: form.get('name'),
           email: form.get('email'),
-          message: String(form.get('message') || '') + (form.get('watch') === 'yes' ? ' Ask PRIME to watch this. Do not send automated listing emails. ' + criteria : ''),
+          message: String(form.get('message') || '') + (form.get('watch') === 'yes' ? ' ' + watchLabel + '. A person emails you. Do not send automated listing emails. ' + criteria : ''),
           city: area,
           intent: 'general',
           kind: form.get('watch') === 'yes' ? 'alert' : 'info',
@@ -78,7 +78,7 @@ export function SpecialistInquiry({
       {watchOffer ? (
         <label className="check">
           <input name="watch" type="checkbox" value="yes" />
-          <span>{watchLabel}. This asks PRIME to watch the search. It does not send automated listing emails.</span>
+          <span>Also tell me about new listings here (a person emails you)</span>
         </label>
       ) : null}
       {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}

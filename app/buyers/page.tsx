@@ -14,7 +14,7 @@ export default function BuyersPage() {
       <div className="eyebrow">Buyers</div>
       <h1>Search homes, then see sold prices with a free account.</h1>
       <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>
-      <HomeSearch status="Search by address or area. This is not full MLS® access." showValue={false} />
+      <HomeSearch status="Search PRIME's current listings, or ask our team to look for you." showValue={false} />
       <p><Link className="button" href="/account/?intent=sold">Sign in free to see sold prices</Link></p>
     </main>
   );

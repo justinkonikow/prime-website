@@ -137,7 +137,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(fallback.reviews, []);
   assert.match(fallback.mapsUrl, /query_place_id=ChIJvWzs9QDyLogRB9YT58bQLWQ/);
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
-    '5.0 on Google',
+    '5.0 from 140+ Google reviews',
     'Full-service brokerage since 2015',
     'London Inc. Best Places to Work 2021',
     'McGillivray Trusted Agents',
@@ -196,7 +196,7 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.doesNotMatch(text, /9 million|most trusted|team of \d+/i);
   assert.match(text, /South Huron/);
   assert.match(text, /Ashfield-Colborne-Wawanosh/);
-  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /PRIME Real Estate Brokerage: Real Estate in London and Grand Bend/);
+  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Real estate in London, Grand Bend and Southwestern Ontario/);
   assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /What&apos;s my property worth\?/);
   assert.doesNotMatch(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /When are you thinking of moving/);

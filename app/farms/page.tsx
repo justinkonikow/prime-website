@@ -4,7 +4,6 @@ import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { ActiveClassList } from '../../components/ActiveClassList';
-import { LegalFinePrint } from '../../components/LegalFinePrint';
 import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -28,7 +27,6 @@ export default function FarmsPage() {
         { href: '/home-valuation/?type=farms_land&area=Huron%20County', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=farms_land&area=Huron%20County"
-      notices={false}
       path="/farms/"
       crumb="Farms and land"
       points={[
@@ -56,7 +54,6 @@ async function FarmListings() {
     <>
       {snapshot.count > 0 && !snapshot.capped ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings.</p> : null}
       <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" selection={snapshot.count > 0 && snapshot.capped} />
-      <LegalFinePrint />
     </>
   );
 }

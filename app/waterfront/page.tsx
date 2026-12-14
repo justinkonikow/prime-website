@@ -3,6 +3,10 @@ import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
+import { SoldNearby } from '../../components/SoldNearby';
+import { AreaCount } from '../../components/AreaCount';
+import { AreaFaq } from '../../components/AreaFaq';
+import { areaFaqs } from '../../lib/area-faqs.mjs';
 
 export const metadata = pageMeta(
   'Lake Huron and Lake Erie Waterfront Homes for Sale',
@@ -35,7 +39,10 @@ export default function WaterfrontPage() {
       <p className="asset-intro">Waterfront property is about more than the view. From the beaches of Grand Bend and Bayfield to the bluffs near Goderich, every stretch of Lake Huron shoreline is different, and so are the rules that come with it. PRIME helps buyers and sellers understand documented lake access, erosion and setbacks, year-round or seasonal roads, and municipal services or well and septic. When you sell, our in-house media team shows the property and its setting the way buyers want to see it, from the water and from the air. Tell us what you&apos;re looking for, and we&apos;ll watch the shore for you.</p>
       <p>The Lake Huron shore from Grand Bend to Bayfield runs through Lambton Shores, a short stretch of South Huron, and Bluewater. Grand Bend Beach and the marina sit at the south end. Bayfield sits at the mouth of the Bayfield River. On Lake Erie, <Link href="/long-point/waterfront/">Long Point waterfront</Link> is the other shore PRIME covers, near Port Rowan.</p>
       <p><Link href="/grand-bend/">Grand Bend</Link> · <Link href="/bayfield/">Bayfield</Link> · <Link href="/goderich/waterfront/">Goderich</Link> · <Link href="/long-point/waterfront/">Long Point</Link> · <Link href="/recreational/">Recreational property</Link></p>
-      <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement />
+      <SoldNearby city="Lambton Shores" area="Lake Huron" />
+      <AreaCount area="lake-huron" label="active listings along this shore." />
+      <AreaFaq items={areaFaqs('Waterfront')} />
+      <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" />
       <h2>Waterfront communities</h2>
       <ul className="platform-links">
         {related.map((href: string) => (

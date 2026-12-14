@@ -5,7 +5,6 @@ import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { ActiveClassList } from '../../components/ActiveClassList';
-import { LegalFinePrint } from '../../components/LegalFinePrint';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
@@ -32,7 +31,6 @@ export default function CommercialPage() {
         { href: '/home-valuation/?type=commercial&area=Southwestern%20Ontario', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=commercial&area=Southwestern%20Ontario"
-      notices={false}
       path="/commercial/"
       crumb="Commercial"
       points={[
@@ -55,7 +53,6 @@ export default function CommercialPage() {
               <li key={href}><Link href={href}>{href.split('/').filter(Boolean).join(' / ').replace(/-/g, ' ')}</Link></li>
             ))}
           </ul>
-          <LegalFinePrint />
         </div>
       </div>
     </PlatformLanding>

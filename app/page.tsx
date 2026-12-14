@@ -6,23 +6,11 @@ import { HomeSearch } from '../components/HomeSearch';
 import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
-import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
 import { ProofBar } from '../components/ProofBar';
 import { ReviewsBlock } from '../components/ReviewsBlock';
 import { MobileActionBar } from '../components/MobileActionBar';
 
 export const dynamic = 'force-dynamic';
-
-function PropTxNotices() {
-  return (
-    <div className="fine-print">
-      <p>{VOW_RELIABLE_NOTICE}</p>
-      <p>{VOW_BONA_FIDE_NOTICE}</p>
-      <p>{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-      <p>{VOW_COPYRIGHT_NOTICE}</p>
-    </div>
-  );
-}
 
 export const metadata = pageMeta(
   'PRIME Real Estate Brokerage | London and Grand Bend',
@@ -31,10 +19,9 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01 · BUY', 'Buying a home.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'For buyers', '/buyers/', ''],
-  ['02 · SELL', "What's my home worth?", 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', 'Request a valuation', '/home-valuation', 'navy'],
-  ['03 · MLS', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you are looking for. A specialist follows up. This is not an automated alert, and it is not full MLS® access.', 'Ask PRIME to watch this', '/alerts', ''],
-  ['04 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
+  ['01 · BUY', 'Buying a home.', 'Search PRIME\'s current listings, or ask our team to look for you.', 'For buyers', '/buyers/', ''],
+  ['02 · MLS', 'Ask PRIME to watch a search.', 'Search PRIME\'s current listings, or ask our team to look for you. A specialist follows up. This is not an automated alert.', 'Ask PRIME to watch this', '/alerts', ''],
+  ['03 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
 const assets = [
@@ -90,7 +77,7 @@ const assetClasses = [
 ];
 
 export default function HomePage() {
-  const status = 'Search by address or area, or ask the PRIME team to look with you. This is not full MLS® access.';
+  const status = 'Search PRIME\'s current listings, or ask our team to look for you.';
   return (
     <>
       <section className="hc-hero">
@@ -98,9 +85,8 @@ export default function HomePage() {
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">
           <div className="hc-kicker">Full-service brokerage</div>
-          <p className="hc-display">Your property. Your plan.</p>
-          <h1>PRIME Real Estate Brokerage: Real Estate in London and Grand Bend</h1>
-          <p className="hc-lede">A full-service brokerage for homes, waterfront, land and commercial property in London, Grand Bend and Southwestern Ontario.</p>
+          <h1>Real estate in London, Grand Bend and Southwestern Ontario</h1>
+          <p className="hc-lede">Your property. Your plan. Homes, waterfront, land and commercial, with a specialist for every kind of property.</p>
           <HomeSearch status={status} />
         </div>
       </section>
@@ -172,7 +158,6 @@ export default function HomePage() {
               ['Property search', 'MLS®', 'Public active listings'],
               ['PRIME', 'Local', 'Agents across the region'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
-              ['Talk to a specialist', 'Ask', 'One conversation'],
             ].map(([label, value, detail]) => (
               <div className="hc-pulse-stat" key={label}>
                 <small>{label}</small>
@@ -215,7 +200,6 @@ export default function HomePage() {
             </Suspense>
           </div>
         </details>
-        <PropTxNotices />
       </section>
 
       <section className="hc-coverage">
@@ -252,7 +236,6 @@ export default function HomePage() {
         </details>
         <div className="hc-coverage-foot">
           <span>Looking in another community? Ask us about local availability.</span>
-          <Link href="/our-team/">Talk to a PRIME agent →</Link>
         </div>
       </section>
 

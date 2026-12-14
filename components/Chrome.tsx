@@ -9,7 +9,7 @@ const LINKS = [
   ['/communities', 'Communities'],
   ['/market-insights', 'Market Insights'],
   ['/sellers', 'Sellers'],
-  ['/alerts', 'Property Portal'],
+  ['/account', 'Free account'],
   ['/our-team', 'Our Team'],
   ['/join', 'Join PRIME'],
 ];
@@ -29,7 +29,7 @@ const MOBILE = [
   ['/our-team', 'Agents', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
-export function Chrome({ children }: { children: React.ReactNode }) {
+export function Chrome({ children, notices = null }: { children: React.ReactNode; notices?: React.ReactNode }) {
   const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
   const year = new Date().getFullYear();
@@ -87,6 +87,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
         <div className="footer-mls">
           <div className="footer-heading">MLS® data · deemed reliable but not guaranteed</div>
           <p>The information provided herein must only be used by consumers that have a bona fide interest in the purchase, sale or lease of real estate and may not be used for any commercial purpose or any other purpose. Listing information is courtesy of the listing brokerage. Information deemed reliable but not guaranteed accurate by the Toronto Regional Real Estate Board. For property history or detailed market information, contact a PRIME agent. © Toronto Regional Real Estate Board. All rights reserved.</p>
+          {notices}
         </div>
         <div className="footer-base">
           <span>primebrokerage.ca · <a href="tel:+15194739992">519 473 9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>

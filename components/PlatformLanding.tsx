@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { LegalFinePrint } from './LegalFinePrint';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
@@ -21,7 +20,6 @@ export function PlatformLanding({
   children,
   valueHref = '/home-valuation/',
   alertsHref = '#area-alert',
-  notices = true,
   path = '',
   crumb = '',
   teamSlugs,
@@ -36,7 +34,6 @@ export function PlatformLanding({
   children?: ReactNode;
   valueHref?: string;
   alertsHref?: string;
-  notices?: boolean;
   path?: string;
   crumb?: string;
   teamSlugs?: string[];
@@ -74,7 +71,6 @@ export function PlatformLanding({
           <TeamStrip slugs={teamSlugs} />
         </div>
       </section>
-      {notices ? <section className="page platform-notices"><LegalFinePrint /></section> : null}
       <MobileActionBar alertsHref={(actions.find(action => !action.secondary) || actions[0])?.href || alertsHref} primaryLabel={(actions.find(action => !action.secondary) || actions[0])?.label || 'Ask'} />
     </>
   );

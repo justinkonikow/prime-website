@@ -42,7 +42,7 @@ export async function GET(request: Request, context: { params: Promise<{ action:
 
 export async function POST(request: Request, context: { params: Promise<{ action: string }> }) {
   const { action } = await context.params;
-  const supported = ['terms', 'register', 'verify', 'login', 'magic', 'logout', 'activity', 'saved'];
+  const supported = ['terms', 'register', 'verify', 'login', 'magic', 'logout', 'activity', 'saved', 'password'];
   if (!supported.includes(action)) return json(404, { error: 'Not found.' });
   if (action === 'activity' && !consumerCookie(request)) {
     return new NextResponse(null, { status: 204, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
@@ -101,6 +101,12 @@ export async function POST(request: Request, context: { params: Promise<{ action
       const session = await accounts.resolveSession(consumerCookie(request));
       if (!session) return json(401, { signedIn: false });
       return json(200, { signedIn: true });
+    }
+    if (action === 'password') {
+      assertVowRateLimit({ key: 'password:' + ip, limit: 5, windowMs: 10 * 60 * 1000 });
+      const input = await readBody(request);
+      await accounts.setPassword(consumerCookie(request), input.password);
+      return json(200, { saved: true });
     }
     const input = await readBody(request);
     const token = consumerCookie(request);

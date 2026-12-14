@@ -5,7 +5,7 @@ export async function ReviewsBlock() {
   if (!place.live) {
     return (
       <section className="reviews-block" data-reviews="fallback" aria-label="Google reviews">
-        <p className="reviews-score">5.0 on Google</p>
+        <p className="reviews-score">5.0 from 140+ Google reviews</p>
         <p><a href={place.mapsUrl}>Read our reviews on Google</a></p>
       </section>
     );

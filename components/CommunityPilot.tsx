@@ -4,9 +4,12 @@ import { specialistArea } from '../lib/specialist-routing.mjs';
 import { allPages } from '../lib/seo-catalog.mjs';
 import { communityTypeLinks } from '../lib/community-links.mjs';
 import { assetPageCopy } from '../lib/asset-page-copy.mjs';
+import { visibleHeading } from '../lib/page-heading.mjs';
+import { areaFaqs, countKeyFor } from '../lib/area-faqs.mjs';
 
 type CommunityPage = {
   path: string;
+  title?: string;
   h1: string;
   community: string;
   communityName: string;
@@ -38,12 +41,14 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
   const assetClass = assetKey(page.assetClass);
   const specialist = specialistArea(assetClass === 'farms_land' ? 'farms_land' : assetClass);
   const copy = assetPageCopy(page);
+  const hidden = page.assetClass === 'farms_land' || page.path.includes('/farms');
+  const countArea = hidden ? '' : countKeyFor(page.path);
   return (
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
       eyebrow="The PRIME platform"
-      title={page.h1}
+      title={visibleHeading(page)}
       lede={name + ' listings, with one way to ask a specialist.'}
       cta={{ href: '#specialist', label: 'Ask a ' + name + ' specialist' }}
       worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
@@ -54,6 +59,8 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
       stats={null}
       listings={[]}
       sourcePage={page.path}
+      countArea={countArea}
+      faqs={hidden ? [] : areaFaqs(name)}
       assetClass={assetClass}
       area={name}
       criteria={'Active listings in ' + name}

@@ -84,7 +84,6 @@ export function AccountDesk({
           name: form.get('name'),
           email: form.get('email'),
           phone: form.get('phone'),
-          password: form.get('password'),
           termsAccepted: form.get('terms') === 'yes',
           privacyAccepted: form.get('privacy') === 'yes',
           bonaFideInterest: form.get('bonaFide') === 'yes',
@@ -107,11 +106,44 @@ export function AccountDesk({
     }
   }
 
+  async function savePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (preview) {
+      setStatus('Preview only. No password was saved.');
+      return;
+    }
+    const password = new FormData(event.currentTarget).get('password');
+    setPending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/account/password/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'The password was not saved.');
+      setStatus('Password saved.');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'The password was not saved.');
+    } finally {
+      setPending(false);
+    }
+  }
+
   if (step === 'welcome') {
     return (
       <div className="account-welcome" data-account-preview="welcome">
         <h1>Your email is verified</h1>
         <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
+        <p><a href="/alerts/">Watch a search</a></p>
+        <form className="inquiry-form" onSubmit={savePassword}>
+          <h2>Set a password (optional)</h2>
+          <p>You are signed in from the email link. A password can wait until you want one.</p>
+          <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} /></label>
+          <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save password'}</button>
+          {status ? <p role="status">{status}</p> : null}
+        </form>
         <p><a className="button" href="/grand-bend/residential/">Back to the area pages</a></p>
       </div>
     );
@@ -130,6 +162,7 @@ export function AccountDesk({
     <div className="account-desk" data-account-preview={preview || undefined}>
       <h1>Create a free account</h1>
       <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
+      <p><a href="/alerts/">Watch a search</a></p>
       {step === 'terms' ? (
         <section className="account-terms" data-account-step="terms">
           <h2>VOW terms of use</h2>
@@ -142,11 +175,10 @@ export function AccountDesk({
       <MagicLink preview={preview !== ''} />
       <h2>New account</h2>
       <form className="inquiry-form" onSubmit={register}>
-        <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview Visitor' : ''} /></label>
+        <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <label className="field"><span>Password (required to create the account)</span><input name="password" type="password" required autoComplete="new-password" minLength={12} maxLength={128} defaultValue={preview ? 'Preview-pass-1' : ''} /></label>
-        <p>At least 12 characters, with upper-case, lower-case and a digit. After you verify, the email sign-in link is the way back in. A password is still required on the account.</p>
+        <p>We email a verification link. Opening it signs you in. A password is optional and can be set later from this page.</p>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
           <p><button type="button" onClick={openTerms} disabled={pending}>Read the terms</button></p>

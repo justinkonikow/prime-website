@@ -4,6 +4,8 @@ import { DeferredListings } from '../DeferredListings';
 import { areaHero } from '../../lib/area-heroes.mjs';
 import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
+import { pageByPath } from '../../lib/seo-catalog.mjs';
+import { visibleHeading } from '../../lib/page-heading.mjs';
 
 const hero = areaHero('bayfield');
 const copy = `Bayfield is one of the prettiest villages on Lake Huron, and its history shows. It was founded in 1832, declared a heritage conservation district in 1982, and today its historic Main Street is lined with well-kept old buildings, boutique shops, galleries and restaurants, including the Little Inn, which has welcomed travellers since the 1800s.
@@ -38,7 +40,7 @@ export default function BayfieldHomesPage() {
       image={hero.src}
       imageAlt={hero.alt}
       eyebrow="Full-service brokerage"
-      title="Bayfield Homes for Sale"
+      title={visibleHeading(pageByPath('/bayfield/residential/'))}
       lede="Bayfield homes for sale: a heritage village on Lake Huron."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=waterfront&area=Bayfield"

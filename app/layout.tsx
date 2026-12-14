@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '../src/responsive.css';
 import './claude.css';
 import { Chrome } from '../components/Chrome';
+import { LegalFinePrint } from '../components/LegalFinePrint';
 import { JsonLd } from '../components/JsonLd';
 import { AccountActivity } from '../components/AccountActivity';
 import { Analytics } from '../components/Analytics';
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AccountActivity />
         <Analytics />
         <MeasureEvents />
-        <Chrome>{children}</Chrome>
+        <Chrome notices={<LegalFinePrint />}>{children}</Chrome>
       </body>
     </html>
   );

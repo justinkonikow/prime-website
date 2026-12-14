@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getRequestOrigin } from './lib/request-origin.mjs';
 import { hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
+import { slashlessApiRewrite } from './lib/api-rewrite.mjs';
 
 export function middleware(request: Request) {
   const url = new URL(request.url);
@@ -9,8 +10,9 @@ export function middleware(request: Request) {
   if (folded) return NextResponse.redirect(folded, 301);
   const destination = lookupRedirect(url.pathname);
   if (destination) return NextResponse.redirect(getRequestOrigin(request) + destination, 301);
-  if (url.pathname === '/api/health') {
-    url.pathname = '/api/health/';
+  const rewritten = slashlessApiRewrite(url.pathname);
+  if (rewritten) {
+    url.pathname = rewritten;
     return NextResponse.rewrite(url);
   }
   const last = url.pathname.split('/').pop() || '';

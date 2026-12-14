@@ -84,7 +84,7 @@ test('server html includes the h1, listings module, canonical and noindex gate',
   const assetHtml = renderDocument(asset, { PRIME_PUBLIC: '1' });
   assert.match(assetHtml, /name="robots" content="index, follow"/);
   assert.equal((assetHtml.match(/<h1\b/g) || []).length, 1);
-  assert.match(assetHtml, /Bayfield Homes for Sale/);
+  assert.match(assetHtml, /Bayfield Resale Homes/);
   assert.equal(GA_ID, 'G-VJ35R91YHD');
   assert.equal(analyticsEnabled({}), false);
   assert.equal(analyticsEnabled({ GA_ENABLED: '1' }), false);

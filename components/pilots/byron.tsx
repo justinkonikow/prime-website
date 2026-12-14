@@ -4,6 +4,7 @@ import { DeferredListings } from '../DeferredListings';
 import { areaHero } from '../../lib/area-heroes.mjs';
 import { specialistArea } from '../../lib/specialist-routing.mjs';
 import { TITLES } from '../../lib/page-titles.mjs';
+import { areaFaqs } from '../../lib/area-faqs.mjs';
 
 const hero = areaHero('byron');
 const copy = `Byron started out as its own village and joined the City of London in 1961, and it still feels like a village. It sits in London's southwest corner along the Thames River, with the neighbourhood's shops and everyday services centred around Commissioners Road and Boler Road.
@@ -46,6 +47,8 @@ export default function ByronPage() {
       listings={[]}
       listingsSlot={<DeferredListings area="byron" heading="Active listings in Byron" statLabel="active listings in Byron." emptyNote="New Byron listings are not in this search right now. Leave your email and the PRIME team will watch Byron with you." />}
       sourcePage="/london/byron/"
+      countArea="byron"
+      faqs={areaFaqs('Byron')}
       assetClass="residential"
       area="Byron"
       soldCity="London"

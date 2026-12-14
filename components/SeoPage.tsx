@@ -3,6 +3,7 @@ import { pageMeta } from './seo';
 import { pageByPath, pageJsonLd } from '../lib/seo-catalog.mjs';
 import { renderSeoPageHtml } from '../lib/seo-render.mjs';
 import { CommunityPilot } from './CommunityPilot';
+import { visibleHeading } from '../lib/page-heading.mjs';
 import { JsonLd } from './JsonLd';
 import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
 
@@ -12,6 +13,13 @@ export function seoMetadata(path: string) {
   return pageMeta(page.title, page.description, page.path, Boolean(page.copyApproved) && page.priority !== 'HOLD');
 }
 
+function communityJsonLd(page: { path?: string; title?: string; h1: string }) {
+  const data = pageJsonLd(page) as { '@graph'?: Array<Record<string, unknown>> };
+  const graph = data['@graph'];
+  if (Array.isArray(graph) && graph[0]) graph[0].name = visibleHeading(page);
+  return data;
+}
+
 export async function SeoPage({ path }: { path: string }) {
   const page = pageByPath(path);
   if (!page) notFound();
@@ -19,7 +27,7 @@ export async function SeoPage({ path }: { path: string }) {
     const qualified = page.pageTemplate === 'community_hub' ? await qualifiedAssetPaths() : null;
     return (
       <>
-        <JsonLd data={pageJsonLd(page)} />
+        <JsonLd data={communityJsonLd(page)} />
         <CommunityPilot page={page} qualified={qualified} />
       </>
     );

@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { SpecialistInquiry } from './SpecialistInquiry';
 import { ActiveClassList } from './ActiveClassList';
-import { LegalFinePrint } from './LegalFinePrint';
 import { SoldNearby } from './SoldNearby';
 import { specialistAsk } from '../lib/cta.mjs';
 import { MobileActionBar } from './MobileActionBar';
@@ -177,7 +176,6 @@ export function AreaPilot({
         {countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
         {faqs.length ? <AreaFaq items={faqs} /> : null}
         <TeamStrip slugs={teamSlugs} />
-        <LegalFinePrint />
       </section>
       <MobileActionBar alertsHref="#specialist" primaryLabel={ask} />
     </>

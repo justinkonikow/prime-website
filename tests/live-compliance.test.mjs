@@ -298,10 +298,12 @@ test('sold detail and blocked export audits keep keys and drop secrets', async (
   assert.match(exported, /clientAddress/);
   assert.doesNotMatch(home, /fetched live/);
   assert.doesNotMatch(home, /Real MLS/);
-  assert.match(home, /VOW_RELIABLE_NOTICE/);
-  assert.match(home, /VOW_BONA_FIDE_NOTICE/);
-  assert.match(home, /VOW_NOT_FULL_ACCESS_NOTICE/);
-  assert.match(home, /VOW_COPYRIGHT_NOTICE/);
+  const notices = await fs.readFile('components/LegalFinePrint.tsx', 'utf8');
+  assert.match(await fs.readFile('app/layout.tsx', 'utf8'), /LegalFinePrint/);
+  assert.match(notices, /VOW_RELIABLE_NOTICE/);
+  assert.match(notices, /VOW_BONA_FIDE_NOTICE/);
+  assert.match(notices, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(notices, /VOW_COPYRIGHT_NOTICE/);
   const listings = await fs.readFile('lib/active-listings.mjs', 'utf8');
   assert.equal(listings.includes('TREB_VOW_TOKEN'), false);
   assert.match(listings, /AMPRE_IDX_TOKEN/);

@@ -38,7 +38,7 @@ function assetFor(type: string) {
 function ReplyPromise() {
   return (
     <div className="reply-promise">
-      <p>A PRIME specialist replies within one business day.</p>
+      <p>A PRIME specialist prepares your value within one business day.</p>
       <p>Prefer to talk now? Call 519 473 9992.</p>
     </div>
   );
@@ -48,14 +48,11 @@ function SessionOffer() {
   return (
     <div className="session-offer">
       <h2>The PRIME Pricing Strategy Session. Free, with no obligation.</h2>
-      <p>Know your number, your best timing and exactly what to do before you list.</p>
       <ul>
         {SESSION_OFFER.map(([title, body]) => (
           <li key={title}><strong>{title}</strong> {body}</li>
         ))}
       </ul>
-      <p>Because it&apos;s how we earn your trust. We&apos;d rather show you how we&apos;d sell your property than tell you. If PRIME isn&apos;t the right fit, you keep the plan anyway.</p>
-      <p>It isn&apos;t a guaranteed price or a guaranteed sale. Nobody can honestly promise either. It&apos;s an honest, local, specialist view of your property and a clear plan to go after the best result.</p>
     </div>
   );
 }
@@ -121,7 +118,7 @@ export function ValuationForm({
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [booked, setBooked] = useState('');
-  const [showPicker, setShowPicker] = useState(preview === 'session' || previewPath === 'plan' || previewPath === 'soon');
+  const [showPicker, setShowPicker] = useState(previewPath === 'plan' || previewPath === 'soon');
   const [draft, setDraft] = useState({
     address: preview ? 'Sample property, Southwestern Ontario' : '',
     assetClass: starting,
@@ -249,28 +246,22 @@ export function ValuationForm({
             <p>Thanks, {firstName || 'there'}. Here&apos;s what happens next:</p>
             <ol>
               <li><strong>Today:</strong> we email your free market snapshot for your area, plus the PRIME Seller Prep Checklist.</li>
-              <li><strong>Within one business day:</strong> a PRIME specialist emails your property&apos;s value range.</li>
+              <li><strong>Your range:</strong> a PRIME specialist emails your property&apos;s value range.</li>
               <li><strong>Every month:</strong> you&apos;ll get a short home value update so you always know where you stand. Unsubscribe any time.</li>
             </ol>
-            <div className="soft-offer">
-              <p>Want more than a range? Book a free PRIME Pricing Strategy Session whenever you&apos;re ready. You&apos;ll get a proper opinion of value and a plan to sell for top dollar, with no obligation.</p>
-              <button type="button" onClick={() => setShowPicker(true)}>Book my free session</button>
-            </div>
           </>
         ) : null}
         {path === 'plan' ? (
           <>
             <h2>Your range is coming. Now let&apos;s build your plan.</h2>
-            <p>Thanks, {firstName || 'there'}. A PRIME specialist will email your value range within one business day.</p>
-            <p>Because you&apos;re planning a move in the next year, you qualify for a free PRIME Pricing Strategy Session: a proper opinion of value plus a plan to sell for top dollar. Pick a time for a 15-minute call to set it up.</p>
+            <p>Thanks, {firstName || 'there'}. Because you&apos;re planning a move in the next year, pick a time for a free Pricing Strategy Session.</p>
             <SessionOffer />
           </>
         ) : null}
         {path === 'soon' ? (
           <>
             <h2>You&apos;re moving soon. We&apos;ll call you today.</h2>
-            <p>Thanks, {firstName || 'there'}. Because your timeline is short, a PRIME specialist will call you today if you reached us during business hours, or first thing the next business day if not. We&apos;ll email your value range within one business day too.</p>
-            <p>Want to lock in a time instead? Pick one below.</p>
+            <p>Thanks, {firstName || 'there'}. Because your timeline is short, a PRIME specialist will call you today during business hours, or first thing the next business morning.</p>
             <SessionOffer />
           </>
         ) : null}
@@ -278,8 +269,14 @@ export function ValuationForm({
         {booked ? (
           <p>You&apos;re booked for {booked}. You&apos;ll get a confirmation email from info@primebrokerage.ca with what to have handy.</p>
         ) : null}
+        {path === 'curious' && !showPicker && !booked ? (
+          <p className="soft-offer"><button type="button" className="text-link" onClick={() => setShowPicker(true)}>Want a full pricing plan instead? Book a free session</button></p>
+        ) : null}
+        {path !== 'curious' && !showPicker && !booked ? (
+          <button type="button" className="button" onClick={() => setShowPicker(true)}>Book a free Pricing Strategy Session</button>
+        ) : null}
         {showPicker && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
-        <p>Or call us now: <a className="button" href={'tel:' + PHONE_TEL}>Call {PHONE_DISPLAY}</a></p>
+        <p>Or call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p>
         {status ? <p role="alert">{status}</p> : null}
       </div>
     );
@@ -297,7 +294,7 @@ export function ValuationForm({
           </ul>
         </div>
       ) : null}
-      {step === 1 ? <p className="asset-lead">A PRIME specialist prepares your value within one business day.</p> : null}
+      {step === 1 ? <ReplyPromise /> : null}
       <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
         <span className={step > 1 ? 'is-done' : 'is-current'}>1. About the property</span>
         <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
@@ -359,12 +356,11 @@ export function ValuationForm({
         <>
         <form className="inquiry-form" onSubmit={submit}>
           <p>{draft.address}</p>
-          <ReplyPromise />
           <fieldset>
             <legend>When are you thinking of moving?</legend>
             {TIMELINES.map(item => (
               <label className="check" key={item.value}>
-                <input type="radio" name="timeline" value={item.value} checked={timeline === item.value} required onChange={() => { setTimeline(item.value); setShowPicker(item.value === '0-3' || item.value === '3-12'); }} />
+                <input type="radio" name="timeline" value={item.value} checked={timeline === item.value} required onChange={() => setTimeline(item.value)} />
                 <span>{item.label}</span>
               </label>
             ))}
@@ -388,15 +384,7 @@ export function ValuationForm({
           <p className="form-note">We never sell your information. {OFFICE_LINE}.</p>
           {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send me my value range'}</button>
-          <button type="button" className="button secondary" onClick={() => setStep(1)}>Back</button>
         </form>
-        {(timeline === '0-3' || timeline === '3-12') ? (
-          <div className="session-step" data-pricing-session="true">
-            <SessionOffer />
-            <button type="button" className="button" onClick={() => setShowPicker(true)}>Book a free Pricing Strategy Session</button>
-            {showPicker ? <CallPicker onBook={book} pending={pending} /> : null}
-          </div>
-        ) : null}
         </>
       )}
       {status ? <p role="alert">{status}</p> : null}

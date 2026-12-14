@@ -21,7 +21,7 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
     assert.match(source, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
     await fs.access('public/images/homepage/' + name);
   }
-  assert.match(page, /<h1>PRIME Real Estate Brokerage: Real Estate in London and Grand Bend<\/h1>/);
+  assert.match(page, /<h1>Real estate in London, Grand Bend and Southwestern Ontario<\/h1>/);
   assert.match(page, /Full-service brokerage/);
   assert.equal((page.match(/<h1/g) || []).length, 1);
   assert.match(page, /in-house media team/);
@@ -43,10 +43,13 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.match(page, /href: '\/farms\/'/);
   assert.match(page, /href: '\/commercial\/'/);
   assert.match(page, /href: '\/new-development\/'/);
-  assert.match(page, /VOW_RELIABLE_NOTICE/);
-  assert.match(page, /VOW_BONA_FIDE_NOTICE/);
-  assert.match(page, /VOW_NOT_FULL_ACCESS_NOTICE/);
-  assert.match(page, /VOW_COPYRIGHT_NOTICE/);
+  const notices = await fs.readFile('components/LegalFinePrint.tsx', 'utf8');
+  const layout = await fs.readFile('app/layout.tsx', 'utf8');
+  assert.match(layout, /LegalFinePrint/);
+  assert.match(notices, /VOW_RELIABLE_NOTICE/);
+  assert.match(notices, /VOW_BONA_FIDE_NOTICE/);
+  assert.match(notices, /VOW_NOT_FULL_ACCESS_NOTICE/);
+  assert.match(notices, /VOW_COPYRIGHT_NOTICE/);
   assert.doesNotMatch(page, /fetched live/);
   assert.doesNotMatch(page, /Real MLS/);
   assert.match(css, /brightness\(0\.63\)/);

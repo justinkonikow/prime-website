@@ -13,7 +13,7 @@ const pages = [
 test('asset-class landings use PRIME photography and platform voice', async () => {
   const landing = await fs.readFile('components/PlatformLanding.tsx', 'utf8');
   const notices = await fs.readFile('components/LegalFinePrint.tsx', 'utf8');
-  assert.match(landing, /LegalFinePrint/);
+  assert.match(await fs.readFile('app/layout.tsx', 'utf8'), /LegalFinePrint/);
   assert.match(notices, /VOW_RELIABLE_NOTICE/);
   assert.match(notices, /VOW_BONA_FIDE_NOTICE/);
   assert.match(notices, /VOW_NOT_FULL_ACCESS_NOTICE/);

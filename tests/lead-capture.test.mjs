@@ -175,7 +175,7 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   assert.match(pilot, /copyApproved && guide/);
   assert.doesNotMatch(pilot, /Draft for Justin|copy-placeholder/);
-  assert.match(pilot, /LegalFinePrint/);
+  assert.match(await fs.readFile('app/layout.tsx', 'utf8'), /LegalFinePrint/);
   assert.doesNotMatch(pilots.join('\n') + pilot, /average price|median|days on market|Brucefield|Driftwood|Pinetree|HULS/i);
   assert.doesNotMatch(pilots.join('\n') + pilot, /routing table|Ryan McLean|mailto:ryan@|mailto:alex@|PRIME intake|does not borrow|stand-in|This count is not available|filters were not/i);
   assert.match(pilot, /specialist\.email/);
@@ -193,7 +193,7 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(browser, /Widen this search/);
   assert.doesNotMatch(browser, /Nothing was widened|filters were not/i);
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
-  assert.match(chrome, /\['\/alerts', 'Property Portal'\]/);
+  assert.match(chrome, /\['\/account', 'Free account'\]/);
   assert.match(chrome, /\['Watch a search', '\/alerts'\]/);
   const home = await fs.readFile('app/page.tsx', 'utf8');
   assert.match(home, /Ask PRIME to watch this', '\/alerts'/);
