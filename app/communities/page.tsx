@@ -17,14 +17,12 @@ export default function CommunitiesPage() {
       <nav className="area-types" aria-label="Featured areas">
         <h2>Start with an area</h2>
         <ul>
-          <li><Link href="/areas/byron/">Byron, London</Link></li>
-          <li><Link href="/areas/lake-huron-waterfront/">Lake Huron waterfront</Link></li>
-          <li><Link href="/areas/huron-county-farms/">Huron County farms</Link></li>
-          <li><Link href="/areas/grand-bend-homes/">Grand Bend homes and cottages</Link></li>
-          <li><Link href="/areas/bayfield-homes/">Bayfield homes</Link></li>
-          <li><Link href="/areas/south-huron-farms/">Exeter and South Huron farms</Link></li>
-          <li><Link href="/areas/london-commercial/">London commercial</Link></li>
-          <li><Link href="/areas/goderich-waterfront/">Goderich waterfront</Link></li>
+          <li><Link href="/london/byron/">Byron, London</Link></li>
+          <li><Link href="/waterfront/">Waterfront</Link></li>
+          <li><Link href="/grand-bend/residential/">Grand Bend homes</Link></li>
+          <li><Link href="/bayfield/residential/">Bayfield homes</Link></li>
+          <li><Link href="/london/commercial/">London commercial</Link></li>
+          <li><Link href="/goderich/waterfront/">Goderich waterfront</Link></li>
         </ul>
       </nav>
       <div className="listing-grid">

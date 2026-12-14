@@ -1,10 +1,11 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { reportNamedEvent } from './report-lead';
 
 type Preview = '' | 'signup' | 'terms' | 'welcome';
 
-const TERMS_PREVIEW = 'PRIME VOW Terms of Use. You are a consumer with a bona fide interest in the purchase, sale, or lease of residential real estate. Listing information is for your personal use. This is not a representation agreement.';
+const TERMS_PREVIEW = 'PRIME terms of use. You are a consumer who is genuinely interested in buying, selling or leasing property. Listing information is for your personal use. This is not a representation agreement.';
 
 export function AccountDesk({
   preview = '',
@@ -70,7 +71,7 @@ export function AccountDesk({
     }
     const form = new FormData(event.currentTarget);
     if (!receipt) {
-      setStatus('Open the VOW terms before you accept them.');
+      setStatus('Open the terms before you accept them.');
       return;
     }
     setPending(true);
@@ -97,6 +98,7 @@ export function AccountDesk({
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'The account was not created.');
+      if (!preview) reportNamedEvent('sign_up', { source_page: '/account/' });
       setStep('check');
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The account was not created.');
@@ -110,7 +112,7 @@ export function AccountDesk({
       <div className="account-welcome" data-account-preview="welcome">
         <h1>Your email is verified</h1>
         <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
-        <p><a className="button" href="/areas/grand-bend-homes/">Back to the area pages</a></p>
+        <p><a className="button" href="/grand-bend/residential/">Back to the area pages</a></p>
       </div>
     );
   }
@@ -135,25 +137,28 @@ export function AccountDesk({
           <button type="button" onClick={() => setStep('signup')}>Back to sign up</button>
         </section>
       ) : null}
+      <h2>Email me a sign-in link</h2>
+      <p>Already registered? This is the usual way back in.</p>
+      <MagicLink preview={preview !== ''} />
+      <h2>New account</h2>
       <form className="inquiry-form" onSubmit={register}>
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview Visitor' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <label className="field"><span>Password</span><input name="password" type="password" required autoComplete="new-password" minLength={12} maxLength={128} defaultValue={preview ? 'Preview-pass-1' : ''} /></label>
-        <p>At least 12 characters, with upper-case, lower-case and a digit. Or use the email sign-in link after you verify.</p>
-        <p><button type="button" onClick={openTerms} disabled={pending}>Read the VOW terms</button></p>
-        <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the VOW Terms of Use, version {preview ? '2026-12-13' : 'shown above'}.</span></label>
-        <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
-        <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I have a bona fide interest in the purchase, sale, or lease of residential real estate, and I will not use this information for a commercial purpose.</span></label>
-        <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I understand this is a broker-consumer relationship for my own search. It is not a representation agreement and it creates no financial obligation.</span></label>
+        <label className="field"><span>Password (required to create the account)</span><input name="password" type="password" required autoComplete="new-password" minLength={12} maxLength={128} defaultValue={preview ? 'Preview-pass-1' : ''} /></label>
+        <p>At least 12 characters, with upper-case, lower-case and a digit. After you verify, the email sign-in link is the way back in. A password is still required on the account.</p>
+        <fieldset className="consent-block">
+          <legend>Required agreements</legend>
+          <p><button type="button" onClick={openTerms} disabled={pending}>Read the terms</button></p>
+          <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the terms of use.</span></label>
+          <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
+          <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
+          <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I understand this is a broker-consumer relationship for my own search. It is not a representation agreement and it creates no financial obligation.</span></label>
+        </fieldset>
         <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
         <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create my free account'}</button>
         {status ? <p role="status">{status}</p> : null}
       </form>
-      <details>
-        <summary>Already registered? Email me a sign-in link</summary>
-        <MagicLink preview={preview !== ''} />
-      </details>
     </div>
   );
 }

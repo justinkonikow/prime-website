@@ -185,7 +185,8 @@ test('templated area pages use unique titles and only count aggregate matches', 
     },
   });
   assert.ok(paths.length > 0);
-  assert.equal(paths.includes('/grand-bend/residential/'), false);
+  assert.equal(paths.includes('/grand-bend/residential/'), true);
+  assert.equal(paths.includes('/bayfield/residential/'), true);
   assert.equal(paths.some(path => path.endsWith('/waterfront/')), false);
   assert.equal(JSON.stringify(paths).includes('DO-NOT-KEEP'), false);
   resetQualifiedAssetCache();

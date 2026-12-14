@@ -1,9 +1,9 @@
-import { pageMeta } from '../../../components/seo';
-import { AreaPilot } from '../../../components/AreaPilot';
-import { DeferredListings } from '../../../components/DeferredListings';
-import { areaHero } from '../../../lib/area-heroes.mjs';
-import { specialistArea } from '../../../lib/specialist-routing.mjs';
-import { TITLES } from '../../../lib/page-titles.mjs';
+import { pageMeta } from '../seo';
+import { AreaPilot } from '../AreaPilot';
+import { DeferredListings } from '../DeferredListings';
+import { areaHero } from '../../lib/area-heroes.mjs';
+import { specialistArea } from '../../lib/specialist-routing.mjs';
+import { TITLES } from '../../lib/page-titles.mjs';
 
 const hero = areaHero('bayfield');
 const copy = `Bayfield is one of the prettiest villages on Lake Huron, and its history shows. It was founded in 1832, declared a heritage conservation district in 1982, and today its historic Main Street is lined with well-kept old buildings, boutique shops, galleries and restaurants, including the Little Inn, which has welcomed travellers since the 1800s.
@@ -17,14 +17,19 @@ Heritage rules can affect renovations in the village core, and lakefront lots ma
 export const metadata = pageMeta(
   TITLES.bayfield,
   'Bayfield, Ontario homes and cottages for sale in Bluewater. Heritage Main Street, harbour and Pier Beach on Lake Huron. Get listings by email from PRIME.',
-  '/areas/bayfield-homes',
+  '/bayfield/residential/',
 );
 
 const typeLinks = [
-  { href: '/areas/lake-huron-waterfront/', label: 'Lake Huron shore' },
-  { href: '/areas/grand-bend-homes/', label: 'Grand Bend homes and cottages' },
   { href: '/bayfield/waterfront/', label: 'Bayfield waterfront' },
-  { href: '/areas/goderich-waterfront/', label: 'Goderich waterfront' },
+  { href: '/bayfield/vacant-land/', label: 'Bayfield vacant land' },
+];
+
+const faqs = [
+  { q: 'Where is Bayfield?', a: 'Bayfield is a heritage village in the Municipality of Bluewater, at the mouth of the Bayfield River on Lake Huron.' },
+  { q: 'What is the village known for?', a: 'Historic Main Street, the harbour and marina, and Pier Beach.' },
+  { q: 'Do older buildings have extra rules?', a: 'Heritage rules can affect renovations in the village core, and lakefront lots may face erosion and setback limits.' },
+  { q: 'Who can walk through that with me?', a: 'A Bayfield specialist at PRIME can sort those questions out before you make an offer or before you list.' },
 ];
 
 export default function BayfieldHomesPage() {
@@ -32,9 +37,9 @@ export default function BayfieldHomesPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Locally owned · Global reach"
-      title="Bayfield homes for sale: a heritage village on Lake Huron."
-      lede="Residential and waterfront listings in Bayfield, Bluewater."
+      eyebrow="Full-service brokerage"
+      title="Bayfield Homes for Sale"
+      lede="Bayfield homes for sale: a heritage village on Lake Huron."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=waterfront&area=Bayfield"
       guide={copy}
@@ -43,7 +48,9 @@ export default function BayfieldHomesPage() {
       stats={null}
       listings={[]}
       listingsSlot={<DeferredListings area="bayfield" heading="Active Bayfield listings" statLabel="active listings in Bayfield." emptyNote="New Bayfield listings are not in this search right now. Leave your email and the PRIME team will watch Bayfield with you." />}
-      sourcePage="/areas/bayfield-homes/"
+      sourcePage="/bayfield/residential/"
+      countArea="bayfield"
+      faqs={faqs}
       assetClass="waterfront"
       area="Bayfield"
       criteria="Bayfield homes and waterfront in Bluewater"

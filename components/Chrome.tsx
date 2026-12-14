@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { TopBarSearch } from './TopBarSearch';
-
 const LINKS = [
   ['/', 'Home'],
   ['/listings', 'Listings'],
@@ -17,7 +15,7 @@ const LINKS = [
 ];
 
 const FOOTER = [
-  ['Buy', [['Listings', '/listings'], ['Byron', '/areas/byron/'], ['Lake Huron waterfront', '/areas/lake-huron-waterfront/'], ['Huron County farms', '/areas/huron-county-farms/'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Buy', [['Listings', '/listings'], ['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
@@ -53,7 +51,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
       {showTop && (
         <div className="topbar">
           <span className="topbar-lead">{top ? top[0] : 'SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE'}</span>
-          {top ? <span>{top[1]}</span> : <TopBarSearch />}
+          {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
         </div>
       )}
       <nav className="prime-nav" aria-label="Main navigation">
@@ -64,6 +62,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
             <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
+          <a href="tel:+15194739992">519 473 9992</a>
         </div>
       </nav>
       <span id="main" tabIndex={-1} />
@@ -72,7 +71,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
         <div className="footer-grid">
           <div>
             <img src="/shared/assets/prime-logo-white.png" alt="PRIME Real Estate Brokerage" />
-            <p className="footer-blurb">PRIME Real Estate, Brokerage. Serving property buyers and sellers in southwestern Ontario. Contact our team to discuss your area and requirements.</p>
+            <p className="footer-blurb">PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
             <details className="footer-fold" key={String(heading)}>

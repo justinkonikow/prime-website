@@ -137,8 +137,8 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(fallback.reviews, []);
   assert.match(fallback.mapsUrl, /query_place_id=ChIJvWzs9QDyLogRB9YT58bQLWQ/);
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
-    '★ 5.0 on Google',
-    'Locally owned since 2015',
+    '5.0 on Google',
+    'Full-service brokerage since 2015',
     'London Inc. Best Places to Work 2021',
     'McGillivray Trusted Agents',
     'As seen on Lakefront Luxury',
@@ -157,7 +157,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   });
   assert.equal(live.rating, '4.8');
   assert.equal(live.reviews[0].text, 'Exact words.');
-  assert.equal(live.reviews[0].authorName, 'A Reviewer');
+  assert.equal(live.reviews[0].authorName, 'A R.');
   const source = await fs.readFile('lib/google-place.mjs', 'utf8');
   assert.doesNotMatch(source, /writeFile|appendFile|aggregateRating/);
   assert.equal(analyticsEnabled({}), false);
@@ -178,14 +178,14 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.match(await fs.readFile('lib/area-loaders.mjs', 'utf8'), /South Huron/);
   assert.match(shore, /grand-bend|AREA_LOADERS/);
   const pages = [
-    'app/areas/byron/page.tsx',
-    'app/areas/lake-huron-waterfront/page.tsx',
-    'app/areas/huron-county-farms/page.tsx',
-    'app/areas/grand-bend-homes/page.tsx',
-    'app/areas/bayfield-homes/page.tsx',
-    'app/areas/south-huron-farms/page.tsx',
-    'app/areas/london-commercial/page.tsx',
-    'app/areas/goderich-waterfront/page.tsx',
+    'components/pilots/byron.tsx',
+    'app/waterfront/page.tsx',
+    'components/pilots/huron-county-farms.tsx',
+    'components/pilots/grand-bend-homes.tsx',
+    'components/pilots/bayfield-homes.tsx',
+    'components/pilots/south-huron-farms.tsx',
+    'components/pilots/london-commercial.tsx',
+    'components/pilots/goderich-waterfront.tsx',
   ];
   const text = (await Promise.all(pages.map(file => fs.readFile(file, 'utf8')))).join('\n');
   assert.match(text, /Byron homes for sale: village feel, London address/);
@@ -196,16 +196,16 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.doesNotMatch(text, /9 million|most trusted|team of \d+/i);
   assert.match(text, /South Huron/);
   assert.match(text, /Ashfield-Colborne-Wawanosh/);
-  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Your property\. Your plan\. Local people with global reach/);
-  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /email request/);
+  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /PRIME Real Estate Brokerage: Real Estate in London and Grand Bend/);
+  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /What&apos;s my property worth\?/);
   assert.doesNotMatch(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /When are you thinking of moving/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /Within 3 months/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /In 3 to 12 months/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /Just curious/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /does not book a calendar/);
-  assert.match(await fs.readFile('next.config.mjs', 'utf8'), /grand-bend-homes/);
-  assert.match(await fs.readFile('components/SiteFooter.tsx', 'utf8'), /goderich-waterfront/);
+  assert.match(await fs.readFile('lib/seo-catalog.mjs', 'utf8'), /grand-bend-homes/);
+  assert.match(await fs.readFile('components/SiteFooter.tsx', 'utf8'), /goderich\/waterfront/);
   const sellerChecklist = await fs.readFile('content/seller-prep-checklist.md', 'utf8');
   const buyerChecklist = await fs.readFile('content/buyer-checklist.md', 'utf8');
   assert.match(sellerChecklist, /Before you spend a dollar/);

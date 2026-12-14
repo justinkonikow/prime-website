@@ -1,4 +1,5 @@
 import { seoMetadata, SeoPage } from '../../../components/SeoPage';
+import { pilotFor } from '../../../components/pilots/registry';
 import { dynamicPages } from '../../../lib/seo-catalog.mjs';
 
 export const dynamicParams = false;
@@ -14,5 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ community
 
 export default async function Page({ params }: { params: Promise<{ community: string; section: string }> }) {
   const { community, section } = await params;
-  return <SeoPage path={'/' + community + '/' + section + '/'} />;
+  const path = '/' + community + '/' + section + '/';
+  const Pilot = pilotFor(path);
+  if (Pilot) return <Pilot />;
+  return <SeoPage path={path} />;
 }

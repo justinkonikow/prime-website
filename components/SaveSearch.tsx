@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { reportConfirmedLead } from './report-lead';
 
 const PREFERENCES = [
   ['as_they_come', 'As they come up'],
@@ -85,6 +86,7 @@ export function SaveSearch({
     const body = await response.json().catch(() => ({}));
     setPending(false);
     if (response.ok && body.ok) {
+      reportConfirmedLead(body, { lead_type: 'watch', source_page: sourcePage, asset_class: assetClass, area });
       setDone(true);
       return;
     }

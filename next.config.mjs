@@ -10,16 +10,10 @@ const nextConfig = {
     const rules = [];
     for (const rule of appRedirects()) {
       rules.push(rule);
-      if (!rule.source.includes(':') && rule.source !== '/') {
+      if (!rule.source.includes(':') && rule.source !== '/' && !rule.source.endsWith('/')) {
         rules.push({ ...rule, source: rule.source + '/' });
       }
     }
-    rules.push(
-      { source: '/grand-bend/residential', destination: '/areas/grand-bend-homes/', permanent: true },
-      { source: '/grand-bend/residential/', destination: '/areas/grand-bend-homes/', permanent: true },
-      { source: '/bayfield/residential', destination: '/areas/bayfield-homes/', permanent: true },
-      { source: '/bayfield/residential/', destination: '/areas/bayfield-homes/', permanent: true },
-    );
     return rules;
   },
 };

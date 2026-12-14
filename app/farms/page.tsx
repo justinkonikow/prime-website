@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
@@ -41,7 +40,6 @@ export default function FarmsPage() {
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">Farms are businesses, homes and legacies all at once, and selling or buying one takes more than a real estate licence. PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>
-          <p><Link href="/areas/huron-county-farms/">Huron County farms</Link> · <Link href="/areas/south-huron-farms/">Exeter and South Huron farms</Link></p>
           <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" showAgreement />
         </div>
         <div className="listings-block">

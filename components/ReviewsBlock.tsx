@@ -5,15 +5,15 @@ export async function ReviewsBlock() {
   if (!place.live) {
     return (
       <section className="reviews-block" data-reviews="fallback" aria-label="Google reviews">
-        <p className="reviews-score">5.0 stars on Google</p>
-        <p><a href={place.mapsUrl}>Read our Google reviews</a></p>
+        <p className="reviews-score">5.0 on Google</p>
+        <p><a href={place.mapsUrl}>Read our reviews on Google</a></p>
       </section>
     );
   }
   return (
     <section className="reviews-block" data-reviews="live" aria-label="Google reviews">
       <p className="reviews-score">
-        {place.rating} on Google{place.count != null ? ' · ' + place.count.toLocaleString('en-CA') + ' reviews' : ''}
+        {place.count != null ? place.rating + ' from ' + place.count.toLocaleString('en-CA') + ' Google reviews' : place.rating + ' on Google'}
       </p>
       <ul className="review-list">
         {place.reviews.map(review => (

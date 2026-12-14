@@ -44,7 +44,7 @@ export default function CommercialPage() {
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">Commercial real estate starts with the business, not the building. PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multifamily and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>
-          <p><Link href="/areas/london-commercial/">London commercial real estate</Link></p>
+          <p><Link href="/london/commercial/">London commercial real estate</Link></p>
           <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement />
         </div>
         <div className="listings-block">

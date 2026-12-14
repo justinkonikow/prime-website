@@ -21,8 +21,9 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
     assert.match(source, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
     await fs.access('public/images/homepage/' + name);
   }
-  assert.match(page, /<h1>Your property\. Your plan\. Local people with global reach\.<\/h1>/);
-  assert.match(page, /Locally owned · Global reach/);
+  assert.match(page, /<h1>PRIME Real Estate Brokerage: Real Estate in London and Grand Bend<\/h1>/);
+  assert.match(page, /Full-service brokerage/);
+  assert.equal((page.match(/<h1/g) || []).length, 1);
   assert.match(page, /in-house media team/);
   assert.match(page, /Better pricing · Better marketing · Better negotiation · Better results/);
   assert.match(page, /The PRIME platform/);

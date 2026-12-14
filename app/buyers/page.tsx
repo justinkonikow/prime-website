@@ -1,15 +1,21 @@
+import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
-import { LeadForm } from '../../components/LeadForm';
+import { HomeSearch } from '../../components/HomeSearch';
 
-export const metadata = pageMeta('Buying | PRIME Real Estate', 'Tell PRIME the area, home and timing you have in mind.', '/buyers');
+export const metadata = pageMeta(
+  'Buying a Home in Southwestern Ontario | PRIME Real Estate',
+  'Search homes for sale in London, Grand Bend and Southwestern Ontario, then open a free account when you want sold prices.',
+  '/buyers',
+);
 
 export default function BuyersPage() {
   return (
     <main className="page narrow">
       <div className="eyebrow">Buyers</div>
-      <h1>Buying in Southwestern Ontario.</h1>
-      <p>Start with the trips you make every week, the space you need, and what a lender still has to confirm. PRIME can help organize the property questions.</p>
-      <LeadForm sourcePage="/buyers" intent="buy" subject="Buyer inquiry" />
+      <h1>Search homes, then see sold prices with a free account.</h1>
+      <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>
+      <HomeSearch status="Search by address or area. This is not full MLS® access." showValue={false} />
+      <p><Link className="button" href="/account/?intent=sold">Sign in free to see sold prices</Link></p>
     </main>
   );
 }

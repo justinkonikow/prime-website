@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
-import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 
 export const metadata = pageMeta(
-  TITLES.waterfront,
-  'Buy or sell cottages, waterfront retreats, and four-season escapes with a PRIME waterfront specialist from Grand Bend to Bayfield.',
+  'Lake Huron and Lake Erie Waterfront Homes for Sale',
+  'Waterfront homes and cottages for sale in Southwestern Ontario, from Grand Bend and Bayfield on Lake Huron to Long Point on Lake Erie. PRIME listings.',
   '/waterfront',
 );
 
@@ -17,9 +16,9 @@ export default function WaterfrontPage() {
     <PlatformLanding
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
-      eyebrow="Locally owned · Global reach"
-      title="Waterfront property, with people who know the shore."
-      lede="Waterfront property is about more than the view."
+      eyebrow="Full-service brokerage"
+      title="Waterfront Homes and Cottages for Sale in Southwestern Ontario"
+      lede="Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point."
       actions={[
         { href: '#area-alert', label: 'Talk with a waterfront specialist' },
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
@@ -34,7 +33,8 @@ export default function WaterfrontPage() {
       ]}
     >
       <p className="asset-intro">Waterfront property is about more than the view. From the beaches of Grand Bend and Bayfield to the bluffs near Goderich, every stretch of Lake Huron shoreline is different, and so are the rules that come with it. PRIME helps buyers and sellers understand documented lake access, erosion and setbacks, year-round or seasonal roads, and municipal services or well and septic. When you sell, our in-house media team shows the property and its setting the way buyers want to see it, from the water and from the air. Tell us what you&apos;re looking for, and we&apos;ll watch the shore for you.</p>
-      <p><Link href="/areas/lake-huron-waterfront/">Grand Bend to Bayfield</Link> · <Link href="/areas/grand-bend-homes/">Grand Bend</Link> · <Link href="/areas/bayfield-homes/">Bayfield</Link> · <Link href="/areas/goderich-waterfront/">Goderich</Link> · <Link href="/recreational/">Recreational property</Link></p>
+      <p>The Lake Huron shore from Grand Bend to Bayfield runs through Lambton Shores, a short stretch of South Huron, and Bluewater. Grand Bend Beach and the marina sit at the south end. Bayfield sits at the mouth of the Bayfield River. On Lake Erie, <Link href="/long-point/waterfront/">Long Point waterfront</Link> is the other shore PRIME covers, near Port Rowan.</p>
+      <p><Link href="/grand-bend/">Grand Bend</Link> · <Link href="/bayfield/">Bayfield</Link> · <Link href="/goderich/waterfront/">Goderich</Link> · <Link href="/long-point/waterfront/">Long Point</Link> · <Link href="/recreational/">Recreational property</Link></p>
       <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement />
       <h2>Waterfront communities</h2>
       <ul className="platform-links">

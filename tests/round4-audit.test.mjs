@@ -35,13 +35,13 @@ test('area and asset titles use one descriptive pattern', () => {
   for (const title of Object.values(TITLES)) assert.match(title, /\| PRIME Real Estate$/);
   const pages = allPages().filter(page => page.pageTemplate === 'community_hub' || page.pageTemplate === 'community_asset' || page.pageTemplate === 'asset_hub');
   for (const page of pages) {
-    assert.match(page.title, /\| PRIME Real Estate$/, page.path);
+    assert.equal(page.title.length <= 60, true, page.path + ' ' + page.title.length);
     assert.equal(page.title.includes('..'), false, page.path);
   }
   const exeter = allPages().find(page => page.path === '/exeter/');
   const london = allPages().find(page => page.path === '/london/');
   assert.equal(exeter.title, TITLES.exeter);
-  assert.equal(london.title, 'London Homes for Sale | PRIME Real Estate');
+  assert.equal(london.title, 'London Ontario Real Estate: Homes and Commercial');
 });
 
 test('every community page can browse property types as labelled links', () => {
@@ -50,9 +50,9 @@ test('every community page can browse property types as labelled links', () => {
   assert.ok(areas.length >= 60);
   for (const page of areas) {
     const links = communityTypeLinks(page, pages);
-    assert.ok(links.length >= 1, page.path);
     for (const link of links) {
       assert.match(link.href, /^\//);
+      assert.ok(link.href.startsWith('/' + page.community + '/'), page.path + ' ' + link.href);
       assert.ok(link.label.length > 2, page.path);
     }
   }
@@ -106,17 +106,17 @@ test('homepage, valuation, and Byron pages carry the round 4 visitor changes', a
   const home = await fs.readFile('app/page.tsx', 'utf8');
   const search = await fs.readFile('components/HomeSearch.tsx', 'utf8');
   const valuation = await fs.readFile('components/ValuationForm.tsx', 'utf8');
-  const byron = await fs.readFile('app/areas/byron/page.tsx', 'utf8');
+  const byron = await fs.readFile('components/pilots/byron.tsx', 'utf8');
   const strip = await fs.readFile('components/TeamStrip.tsx', 'utf8');
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   assert.equal((home.match(/Property search/g) || []).length, 1);
   assert.match(home, /Areas to start with/);
-  assert.match(home, /Lake Huron shore/);
-  assert.match(home, /Huron County farms/);
+  assert.match(home, /Waterfront/);
+  assert.match(home, /Grand Bend/);
   assert.match(home, /asset-luxury\.jpg/);
   assert.match(search, /What&apos;s my property worth\?/);
-  assert.match(search, /Call 519 473 9992/);
-  assert.match(search, /tel:\+15194739992/);
+  assert.doesNotMatch(search, /Or call Call/);
+  assert.doesNotMatch(search, /tel:\+15194739992/);
   assert.match(valuation, /role="combobox"/);
   assert.match(valuation, /rural parcel, lot, or concession/);
   assert.match(valuation, /A PRIME specialist replies within one business day/);

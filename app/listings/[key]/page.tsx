@@ -1,10 +1,12 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { pageMeta } from '../../../components/seo';
 import { ListingActions } from '../../../components/ListingActions';
 import { SoldPrompt } from '../../../components/SoldPrompt';
 import { ViewGate } from '../../../components/ViewGate';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
+import { listingAreaFallback } from '../../../lib/seo-catalog.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +37,15 @@ function Notices() {
 export default async function ListingDetailPage({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
   const decoded = decodeURIComponent(key);
-  const result = await getActiveResidentialListing(decoded, { env: process.env });
+  const fallback = listingAreaFallback('/listings/' + decoded);
+  let result: Awaited<ReturnType<typeof getActiveResidentialListing>>;
+  try {
+    result = await getActiveResidentialListing(decoded, { env: process.env });
+  } catch {
+    if (fallback) redirect(fallback);
+    result = { available: false, listing: null, error: 'That listing is not available.' } as Awaited<ReturnType<typeof getActiveResidentialListing>>;
+  }
+  if ((!result.available || !result.listing) && fallback) redirect(fallback);
   if (!result.available || !result.listing) {
     return (
       <main className="page">

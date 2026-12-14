@@ -1,9 +1,9 @@
-import { pageMeta } from '../../../components/seo';
-import { AreaPilot } from '../../../components/AreaPilot';
-import { DeferredListings } from '../../../components/DeferredListings';
-import { areaHero } from '../../../lib/area-heroes.mjs';
-import { specialistArea } from '../../../lib/specialist-routing.mjs';
-import { TITLES } from '../../../lib/page-titles.mjs';
+import { pageMeta } from '../seo';
+import { AreaPilot } from '../AreaPilot';
+import { DeferredListings } from '../DeferredListings';
+import { areaHero } from '../../lib/area-heroes.mjs';
+import { specialistArea } from '../../lib/specialist-routing.mjs';
+import { TITLES } from '../../lib/page-titles.mjs';
 
 const hero = areaHero('byron');
 const copy = `Byron started out as its own village and joined the City of London in 1961, and it still feels like a village. It sits in London's southwest corner along the Thames River, with the neighbourhood's shops and everyday services centred around Commissioners Road and Boler Road.
@@ -19,17 +19,14 @@ Selling in Byron? Find out what your home is worth today from a PRIME specialist
 export const metadata = pageMeta(
   TITLES.byron,
   'Byron homes for sale in southwest London, Ontario, near Springbank Park and Boler Mountain. Get listings by email or a free home value from PRIME.',
-  '/areas/byron',
+  '/london/byron/',
   false,
 );
 
 const typeLinks = [
   { href: '/london/', label: 'London' },
   { href: '/london/residential/', label: 'London homes' },
-  { href: '/areas/london-commercial/', label: 'London commercial' },
-  { href: '/areas/lake-huron-waterfront/', label: 'Lake Huron shore' },
-  { href: '/areas/huron-county-farms/', label: 'Huron County farms' },
-  { href: '/areas/grand-bend-homes/', label: 'Grand Bend homes and cottages' },
+  { href: '/london/commercial/', label: 'London commercial' },
 ];
 
 export default function ByronPage() {
@@ -37,9 +34,9 @@ export default function ByronPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Locally owned · Global reach"
-      title="Byron homes for sale: village feel, London address."
-      lede="A London neighbourhood for people buying or selling in Byron."
+      eyebrow="Full-service brokerage"
+      title="Byron Homes for Sale in London, Ontario"
+      lede="Byron homes for sale: village feel, London address."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=residential&area=Byron"
       guide={copy}
@@ -48,7 +45,7 @@ export default function ByronPage() {
       stats={null}
       listings={[]}
       listingsSlot={<DeferredListings area="byron" heading="Active listings in Byron" statLabel="active listings in Byron." emptyNote="New Byron listings are not in this search right now. Leave your email and the PRIME team will watch Byron with you." />}
-      sourcePage="/areas/byron/"
+      sourcePage="/london/byron/"
       assetClass="residential"
       area="Byron"
       soldCity="London"

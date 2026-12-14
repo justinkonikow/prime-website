@@ -6,7 +6,7 @@ import { buildSeoData, parseCsv, OMITTED_PATHS } from '../scripts/build-seo-data
 import pages from '../lib/seo-pages.json' with { type: 'json' };
 import {
   pageByPath, publiclyIndexable, hostRedirectTarget, rootFallbacks, GA_ID, analyticsEnabled,
-  lookupRedirect, sitemapEntries,
+  lookupRedirect, listingAreaFallback, sitemapEntries,
 } from '../lib/seo-catalog.mjs';
 import { renderDocument } from '../lib/seo-render.mjs';
 
@@ -40,7 +40,8 @@ test('redirects follow the map and leave the test pages off the site', () => {
   assert.equal(lookupRedirect('/all-residential'), '/residential/');
   assert.equal(lookupRedirect('/communities/london'), '/london/');
   assert.equal(lookupRedirect('/communities/woodstock'), '/oxford-county/');
-  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
+  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), null);
+  assert.equal(listingAreaFallback('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(hostRedirectTarget('commercial.primebrokerage.ca', '/sell-commercial-property', {}), null);
   assert.equal(
     hostRedirectTarget('www.longpointliving.ca', '/no-such-page', { LAUNCH_HOST_REDIRECTS: '1' }),
@@ -86,6 +87,6 @@ test('server html includes the h1, listings module, canonical and noindex gate',
   assert.match(assetHtml, /Bayfield Homes for Sale/);
   assert.equal(GA_ID, 'G-VJ35R91YHD');
   assert.equal(analyticsEnabled({}), false);
-  assert.equal(analyticsEnabled({ GA_ENABLED: '1' }), true);
+  assert.equal(analyticsEnabled({ GA_ENABLED: '1' }), false);
   assert.equal(analyticsEnabled({ PRIME_PUBLIC: '1' }), true);
 });

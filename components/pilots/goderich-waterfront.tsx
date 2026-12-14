@@ -1,9 +1,9 @@
-import { pageMeta } from '../../../components/seo';
-import { AreaPilot } from '../../../components/AreaPilot';
-import { DeferredListings } from '../../../components/DeferredListings';
-import { areaHero } from '../../../lib/area-heroes.mjs';
-import { specialistArea } from '../../../lib/specialist-routing.mjs';
-import { TITLES } from '../../../lib/page-titles.mjs';
+import { pageMeta } from '../seo';
+import { AreaPilot } from '../AreaPilot';
+import { DeferredListings } from '../DeferredListings';
+import { areaHero } from '../../lib/area-heroes.mjs';
+import { specialistArea } from '../../lib/specialist-routing.mjs';
+import { TITLES } from '../../lib/page-titles.mjs';
 
 const hero = areaHero('goderich', 'waterfront');
 const copy = `Goderich is Huron County's county seat and its largest town, set on the bluffs where the Maitland River meets Lake Huron. Locals proudly call it "Canada's prettiest town," and the town's layout makes the case: an octagonal downtown called The Square, with the county courthouse at its centre and heritage storefronts all around.
@@ -17,14 +17,18 @@ Selling on the water? A PRIME specialist can show you what your property is wort
 export const metadata = pageMeta(
   TITLES.goderich,
   'Goderich waterfront, lake-view homes and cottages for sale on Lake Huron, plus Central Huron and Ashfield-Colborne-Wawanosh. Matches from PRIME.',
-  '/areas/goderich-waterfront',
+  '/goderich/waterfront/',
 );
 
 const typeLinks = [
-  { href: '/areas/lake-huron-waterfront/', label: 'Lake Huron shore' },
-  { href: '/areas/bayfield-homes/', label: 'Bayfield homes' },
-  { href: '/areas/huron-county-farms/', label: 'Huron County farms' },
-  { href: '/waterfront/', label: 'Waterfront' },
+  { href: '/waterfront/', label: 'Waterfront homes' },
+];
+
+const faqs = [
+  { q: 'Where is Goderich?', a: 'Goderich is Huron County’s county seat, on the bluffs where the Maitland River meets Lake Huron.' },
+  { q: 'What is the downtown like?', a: 'The town is laid out around an octagonal square, with the county courthouse at the centre.' },
+  { q: 'What is the waterfront?', a: 'A working harbour, beaches, a boardwalk and lookouts that face west over the lake.' },
+  { q: 'What should I check on a bluff lot?', a: 'Ask about bluff stability, stair access to the beach, setbacks and whether the property is on municipal services or a well and septic.' },
 ];
 
 export default function GoderichWaterfrontPage() {
@@ -32,8 +36,8 @@ export default function GoderichWaterfrontPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Locally owned · Global reach"
-      title="Goderich waterfront and lake-view homes for sale."
+      eyebrow="Full-service brokerage"
+      title="Goderich Waterfront Homes for Sale"
       lede="Residential listings in Goderich, Central Huron, and Ashfield-Colborne-Wawanosh."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=waterfront&area=Goderich"
@@ -43,7 +47,9 @@ export default function GoderichWaterfrontPage() {
       stats={null}
       listings={[]}
       listingsSlot={<DeferredListings area="goderich" heading="Active shoreline listings" statLabel="active listings in Goderich, Central Huron, and Ashfield-Colborne-Wawanosh." emptyNote="New listings in this stretch are not in the search right now. Leave your email and the PRIME team will watch it with you." />}
-      sourcePage="/areas/goderich-waterfront/"
+      sourcePage="/goderich/waterfront/"
+      countArea="goderich"
+      faqs={faqs}
       assetClass="waterfront"
       area="Goderich"
       criteria="Goderich, Central Huron, and Ashfield-Colborne-Wawanosh residential listings"

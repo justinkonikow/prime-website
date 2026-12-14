@@ -20,9 +20,9 @@ const FILES = [
   'app/our-team/page.tsx',
   'app/alerts/page.tsx',
   'components/AreaPilot.tsx',
-  'app/areas/byron/page.tsx',
-  'app/areas/lake-huron-waterfront/page.tsx',
-  'app/areas/huron-county-farms/page.tsx',
+  'components/pilots/byron.tsx',
+  'app/waterfront/page.tsx',
+  'components/pilots/huron-county-farms.tsx',
 ];
 
 function hasPage(value) {
@@ -54,7 +54,7 @@ test('every linked route renders on this site', () => {
   const hrefs = new Set();
   for (const file of FILES) {
     const source = fs.readFileSync(file, 'utf8');
-    for (const match of source.matchAll(/href[=:]\{?["'](\/[^"'#?]*)/g)) hrefs.add(match[1]);
+    for (const match of source.matchAll(/href[=:]\s*\{?["'](\/[^"'#?]*)/g)) hrefs.add(match[1]);
     for (const match of source.matchAll(/\[['"](\/[^'"#?]+)['"]/g)) hrefs.add(match[1]);
   }
   assert.ok(hrefs.has('/alerts'));

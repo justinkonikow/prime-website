@@ -1,10 +1,10 @@
-import { pageMeta } from '../../../components/seo';
-import { AreaPilot } from '../../../components/AreaPilot';
-import { DeferredListings } from '../../../components/DeferredListings';
-import { areaHero } from '../../../lib/area-heroes.mjs';
-import { specialistArea } from '../../../lib/specialist-routing.mjs';
-import { TITLES } from '../../../lib/page-titles.mjs';
-import { commercialAwardSentence } from '../../../lib/seller-copy.mjs';
+import { pageMeta } from '../seo';
+import { AreaPilot } from '../AreaPilot';
+import { DeferredListings } from '../DeferredListings';
+import { areaHero } from '../../lib/area-heroes.mjs';
+import { specialistArea } from '../../lib/specialist-routing.mjs';
+import { TITLES } from '../../lib/page-titles.mjs';
+import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
 
 const hero = areaHero('london', 'commercial');
 const award = commercialAwardSentence();
@@ -19,14 +19,21 @@ Tell us what you need, and a PRIME commercial specialist will send matching prop
 export const metadata = pageMeta(
   TITLES.londonCommercial,
   'London, Ontario commercial real estate for sale and lease: industrial, retail, office, multifamily and land. Work with PRIME\'s commercial team.',
-  '/areas/london-commercial',
+  '/london/commercial/',
 );
 
 const typeLinks = [
-  { href: '/commercial/', label: 'Commercial' },
-  { href: '/london/', label: 'London' },
-  { href: '/london/commercial/', label: 'London commercial listings' },
-  { href: '/areas/byron/', label: 'Byron' },
+  { href: '/london/residential/', label: 'London homes' },
+  { href: '/london/vacant-land/', label: 'London land' },
+  { href: '/commercial/sell/', label: 'Sell commercial property' },
+  { href: '/commercial/properties/', label: 'Commercial property search' },
+];
+
+const faqs = [
+  { q: 'Where does London commercial property sit?', a: 'London is the commercial centre of Southwestern Ontario, at the junction of Highways 401 and 402, with routes to Toronto, Windsor and Sarnia.' },
+  { q: 'What kinds of property does this cover?', a: 'Industrial buildings and land, retail and mixed-use space, offices, multifamily investments and development sites.' },
+  { q: 'How does a conversation start?', a: 'PRIME starts with the intended use, the zoning, the leases and the numbers, then brings a commercial specialist and the in-house media team.' },
+  { q: 'Where do I search or sell?', a: 'Search commercial property for sale and for lease, or start a sale plan with PRIME Commercial.' },
 ];
 
 export default function LondonCommercialPage() {
@@ -35,8 +42,8 @@ export default function LondonCommercialPage() {
       image={hero.src}
       imageAlt={hero.alt}
       eyebrow="The PRIME platform"
-      title="London commercial real estate: buy, sell or lease with PRIME."
-      lede="Commercial property in the City of London."
+      title="Commercial Real Estate in London, Ontario"
+      lede="London commercial real estate: buy, sell or lease with PRIME."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
       worthHref="/home-valuation/?type=commercial&area=London"
       guide={copy}
@@ -45,7 +52,9 @@ export default function LondonCommercialPage() {
       stats={null}
       listings={[]}
       listingsSlot={<DeferredListings area="london-commercial" heading="Active London commercial listings" statLabel="active commercial listings in London." emptyNote="New London commercial listings are not in this search right now. Leave your email and a PRIME commercial specialist will follow up." />}
-      sourcePage="/areas/london-commercial/"
+      sourcePage="/london/commercial/"
+      countArea="london-commercial"
+      faqs={faqs}
       assetClass="commercial"
       area="London"
       criteria="London commercial real estate"

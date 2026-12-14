@@ -53,7 +53,7 @@ export function PlatformLanding({
           <p className="hc-lede">{lede}</p>
           <div className="platform-cta" data-cta-group="hero">
             {actions.slice(0, 2).map(action => (
-              <Link data-cta={action.secondary ? 'secondary' : 'primary'} className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
+              <Link data-cta={action.secondary ? 'secondary' : 'primary'} data-hero-primary={action.secondary ? undefined : ''} className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
             ))}
           </div>
           <p className="hero-proof">Better pricing · Better marketing · Better negotiation · Better results</p>

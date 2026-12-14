@@ -13,6 +13,7 @@ import {
   valuationType,
 } from '../lib/seller-copy.mjs';
 import { businessDays } from '../lib/call-times.mjs';
+import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 
 export { valuationType };
 
@@ -104,23 +105,23 @@ export function ValuationForm({
   showAgreement?: boolean;
   intro?: boolean;
   sourcePage?: string;
-  preview?: '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon';
+  preview?: '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
 }) {
   const starting = valuationType(initialType);
   const previewPath = preview === 'thanks' || preview === 'curious' ? 'curious' : preview === 'plan' ? 'plan' : preview === 'soon' ? 'soon' : '';
-  const [step, setStep] = useState(previewPath ? 3 : preview === 'contact' ? 2 : 1);
+  const [step, setStep] = useState(previewPath ? 3 : preview === 'contact' || preview === 'session' ? 2 : 1);
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [rural, setRural] = useState(false);
   const [address, setAddress] = useState(preview ? 'Sample property, Southwestern Ontario' : '');
   const [suggestOpen, setSuggestOpen] = useState(false);
-  const [timeline, setTimeline] = useState(previewPath === 'plan' ? '3-12' : previewPath === 'soon' ? '0-3' : previewPath === 'curious' ? 'curious' : '');
+  const [timeline, setTimeline] = useState(preview === 'session' || previewPath === 'plan' ? '3-12' : previewPath === 'soon' ? '0-3' : previewPath === 'curious' ? 'curious' : '');
   const [firstName, setFirstName] = useState(preview ? 'Preview' : '');
   const [email, setEmail] = useState(preview === 'contact' ? 'name@example.com' : '');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [booked, setBooked] = useState('');
-  const [showPicker, setShowPicker] = useState(previewPath === 'plan' || previewPath === 'soon');
+  const [showPicker, setShowPicker] = useState(preview === 'session' || previewPath === 'plan' || previewPath === 'soon');
   const [draft, setDraft] = useState({
     address: preview ? 'Sample property, Southwestern Ontario' : '',
     assetClass: starting,
@@ -188,6 +189,8 @@ export function ValuationForm({
     });
     const data = await response.json();
     if (!response.ok || data.ok === false) throw new Error(data.error || 'The request was not saved. Call ' + PHONE_DISPLAY + '.');
+    if (preferredTime) reportNamedEvent('call_time_selected', { source_page: sourcePage.split('?')[0] });
+    else reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area });
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -284,17 +287,17 @@ export function ValuationForm({
 
   return (
     <div className="valuation-steps" data-step={step} data-valuation-preview={preview || undefined}>
-      {intro ? (
+      {step === 1 && intro ? (
         <div className="value-block">
           <h2>What a value request includes</h2>
           <ul className="what-you-get">
             <li>A real person reviews your property: house, condo, cottage, farm or commercial.</li>
-            <li>Your range arrives by email within one business day.</li>
+            <li>Your range arrives by email from a PRIME specialist.</li>
             <li>Want the full picture? Book a free PRIME Pricing Strategy Session.</li>
           </ul>
         </div>
       ) : null}
-      <p className="asset-lead">A PRIME specialist prepares your value within one business day.</p>
+      {step === 1 ? <p className="asset-lead">A PRIME specialist prepares your value within one business day.</p> : null}
       <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
         <span className={step > 1 ? 'is-done' : 'is-current'}>1. About the property</span>
         <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
@@ -353,6 +356,7 @@ export function ValuationForm({
           <p className="form-note">Takes about 30 seconds.</p>
         </form>
       ) : (
+        <>
         <form className="inquiry-form" onSubmit={submit}>
           <p>{draft.address}</p>
           <ReplyPromise />
@@ -360,7 +364,7 @@ export function ValuationForm({
             <legend>When are you thinking of moving?</legend>
             {TIMELINES.map(item => (
               <label className="check" key={item.value}>
-                <input type="radio" name="timeline" value={item.value} checked={timeline === item.value} required onChange={() => setTimeline(item.value)} />
+                <input type="radio" name="timeline" value={item.value} checked={timeline === item.value} required onChange={() => { setTimeline(item.value); setShowPicker(item.value === '0-3' || item.value === '3-12'); }} />
                 <span>{item.label}</span>
               </label>
             ))}
@@ -386,6 +390,14 @@ export function ValuationForm({
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send me my value range'}</button>
           <button type="button" className="button secondary" onClick={() => setStep(1)}>Back</button>
         </form>
+        {(timeline === '0-3' || timeline === '3-12') ? (
+          <div className="session-step" data-pricing-session="true">
+            <SessionOffer />
+            <button type="button" className="button" onClick={() => setShowPicker(true)}>Book a free Pricing Strategy Session</button>
+            {showPicker ? <CallPicker onBook={book} pending={pending} /> : null}
+          </div>
+        ) : null}
+        </>
       )}
       {status ? <p role="alert">{status}</p> : null}
     </div>

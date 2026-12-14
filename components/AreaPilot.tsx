@@ -6,6 +6,8 @@ import { LegalFinePrint } from './LegalFinePrint';
 import { SoldNearby } from './SoldNearby';
 import { specialistAsk } from '../lib/cta.mjs';
 import { MobileActionBar } from './MobileActionBar';
+import { AreaCount } from './AreaCount';
+import { AreaFaq } from './AreaFaq';
 import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
@@ -84,6 +86,8 @@ export function AreaPilot({
   typeLinks = [],
   teamSlugs,
   breadcrumb = true,
+  countArea = '',
+  faqs = [],
 }: {
   image: string;
   imageAlt: string;
@@ -114,6 +118,8 @@ export function AreaPilot({
   typeLinks?: TypeLink[];
   teamSlugs?: string[];
   breadcrumb?: boolean;
+  countArea?: string;
+  faqs?: { q: string; a: string }[];
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
@@ -129,7 +135,7 @@ export function AreaPilot({
           <h1>{title}</h1>
           <p className="hc-lede">{lede}</p>
           <div className="platform-cta" data-cta-group="hero">
-            <a data-cta="primary" className="button" href="#specialist">{ask}</a>
+            <a data-cta="primary" data-hero-primary="" className="button" href="#specialist">{ask}</a>
             <a data-cta="secondary" className="button secondary" href={valueHref}>What&apos;s my property worth?</a>
           </div>
           {hook ? <p className="hero-proof">{hook}</p> : null}
@@ -139,7 +145,7 @@ export function AreaPilot({
         <div className="pilot-columns" id="area-alert">
           <div className="pilot-panel" id="specialist">
             <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={ask} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} />
-            <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a> · <Link href="/our-team/">Meet the team</Link></p>
+            <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
           </div>
         </div>
         <SoldNearby city={soldCity || area} area={area} />
@@ -168,6 +174,8 @@ export function AreaPilot({
         <ActiveClassList listings={listings} heading={listingsHeading} selection={selection} />
         {listingsSlot}
         {!listings.length && !listingsSlot && emptyNote ? <p className="pilot-empty">{emptyNote}</p> : null}
+        {countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
+        {faqs.length ? <AreaFaq items={faqs} /> : null}
         <TeamStrip slugs={teamSlugs} />
         <LegalFinePrint />
       </section>

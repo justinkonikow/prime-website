@@ -111,6 +111,6 @@ test('bulk export is refused, searches are rate limited, and analytics cannot ca
   assert.throws(() => assertVowRateLimit({ key: 'phase1', limit: 2, windowMs: 1000, now: 1 }), error => error.status === 429);
   assert.equal(analyticsParamsAllowed({ page_template: 'community_hub', community: 'grand-bend' }), true);
   assert.equal(analyticsParamsAllowed({ listingId: 'ABC', price: 10 }), false);
-  const analytics = await fs.readFile('components/AnalyticsGate.tsx', 'utf8');
+  const analytics = await fs.readFile('lib/analytics-snippet.mjs', 'utf8');
   assert.match(analytics, /\/sold/);
 });

@@ -15,7 +15,7 @@ export default function RecreationalPage() {
     <PlatformLanding
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
-      eyebrow="Locally owned · Global reach"
+      eyebrow="Full-service brokerage"
       title="Recreational property."
       lede="Some properties are for living, and some are for getting away."
       actions={[
@@ -35,11 +35,9 @@ export default function RecreationalPage() {
       <p>
         <Link href="/waterfront/">Waterfront</Link>
         {' · '}
-        <Link href="/areas/lake-huron-waterfront/">Lake Huron shore</Link>
+        <Link href="/grand-bend/residential/">Grand Bend</Link>
         {' · '}
-        <Link href="/areas/grand-bend-homes/">Grand Bend</Link>
-        {' · '}
-        <Link href="/farms/">Farms and land</Link>
+        <Link href="/long-point/waterfront/">Long Point</Link>
       </p>
       <SpecialistInquiry sourcePage="/recreational/" assetClass="waterfront" heading="Talk with a PRIME specialist" showAgreement />
     </PlatformLanding>

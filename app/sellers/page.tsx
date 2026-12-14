@@ -1,11 +1,10 @@
 import { pageMeta } from '../../components/seo';
-import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
 
 export const metadata = pageMeta(
-  TITLES.sellers,
-  'Sell a home, farm, waterfront property, or commercial asset with PRIME. Ask what your property is worth and hear back within one business day.',
+  'Sell Your Home in Southwestern Ontario | PRIME Real Estate',
+  'Sell your home in Southwestern Ontario with PRIME. Learn how PRIME prepares, prices and markets your home, then request your home valuation to get started.',
   '/sellers',
 );
 
@@ -14,8 +13,8 @@ export default function SellersPage() {
     <PlatformLanding
       image="/images/homepage/asset-residential.jpg"
       imageAlt="Neighbourhood street photographed by PRIME Media"
-      eyebrow="Locally owned · Global reach"
-      title="Sell with better pricing, marketing, and negotiation."
+      eyebrow="Full-service brokerage"
+      title="Sell Your Home in Southwestern Ontario"
       lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: local specialists, a wider reach, and a plan for price, presentation, and negotiation."
       actions={[
         { href: '#seller-value', label: "What's my property worth?" },
@@ -36,7 +35,6 @@ export default function SellersPage() {
           <li>A pricing conversation based on the property itself.</li>
           <li>A marketing plan fitted to the class it belongs to.</li>
           <li>A specialist through showings, offers, and closing.</li>
-          <li>A follow-up within one business day after you send the form.</li>
         </ul>
         <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
       </section>

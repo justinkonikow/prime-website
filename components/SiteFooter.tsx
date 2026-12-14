@@ -6,6 +6,7 @@ export function SiteFooter() {
       <div className="footer-grid">
         <div>
           <strong>PRIME Real Estate Brokerage</strong>
+          <p>302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           <p><a href="tel:+15194739992">519 473 9992</a><br /><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
           <p className="fine">An inquiry on this website asks for a conversation. <a href="https://infoguide.reco.on.ca/">Read the RECO Information Guide</a>.</p>
         </div>
@@ -16,19 +17,17 @@ export function SiteFooter() {
         <div>
           <strong>Areas</strong>
           <p>
-            <Link href="/areas/byron/">Byron</Link><br />
-            <Link href="/areas/lake-huron-waterfront/">Lake Huron shore</Link><br />
-            <Link href="/areas/huron-county-farms/">Huron County farms</Link><br />
-            <Link href="/areas/grand-bend-homes/">Grand Bend</Link><br />
-            <Link href="/areas/bayfield-homes/">Bayfield</Link><br />
-            <Link href="/areas/south-huron-farms/">Exeter and South Huron farms</Link><br />
-            <Link href="/areas/london-commercial/">London commercial</Link><br />
-            <Link href="/areas/goderich-waterfront/">Goderich waterfront</Link>
+            <Link href="/london/byron/">Byron</Link><br />
+            <Link href="/waterfront/">Waterfront</Link><br />
+            <Link href="/grand-bend/residential/">Grand Bend</Link><br />
+            <Link href="/bayfield/residential/">Bayfield</Link><br />
+            <Link href="/london/commercial/">London commercial</Link><br />
+            <Link href="/goderich/waterfront/">Goderich waterfront</Link>
           </p>
         </div>
         <div>
           <strong>Brokerage</strong>
-          <p><Link href="/agents">Team</Link><br /><Link href="/about">About</Link><br /><Link href="/join">Join PRIME</Link><br /><Link href="/privacy">Privacy notice</Link></p>
+          <p><Link href="/our-team/">Team</Link><br /><Link href="/about">About</Link><br /><Link href="/join">Join PRIME</Link><br /><Link href="/privacy">Privacy notice</Link></p>
         </div>
       </div>
       <p className="fine wrap">Where listing information is shown, it is courtesy of the listing brokerage and is deemed reliable but not guaranteed. Public pages do not publish the sold feed. Member sold search is a separate signed-in service.</p>

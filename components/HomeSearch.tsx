@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-export function HomeSearch({ status }: { status: string }) {
+export function HomeSearch({ status, showValue = true }: { status: string; showValue?: boolean }) {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const go = (params: Record<string, string>) => {
@@ -12,6 +12,7 @@ export function HomeSearch({ status }: { status: string }) {
     router.push('/listings?' + search.toString());
   };
   return (
+    <>
     <div className="hc-search">
       <form className="hc-search-row" onSubmit={event => { event.preventDefault(); go({ q: query.trim() }); }}>
         <div className="hc-search-input">
@@ -20,19 +21,15 @@ export function HomeSearch({ status }: { status: string }) {
         </div>
         <button className="hc-search-btn" type="submit">Search →</button>
       </form>
-      <div className="hero-actions" data-cta-group="home-search">
-        <Link data-cta="secondary" className="button" href="/home-valuation/">What&apos;s my property worth?</Link>
-      </div>
-      <p>Or call <a href="tel:+15194739992">Call 519 473 9992</a>. Matching listings are an <Link href="/alerts/">email request</Link>, not an automated alert.</p>
-      <div className="hc-chips">
-        <span>Try</span>
-        <button className="hc-chip warm" type="button" onClick={() => go({ city: 'London', asset: 'residential' })}>London homes</button>
-        <button className="hc-chip" type="button" onClick={() => go({ city: 'Grand Bend' })}>Grand Bend area</button>
-        <button className="hc-chip" type="button" onClick={() => go({ city: 'Lucan', asset: 'residential' })}>Lucan homes</button>
-      </div>
       <div className="hc-search-meta">
         <span>{status}</span>
       </div>
     </div>
+    {showValue ? (
+      <div className="hero-actions" data-cta-group="home-search">
+        <Link data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/">What&apos;s my property worth?</Link>
+      </div>
+    ) : null}
+    </>
   );
 }

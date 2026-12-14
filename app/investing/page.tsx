@@ -1,15 +1,19 @@
 import { pageMeta } from '../../components/seo';
-import { LeadForm } from '../../components/LeadForm';
+import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 
-export const metadata = pageMeta('Investing | PRIME Real Estate', 'Request a conversation about an investment property with PRIME.', '/investing');
+export const metadata = pageMeta(
+  'Commercial and Income Property | PRIME Real Estate',
+  'Ask PRIME about commercial property and income property in London and Southwestern Ontario. A specialist follows up.',
+  '/investing',
+);
 
 export default function InvestingPage() {
   return (
     <main className="page narrow">
       <div className="eyebrow">Investing</div>
-      <h1>Discuss your investment property goals.</h1>
-      <p>Tell us the property type, area and timing you have in mind. This is a request for a conversation; PRIME will follow up to arrange a suitable time.</p>
-      <LeadForm sourcePage="/investing" intent="invest" subject="Investment property appointment request" />
+      <h1>Commercial and income property.</h1>
+      <p>Tell PRIME what the property needs to do: a purchase, a lease, or an income property in London or Southwestern Ontario.</p>
+      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Ask about commercial and income property" showAgreement />
     </main>
   );
 }

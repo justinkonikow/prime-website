@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { legacyRedirectRules, legacyTarget } from '../lib/legacy-redirects.mjs';
 import { indexablePaths, robotsPolicy, sitePaths } from '../lib/public-routes.mjs';
+import { listingAreaFallback } from '../lib/seo-catalog.mjs';
 import { listingJsonLd, organizationJsonLd } from '../lib/structured-data.mjs';
 import { rosterPeopleCount, AGENTS } from '../lib/roster.mjs';
 
@@ -23,6 +24,7 @@ test('every legacy public URL lands on a page or a redirect', async () => {
       continue;
     }
     const location = (target.location || '').replace(/\/+$/, '') || '/';
+    if (listingAreaFallback(location)) continue;
     assert.ok(pages.has(location), url + ' -> ' + location);
     if (target.status === 301) assert.notEqual(location, bare);
   }

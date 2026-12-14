@@ -27,9 +27,9 @@ test('visitor copy does not promise an automatic listing alert', async () => {
     'components/ValuationForm.tsx',
     'app/page.tsx',
     'app/alerts/page.tsx',
-    'app/areas/byron/page.tsx',
-    'app/areas/huron-county-farms/page.tsx',
-    'app/areas/lake-huron-waterfront/page.tsx',
+    'components/pilots/byron.tsx',
+    'components/pilots/huron-county-farms.tsx',
+    'app/waterfront/page.tsx',
     'lib/alerts.mjs',
     'lib/page-metadata.mjs',
   ];
@@ -51,7 +51,8 @@ test('community pages use the pilot title and a real description', () => {
   const communities = pages.filter(page => page.pageTemplate === 'community_hub' || page.pageTemplate === 'community_asset');
   assert.ok(communities.length >= 60);
   for (const page of communities) {
-    assert.match(page.title, /\| PRIME Real Estate$/);
+    assert.equal(page.title.length <= 60, true, page.path);
+    assert.equal(page.title.includes('..'), false, page.path);
     assert.equal(page.title.length <= 60, true, page.path);
     assert.equal(page.description.includes('The page is on'), false, page.path);
     assert.equal(page.description.includes('..'), false, page.path);

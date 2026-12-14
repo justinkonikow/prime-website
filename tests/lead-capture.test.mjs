@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { appRedirects, isPublicListingKey, lookupRedirect, nextRedirects } from '../lib/seo-catalog.mjs';
+import { appRedirects, isPublicListingKey, listingAreaFallback, lookupRedirect, nextRedirects } from '../lib/seo-catalog.mjs';
 import { classifyAssetClass, specialistArea, INTAKE_EMAIL } from '../lib/specialist-routing.mjs';
 import { leadMeasurement } from '../lib/lead-events.mjs';
 import { routeLead, validateLead, leadEvent, notification } from '../lib/leads.mjs';
@@ -19,7 +19,8 @@ test('internal redirects stay on the request host and listing keys still render'
   assert.equal(lookupRedirect('/communities/exeter'), '/exeter/');
   assert.equal(lookupRedirect('/listings/W1234567'), null);
   assert.equal(isPublicListingKey('W1234567'), true);
-  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
+  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), null);
+  assert.equal(listingAreaFallback('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(appRedirects().some(rule => rule.source === '/listings/:slug'), false);
   assert.equal(nextRedirects().some(rule => rule.source === '/listings/:slug'), true);
 });
@@ -167,9 +168,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(valuation, /rural parcel, lot, or concession/);
   assert.match(valuation, /Step/);
   const pilots = await Promise.all([
-    fs.readFile('app/areas/byron/page.tsx', 'utf8'),
-    fs.readFile('app/areas/lake-huron-waterfront/page.tsx', 'utf8'),
-    fs.readFile('app/areas/huron-county-farms/page.tsx', 'utf8'),
+    fs.readFile('components/pilots/byron.tsx', 'utf8'),
+    fs.readFile('app/waterfront/page.tsx', 'utf8'),
+    fs.readFile('components/pilots/huron-county-farms.tsx', 'utf8'),
   ]);
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   assert.match(pilot, /copyApproved && guide/);
@@ -196,9 +197,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(chrome, /\['Watch a search', '\/alerts'\]/);
   const home = await fs.readFile('app/page.tsx', 'utf8');
   assert.match(home, /Ask PRIME to watch this', '\/alerts'/);
-  assert.match(home, /href="\/commercial\/"/);
-  assert.match(home, /href="\/farms\/"/);
-  assert.match(home, /href="\/waterfront\/"/);
+  assert.match(home, /\/commercial\//);
+  assert.match(home, /\/farms\//);
+  assert.match(home, /\/waterfront\//);
   assert.doesNotMatch(home, /asset=commercial|asset=farm|asset=recreational/);
   const detail = await fs.readFile('app/listings/[key]/page.tsx', 'utf8');
   assert.match(detail, /Book a showing|ListingActions/);

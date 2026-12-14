@@ -44,6 +44,9 @@ export async function POST(request: Request, context: { params: Promise<{ action
   const { action } = await context.params;
   const supported = ['terms', 'register', 'verify', 'login', 'magic', 'logout', 'activity', 'saved'];
   if (!supported.includes(action)) return json(404, { error: 'Not found.' });
+  if (action === 'activity' && !consumerCookie(request)) {
+    return new NextResponse(null, { status: 204, headers: { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  }
   const ip = clientAddress(request);
   try {
     if (action !== 'logout' && action !== 'activity' && !sameOrigin(request)) return json(403, { error: 'Open this page on the PRIME website and retry.' });

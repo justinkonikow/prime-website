@@ -217,6 +217,7 @@ export function buildSeoData() {
       outboundCommercialSearch: url === '/commercial/properties/',
       showModules: 'ACD'.includes(row.group) || url === '/commercial/properties/' || (row.priority === 'P1' && handler === 'dynamic'),
       containedIn: CONTAINED[community] || '',
+      body: '',
       related: [...row.internal_links.matchAll(/\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?/g)].map(match => {
         const value = match[0].endsWith('/') ? match[0] : match[0] + '/';
         return value;
@@ -255,9 +256,12 @@ export function buildSeoData() {
       outboundCommercialSearch: false,
       showModules: false,
       containedIn: '',
+      body: '',
       related: ['/new-development/', '/' + community + '/'].filter(link => known.has(link) || link === '/new-development/'),
     });
   }
+
+  applyOnPageSpecs(pages, known);
 
   const pathRedirects = [];
   const hostRedirects = [];
@@ -303,6 +307,58 @@ export function buildSeoData() {
 
   const fallbacks = pages.filter(page => page.fallback).map(page => page.requestedPath);
   return { pages, pathRedirects, hostRedirects, fallbacks, hubs: [...hubs.keys()] };
+}
+
+function applyOnPageSpecs(pages, known) {
+  const specFile = path.join(root, 'content/seo/p1-onpage-specs.csv');
+  if (!fs.existsSync(specFile)) return;
+  for (const spec of parseCsv(fs.readFileSync(specFile, 'utf8'))) {
+    const url = spec.url.endsWith('/') ? spec.url : spec.url + '/';
+    let page = pages.find(item => item.path === url);
+    if (!page) {
+      if (spec.create !== 'yes') continue;
+      const segments = url.split('/').filter(Boolean);
+      const parent = String(spec.parent || '').replace(/^\/|\/$/g, '');
+      page = {
+        path: url,
+        requestedPath: url,
+        fallback: false,
+        pageType: spec.page_type || 'Neighbourhood',
+        priority: spec.priority || 'P2',
+        group: 'N',
+        primaryKeyword: spec.primary_keyword || '',
+        h1: spec.h1,
+        title: spec.seo_title,
+        description: spec.meta_description,
+        copyApproved: false,
+        body: '',
+        community: spec.community || segments[0] || '',
+        communityName: spec.community_name || '',
+        assetClass: spec.asset || '',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          ...(parent ? [{ name: spec.parent_name || parent, path: '/' + parent + '/' }] : []),
+          { name: spec.h1, path: url },
+        ],
+        pageTemplate: 'supporting',
+        handler: 'dynamic',
+        segments,
+        valuationCta: false,
+        outboundCommercialSearch: false,
+        showModules: false,
+        containedIn: '',
+        related: parent && known.has('/' + parent + '/') ? ['/' + parent + '/'] : [],
+      };
+      pages.push(page);
+      known.add(url);
+    }
+    if (spec.seo_title) page.title = spec.seo_title;
+    if (spec.meta_description) page.description = spec.meta_description;
+    if (spec.h1) page.h1 = spec.h1;
+    if (spec.primary_keyword) page.primaryKeyword = spec.primary_keyword;
+    if (page.body === undefined) page.body = '';
+  }
+  for (const page of pages) if (page.body === undefined) page.body = '';
 }
 
 function main() {

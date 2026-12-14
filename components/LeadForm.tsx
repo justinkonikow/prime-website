@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 
 type Props = {
   sourcePage: string;
@@ -44,6 +45,8 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
         }),
       });
       const data = await response.json();
+      if (response.ok && data.ok !== false && kind === 'recruiting') reportNamedEvent('agent_recruiting', { source_page: sourcePage.split('?')[0] });
+      else if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: kind || 'contact', source_page: sourcePage, asset_class: asset, area: String(form.get('city') || '') });
       if (!response.ok || data.ok === false) {
         setStatus(data.error || 'Your inquiry could not be saved. Please call 519 473 9992.');
       } else if (data.testOnly) {

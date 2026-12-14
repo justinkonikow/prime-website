@@ -9,6 +9,7 @@ import { SWO_REGIONS } from '../lib/regions.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../lib/vow-policy.mjs';
 import { ProofBar } from '../components/ProofBar';
 import { ReviewsBlock } from '../components/ReviewsBlock';
+import { MobileActionBar } from '../components/MobileActionBar';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,13 +25,13 @@ function PropTxNotices() {
 }
 
 export const metadata = pageMeta(
-  'PRIME Real Estate | Southwestern Ontario',
-  'Homes, waterfront, farms, commercial and recreational property across London, Huron County and the Lake Huron shore. PRIME is locally owned.',
+  'PRIME Real Estate Brokerage | London and Grand Bend',
+  'PRIME Real Estate Brokerage is a full-service brokerage for homes, waterfront, land and commercial property in London, Grand Bend and Southwestern Ontario.',
   '/',
 );
 
 const tiles = [
-  ['01 · BUY', 'Search homes.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'Browse listings', '/listings', ''],
+  ['01 · BUY', 'Buying a home.', 'Search active residential listings by location, price and property type. This is not full MLS® access.', 'For buyers', '/buyers/', ''],
   ['02 · SELL', "What's my home worth?", 'Request a valuation and discuss your property with PRIME. Share the address to start the conversation.', 'Request a valuation', '/home-valuation', 'navy'],
   ['03 · MLS', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you are looking for. A specialist follows up. This is not an automated alert, and it is not full MLS® access.', 'Ask PRIME to watch this', '/alerts', ''],
   ['04 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
@@ -96,9 +97,10 @@ export default function HomePage() {
         <HeroSlides />
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">
-          <div className="hc-kicker">Locally owned · Global reach</div>
-          <h1>Your property. Your plan. Local people with global reach.</h1>
-          <p className="hc-lede">Homes, waterfront, farms, commercial and recreational property across London, Huron County and the Lake Huron shore. PRIME is locally owned, with an in-house media team and specialists for every kind of property. Better pricing · Better marketing · Better negotiation · Better results.</p>
+          <div className="hc-kicker">Full-service brokerage</div>
+          <p className="hc-display">Your property. Your plan.</p>
+          <h1>PRIME Real Estate Brokerage: Real Estate in London and Grand Bend</h1>
+          <p className="hc-lede">A full-service brokerage for homes, waterfront, land and commercial property in London, Grand Bend and Southwestern Ontario.</p>
           <HomeSearch status={status} />
         </div>
       </section>
@@ -134,31 +136,25 @@ export default function HomePage() {
             </div>
             <Link className="home-property-primary" href="/listings" data-cta="primary">Search properties →</Link>
           </div>
-          <div className="home-property-types" data-cta-group="home-types">
-            <Link href="/listings?asset=residential">Residential →</Link>
-            <Link href="/commercial/">Commercial →</Link>
-            <Link href="/farms/">Farm & land →</Link>
-            <Link href="/waterfront/">Recreational →</Link>
-          </div>
           <section className="start-areas" aria-labelledby="start-areas-heading">
             <h2 id="start-areas-heading">Areas to start with</h2>
             <ul>
               <li>
-                <Link href="/areas/byron/">
+                <Link href="/london/byron/">
                   <img src="/images/homepage/asset-luxury.jpg" alt="Estate home photographed by PRIME Media" />
                   <strong>Byron</strong>
                 </Link>
               </li>
               <li>
-                <Link href="/areas/lake-huron-waterfront/">
+                <Link href="/waterfront/">
                   <img src="/images/homepage/asset-recreational.jpg" alt="Waterfront property at dusk photographed by PRIME Media" />
-                  <strong>Lake Huron shore</strong>
+                  <strong>Waterfront</strong>
                 </Link>
               </li>
               <li>
-                <Link href="/areas/huron-county-farms/">
+                <Link href="/grand-bend/">
                   <img src="/images/homepage/asset-farms.jpg" alt="Aerial view of rural acreage photographed by PRIME Media" />
-                  <strong>Huron County farms</strong>
+                  <strong>Grand Bend</strong>
                 </Link>
               </li>
             </ul>
@@ -176,7 +172,7 @@ export default function HomePage() {
               ['Property search', 'MLS®', 'Public active listings'],
               ['PRIME', 'Local', 'Agents across the region'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
-              ['Your next move', 'Let’s talk', '519 473 9992'],
+              ['Talk to a specialist', 'Ask', 'One conversation'],
             ].map(([label, value, detail]) => (
               <div className="hc-pulse-stat" key={label}>
                 <small>{label}</small>
@@ -209,7 +205,7 @@ export default function HomePage() {
             <h2 className="hc-h2">Homes worth a walk-through.</h2>
             <div className="accent-rule" />
           </div>
-          <Link className="hc-rail-link" href="/listings">All listings →</Link>
+          <span className="hc-rail-link">Featured homes</span>
         </div>
         <details className="home-fold">
           <summary>Show featured London homes</summary>
@@ -229,7 +225,7 @@ export default function HomePage() {
             <h2>Local experts. Broad reach.</h2>
             <div className="accent-rule" />
           </div>
-          <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here.</p>
+          <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
         </div>
         <details className="home-fold">
           <summary>Explore areas in Southwestern Ontario</summary>
@@ -256,7 +252,7 @@ export default function HomePage() {
         </details>
         <div className="hc-coverage-foot">
           <span>Looking in another community? Ask us about local availability.</span>
-          <Link href="/agents">Talk to a PRIME agent →</Link>
+          <Link href="/our-team/">Talk to a PRIME agent →</Link>
         </div>
       </section>
 
@@ -271,15 +267,16 @@ export default function HomePage() {
       <section className="hc-cta">
         <div className="hc-cta-inner">
           <div>
-            <div className="hc-kicker">Talk to a human</div>
-            <h2>Ready when you are.</h2>
-            <p>Buying, selling, or exploring your options? Call the PRIME team.</p>
+            <div className="hc-kicker">Talk to a specialist</div>
+            <h2>Talk to a specialist</h2>
+            <p>Buying, selling, or exploring your options? Ask the PRIME team.</p>
           </div>
           <div className="hc-cta-actions" data-cta-group="home-close">
-            <a data-cta="primary" className="phone" href="tel:+15194739992">Call 519 473 9992</a>
+            <Link data-cta="primary" className="button" href="/contact-us/">Talk to a specialist</Link>
           </div>
         </div>
       </section>
+      <MobileActionBar alertsHref="/home-valuation/" primaryLabel="What's my property worth?" />
     </>
   );
 }

@@ -1,6 +1,5 @@
 import { pageMeta } from '../../components/seo';
 import { AccountDesk } from '../../components/AccountDesk';
-import { VOW_TERMS_VERSION } from '../../lib/vow-terms.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,7 +18,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const sourcePage = typeof query.source === 'string' && query.source.startsWith('/') ? query.source.slice(0, 200) : '/account/';
   return (
     <main className="page narrow">
-      <p className="eyebrow">Consumer account · version {VOW_TERMS_VERSION}</p>
+      <p className="eyebrow">Consumer account</p>
       <AccountDesk preview={preview} area={area} asset={asset} sourcePage={sourcePage} />
     </main>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { reportConfirmedLead } from './report-lead';
 
 type Specialist = { label: string; email: string; contact: string };
 
@@ -85,6 +86,7 @@ export function ListingActions({
     });
     const data = await response.json();
     if (!response.ok || data.ok === false) return data.error || 'The request was not saved. Call 519 473 9992.';
+    if (kind === 'showing') reportConfirmedLead(data, { lead_type: 'showing', source_page: '/listings/', asset_class: 'residential', area: city });
     return kind === 'showing'
       ? 'Request received. This is a requested time, not a confirmed booking. Reference ' + data.reference
       : 'Question received. Reference ' + data.reference;

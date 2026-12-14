@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { reportConfirmedLead } from './report-lead';
 
 export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: string }) {
   const [status, setStatus] = useState<string | null>(null);
@@ -34,6 +35,7 @@ export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: s
         }),
       });
       const data = await response.json();
+      if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: 'sales', source_page: sourcePage, asset_class: 'residential', area });
       setStatus(!response.ok || data.ok === false
         ? (data.error || 'The request was not saved. Call 519 473 9992.')
         : 'Thank you. The PRIME team has your request. Reference ' + data.reference);
