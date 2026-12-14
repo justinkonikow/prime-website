@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url';
 
 const PROMISE = 'A PRIME specialist will email your value range within one business day.';
-const CALL = 'A PRIME specialist will call you within one business day.';
+const FOLLOW = 'A PRIME specialist will call you and email your value range within one business day.';
 const PICKER_NOTE = "No time works? We'll email your value range either way.";
 const WATCH = 'Ask PRIME to watch this area';
 
@@ -56,16 +56,19 @@ export function smokeFindings(samples) {
     need(hasNoindex(sample), flag + ' preview sends noindex');
     need(!hasAnalytics(sample.body), flag + ' preview has no analytics tag');
     need(visible.includes('data-value-path="' + path + '"'), flag + ' renders ' + path);
-    need(visible.includes(PROMISE), flag + ' renders the email promise');
+    const dayCount = (visible.match(/within one business day/g) || []).length;
     if (path === 'soon' || path === 'plan') {
+      need(visible.includes(FOLLOW), flag + ' renders the one follow-up sentence');
+      need(!visible.includes(PROMISE), flag + ' does not repeat the email sentence');
+      need(dayCount === 1, flag + ' says within one business day once');
       need(visible.includes(PICKER_NOTE), flag + ' renders the picker note');
       need(visible.includes('Book a free Pricing Strategy Session'), flag + ' renders the session button');
-    }
-    if (path === 'soon') {
-      need(visible.includes(CALL), flag + ' renders the one-business-day call');
       need(!/call you today|business morning/i.test(visible), flag + ' does not promise a same-day call');
     }
     if (path === 'curious') {
+      need(visible.includes(PROMISE), flag + ' renders the email promise');
+      need(!visible.includes(FOLLOW), flag + ' does not offer a call');
+      need(dayCount === 1, flag + ' says within one business day once');
       need(visible.includes(WATCH), flag + ' renders the area watch link');
       need(visible.includes('tel:+15194739992'), flag + ' renders the office phone link');
       need(!visible.includes('Pick a time for your call'), flag + ' does not open the picker');

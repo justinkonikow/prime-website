@@ -8,8 +8,8 @@ import {
   PHONE_TEL,
   PROPERTY_TYPES,
   SELLER_CONSENT,
-  CALL_PROMISE,
   PICKER_NOTE,
+  SESSION_FOLLOW_UP,
   SESSION_OFFER,
   TIMELINES,
   VALUE_RANGE_PROMISE,
@@ -248,19 +248,14 @@ export function ValuationForm({
     const session = path === 'soon' || path === 'plan';
     return (
       <div className="thank-you" role="status" data-valuation-preview={preview || undefined} data-value-path={path}>
-        {path === 'soon' ? (
-          <>
-            <h2>You&apos;re moving soon.</h2>
-            <p>Thanks, {firstName || 'there'}. {CALL_PROMISE}</p>
-          </>
-        ) : null}
-        {path === 'plan' ? (
-          <>
-            <h2>Your range is coming. Now let&apos;s build your plan.</h2>
-            <p>Thanks, {firstName || 'there'}. Pick a time for a free Pricing Strategy Session.</p>
-          </>
-        ) : null}
-        <p>{VALUE_RANGE_PROMISE}</p>
+        {path === 'soon' ? <h2>You&apos;re moving soon.</h2> : null}
+        {path === 'plan' ? <h2>Your range is coming. Now let&apos;s build your plan.</h2> : null}
+        {session ? (
+          <p>Thanks, {firstName || 'there'}. {SESSION_FOLLOW_UP}</p>
+        ) : (
+          <p>{VALUE_RANGE_PROMISE}</p>
+        )}
+        {path === 'plan' ? <p>Pick a time for a free Pricing Strategy Session.</p> : null}
         {path === 'curious' ? (
           <p>
             <a href={areaWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>

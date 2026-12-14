@@ -9,7 +9,7 @@ import { pageMetadata } from '../lib/page-metadata.mjs';
 import { areaLede } from '../lib/area-lede.mjs';
 import { areaWatchHref } from '../lib/area-watch.mjs';
 import { valuationPreview } from '../lib/valuation-preview.mjs';
-import { CALL_PROMISE, PICKER_NOTE, VALUE_RANGE_PROMISE } from '../lib/seller-copy.mjs';
+import { PICKER_NOTE, SESSION_FOLLOW_UP, VALUE_RANGE_PROMISE } from '../lib/seller-copy.mjs';
 import { visitorMessage } from '../lib/visitor-mail.mjs';
 import { SoldGatePlaceholder } from '../lib/sold-gate.mjs';
 import { soldGet } from '../lib/vow-member-routes.mjs';
@@ -103,10 +103,10 @@ test('curious thank-you offers the area watch and the office phone, and soon doe
   assert.match(thanks, /Ask PRIME to watch this area/);
   assert.match(thanks, /areaWatchHref\(draft\.area \|\| initialArea\)/);
   assert.match(thanks, /tel:' \+ PHONE_TEL/);
-  assert.match(thanks, /\{CALL_PROMISE\}/);
+  assert.match(thanks, /\{SESSION_FOLLOW_UP\}/);
   assert.match(thanks, /\{PICKER_NOTE\}/);
   assert.doesNotMatch(thanks, /call you today|business morning|first thing the next/);
-  assert.equal(CALL_PROMISE, 'A PRIME specialist will call you within one business day.');
+  assert.equal(SESSION_FOLLOW_UP, 'A PRIME specialist will call you and email your value range within one business day.');
   assert.equal(PICKER_NOTE, "No time works? We'll email your value range either way.");
   assert.equal(areaWatchHref('London'), '/london/#area-alert');
   assert.equal(areaWatchHref('Exeter'), '/exeter/#area-alert');
@@ -135,8 +135,8 @@ test('curious thank-you offers the area watch and the office phone, and soon doe
     timeline: '0-3',
     sourcePage: '/home-valuation/',
   }, { SITE_ORIGIN: 'https://prototype.primebrokerage.ca' });
-  assert.match(soon.text, new RegExp(CALL_PROMISE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.match(soon.text, new RegExp(VALUE_RANGE_PROMISE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(soon.text, new RegExp(SESSION_FOLLOW_UP.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.equal((soon.text.match(/within one business day/g) || []).length, 1);
   assert.doesNotMatch(soon.text, /call you today|business morning|first thing the next/);
 });
 
@@ -161,14 +161,10 @@ test('thanks timeline query is a preview alias and does not apply without the pr
 });
 
 test('the smoke checker stays on status and aggregate markup', () => {
-  const visible = [
-    '<h1>What Is My Home Worth?</h1>',
-    '<div class="thank-you" data-value-path="PATH">',
-    '<p>' + VALUE_RANGE_PROMISE + '</p>',
-  ].join('');
-  const soon = visible.replace('PATH', 'soon') + '<p>' + CALL_PROMISE + '</p><p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
-  const plan = visible.replace('PATH', 'plan') + '<p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
-  const curious = visible.replace('PATH', 'curious') + '<a href="/alerts/">Ask PRIME to watch this area</a><a href="tel:+15194739992">519 473 9992</a>';
+  const shell = path => '<div class="thank-you" data-value-path="' + path + '">';
+  const soon = shell('soon') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
+  const plan = shell('plan') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
+  const curious = shell('curious') + '<p>' + VALUE_RANGE_PROMISE + '</p><a href="/alerts/">Ask PRIME to watch this area</a><a href="tel:+15194739992">519 473 9992</a>';
   const sample = (body, status = 200) => ({ status, robots: 'noindex, nofollow', body });
   const previews = {
     soon: sample(soon),
