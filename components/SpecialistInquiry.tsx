@@ -8,12 +8,18 @@ export function SpecialistInquiry({
   heading,
   area = '',
   showAgreement = false,
+  watchOffer = false,
+  watchLabel = 'Ask PRIME to watch this',
+  criteria = '',
 }: {
   sourcePage: string;
   assetClass: string;
   heading: string;
   area?: string;
   showAgreement?: boolean;
+  watchOffer?: boolean;
+  watchLabel?: string;
+  criteria?: string;
 }) {
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -34,10 +40,10 @@ export function SpecialistInquiry({
         body: JSON.stringify({
           name: form.get('name'),
           email: form.get('email'),
-          message: form.get('message'),
+          message: String(form.get('message') || '') + (form.get('watch') === 'yes' ? ' Ask PRIME to watch this. Do not send automated listing emails. ' + criteria : ''),
           city: area,
           intent: 'general',
-          kind: 'info',
+          kind: form.get('watch') === 'yes' ? 'alert' : 'info',
           asset: assetClass === 'farms_land' ? 'farm' : assetClass === 'waterfront' ? 'recreational' : assetClass === 'commercial' ? 'commercial' : 'residential',
           assetClass,
           sourcePage,
@@ -67,8 +73,14 @@ export function SpecialistInquiry({
         <input name="consent" type="checkbox" value="yes" required />
         <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
       </label>
+      {watchOffer ? (
+        <label className="check">
+          <input name="watch" type="checkbox" value="yes" />
+          <span>{watchLabel}. This asks PRIME to watch the search. It does not send automated listing emails.</span>
+        </label>
+      ) : null}
       {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
-      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to the PRIME team'}</button>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send'}</button>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

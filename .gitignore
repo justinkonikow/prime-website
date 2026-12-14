@@ -3,6 +3,7 @@ dist/
 .next/
 data/leads/
 data/vow-audit/
+data/consumers/
 .env
 .env.*
 !.env.example

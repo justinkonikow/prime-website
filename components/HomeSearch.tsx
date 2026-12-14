@@ -20,11 +20,10 @@ export function HomeSearch({ status }: { status: string }) {
         </div>
         <button className="hc-search-btn" type="submit">Search →</button>
       </form>
-      <div className="hero-actions">
-        <Link className="button" href="/home-valuation/">What&apos;s my property worth?</Link>
-        <Link className="button secondary" href="/alerts/">Get matching listings by email</Link>
-        <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
+      <div className="hero-actions" data-cta-group="home-search">
+        <Link data-cta="secondary" className="button" href="/home-valuation/">What&apos;s my property worth?</Link>
       </div>
+      <p>Or call <a href="tel:+15194739992">Call 519 473 9992</a>. Matching listings are an <Link href="/alerts/">email request</Link>, not an automated alert.</p>
       <div className="hc-chips">
         <span>Try</span>
         <button className="hc-chip warm" type="button" onClick={() => go({ city: 'London', asset: 'residential' })}>London homes</button>

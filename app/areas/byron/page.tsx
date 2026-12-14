@@ -51,6 +51,7 @@ export default function ByronPage() {
       sourcePage="/areas/byron/"
       assetClass="residential"
       area="Byron"
+      soldCity="London"
       criteria="Active listings in Byron, London"
       alertHeading="Ask PRIME to watch Byron"
       inquiryHeading="Ask the PRIME team"

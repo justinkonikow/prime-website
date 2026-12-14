@@ -8,9 +8,7 @@ Phase 1, which this build implements: sold search is a password-protected area f
 
 Public active listings and authenticated sold search use different tokens. `AMPRE_IDX_TOKEN` is the only credential for unauthenticated residential listing calls to `https://query.ampre.ca/odata/Property` (`/`, `/listings/`, `/listings/[key]/`, `/api/listings`). `TREB_VOW_TOKEN` is limited to signed-in VOW routes (`/sold/`, `/api/sold`). If `AMPRE_IDX_TOKEN` is unset, public listing pages fail closed with `reason: missing_idx_token` and do not show sample rows. Upstream IDX failures log the HTTP status and a short OData error code and message. They do not log the token, request headers, or listing rows. Logout stores the session id until its expiry under `MEMBER_DIRECTORY` or `VOW_AUDIT_DIRECTORY` (memory only when neither directory is set), so a replayed `prime_member` cookie is rejected before the 60-minute timeout.
 
-Phase 2, which is specified below and not switched on: consumer registration under Appendix B.
-
-`consumerRegistrationEnabled()` in `lib/vow-policy.mjs` always returns false, including when `VOW_CONSUMER_REGISTRATION=1` is set. Test: `reviewer access comes only from the environment and consumer registration stays off`.
+Phase 2, consumer registration under Appendix B, is on. The brokerage confirmed PropTx VOW approval and the sold feed. `consumerRegistrationEnabled()` in `lib/vow-policy.mjs` returns true. Sold rows are still withheld until the visitor verifies an email and accepts the current terms. The reviewer account is unchanged.
 
 ## Definitions that drive the site
 
@@ -84,7 +82,7 @@ Phase 2, which is specified below and not switched on: consumer registration und
 | 20(vi) | Refresh at least every 24 hours. | Met as a refusal of stale data, with the time shown. | `assertFeedFresh` | stale-data test |
 | 20(vii) | Member contact separate from other brokerages’ listings. | Met. | card vs chrome | — |
 | 21, 22 | Password protection and the bona fide / not-guaranteed notices. | Met. Phase 1 users are members and the reviewer, not the public. | `app/sold/page.tsx` | notices test |
-| 23, 24, Appendix B | Consumer name, verified email, terms, username, 90-day password. | Not built. Phase 2. | `consumerRegistrationEnabled` | stays off |
+| 23, 24, Appendix B | Consumer name, verified email, terms, username, 90-day password. | Met. Free registration stores the acceptance time and terms version, and sold search waits for the verified email. | `app/account/page.tsx`, `lib/vow-accounts.mjs` | `terms acceptance, timeout and audit` |
 | 25 | Security against scraping and a 60-minute inactivity timeout. | Met. Session `lastActivityAt` plus `expiresAt` are 60 minutes. A signed-in visit to `/sold/` refreshes that window. | `lib/member-session.mjs`, `app/sold/activity.ts` | `expires after 60 minutes` |
 | 26 | Exclude realtors from consumer access, follow up with frequent users, track suspicious use. | Not applicable for phase 1 consumer access. Member access is the opposite: it is for PRIME brokers and salespersons. Suspicious use is the audit log plus rate limit. | `lib/vow-audit.mjs` | audit test |
 | 27–30 | Further PropTx access rules, audit trail, and access for PropTx to monitor traffic. | Met for the reviewer role and the audit log. | reviewer login, `lib/vow-audit.mjs` | reviewer test |
@@ -96,7 +94,7 @@ Phase 2, which is specified below and not switched on: consumer registration und
 | 39 | Do not share the feed or credentials. | Met. Credentials stay in the environment. | `.env.example` | reviewer test |
 | 40 | Do not merge feeds or monetize them. Derivative tools only for residential brokerage. | Met. No public sold module and no CSV. | export route | bulk export test |
 | 41–44, Appendix A | Archive data, RESO endpoint, image counts, `internet` / `disp_addr` flags. | Not applicable for phase 1. Archive access is not requested. Display flags for address and internet are already honoured on current rows. | `lib/vow-data.mjs` | address-withheld test |
-| Appendix B | Consumer terms of use. | Not built. See Phase 2. | — | stays off |
+| Appendix B | Consumer terms of use. | Met. The visitor opens the terms, then accepts that version. | `lib/vow-terms.mjs` | `terms acceptance, timeout and audit` |
 | Appendix C | Compliance survey. | Not applicable to the website. A person completes it. | — | — |
 
 ## Password policy
@@ -120,11 +118,9 @@ The character recipe is this site’s reading of “reasonable security precauti
 - `listingJsonLd` returns null for a sold price or sold status even if listing display is approved.
 - GA4 is omitted on `/sold/`. Events elsewhere cannot include listing id, address, or price fields.
 
-## Phase 2 specification (not built)
+## Phase 2 specification (built)
 
-Do not turn this on. `consumerRegistrationEnabled()` ignores any environment flag.
-
-When a later change builds it, Appendix B requires all of the following before a consumer can search:
+`consumerRegistrationEnabled()` returns true. Appendix B requires all of the following before a consumer can search:
 
 1. The consumer gives their name and a valid email. PRIME sends a confirmation email. Access starts only after that address is verified and the consumer has agreed to the terms.
 2. A username and password unique on this VOW. One email, one username. Passwords last at most 90 days and then must be renewed. PRIME keeps the name, email, username, and current password for at least 180 days after the password expires, and can give that record to PropTx if PropTx identifies a suspected breach.
@@ -133,7 +129,7 @@ When a later change builds it, Appendix B requires all of the following before a
 5. Realtors are excluded from consumer access. Frequent or commercial-looking use is reviewed. A request to remove personal information is honoured, and PropTx and the listing brokerage are told so the listing can be set not to display.
 6. The same 100-listing cap, brokerage display, 24-hour refresh, notices, copyright line, and audit log apply to consumer sessions.
 
-Until that work is done, consumers have no sold-search account.
+A verified consumer can search. The account is stored with a scrypt password hash under the consumer directory beside the member directory. Marketing consent is a separate unchecked checkbox. The session ends after 60 minutes without activity.
 
 ## Tests
 

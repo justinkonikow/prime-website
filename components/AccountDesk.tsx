@@ -1,0 +1,185 @@
+'use client';
+
+import { FormEvent, useEffect, useState } from 'react';
+
+type Preview = '' | 'signup' | 'terms' | 'welcome';
+
+const TERMS_PREVIEW = 'PRIME VOW Terms of Use. You are a consumer with a bona fide interest in the purchase, sale, or lease of residential real estate. Listing information is for your personal use. This is not a representation agreement.';
+
+export function AccountDesk({
+  preview = '',
+  area = '',
+  asset = '',
+  sourcePage = '/account/',
+}: {
+  preview?: Preview;
+  area?: string;
+  asset?: string;
+  sourcePage?: string;
+}) {
+  const [step, setStep] = useState<'signup' | 'terms' | 'welcome' | 'check'>(preview === 'welcome' ? 'welcome' : preview === 'terms' ? 'terms' : 'signup');
+  const [terms, setTerms] = useState(preview === 'terms' ? TERMS_PREVIEW : '');
+  const [receipt, setReceipt] = useState(preview ? 'preview' : '');
+  const [status, setStatus] = useState('');
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    if (preview) return;
+    const hash = window.location.hash.replace(/^#/, '');
+    const verify = hash.startsWith('verify=') ? decodeURIComponent(hash.slice('verify='.length)) : '';
+    const magic = hash.startsWith('magic=') ? decodeURIComponent(hash.slice('magic='.length)) : '';
+    if (!verify && !magic) return;
+    const token = verify || magic;
+    const path = verify ? '/api/account/verify/' : '/api/account/magic/';
+    fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }) })
+      .then(async response => {
+        if (response.ok) setStep('welcome');
+        else setStatus('That link is invalid or expired.');
+      })
+      .catch(() => setStatus('That link is invalid or expired.'));
+    window.history.replaceState(null, '', window.location.pathname);
+  }, [preview]);
+
+  async function openTerms() {
+    if (preview) {
+      setTerms(TERMS_PREVIEW);
+      setReceipt('preview');
+      setStep('terms');
+      return;
+    }
+    setPending(true);
+    try {
+      const response = await fetch('/api/account/terms/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The terms could not be opened.');
+      setTerms(data.text || '');
+      setReceipt(data.receipt || '');
+      setStep('terms');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'The terms could not be opened.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function register(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (preview) {
+      setStep('welcome');
+      return;
+    }
+    const form = new FormData(event.currentTarget);
+    if (!receipt) {
+      setStatus('Open the VOW terms before you accept them.');
+      return;
+    }
+    setPending(true);
+    setStatus('');
+    try {
+      const response = await fetch('/api/account/register/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: form.get('name'),
+          email: form.get('email'),
+          phone: form.get('phone'),
+          password: form.get('password'),
+          termsAccepted: form.get('terms') === 'yes',
+          privacyAccepted: form.get('privacy') === 'yes',
+          bonaFideInterest: form.get('bonaFide') === 'yes',
+          relationshipAcknowledged: form.get('relationship') === 'yes',
+          marketingConsent: form.get('marketing') === 'yes',
+          termsReceipt: receipt,
+          city: area,
+          asset,
+          sourcePage,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The account was not created.');
+      setStep('check');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'The account was not created.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  if (step === 'welcome') {
+    return (
+      <div className="account-welcome" data-account-preview="welcome">
+        <h1>Your email is verified</h1>
+        <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
+        <p><a className="button" href="/areas/grand-bend-homes/">Back to the area pages</a></p>
+      </div>
+    );
+  }
+
+  if (step === 'check') {
+    return (
+      <div className="account-welcome">
+        <h1>Check your email</h1>
+        <p>Open the verification link before any sold prices are shown. The link expires in 30 minutes.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="account-desk" data-account-preview={preview || undefined}>
+      <h1>Create a free account</h1>
+      <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
+      {step === 'terms' ? (
+        <section className="account-terms" data-account-step="terms">
+          <h2>VOW terms of use</h2>
+          <pre>{terms}</pre>
+          <button type="button" onClick={() => setStep('signup')}>Back to sign up</button>
+        </section>
+      ) : null}
+      <form className="inquiry-form" onSubmit={register}>
+        <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview Visitor' : ''} /></label>
+        <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
+        <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
+        <label className="field"><span>Password</span><input name="password" type="password" required autoComplete="new-password" minLength={12} maxLength={128} defaultValue={preview ? 'Preview-pass-1' : ''} /></label>
+        <p>At least 12 characters, with upper-case, lower-case and a digit. Or use the email sign-in link after you verify.</p>
+        <p><button type="button" onClick={openTerms} disabled={pending}>Read the VOW terms</button></p>
+        <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the VOW Terms of Use, version {preview ? '2026-12-13' : 'shown above'}.</span></label>
+        <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
+        <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I have a bona fide interest in the purchase, sale, or lease of residential real estate, and I will not use this information for a commercial purpose.</span></label>
+        <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I understand this is a broker-consumer relationship for my own search. It is not a representation agreement and it creates no financial obligation.</span></label>
+        <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
+        <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create my free account'}</button>
+        {status ? <p role="status">{status}</p> : null}
+      </form>
+      <details>
+        <summary>Already registered? Email me a sign-in link</summary>
+        <MagicLink preview={preview !== ''} />
+      </details>
+    </div>
+  );
+}
+
+function MagicLink({ preview }: { preview: boolean }) {
+  const [status, setStatus] = useState('');
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (preview) {
+      setStatus('Preview only. No email was sent.');
+      return;
+    }
+    const email = new FormData(event.currentTarget).get('email');
+    const response = await fetch('/api/account/magic/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await response.json().catch(() => ({}));
+    setStatus(response.ok ? 'If that email has a verified account, a sign-in link is on its way.' : (data.error || 'The link could not be sent.'));
+  }
+  return (
+    <form className="inquiry-form" onSubmit={submit}>
+      <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} /></label>
+      <button type="submit">Email me a sign-in link</button>
+      {status ? <p role="status">{status}</p> : null}
+    </form>
+  );
+}

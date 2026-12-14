@@ -19,7 +19,7 @@ export default function RecreationalPage() {
       title="Recreational property."
       lede="Some properties are for living, and some are for getting away."
       actions={[
-        { href: '#area-alert', label: 'Talk with a specialist' },
+        { href: '#area-alert', label: 'Talk with a PRIME specialist' },
         { href: '/home-valuation/?type=recreational&area=Southwestern%20Ontario', label: "What's my property worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=recreational&area=Southwestern%20Ontario"

@@ -3,6 +3,7 @@ import '../src/responsive.css';
 import './claude.css';
 import { Chrome } from '../components/Chrome';
 import { JsonLd } from '../components/JsonLd';
+import { AccountActivity } from '../components/AccountActivity';
 import { Analytics } from '../components/Analytics';
 import { MeasureEvents } from '../components/MeasureEvents';
 import { organizationJsonLd, websiteJsonLd } from '../lib/structured-data.mjs';
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        <AccountActivity />
         <Analytics />
         <MeasureEvents />
         <Chrome>{children}</Chrome>

@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 
@@ -35,14 +35,12 @@ export default function NewHomesPage() {
         <h2>A home shaped around you at Sunningdale Court.</h2>
         <p>Explore custom-home options with Crown Homes in north London. Sunningdale Court sits south of Sunningdale Road, between Medway Valley and Wonderland Road. Start with the way you want to live, then compare the home design and setting that fit your plans.</p>
         <p>Sunningdale Court and Sunningdale Crossing are separate communities. Let us know which one interests you so your questions reach the right project.</p>
-        <Link className="button" href="/contact/">Ask PRIME about Crown Homes</Link>
       </section>
       <section className="platform-project" id="landings-port-stanley">
         <div className="eyebrow">Port Stanley · Domus Developments</div>
         <h2>Your next chapter at Landings Port Stanley.</h2>
         <p>The Landings Condos is a Domus Developments community in Port Stanley. Its bungalow townhome designs put everyday living on the main floor, with basement space offering flexibility. Compare the layout, garage, and storage with the way you want to use your home, whether you are buying or preparing to sell.</p>
-        <Link className="button" href="/contact/">Ask PRIME about Landings</Link>
-        <p className="representation-note">An inquiry does not reserve a property or create a representation agreement.</p>
+        <SpecialistInquiry sourcePage="/new-development/" assetClass="new_development" area="London" heading="Ask a new-development specialist" showAgreement />
       </section>
       <p className="fine-print">Prices, available homes, and completion dates can change. Contact PRIME for the current details of a specific home or lot before making plans.</p>
     </PlatformLanding>

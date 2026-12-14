@@ -18,7 +18,7 @@ const LINKS = [
 
 const FOOTER = [
   ['Buy', [['Listings', '/listings'], ['Byron', '/areas/byron/'], ['Lake Huron waterfront', '/areas/lake-huron-waterfront/'], ['Huron County farms', '/areas/huron-county-farms/'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
-  ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers'], ['Property search portal', '/alerts']]],
+  ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy']]],
 ];
@@ -63,7 +63,7 @@ export function Chrome({ children }: { children: React.ReactNode }) {
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
-          <Link className="button" href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
+          <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
         </div>
       </nav>
       <span id="main" tabIndex={-1} />

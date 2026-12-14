@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SaveSearch } from './SaveSearch';
 
 type Specialist = { label: string; email: string; contact: string };
 
@@ -36,7 +35,6 @@ export function ListingActions({
   const [saved, setSaved] = useState(false);
   const [day, setDay] = useState(days()[0]?.iso || '');
   const [showingStatus, setShowingStatus] = useState<string | null>(null);
-  const [questionStatus, setQuestionStatus] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
 
   useEffect(() => {
@@ -60,7 +58,7 @@ export function ListingActions({
     }
   }
 
-  async function send(kind: 'showing' | 'info', form: FormData) {
+  async function send(kind: 'showing' | 'info' | 'alert', form: FormData) {
     if (form.get('consent') !== 'yes') return 'Please agree to be contacted about this inquiry.';
     const preferredTime = kind === 'showing' ? day + ' ' + String(form.get('time') || '') : '';
     const response = await fetch('/api/leads/', {
@@ -81,7 +79,7 @@ export function ListingActions({
         replyMethod: form.get('replyMethod'),
         preferredTime,
         sourcePage: '/listings/',
-        subject: kind === 'showing' ? 'Showing request' : 'Listing question',
+        subject: kind === 'showing' ? 'Showing request' : kind === 'alert' ? 'Ask PRIME to watch this' : 'Listing question',
         consent: true,
       }),
     });
@@ -94,17 +92,13 @@ export function ListingActions({
 
   async function onShowing(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const purpose = String(form.get('purpose') || 'question');
+    const kind = purpose === 'showing' ? 'showing' : purpose === 'watch' ? 'alert' : 'info';
+    if (purpose === 'watch') form.set('message', String(form.get('message') || '') + ' Ask PRIME to watch this. Do not send automated listing emails.');
     setPending('showing');
-    try { setShowingStatus(await send('showing', new FormData(event.currentTarget))); }
+    try { setShowingStatus(await send(kind, form)); }
     catch { setShowingStatus('The request was not saved. Call 519 473 9992.'); }
-    finally { setPending(null); }
-  }
-
-  async function onQuestion(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPending('question');
-    try { setQuestionStatus(await send('info', new FormData(event.currentTarget))); }
-    catch { setQuestionStatus('The question was not saved. Call 519 473 9992.'); }
     finally { setPending(null); }
   }
 
@@ -118,15 +112,22 @@ export function ListingActions({
         <p><a href="/our-team/">Meet the team</a></p>
       </section>
       <section>
-        <h2>Book a showing</h2>
-        <p>Pick a day and a time. PRIME treats this as a request, not a confirmed booking.</p>
+        <h2>Ask about this home</h2>
+        <p>One request covers a question, a showing, or asking PRIME to watch this property. Nothing here sends automated listing emails. Book a showing is a request, not a confirmed booking.</p>
         <div className="day-strip" role="listbox" aria-label="Requested day">
           {days().map(item => (
             <button type="button" key={item.iso} aria-pressed={day === item.iso} onClick={() => setDay(item.iso)}>{item.label}</button>
           ))}
         </div>
         <form className="inquiry-form" onSubmit={onShowing}>
-          <label className="field"><span>Requested time</span>
+          <label className="field"><span>What do you need?</span>
+            <select name="purpose" defaultValue="question">
+              <option value="question">Ask a question</option>
+              <option value="showing">Book a showing</option>
+              <option value="watch">Ask PRIME to watch this</option>
+            </select>
+          </label>
+          <label className="field"><span>Requested time, if you want a showing</span>
             <select name="time" defaultValue="Morning">
               <option>Morning</option>
               <option>Afternoon</option>
@@ -148,44 +149,10 @@ export function ListingActions({
             <input name="consent" type="checkbox" value="yes" required />
             <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
           </label>
-          <button type="submit" disabled={pending === 'showing'}>Request this time</button>
+          <button type="submit" disabled={pending === 'showing'}>Send to PRIME</button>
         </form>
         {showingStatus ? <p role="status">{showingStatus}</p> : null}
-      </section>
-      <section>
-        <h2>Ask a question</h2>
-        <form className="inquiry-form" onSubmit={onQuestion}>
-          <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
-          <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
-          <label className="field"><span>Question</span><textarea name="message" required rows={4} maxLength={4000} /></label>
-          <label className="field"><span>Preferred reply</span>
-            <select name="replyMethod" defaultValue="email">
-              <option value="email">Email</option>
-              <option value="phone">Phone</option>
-              <option value="either">Either</option>
-            </select>
-          </label>
-          <label className="check">
-            <input name="consent" type="checkbox" value="yes" required />
-            <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
-          </label>
-          <button type="submit" disabled={pending === 'question'}>Send question</button>
-        </form>
-        {questionStatus ? <p role="status">{questionStatus}</p> : null}
-      </section>
-      <section>
-        <h2>Ask PRIME to watch this property</h2>
         <button type="button" onClick={toggleFavourite}>{saved ? 'Saved on this device' : 'Save on this device'}</button>
-        <SaveSearch
-          sourcePage="/listings/"
-          alertKind="watch_property"
-          assetClass="residential"
-          area={city}
-          criteria={city ? 'Watch a saved property in ' + city : 'Watch a saved property'}
-          listingId={listingId}
-          listingAddr={address}
-          buttonLabel="Ask PRIME to watch this"
-        />
       </section>
     </div>
   );

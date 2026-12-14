@@ -1,13 +1,19 @@
 import type { MetadataRoute } from 'next';
 import { sitemapEntries, sitemapIds } from '../lib/seo-catalog.mjs';
+import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
 import { AGENTS } from '../lib/roster.mjs';
 
 export async function generateSitemaps() {
   return sitemapIds().map(id => ({ id }));
 }
 
-export default function sitemap({ id }: { id: string }): MetadataRoute.Sitemap {
+export default async function sitemap({ id }: { id: string }): Promise<MetadataRoute.Sitemap> {
   const paths = [...sitemapEntries(id)];
+  if (id === 'communities') {
+    for (const path of await qualifiedAssetPaths()) {
+      if (!paths.includes(path)) paths.push(path);
+    }
+  }
   if (id === 'agents') {
     for (const agent of AGENTS) paths.push('/agents/' + agent.slug + '/');
   }

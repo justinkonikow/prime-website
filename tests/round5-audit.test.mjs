@@ -197,7 +197,8 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.match(text, /South Huron/);
   assert.match(text, /Ashfield-Colborne-Wawanosh/);
   assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Your property\. Your plan\. Local people with global reach/);
-  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
+  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /email request/);
+  assert.doesNotMatch(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /When are you thinking of moving/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /Within 3 months/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /In 3 to 12 months/);

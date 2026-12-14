@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { LeadForm } from './LeadForm';
 import { SaveSearch } from './SaveSearch';
 
 const CITIES = ['All', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
@@ -35,7 +34,6 @@ function money(value: number | null) {
 }
 
 export function ListingsBrowser({ initial, feed }: { initial: Record<string, string>; feed: ActiveFeed }) {
-  const [open, setOpen] = useState(false);
   const asset = initial.asset || 'residential';
   const transaction = initial.transaction || 'sale';
   const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';
@@ -110,13 +108,6 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
           ) : null}
         </div>
       )}
-      <section className="notice">
-        <div className="eyebrow">A search with a next step</div>
-        <h2>Let PRIME help narrow your search.</h2>
-        <p>Share your criteria and ask our team about suitable properties.</p>
-        <button type="button" onClick={() => setOpen(true)}>Help me find a property</button>
-        {open && <LeadForm sourcePage="/listings" intent="buy" asset="residential" subject="Help finding a property" />}
-      </section>
     </>
   );
 }

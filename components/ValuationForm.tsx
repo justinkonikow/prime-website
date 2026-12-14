@@ -38,7 +38,7 @@ function ReplyPromise() {
   return (
     <div className="reply-promise">
       <p>A PRIME specialist replies within one business day.</p>
-      <p>Prefer to talk now? <a className="button" href={'tel:' + PHONE_TEL}>Call 519 473 9992</a></p>
+      <p>Prefer to talk now? Call 519 473 9992.</p>
     </div>
   );
 }
@@ -87,7 +87,6 @@ function CallPicker({
         </fieldset>
       ))}
       <button type="submit" disabled={pending || !choice}>{pending ? 'Sending…' : 'Book my call'}</button>
-      <p>Prefer to talk now? Call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p>
     </form>
   );
 }

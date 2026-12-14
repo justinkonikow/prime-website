@@ -49,6 +49,7 @@ export default function LakeHuronPage() {
       sourcePage="/areas/lake-huron-waterfront/"
       assetClass="waterfront"
       area="Grand Bend to Bayfield"
+      soldCity="Grand Bend"
       criteria="Active listings in Lambton Shores, South Huron, and Bluewater"
       alertHeading="Ask PRIME to watch the shore"
       inquiryHeading="Ask a PRIME waterfront specialist"

@@ -51,11 +51,10 @@ export function PlatformLanding({
           <div className="hc-kicker">{eyebrow}</div>
           <h1>{title}</h1>
           <p className="hc-lede">{lede}</p>
-          <div className="platform-cta">
-            {actions.map(action => (
-              <Link className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
+          <div className="platform-cta" data-cta-group="hero">
+            {actions.slice(0, 2).map(action => (
+              <Link data-cta={action.secondary ? 'secondary' : 'primary'} className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
             ))}
-            <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
           </div>
           <p className="hero-proof">Better pricing · Better marketing · Better negotiation · Better results</p>
         </div>
@@ -76,7 +75,7 @@ export function PlatformLanding({
         </div>
       </section>
       {notices ? <section className="page platform-notices"><LegalFinePrint /></section> : null}
-      <MobileActionBar alertsHref={alertsHref} valueHref={valueHref} />
+      <MobileActionBar alertsHref={(actions.find(action => !action.secondary) || actions[0])?.href || alertsHref} primaryLabel={(actions.find(action => !action.secondary) || actions[0])?.label || 'Ask'} />
     </>
   );
 }

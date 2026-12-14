@@ -83,8 +83,8 @@ test('notices, password policy, inactivity and audit logging', async () => {
   assert.equal(JSON.stringify(stored).includes('nope'), false);
 });
 
-test('reviewer access comes only from the environment and consumer registration stays off', async () => {
-  assert.equal(consumerRegistrationEnabled(), false);
+test('reviewer access comes only from the environment and consumer registration is on', async () => {
+  assert.equal(consumerRegistrationEnabled(), true);
   assert.equal(reviewerCredentials({}), null);
   const reviewerEnv = {
     ...env,

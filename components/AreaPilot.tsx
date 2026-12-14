@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { SaveSearch } from './SaveSearch';
 import { SpecialistInquiry } from './SpecialistInquiry';
 import { ActiveClassList } from './ActiveClassList';
-import { SalesRequest } from './SalesRequest';
 import { LegalFinePrint } from './LegalFinePrint';
+import { SoldNearby } from './SoldNearby';
+import { specialistAsk } from '../lib/cta.mjs';
 import { MobileActionBar } from './MobileActionBar';
 import { TeamStrip } from './TeamStrip';
 import { ReviewsBlock } from './ReviewsBlock';
@@ -64,6 +64,7 @@ export function AreaPilot({
   cta,
   worthHref,
   guide,
+  intro = '',
   copyApproved = false,
   specialist,
   stats,
@@ -79,6 +80,7 @@ export function AreaPilot({
   listingsHeading = 'Active listings',
   selection = false,
   salesArea = '',
+  soldCity = '',
   typeLinks = [],
   teamSlugs,
   breadcrumb = true,
@@ -92,6 +94,7 @@ export function AreaPilot({
   cta?: { href: string; label: string };
   worthHref?: string;
   guide: string;
+  intro?: string;
   copyApproved?: boolean;
   specialist: { label: string; email: string; contact: string };
   stats: Stats;
@@ -107,12 +110,14 @@ export function AreaPilot({
   listingsHeading?: string;
   selection?: boolean;
   salesArea?: string;
+  soldCity?: string;
   typeLinks?: TypeLink[];
   teamSlugs?: string[];
   breadcrumb?: boolean;
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
+  const ask = specialistAsk(area);
   return (
     <>
       {breadcrumb ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: area || title, path: sourcePage }], sourcePage)} /> : null}
@@ -123,32 +128,22 @@ export function AreaPilot({
           <div className="hc-kicker">{eyebrow}</div>
           <h1>{title}</h1>
           <p className="hc-lede">{lede}</p>
-          <div className="platform-cta">
-            {cta ? <a className="button" href={cta.href}>{cta.label}</a> : null}
-            <a className="button secondary" href="tel:+15194739992">Call 519 473 9992</a>
-            <a className="button secondary" href={valueHref}>What&apos;s my property worth?</a>
+          <div className="platform-cta" data-cta-group="hero">
+            <a data-cta="primary" className="button" href="#specialist">{ask}</a>
+            <a data-cta="secondary" className="button secondary" href={valueHref}>What&apos;s my property worth?</a>
           </div>
           {hook ? <p className="hero-proof">{hook}</p> : null}
         </div>
       </section>
       <section className="page pilot-body">
         <div className="pilot-columns" id="area-alert">
-          <div className="pilot-panel">
-            <SaveSearch
-              inline
-              heading={alertHeading}
-              sourcePage={sourcePage}
-              assetClass={assetClass}
-              area={area}
-              criteria={criteria}
-              buttonLabel={alertHeading}
-            />
-          </div>
-          <div className="pilot-panel">
-            <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={inquiryHeading} showAgreement />
+          <div className="pilot-panel" id="specialist">
+            <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={ask} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} />
             <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a> · <Link href="/our-team/">Meet the team</Link></p>
           </div>
         </div>
+        <SoldNearby city={soldCity || area} area={area} />
+        {intro ? <p className="area-intro">{intro}</p> : null}
         {copyApproved && guide ? (
           <div className="area-copy">
             {guide.split(/\n\n+/).map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
@@ -167,7 +162,6 @@ export function AreaPilot({
             </ul>
           </nav>
         ) : null}
-        {salesArea ? <SalesRequest area={salesArea} sourcePage={sourcePage} /> : null}
         {showStats && stats && stats.count != null ? (
           <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}
@@ -177,7 +171,7 @@ export function AreaPilot({
         <TeamStrip slugs={teamSlugs} />
         <LegalFinePrint />
       </section>
-      <MobileActionBar valueHref={valueHref} />
+      <MobileActionBar alertsHref="#specialist" primaryLabel={ask} />
     </>
   );
 }

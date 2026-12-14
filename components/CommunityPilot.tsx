@@ -3,6 +3,7 @@ import { areaHero } from '../lib/area-heroes.mjs';
 import { specialistArea } from '../lib/specialist-routing.mjs';
 import { allPages } from '../lib/seo-catalog.mjs';
 import { communityTypeLinks } from '../lib/community-links.mjs';
+import { assetPageCopy } from '../lib/asset-page-copy.mjs';
 
 type CommunityPage = {
   path: string;
@@ -11,6 +12,8 @@ type CommunityPage = {
   communityName: string;
   assetClass: string;
   related: string[];
+  pageTemplate?: string;
+  containedIn?: string;
 };
 
 function assetKey(assetClass: string) {
@@ -25,25 +28,27 @@ function typeQuery(assetClass: string) {
   return assetClass;
 }
 
-function typeLinks(page: CommunityPage) {
-  return communityTypeLinks(page, allPages());
+function typeLinks(page: CommunityPage, qualified: string[] | null) {
+  return communityTypeLinks(page, allPages(), qualified ? new Set(qualified) : undefined);
 }
 
-export function CommunityPilot({ page }: { page: CommunityPage }) {
+export function CommunityPilot({ page, qualified = null }: { page: CommunityPage; qualified?: string[] | null }) {
   const name = page.communityName || page.h1;
   const hero = areaHero(page.community, page.assetClass);
   const assetClass = assetKey(page.assetClass);
   const specialist = specialistArea(assetClass === 'farms_land' ? 'farms_land' : assetClass);
+  const copy = assetPageCopy(page);
   return (
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
       eyebrow="The PRIME platform"
       title={page.h1}
-      lede={'Ask the PRIME team about ' + name + '.'}
-      cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
+      lede={name + ' listings, with one way to ask a specialist.'}
+      cta={{ href: '#specialist', label: 'Ask a ' + name + ' specialist' }}
       worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
       guide=""
+      intro={page.pageTemplate === 'community_asset' ? copy.intro : ''}
       copyApproved={false}
       specialist={specialist}
       stats={null}
@@ -53,9 +58,8 @@ export function CommunityPilot({ page }: { page: CommunityPage }) {
       area={name}
       criteria={'Active listings in ' + name}
       alertHeading={'Ask PRIME to watch ' + name}
-      inquiryHeading="Ask the PRIME team"
-      salesArea={name}
-      typeLinks={typeLinks(page)}
+      inquiryHeading={'Ask a ' + name + ' specialist'}
+      typeLinks={typeLinks(page, qualified)}
       breadcrumb={false}
     />
   );

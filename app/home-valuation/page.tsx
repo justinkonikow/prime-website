@@ -34,7 +34,6 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
         {VALUE_BULLETS.map(item => <li key={item}>{item}</li>)}
       </ul>
       <ReviewsBlock />
-      <p>Prefer to speak directly? <a href="tel:+15194739992">Call 519 473 9992.</a></p>
       <p><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );

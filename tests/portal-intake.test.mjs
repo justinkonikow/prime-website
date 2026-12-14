@@ -25,7 +25,7 @@ test('service acknowledgement and email verification precede durable intake; ren
  const session=await f.store.verify(f.sent[0].token,password);assert.equal(jobs.length,0);
  const restarted=createVowAccounts(f.options);
  await Promise.all([restarted.deliverVerifiedIntakes(),f.store.deliverVerifiedIntakes()]);assert.equal(jobs.length,1);
- assert.deepEqual(Object.keys(jobs[0]).sort(),['accountId','acknowledgedAt','email','name','verifiedAt']);
+ assert.deepEqual(Object.keys(jobs[0]).sort(),['accountId','acknowledgedAt','asset','city','email','marketingConsent','name','phone','sourcePage','verifiedAt']);
  assert.equal((await restarted.resolveSession(session.sessionToken)).verified,true);
  f.advance(60001);await f.request();await restarted.verify(f.sent[1].token,password);await restarted.login(registration.email,password);await restarted.deliverVerifiedIntakes();assert.equal(jobs.length,1);
  const state=JSON.parse(await fs.readFile(path.join(f.directory,'accounts.json'),'utf8'));

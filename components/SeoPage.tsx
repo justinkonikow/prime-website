@@ -4,21 +4,25 @@ import { pageByPath, pageJsonLd } from '../lib/seo-catalog.mjs';
 import { renderSeoPageHtml } from '../lib/seo-render.mjs';
 import { CommunityPilot } from './CommunityPilot';
 import { JsonLd } from './JsonLd';
+import { assetPageCopy } from '../lib/asset-page-copy.mjs';
+import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
 
 export function seoMetadata(path: string) {
   const page = pageByPath(path);
   if (!page) return {};
-  return pageMeta(page.title, page.description, page.path, Boolean(page.copyApproved) && page.priority !== 'HOLD');
+  const copy = page.pageTemplate === 'community_asset' ? assetPageCopy(page) : null;
+  return pageMeta(copy?.title || page.title, copy?.description || page.description, page.path, Boolean(page.copyApproved) && page.priority !== 'HOLD');
 }
 
-export function SeoPage({ path }: { path: string }) {
+export async function SeoPage({ path }: { path: string }) {
   const page = pageByPath(path);
   if (!page) notFound();
   if (page.pageTemplate === 'community_hub' || page.pageTemplate === 'community_asset') {
+    const qualified = page.pageTemplate === 'community_hub' ? await qualifiedAssetPaths() : null;
     return (
       <>
         <JsonLd data={pageJsonLd(page)} />
-        <CommunityPilot page={page} />
+        <CommunityPilot page={page} qualified={qualified} />
       </>
     );
   }

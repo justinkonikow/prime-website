@@ -19,7 +19,7 @@ export default function SellersPage() {
       lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: local specialists, a wider reach, and a plan for price, presentation, and negotiation."
       actions={[
         { href: '#seller-value', label: "What's my property worth?" },
-        { href: '/contact/', label: 'Talk with a selling specialist', secondary: true },
+        { href: 'tel:+15194739992', label: 'Call 519 473 9992', secondary: true },
       ]}
       valueHref="#seller-value"
       path="/sellers/"

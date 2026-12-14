@@ -132,10 +132,9 @@ export default function HomePage() {
               <h2 id="home-property-heading">Find a property that fits.</h2>
               <p>Browse recent listings below, or search by location, price and property type.</p>
             </div>
-            <Link className="home-property-primary" href="/listings">Search properties →</Link>
+            <Link className="home-property-primary" href="/listings" data-cta="primary">Search properties →</Link>
           </div>
-          <div className="home-property-types">
-            <Link href="/listings">All properties →</Link>
+          <div className="home-property-types" data-cta-group="home-types">
             <Link href="/listings?asset=residential">Residential →</Link>
             <Link href="/commercial/">Commercial →</Link>
             <Link href="/farms/">Farm & land →</Link>
@@ -166,7 +165,6 @@ export default function HomePage() {
           </section>
           <div className="home-property-preview-footer">
             <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
-            <Link className="home-property-primary" href="/listings">Open property search →</Link>
           </div>
         </div>
       </section>
@@ -275,12 +273,10 @@ export default function HomePage() {
           <div>
             <div className="hc-kicker">Talk to a human</div>
             <h2>Ready when you are.</h2>
-            <p>Buying, selling, or exploring your options? Tell us your area and what you need. A PRIME agent will follow up on your inquiry.</p>
+            <p>Buying, selling, or exploring your options? Call the PRIME team.</p>
           </div>
-          <div className="hc-cta-actions">
-            <Link className="primary" href="/home-valuation">Get my home estimate →</Link>
-            <Link className="ghost" href="/agents">Match me to an agent</Link>
-            <a className="phone" href="tel:+15194739992">or call 519 473 9992</a>
+          <div className="hc-cta-actions" data-cta-group="home-close">
+            <a data-cta="primary" className="phone" href="tel:+15194739992">Call 519 473 9992</a>
           </div>
         </div>
       </section>

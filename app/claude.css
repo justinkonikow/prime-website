@@ -346,7 +346,7 @@ a.home-property-primary { background: #1b2562; color: #fff; border-color: #1b256
   .topbar-phone { white-space: nowrap; }
   .alert-optional, .pilot-columns { grid-template-columns: 1fr; }
   .inquiry-form, .inquiry-form .field, .inquiry-form input, .inquiry-form select, .inquiry-form textarea, .inquiry-form button { width: 100%; max-width: none; }
-  .page-mobile-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #10173f; }
+  .page-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #10173f; }
   .page-mobile-actions a { color: #fff; text-align: center; padding: 14px 6px; font-size: 12px; font-weight: 600; text-decoration: none; }
   body:has(.page-mobile-actions) .proto-mobile-bar { display: none; }
 }
@@ -429,7 +429,7 @@ nav[aria-label="Related"] a { color: #1b2562; }
   .topbar-lead { display: none; }
   .topbar-search { flex: 1; min-width: 0; }
   .topbar-search input { flex: 1; width: auto; min-width: 0; }
-  .page-mobile-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #10173f; }
+  .page-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #10173f; }
   .page-mobile-actions a { color: #fff; text-align: center; padding: 14px 4px; font-size: 11px; font-weight: 600; text-decoration: none; }
   body:has(.page-mobile-actions) .proto-mobile-bar { display: none; }
 }
@@ -506,3 +506,11 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .session-offer, .soft-offer { border: 1px solid #d7d3c8; padding: 16px; margin: 16px 0; background: #fff; }
 .checklist-page .check-item { margin: 0 0 6px; }
 .form-note { font-size: 14px; color: #3c4560; }
+.sold-nearby-locked .sold-blur { display: grid; gap: 8px; margin: 12px 0; }
+.sold-nearby-locked .sold-blur span { display: block; height: 18px; border-radius: 6px; background: #d7d3c8; filter: blur(6px); }
+.account-modal { position: fixed; inset: 0; background: rgba(16, 23, 63, 0.45); display: grid; place-items: center; z-index: 70; padding: 20px; }
+.account-modal-card, .account-desk, .account-welcome, .account-terms { background: #fff; color: #10173f; padding: 20px; max-width: 40rem; }
+.account-terms pre { white-space: pre-wrap; font: inherit; }
+@media (max-width: 768px) {
+  [data-cta-group="hero"] { display: none; }
+}

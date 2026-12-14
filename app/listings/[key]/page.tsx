@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { pageMeta } from '../../../components/seo';
 import { ListingActions } from '../../../components/ListingActions';
+import { SoldPrompt } from '../../../components/SoldPrompt';
+import { ViewGate } from '../../../components/ViewGate';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../../lib/vow-policy.mjs';
@@ -66,6 +68,8 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
       ) : (
         <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
       )}
+      <SoldPrompt area={listing.city || ''} />
+      <ViewGate />
       <ListingActions
         listingId={listing.id}
         city={listing.city || ''}
