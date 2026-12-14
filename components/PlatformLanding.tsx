@@ -59,7 +59,7 @@ export function PlatformLanding({
           </div>
         </section>
         <ReviewsBlock />
-        <MobileActionBar alertsHref="#area-alert" primaryLabel="Ask PRIME to watch this area" />
+        <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
       </>
     );
   }

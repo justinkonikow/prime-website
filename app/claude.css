@@ -532,9 +532,10 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .area-fold .hc-lede { color: #3c4560; margin-bottom: 8px; max-width: none; }
 .area-fold .pilot-stat { margin: 0 0 8px; font-size: 15px; }
 .area-fold .pilot-stat strong { display: inline; font-size: inherit; letter-spacing: 0; }
+.area-filter-bar, .area-filters-backdrop, .area-filters-close { display: none; }
 .area-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
 .area-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
-.area-search input, .area-search select { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
+.area-search input, .area-search select, .area-filters-close { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
 .area-view { display: flex; gap: 8px; margin: 0 0 12px; }
 .area-view button { min-height: 44px; padding: 8px 14px; }
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -566,7 +567,20 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .account-modal-card, .account-desk, .account-welcome, .account-terms { background: #fff; color: #10173f; padding: 20px; max-width: 40rem; }
 .account-terms pre { white-space: pre-wrap; font: inherit; }
 @media (max-width: 768px) {
+  .area-fold { padding: 8px 16px 4px; }
+  .area-fold h1 { font-size: 1.7rem; line-height: 1.1; margin-bottom: 4px; }
+  .area-fold .hc-kicker { margin-bottom: 4px; }
+  .area-fold .hc-lede { font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
+  .area-fold .pilot-stat { margin-bottom: 4px; }
+  .area-filter-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .area-filters-open, .area-type-chip { min-height: 40px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
+  .area-type-chip { display: inline-flex; align-items: center; }
+  .area-search { display: none; margin: 0; }
+  .area-filters-backdrop { display: block; position: fixed; inset: 0; z-index: 70; border: 0; background: rgba(16, 23, 63, 0.45); }
+  .area-search.is-open { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 16px 16px 20px; background: #fff; max-height: 80vh; overflow: auto; }
+  .area-filters-close { display: block; background: #10173f; color: #fff; border-color: #10173f; }
+  .page-mobile-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 56px; align-items: stretch; }
+  .page-mobile-actions a { display: flex; align-items: center; justify-content: center; padding: 0 6px; font-size: 13px; line-height: 1.1; min-height: 0; }
   .page-mobile-actions[hidden] { display: none !important; }
-  .mobile-call { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .mobile-mail { color: #fff; font-size: 11px; font-weight: 500; text-decoration: underline; }
+  body:has(.page-mobile-actions:not([hidden])) .prime-app-shell { padding-bottom: 72px; }
 }

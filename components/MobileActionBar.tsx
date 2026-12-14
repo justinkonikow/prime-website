@@ -26,10 +26,8 @@ export function MobileActionBar({
   return (
     <nav className="page-mobile-actions" aria-label="Page actions" data-cta-group="mobile" hidden={show ? undefined : true}>
       <a data-cta="primary" href={alertsHref}>{primaryLabel}</a>
-      <span className="mobile-call">
-        <a data-cta="secondary" href={PHONE}>Call</a>
-        <a className="mobile-mail" href="mailto:info@primebrokerage.ca">Email</a>
-      </span>
+      <a data-cta="secondary" href={PHONE}>Call</a>
+      <a href="mailto:info@primebrokerage.ca">Email</a>
     </nav>
   );
 }

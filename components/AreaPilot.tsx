@@ -6,6 +6,7 @@ import { SoldNearby } from './SoldNearby';
 import { MobileActionBar } from './MobileActionBar';
 import { AreaCount } from './AreaCount';
 import { listingCountPlan } from '../lib/area-count-line.mjs';
+import { listingTypeFor } from '../lib/listing-type.mjs';
 import { AreaFaq } from './AreaFaq';
 import { ReviewsBlock } from './ReviewsBlock';
 import { JsonLd } from './JsonLd';
@@ -124,7 +125,7 @@ export function AreaPilot({
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const countPlan = listingCountPlan({ countArea: Boolean(countArea), statsCount: showStats });
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
-  const boardType = assetClass === 'commercial' ? 'commercial' : assetClass === 'farms_land' ? 'land' : assetClass === 'waterfront' ? 'waterfront' : 'residential';
+  const boardType = listingTypeFor(sourcePage, assetClass);
   return (
     <>
       {breadcrumb ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: area || title, path: sourcePage }], sourcePage)} /> : null}
@@ -174,7 +175,7 @@ export function AreaPilot({
       </section>
       <SoldNearby city={soldCity || area} area={area} />
       <ReviewsBlock />
-      <MobileActionBar alertsHref="#area-alert" primaryLabel="Ask PRIME to watch this area" />
+      <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
     </>
   );
 }

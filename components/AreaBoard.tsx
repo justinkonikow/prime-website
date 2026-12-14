@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { listingTypeLabel } from '../lib/listing-type.mjs';
 
 export type BoardCard = {
   id: string;
@@ -64,6 +65,16 @@ export function AreaBoard({
   const [payload, setPayload] = useState<Payload | null>(initial);
   const [shown, setShown] = useState(PAGE);
   const [view, setView] = useState<'grid' | 'map'>('grid');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFiltersOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [filtersOpen]);
 
   useEffect(() => {
     if (initial) return undefined;
@@ -105,7 +116,12 @@ export function AreaBoard({
 
   return (
     <div data-area-grid="true">
-      <form className="area-search" action="#area-listings" onSubmit={event => event.preventDefault()}>
+      <div className="area-filter-bar">
+        <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
+        <span className="area-type-chip">{listingTypeLabel(type)}</span>
+      </div>
+      {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
+      <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
         <label>Minimum price
           <input aria-label="Minimum price" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(event.target.value.replace(/\D/g, '').slice(0, 12))} />
         </label>
@@ -123,6 +139,7 @@ export function AreaBoard({
             <option value="land">Land</option>
           </select>
         </label>
+        <button type="button" className="area-filters-close" onClick={() => setFiltersOpen(false)}>Show listings</button>
       </form>
       <div id="area-listings">
         {!payload ? <p role="status">Listings load here.</p> : null}
