@@ -78,6 +78,10 @@ export function smokeFindings(samples) {
   return errors;
 }
 
+export function soldGateResult(samples) {
+  return smokeFindings(samples).some(item => /sold/i.test(item)) ? 'FAIL' : 'PASS';
+}
+
 async function grab(base, pathname) {
   const response = await fetch(base + pathname, {
     headers: { 'user-agent': 'prime-smoke-check', accept: 'text/html' },
@@ -108,8 +112,13 @@ async function main() {
     },
   };
   const errors = smokeFindings(samples);
-  if (errors.length) {
-    for (const error of errors) console.error('FAIL ' + error);
+  const sold = errors.filter(item => /sold/i.test(item));
+  const rest = errors.filter(item => !/sold/i.test(item));
+  console.log('sold gate ' + (sold.length ? 'FAIL' : 'PASS'));
+  if (rest.length) {
+    for (const error of rest) console.error('FAIL ' + error);
+  }
+  if (sold.length || rest.length) {
     process.exitCode = 1;
     return;
   }

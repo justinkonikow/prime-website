@@ -169,6 +169,7 @@ export function AreaBoard({
                       <strong>{money(card.listPrice)}</strong>
                       {facts(card) ? <span>{facts(card)}</span> : null}
                       <span>{placeLine(card)}</span>
+                      <span>Listing brokerage: {card.listOfficeName}</span>
                       <span className="area-badge">{card.status || 'Active'}</span>
                     </span>
                   </a>
@@ -177,7 +178,7 @@ export function AreaBoard({
             )}
             {shown < listings.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
             {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
-            <p className="area-attribution">Listing information is courtesy of the listing brokerage.</p>
+            <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>
           </>
         ) : null}
       </div>

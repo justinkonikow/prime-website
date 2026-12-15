@@ -178,14 +178,14 @@ export function AccountDesk({
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>We email a verification link. Opening it signs you in. A password is optional and can be set later from this page.</p>
+        <p>We email a verification link. Opening it signs you in. A password is optional and can be set later from this page. A confirmation lasts 90 days. After that, accept the terms again and confirm your email.</p>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
-          <p><button type="button" onClick={openTerms} disabled={pending}>Read the terms</button></p>
+          <p><button type="button" onClick={openTerms} disabled={pending}>Read the terms</button> <a href="/vow-terms/">Terms of use (draft)</a></p>
           <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the terms of use.</span></label>
-          <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
+          <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy (draft)</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
           <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
-          <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I understand this is a broker-consumer relationship for my own search. It is not a representation agreement and it creates no financial obligation.</span></label>
+          <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>
         </fieldset>
         <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
         <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create my free account'}</button>
@@ -210,7 +210,7 @@ function MagicLink({ preview }: { preview: boolean }) {
       body: JSON.stringify({ email }),
     });
     const data = await response.json().catch(() => ({}));
-    setStatus(response.ok ? 'If that email has a verified account, a sign-in link is on its way.' : (data.error || 'The link could not be sent.'));
+    setStatus(response.ok ? 'If that email has a current account, a sign-in link is on its way. A confirmation older than 90 days has to be accepted again on the form below.' : (data.error || 'The link could not be sent.'));
   }
   return (
     <form className="inquiry-form" onSubmit={submit}>

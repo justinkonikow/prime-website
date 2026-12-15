@@ -5,7 +5,7 @@ import { assertVowRateLimit } from '../../../../lib/vow-rate-limit.mjs';
 import { clientAddress } from '../../../../lib/client-address.mjs';
 import { requestIsSecure } from '../../../../lib/request-origin.mjs';
 import {
-  accountOriginAllowed, consumerAccounts, consumerCookie, consumerCookieHeader, consumerEmailAllowed, recordConsumerAudit, sendMagicLink,
+  accountOriginAllowed, consumerAccounts, consumerCookie, consumerCookieHeader, consumerEmailAllowed, recordConsumerAudit, sendMagicLink, sendReverifyNotice,
   VOW_PRIVACY_VERSION, VOW_TERMS_TEXT, VOW_TERMS_VERSION,
 } from '../../../../lib/consumer-portal.mjs';
 
@@ -88,9 +88,8 @@ export async function POST(request: Request, context: { params: Promise<{ action
         return json(200, { signedIn: true }, { 'Set-Cookie': consumerCookieHeader(result.sessionToken, result.expiresAt, requestIsSecure(request)) });
       }
       const pending = await accounts.requestMagicLink(input.email);
-      if (pending.token) {
-        await sendMagicLink({ email: pending.email, token: pending.token });
-      }
+      if (pending.token) await sendMagicLink({ email: pending.email, token: pending.token });
+      else if (pending.reverify) await sendReverifyNotice({ email: pending.email });
       return json(202, { accepted: true });
     }
     if (action === 'logout') {

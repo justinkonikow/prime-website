@@ -27,7 +27,7 @@ export function SiteFooter() {
         </div>
         <div>
           <strong>Brokerage</strong>
-          <p><Link href="/our-team/">Team</Link><br /><Link href="/about">About</Link><br /><Link href="/join">Join PRIME</Link><br /><Link href="/privacy">Privacy notice</Link></p>
+          <p><Link href="/our-team/">Team</Link><br /><Link href="/about">About</Link><br /><Link href="/join">Join PRIME</Link><br /><Link href="/privacy">Privacy notice (draft)</Link><br /><Link href="/vow-terms/">Terms of use (draft)</Link></p>
         </div>
       </div>
       <p className="fine wrap">Where listing information is shown, it is courtesy of the listing brokerage and is deemed reliable but not guaranteed. Public pages do not publish the sold feed. Member sold search is a separate signed-in service.</p>
