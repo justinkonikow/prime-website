@@ -78,7 +78,7 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
           <option value="general">A general question</option>
         </select>
       </label>
-      <label className="field"><span>Area</span><input name="city" placeholder="London, Grand Bend, Exeter…" maxLength={120} /></label>
+      <label className="field"><span>Area</span><input name="city" placeholder="Any Southwestern Ontario community" maxLength={120} /></label>
       <label className="field"><span>Message</span><textarea name="message" rows={5} maxLength={4000} /></label>
       <label className="check">
         <input name="consent" type="checkbox" value="yes" required />

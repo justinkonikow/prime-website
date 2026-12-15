@@ -4,7 +4,7 @@ import { HomeSearch } from '../../components/HomeSearch';
 
 export const metadata = pageMeta(
   'Buying a Home in Southwestern Ontario | PRIME Real Estate',
-  'Search homes for sale in London, Grand Bend and Southwestern Ontario, then open a free account when you want sold prices.',
+  'Search homes for sale across Southwestern Ontario, then open a free account when you want sold prices.',
   '/buyers',
 );
 

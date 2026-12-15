@@ -65,9 +65,7 @@ test('structured data is the brokerage and breadcrumbs, without ratings', () => 
   assert.equal(organization.email, 'info@primebrokerage.ca');
   assert.ok(organization['@type'].includes('RealEstateAgent'));
   const served = areaServedEntries().map(entry => entry.name);
-  for (const name of ['London', 'Huron County', 'Norfolk County', 'Oxford County', 'Perth County', 'Elgin County', 'Byron', 'Grand Bend', 'Bayfield']) {
-    assert.ok(served.includes(name), name);
-  }
+  assert.deepEqual(served, ['Middlesex', 'Huron', 'Lambton', 'Oxford', 'Elgin', 'Perth', 'Chatham-Kent']);
   const encoded = JSON.stringify(organization);
   assert.equal(encoded.includes('aggregateRating'), false);
   assert.equal(encoded.includes('Review'), false);
@@ -110,7 +108,8 @@ test('homepage, valuation, and Byron pages carry the round 4 visitor changes', a
   const strip = await fs.readFile('components/TeamStrip.tsx', 'utf8');
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   assert.equal((home.match(/Property search/g) || []).length, 1);
-  assert.match(home, /Areas to start with/);
+  assert.match(home, /Popular areas/);
+  assert.match(home, /More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent/);
   assert.match(home, /Waterfront/);
   assert.match(home, /Grand Bend/);
   assert.match(home, /asset-luxury\.jpg/);

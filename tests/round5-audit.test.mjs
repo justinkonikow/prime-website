@@ -196,7 +196,7 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.doesNotMatch(text, /9 million|most trusted|team of \d+/i);
   assert.match(text, /South Huron/);
   assert.match(text, /Ashfield-Colborne-Wawanosh/);
-  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Real estate in London, Grand Bend and Southwestern Ontario/);
+  assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Think real estate\. Think PRIME\./);
   assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /What&apos;s my property worth\?/);
   assert.doesNotMatch(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /When are you thinking of moving/);

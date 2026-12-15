@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const images = [
-  'hero-glendon-twilight.jpg',
+const cardImages = [
   'asset-residential.jpg',
   'asset-luxury.jpg',
   'asset-recreational.jpg',
@@ -17,12 +16,19 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
   const source = page + '\n' + slides;
-  for (const name of images) {
+  for (const name of cardImages) {
     assert.match(source, new RegExp('/images/homepage/' + name.replace('.', '\\.')));
     await fs.access('public/images/homepage/' + name);
   }
-  assert.match(page, /<h1>Real estate in London, Grand Bend and Southwestern Ontario<\/h1>/);
-  assert.match(page, /Full-service brokerage/);
+  await fs.access('public/images/homepage/hero-glendon-twilight.jpg');
+  assert.match(page, /<h1>Think real estate\. Think PRIME\.<\/h1>/);
+  assert.match(page, /More than an agent\. More than a brokerage\./);
+  assert.match(page, /The real estate platform that puts the power back in the hands of buyers, sellers and investors/);
+  assert.match(page, /Asset class specialists\./);
+  assert.match(page, /Local area experts across Southwestern Ontario\./);
+  assert.match(page, /PRIME partners wherever you are going\./);
+  assert.match(page, /PRIME Real Estate \| More than a brokerage, a real estate platform/);
+  assert.match(page, /partners worldwide/);
   assert.equal((page.match(/<h1/g) || []).length, 1);
   assert.match(page, /in-house media team/);
   assert.match(page, /Better pricing · Better marketing · Better negotiation · Better results/);
@@ -30,13 +36,15 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.match(page, /Every asset class\. Dedicated specialists\./);
   assert.match(page, /specialists who know your property class cold/);
   assert.match(slides, /asset-residential\.jpg/);
-  assert.match(slides, /hero-glendon-twilight\.jpg/);
-  assert.match(slides, /label: 'Luxury'/);
-  assert.match(slides, /label: 'Farms & Land'/);
-  assert.match(slides, /label: 'Commercial & Investments'/);
-  assert.match(slides, /label: 'Recreational'/);
-  assert.match(slides, /label: 'New Development'/);
+  assert.match(slides, /asset-recreational\.jpg/);
+  assert.match(slides, /asset-farms\.jpg/);
+  assert.match(slides, /asset-commercial\.jpg/);
+  assert.match(slides, /label: 'Home'/);
+  assert.match(slides, /label: 'Waterfront'/);
+  assert.match(slides, /label: 'Farm'/);
+  assert.match(slides, /label: 'Commercial'/);
   assert.doesNotMatch(slides, /asset-luxury\.jpg/);
+  assert.doesNotMatch(slides, /hero-glendon-twilight\.jpg/);
   assert.match(page, /href: '\/listings\/'/);
   assert.match(page, /href: '\/recreational\/'/);
   assert.match(page, /href="\/waterfront\/"/);
@@ -53,7 +61,7 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.doesNotMatch(page, /fetched live/);
   assert.doesNotMatch(page, /Real MLS/);
   assert.match(css, /brightness\(0\.63\)/);
-  assert.match(css, /hero-crossfade 36s/);
+  assert.match(css, /hero-crossfade 24s/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /animation: none/);
   assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);

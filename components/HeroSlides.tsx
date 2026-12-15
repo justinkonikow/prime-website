@@ -1,10 +1,8 @@
 const slides = [
-  { src: '/images/homepage/asset-residential.jpg', label: 'Residential', alt: 'Neighbourhood home exterior photographed by PRIME Media' },
-  { src: '/images/homepage/hero-glendon-twilight.jpg', label: 'Luxury', alt: 'Estate home at twilight photographed by PRIME Media' },
-  { src: '/images/homepage/asset-farms.jpg', label: 'Farms & Land', alt: 'Aerial view of rural acreage photographed by PRIME Media' },
-  { src: '/images/homepage/asset-commercial.jpg', label: 'Commercial & Investments', alt: 'Commercial property photographed by PRIME Media' },
-  { src: '/images/homepage/asset-recreational.jpg', label: 'Recreational', alt: 'Waterfront property at dusk photographed by PRIME Media' },
-  { src: '/images/homepage/asset-new-development.jpg', label: 'New Development', alt: 'New-build model home photographed by PRIME Media' },
+  { src: '/images/homepage/asset-residential.jpg', label: 'Home', alt: 'Neighbourhood home exterior photographed by PRIME Media' },
+  { src: '/images/homepage/asset-recreational.jpg', label: 'Waterfront', alt: 'Waterfront property at dusk photographed by PRIME Media' },
+  { src: '/images/homepage/asset-farms.jpg', label: 'Farm', alt: 'Aerial view of rural acreage photographed by PRIME Media' },
+  { src: '/images/homepage/asset-commercial.jpg', label: 'Commercial', alt: 'Commercial property photographed by PRIME Media' },
 ];
 
 export function HeroSlides() {

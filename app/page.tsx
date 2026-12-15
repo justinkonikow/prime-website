@@ -12,15 +12,15 @@ import { MobileActionBar } from '../components/MobileActionBar';
 export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
-  'PRIME Real Estate Brokerage | London and Grand Bend',
-  'PRIME Real Estate Brokerage is a full-service brokerage for homes, waterfront, land and commercial property in London, Grand Bend and Southwestern Ontario.',
+  'PRIME Real Estate | More than a brokerage, a real estate platform',
+  'Buy, sell or invest anywhere in Southwestern Ontario and beyond with PRIME, the real estate platform with asset class specialists, local experts and partners worldwide.',
   '/',
 );
 
 const tiles = [
   ['01 · BUY', 'Buying a home.', 'Search PRIME\'s current listings, or ask our team to look for you.', '', '', ''],
   ['02 · MLS', 'Ask PRIME to watch a search.', 'Search PRIME\'s current listings, or ask our team to look for you. A specialist follows up. This is not an automated alert.', '', '', ''],
-  ['03 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask a local agent for a market update.', 'Read the brief', '/market-insights', 'deep'],
+  ['03 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
 const assets = [
@@ -83,11 +83,18 @@ export default function HomePage() {
         <HeroSlides />
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">
-          <div className="hc-kicker">Full-service brokerage</div>
-          <h1>Real estate in London, Grand Bend and Southwestern Ontario</h1>
-          <p className="hc-lede">Your property. Your plan. Homes, waterfront, land and commercial, with a specialist for every kind of property.</p>
+          <div className="hc-kicker">More than an agent. More than a brokerage.</div>
+          <h1>Think real estate. Think PRIME.</h1>
+          <p className="hc-lede">The real estate platform that puts the power back in the hands of buyers, sellers and investors, then walks you through every step of the journey.</p>
           <HomeSearch status={status} />
         </div>
+      </section>
+      <section className="hero-platform" aria-label="How PRIME works">
+        <ul>
+          <li>Asset class specialists.</li>
+          <li>Local area experts across Southwestern Ontario.</li>
+          <li>PRIME partners wherever you are going.</li>
+        </ul>
       </section>
       <ProofBar />
 
@@ -95,7 +102,7 @@ export default function HomePage() {
         <div className="asset-class-inner">
           <div className="eyebrow">The PRIME platform</div>
           <h2 id="asset-class-heading">Every asset class. Dedicated specialists.</h2>
-          <p className="asset-lead">Whether you're buying or selling, you get more than an agent — you get the full PRIME platform and specialists who know your property class cold.</p>
+          <p className="asset-lead">Whether you are buying or selling, you get the full PRIME platform and specialists who know your property class cold.</p>
           <div className="asset-grid">
             {assetClasses.map(item => (
               <Link className="asset-card" href={item.href} key={item.title}>
@@ -121,7 +128,8 @@ export default function HomePage() {
             <Link className="home-property-primary" href="/listings" data-cta="primary">Search properties →</Link>
           </div>
           <section className="start-areas" aria-labelledby="start-areas-heading">
-            <h2 id="start-areas-heading">Areas to start with</h2>
+            <h2 id="start-areas-heading">Popular areas</h2>
+            <p>More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent. <Link href="/communities/">See all communities</Link></p>
             <ul>
               <li>
                 <Link href="/london/byron/">
@@ -154,7 +162,7 @@ export default function HomePage() {
           <div className="hc-pulse-grid">
             {[
               ['Property search', 'MLS®', 'Public active listings'],
-              ['PRIME', 'Local', 'Agents across the region'],
+              ['PRIME', 'Platform', 'Asset class specialists'],
               ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
             ].map(([label, value, detail]) => (
               <div className="hc-pulse-stat" key={label}>
@@ -191,9 +199,9 @@ export default function HomePage() {
           <span className="hc-rail-link">Featured homes</span>
         </div>
         <details className="home-fold">
-          <summary>Show featured London homes</summary>
+          <summary>Show featured homes</summary>
           <div className="home-fold-body">
-            <Suspense fallback={<p role="status">London homes will appear here when the search returns them.</p>}>
+            <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
               <FeaturedHomes />
             </Suspense>
           </div>
@@ -207,7 +215,7 @@ export default function HomePage() {
             <h2>Local experts. Broad reach.</h2>
             <div className="accent-rule" />
           </div>
-          <p>Rooted in London and serving Southwestern Ontario, including Norfolk, Oxford and Perth counties. Explore residential, commercial, farm and land, and recreational properties. Ask the PRIME team about a property you cannot find here. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
+          <p>Asset class specialists and local area experts across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent, with PRIME partners wherever you are going. Explore residential, luxury, waterfront, farms, commercial and investment, and new development. Ask the PRIME team about a property you cannot find here. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
         </div>
         <details className="home-fold">
           <summary>Explore areas in Southwestern Ontario</summary>
@@ -269,7 +277,7 @@ async function FeaturedHomes() {
   return (
     <>
       {feed.live && !feed.capped && feed.count > 0 ? (
-        <p><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in London.</p>
+        <p><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
       ) : null}
       {featured.length ? (
         <div>
@@ -284,7 +292,7 @@ async function FeaturedHomes() {
           ))}
         </div>
       ) : (
-        <p role="status">London homes will appear here when the search returns them.</p>
+        <p role="status">Featured homes will appear here when the search returns them.</p>
       )}
     </>
   );

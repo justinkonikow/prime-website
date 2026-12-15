@@ -6,6 +6,7 @@ export function SiteFooter() {
       <div className="footer-grid">
         <div>
           <strong>PRIME Real Estate Brokerage</strong>
+          <p>More than a brokerage, a real estate platform.</p>
           <p>302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           <p><a href="tel:+15194739992">519 473 9992</a><br /><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
           <p className="fine">An inquiry on this website asks for a conversation. <a href="https://infoguide.reco.on.ca/">Read the RECO Information Guide</a>.</p>
@@ -15,7 +16,8 @@ export function SiteFooter() {
           <p><Link href="/listings">Listings</Link><br /><Link href="/communities">Communities</Link><br /><Link href="/sold">Member sold search</Link><br /><Link href="/blog">Articles</Link></p>
         </div>
         <div>
-          <strong>Areas</strong>
+          <strong>Popular areas</strong>
+          <p>More areas are listed under <Link href="/communities">communities</Link>.</p>
           <p>
             <Link href="/london/byron/">Byron</Link><br />
             <Link href="/waterfront/">Waterfront</Link><br />

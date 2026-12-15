@@ -8,7 +8,7 @@ import { valuationPreview } from '../../lib/valuation-preview.mjs';
 
 export const metadata = pageMeta(
   'What Is My Home Worth? Home Valuation | PRIME Real Estate',
-  'What is my home worth? Request a home valuation from PRIME for your house, condo or cottage in London, Grand Bend or Southwestern Ontario. No obligation.',
+  'What is my home worth? Request a home valuation from PRIME for a house, condo, cottage, farm or commercial property across Southwestern Ontario. No obligation.',
   '/home-valuation/',
 );
 

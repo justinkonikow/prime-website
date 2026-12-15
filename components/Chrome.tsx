@@ -15,7 +15,7 @@ const LINKS = [
 ];
 
 const FOOTER = [
-  ['Buy', [['Listings', '/listings'], ['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development'], ['Communities', '/communities']]],
+  ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
   ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy (draft)', '/prime-privacy-policy'], ['Terms of use (draft)', '/vow-terms']]],
@@ -50,7 +50,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       <a className="prime-skip-link" href="#main">Skip to content</a>
       {showTop && (
         <div className="topbar">
-          <span className="topbar-lead">{top ? top[0] : 'SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE'}</span>
+          <span className="topbar-lead">{top ? top[0] : 'MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM'}</span>
           {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
         </div>
       )}
@@ -71,7 +71,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <div className="footer-grid">
           <div>
             <img src="/shared/assets/prime-logo-white.png" alt="PRIME Real Estate Brokerage" />
-            <p className="footer-blurb">PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
+            <p className="footer-blurb">More than a brokerage, a real estate platform.<br />PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
             <details className="footer-fold" key={String(heading)}>

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Property Search | PRIME Real Estate',
-  'Search available residential listings by address, city or postal code. This is not full MLS® access.',
+  'Search active residential listings across Southwestern Ontario and beyond. The city list is a start, and more areas are available. This is not full MLS® access.',
   '/listings',
 );
 
@@ -24,7 +24,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
     <main className="page">
       <div className="eyebrow">Residential listings</div>
       <h1>Find your place in Southwestern Ontario.</h1>
-      <p>Search active residential listings by address, city or postal code. Rows without a listing brokerage are hidden.</p>
+      <p>Search active residential listings across Southwestern Ontario and beyond. Popular areas are a start, and more areas are on the communities page. Rows without a listing brokerage are hidden.</p>
       <ListingsBrowser initial={initial} feed={feed} />
       <div className="fine-print">
         <p>{VOW_RELIABLE_NOTICE}</p>
