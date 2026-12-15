@@ -59,8 +59,8 @@ test('the listing grid renders before about copy, with search and a first card',
   assert.ok(html.indexOf('data-listing-card') < html.indexOf('About Synthetic Town'));
   assert.equal((html.match(/data-listing-card="true"/g) || []).length, 12);
   assert.match(html, /Show more/);
-  assert.match(html, />Grid</);
-  assert.match(html, />Map</);
+  assert.doesNotMatch(html, />Map</);
+  assert.doesNotMatch(html, /area-map/);
   assert.match(html, /Listing information is courtesy of the listing brokerage/);
   assert.match(html, /3 bd · 2 ba/);
   assert.match(html, /Active/);

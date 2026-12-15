@@ -64,7 +64,6 @@ export function AreaBoard({
   const [type, setType] = useState(board.type || 'residential');
   const [payload, setPayload] = useState<Payload | null>(initial);
   const [shown, setShown] = useState(PAGE);
-  const [view, setView] = useState<'grid' | 'map'>('grid');
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -106,13 +105,6 @@ export function AreaBoard({
 
   const listings = payload?.listings || [];
   const visible = listings.slice(0, shown);
-  const mapReady = Boolean(payload?.hasCoordinates);
-  const lats = visible.map(card => card.lat).filter((value): value is number => value != null);
-  const lngs = visible.map(card => card.lng).filter((value): value is number => value != null);
-  const latMin = Math.min(...lats);
-  const latMax = Math.max(...lats);
-  const lngMin = Math.min(...lngs);
-  const lngMax = Math.max(...lngs);
 
   return (
     <div data-area-grid="true">
@@ -146,36 +138,20 @@ export function AreaBoard({
         {payload && !listings.length ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
         {listings.length ? (
           <>
-            {mapReady ? (
-              <div className="area-view" role="group" aria-label="Listing view">
-                <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>Grid</button>
-                <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}>Map</button>
-              </div>
-            ) : null}
-            {view === 'map' && mapReady ? (
-              <div className="area-map" aria-label="Map of listings">
-                {visible.filter(card => card.lat != null && card.lng != null).map(card => {
-                  const x = lngMax === lngMin ? 50 : ((card.lng as number) - lngMin) / (lngMax - lngMin) * 100;
-                  const y = latMax === latMin ? 50 : (latMax - (card.lat as number)) / (latMax - latMin) * 100;
-                  return <a className="area-pin" href={'/listings/' + card.id + '/'} key={card.id} style={{ left: x + '%', top: y + '%' }} aria-label="Open listing" />;
-                })}
-              </div>
-            ) : (
-              <div className="area-cards">
-                {visible.map(card => (
-                  <a className="area-card" data-listing-card="true" href={'/listings/' + card.id + '/'} key={card.id}>
-                    {card.photo ? <img src={card.photo} alt="" /> : <span className="area-photo" aria-hidden="true" />}
-                    <span className="area-card-body">
-                      <strong>{money(card.listPrice)}</strong>
-                      {facts(card) ? <span>{facts(card)}</span> : null}
-                      <span>{placeLine(card)}</span>
-                      <span>Listing brokerage: {card.listOfficeName}</span>
-                      <span className="area-badge">{card.status || 'Active'}</span>
-                    </span>
-                  </a>
-                ))}
-              </div>
-            )}
+            <div className="area-cards">
+              {visible.map(card => (
+                <a className="area-card" data-listing-card="true" href={'/listings/' + card.id + '/'} key={card.id}>
+                  {card.photo ? <img src={card.photo} alt="" /> : <span className="area-photo" aria-hidden="true" />}
+                  <span className="area-card-body">
+                    <strong>{money(card.listPrice)}</strong>
+                    {facts(card) ? <span>{facts(card)}</span> : null}
+                    <span>{placeLine(card)}</span>
+                    <span>Listing brokerage: {card.listOfficeName}</span>
+                    <span className="area-badge">{card.status || 'Active'}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
             {shown < listings.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
             {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
             <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>

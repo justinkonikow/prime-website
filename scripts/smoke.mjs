@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const PROMISE = 'A PRIME specialist will email your value range within one business day.';
@@ -46,7 +48,7 @@ export function smokeFindings(samples) {
     need(!/ClosePrice|ListingKey|UnparsedAddress/.test(sample.body || ''), name + ' has no sold fields');
   }
 
-  need(!soldRows((samples.soldPage || {}).body), 'signed-out /sold/ has zero sold rows');
+  need(!soldRows((samples.soldPage || {}).body), 'signed-out sold page failed the gate');
 
   const previews = samples.previews || {};
   for (const [flag, path] of [['soon', 'soon'], ['plan', 'plan'], ['curious', 'curious'], ['thanksSoon', 'soon'], ['thanksPlan', 'plan'], ['thanksCurious', 'curious']]) {
@@ -94,41 +96,45 @@ async function grab(base, pathname) {
   };
 }
 
+export async function writeSmokeLog(findings, file) {
+  const target = file || process.env.SMOKE_LOG || '/tmp/prime-smoke.log';
+  await fs.mkdir(path.dirname(target), { recursive: true, mode: 0o700 });
+  const lines = findings.length ? findings : ['checks completed'];
+  await fs.writeFile(target, lines.join('\n') + '\n', { mode: 0o600 });
+  await fs.chmod(target, 0o600);
+  return findings.length ? 'FAIL' : 'PASS';
+}
+
 async function main() {
   const base = String(process.env.SMOKE_BASE || 'https://prototype.primebrokerage.ca').replace(/\/$/, '');
-  const samples = {
-    health: await grab(base, '/api/health'),
-    home: await grab(base, '/'),
-    soldApi: await grab(base, '/api/sold'),
-    soldApiSlash: await grab(base, '/api/sold/'),
-    soldPage: await grab(base, '/sold/'),
-    previews: {
-      soon: await grab(base, '/home-valuation/?preview=soon'),
-      plan: await grab(base, '/home-valuation/?preview=plan'),
-      curious: await grab(base, '/home-valuation/?preview=curious'),
-      thanksSoon: await grab(base, '/home-valuation/?preview=thanks&timeline=soon'),
-      thanksPlan: await grab(base, '/home-valuation/?preview=thanks&timeline=plan'),
-      thanksCurious: await grab(base, '/home-valuation/?preview=thanks&timeline=curious'),
-    },
-  };
-  const errors = smokeFindings(samples);
-  const sold = errors.filter(item => /sold/i.test(item));
-  const rest = errors.filter(item => !/sold/i.test(item));
-  console.log('sold gate ' + (sold.length ? 'FAIL' : 'PASS'));
-  if (rest.length) {
-    for (const error of rest) console.error('FAIL ' + error);
+  let verdict = 'FAIL';
+  try {
+    const samples = {
+      health: await grab(base, '/api/health'),
+      home: await grab(base, '/'),
+      soldApi: await grab(base, '/api/sold'),
+      soldApiSlash: await grab(base, '/api/sold/'),
+      soldPage: await grab(base, '/sold/'),
+      previews: {
+        soon: await grab(base, '/home-valuation/?preview=soon'),
+        plan: await grab(base, '/home-valuation/?preview=plan'),
+        curious: await grab(base, '/home-valuation/?preview=curious'),
+        thanksSoon: await grab(base, '/home-valuation/?preview=thanks&timeline=soon'),
+        thanksPlan: await grab(base, '/home-valuation/?preview=thanks&timeline=plan'),
+        thanksCurious: await grab(base, '/home-valuation/?preview=thanks&timeline=curious'),
+      },
+    };
+    verdict = await writeSmokeLog(smokeFindings(samples));
+  } catch {
+    verdict = await writeSmokeLog(['request failed']).catch(() => 'FAIL');
   }
-  if (sold.length || rest.length) {
-    process.exitCode = 1;
-    return;
-  }
-  console.log('smoke ok ' + base);
+  console.log(verdict);
+  if (verdict !== 'PASS') process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch(error => {
-    console.error('FAIL smoke request');
-    console.error(error instanceof Error ? error.message : 'request failed');
+  main().catch(() => {
+    console.log('FAIL');
     process.exitCode = 1;
   });
 }

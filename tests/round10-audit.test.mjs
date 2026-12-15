@@ -184,7 +184,7 @@ test('the smoke checker stays on status and aggregate markup', () => {
   };
   assert.deepEqual(smokeFindings(clean), []);
   const leaked = { ...clean, soldPage: sample('<html><body><article class="sold-card">hidden</article></body></html>') };
-  assert.ok(smokeFindings(leaked).some(item => item.includes('zero sold rows')));
+  assert.ok(smokeFindings(leaked).some(item => item.includes('sold page failed the gate')));
   const tagged = { ...clean, home: sample('<html><script>gtag("config","G-VJ35R91YHD")</script></html>') };
   assert.ok(smokeFindings(tagged).some(item => item.includes('analytics')));
 });
