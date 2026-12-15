@@ -48,10 +48,10 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   if ((!result.available || !result.listing) && fallback) redirect(fallback);
   if (!result.available || !result.listing) {
     return (
-      <main className="page">
+      <main className="page" data-listing-state="unavailable">
         <p><Link href="/listings/">Back to listings</Link></p>
         <h1>Listing unavailable</h1>
-        <p role="alert">{result.error || 'That listing is not available. This page is not showing a sample listing.'}</p>
+        <p role="alert">{result.error || 'This listing is not available to show. Go back to search and open another home.'}</p>
         <Notices />
       </main>
     );

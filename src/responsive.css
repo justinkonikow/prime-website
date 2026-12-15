@@ -197,7 +197,8 @@ h2 {
   padding: 14px 32px;
   border-bottom: 1px solid #e8edf5;
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   align-items: center;
   justify-content: space-between;
 }
@@ -207,8 +208,10 @@ h2 {
 }
 .nav-links {
   display: flex;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   align-items: center;
+  min-width: 0;
 }
 .prime-nav a {
   font-size: 14px;

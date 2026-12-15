@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect } from 'react';
+
 const slides = [
   { src: '/images/homepage/asset-residential.jpg', label: 'Home', alt: 'Neighbourhood home exterior photographed by PRIME Media' },
   { src: '/images/homepage/asset-recreational.jpg', label: 'Waterfront', alt: 'Waterfront property at dusk photographed by PRIME Media' },
@@ -6,6 +10,43 @@ const slides = [
 ];
 
 export function HeroSlides() {
+  useEffect(() => {
+    const hero = document.querySelector('.hc-hero');
+    if (!hero) return undefined;
+    let startX = 0;
+    let startY = 0;
+    function current() {
+      const found = slides.findIndex((_, index) => (document.getElementById('hero-class-' + index) as HTMLInputElement | null)?.checked);
+      return found < 0 ? 0 : found;
+    }
+    function select(next: number) {
+      const input = document.getElementById('hero-class-' + ((next + slides.length) % slides.length)) as HTMLInputElement | null;
+      if (input) input.checked = true;
+    }
+    function onStart(event: Event) {
+      const touchEvent = event as TouchEvent;
+      if (touchEvent.touches.length !== 1) return;
+      const target = touchEvent.target;
+      if (target instanceof Element && target.closest('input, textarea, select, a, button')) return;
+      startX = touchEvent.touches[0].clientX;
+      startY = touchEvent.touches[0].clientY;
+    }
+    function onEnd(event: Event) {
+      const touchEvent = event as TouchEvent;
+      if (!touchEvent.changedTouches.length) return;
+      const dx = touchEvent.changedTouches[0].clientX - startX;
+      const dy = touchEvent.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      select(current() + (dx < 0 ? 1 : -1));
+    }
+    hero.addEventListener('touchstart', onStart, { passive: true });
+    hero.addEventListener('touchend', onEnd, { passive: true });
+    return () => {
+      hero.removeEventListener('touchstart', onStart);
+      hero.removeEventListener('touchend', onEnd);
+    };
+  }, []);
+
   return (
     <>
       <div className="hc-hero-slides">

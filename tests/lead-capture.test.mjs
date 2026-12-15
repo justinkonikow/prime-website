@@ -193,7 +193,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(browser, /Widen this search/);
   assert.doesNotMatch(browser, /Nothing was widened|filters were not/i);
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
-  assert.match(chrome, /\['\/account', 'Free account'\]/);
+  assert.match(chrome, /Log in \/ Create account/);
+  assert.match(chrome, /My account/);
+  assert.doesNotMatch(chrome, /Free account/);
   assert.match(chrome, /\['Watch a search', '\/alerts'\]/);
   const home = await fs.readFile('app/page.tsx', 'utf8');
   assert.doesNotMatch(home, /For buyers/);

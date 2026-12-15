@@ -2,14 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 const LINKS = [
   ['/', 'Home'],
   ['/listings', 'Listings'],
   ['/communities', 'Communities'],
   ['/market-insights', 'Market Insights'],
   ['/sellers', 'Sellers'],
-  ['/account', 'Free account'],
   ['/our-team', 'Our Team'],
   ['/join', 'Join PRIME'],
 ];
@@ -32,6 +31,17 @@ const MOBILE = [
 export function Chrome({ children, notices = null }: { children: React.ReactNode; notices?: React.ReactNode }) {
   const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
+  const [accountLabel, setAccountLabel] = useState('Log in / Create account');
+  useEffect(() => {
+    let live = true;
+    fetch('/api/account/session/', { headers: { accept: 'application/json' } })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        if (live && data && data.signedIn) setAccountLabel('My account');
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, []);
   const year = new Date().getFullYear();
   const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
   const showTop = bare === '/' || bare.startsWith('/agents') || bare.startsWith('/our-team') || bare.startsWith('/join') || bare.startsWith('/about');
@@ -54,9 +64,9 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
         </div>
       )}
+      <div className="site-chrome">
       <nav className="prime-nav" aria-label="Main navigation">
         <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
-        <button className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" onClick={() => setOpen(value => !value)}>Menu</button>
         <div id="primary-navigation-links" className={open ? 'nav-links open' : 'nav-links'}>
           {LINKS.map(([href, label]) => (
             <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
@@ -64,7 +74,15 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
           <a href="tel:+15194739992">519 473 9992</a>
         </div>
+        <Link className="nav-account" href="/account">{accountLabel}</Link>
+        <button className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" onClick={() => setOpen(value => !value)}>Menu</button>
       </nav>
+      <nav className="site-actions" aria-label="Key actions">
+        <Link href="/home-valuation/">Home valuation</Link>
+        <a href="tel:+15194739992">Call</a>
+        <a href="mailto:info@primebrokerage.ca">Email</a>
+      </nav>
+      </div>
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">

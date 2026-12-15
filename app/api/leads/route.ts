@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isOpenCallChoice } from '../../../lib/call-times.mjs';
 import { acceptLead, validateLead } from '../../../lib/leads.mjs';
 
 export async function POST(request: Request) {
@@ -11,6 +12,10 @@ export async function POST(request: Request) {
   catch (error) {
     const message = error instanceof Error ? error.message : 'Invalid inquiry.';
     return NextResponse.json({ ok: false, error: message }, { status: 400 });
+  }
+  const preferred = raw && typeof raw === 'object' && 'preferredTime' in raw ? String((raw as { preferredTime?: unknown }).preferredTime || '') : '';
+  if (/Morning|Afternoon|Evening/.test(preferred) && !isOpenCallChoice(preferred)) {
+    return NextResponse.json({ ok: false, error: 'Choose a later time. That slot needs two hours notice.' }, { status: 400 });
   }
   try {
     const result = await acceptLead(raw);

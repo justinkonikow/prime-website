@@ -44,7 +44,7 @@ export default function JoinPage() {
         </div>
         <div className="notice">
           <h3>Explore a career with PRIME.</h3>
-          <p>Tell us about your experience and the kind of support you are looking for.</p>
+          <p>Send this form. The PRIME team will reply about joining.</p>
           <LeadForm sourcePage="/join" intent="recruiting" kind="recruiting" subject="Recruiting inquiry: joining PRIME" />
           <p><a href="tel:+15194739992">519 473 9992</a></p>
         </div>

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SaveSearch } from './SaveSearch';
+import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mjs';
 
 const CITIES = ['All', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
 
@@ -33,21 +34,47 @@ function money(value: number | null) {
   return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
 }
 
+function RowThumb({ id }: { id: string }) {
+  const [src, setSrc] = useState('');
+  const ref = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      fetch('/api/listing-photo/?key=' + encodeURIComponent(id))
+        .then(response => (response.ok ? response.json() : null))
+        .then(data => {
+          if (data && typeof data.photo === 'string' && data.photo.startsWith('https://')) setSrc(data.photo);
+        })
+        .catch(() => {});
+    }, { rootMargin: '240px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [id]);
+  return <span className="result-thumb" ref={ref}>{src ? <img src={src} alt="" loading="lazy" /> : null}</span>;
+}
+
 export function ListingsBrowser({ initial, feed }: { initial: Record<string, string>; feed: ActiveFeed }) {
   const asset = initial.asset || 'residential';
   const transaction = initial.transaction || 'sale';
   const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';
   const landing = asset === 'commercial' ? '/commercial/' : asset === 'farm' ? '/farms/' : asset === 'recreational' ? '/waterfront/' : '/listings/';
+  const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
+  const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
   const criteria = [
     initial.q ? 'Search: ' + initial.q : '',
     initial.city && initial.city !== 'All' ? 'City: ' + initial.city : '',
-    initial.minPrice ? 'Min price: ' + initial.minPrice : '',
-    initial.maxPrice ? 'Max price: ' + initial.maxPrice : '',
+    minPrice ? 'Min price: ' + minPrice : '',
+    maxPrice ? 'Max price: ' + maxPrice : '',
     initial.beds ? 'Beds: ' + initial.beds : '',
     initial.baths ? 'Baths: ' + initial.baths : '',
     'Asset: ' + asset,
     'Transaction: ' + transaction,
   ].filter(Boolean).join('. ');
+  const recovery = widenSearch(initial);
+  const arrived = widenNote(initial.w || '', initial);
   const widen = new URLSearchParams();
   if (initial.q) widen.set('q', initial.q);
   widen.set('asset', 'residential');
@@ -64,8 +91,8 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
             {CITIES.map(city => <option key={city}>{city}</option>)}
           </select>
         </label>
-        <label>Minimum price<input aria-label="Minimum price" name="minPrice" inputMode="numeric" defaultValue={initial.minPrice || ''} /></label>
-        <label>Maximum price<input aria-label="Maximum price" name="maxPrice" inputMode="numeric" defaultValue={initial.maxPrice || ''} /></label>
+        <label>Minimum price<input aria-label="Minimum price" name="minPrice" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(formatTypedPrice(event.target.value))} /></label>
+        <label>Maximum price<input aria-label="Maximum price" name="maxPrice" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} /></label>
         <label>Minimum bedrooms<input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" defaultValue={initial.beds || ''} /></label>
         <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
         <input type="hidden" name="asset" value={offFeed ? asset : 'residential'} />
@@ -73,6 +100,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         <button type="submit">Search</button>
       </form>
       <p>This page shows active homes for sale. Farms, land, and commercial listings have their own pages.</p>
+      {arrived ? <p role="status">{arrived}</p> : null}
       {offFeed ? (
         <div role="status" className="notice">
           <h2>We kept this search as you set it.</h2>
@@ -85,7 +113,8 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         <div>
           <p>{feed.capped ? 'A selection of active residential listings. This is not full MLS® access. Results are limited to 100 listings.' : <><strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'}. This is not full MLS® access.</>}</p>
           {feed.listings.map(listing => (
-            <article key={listing.id} className="sold-card" data-listing-card="true">
+            <article key={listing.id} className="result-row" data-listing-card="true">
+              <RowThumb id={listing.id} />
               <div>
                 <p className="sold-price">{money(listing.listPrice)}</p>
                 <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address withheld by the seller'}</Link></p>
@@ -97,12 +126,12 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         </div>
       ) : (
         <div role="alert" className="notice">
-          <h2>{feed.available ? 'No active residential listings in this search.' : 'Active residential listings are unavailable.'}</h2>
-          <p>{feed.error || 'This search did not return listings to show. This page is not showing sample listings.'}</p>
+          <h2>{!feed.available ? 'Active residential listings are unavailable.' : recovery.addressMiss ? 'No exact address match' : 'No active residential listings in this search.'}</h2>
+          <p>{feed.available ? (recovery.note || 'Choose a wider search below.') : (feed.error || 'This page is not showing sample listings.')}</p>
+          {feed.available && recovery.suggestion ? <p>Did you mean {recovery.suggestion}?</p> : null}
           {feed.available ? (
             <>
-              <p>These filters are unchanged. You can save them, or choose a wider residential search.</p>
-              <p><Link href={'/listings/?' + widen.toString()}>Widen this search</Link></p>
+              <p>{recovery.contact ? <Link href={recovery.href}>Ask the PRIME team to search with you</Link> : <Link href={recovery.href}>Widen this search</Link>}</p>
               <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Ask PRIME to watch this" />
             </>
           ) : null}

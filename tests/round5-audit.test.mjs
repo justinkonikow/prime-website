@@ -52,8 +52,9 @@ test('call windows are the next five business days, morning afternoon and evenin
     'Tuesday, December 22',
   ]);
   const windows = callWindows(new Date('2026-12-16T15:00:00Z'), 5);
-  assert.equal(windows.length, 15);
-  assert.deepEqual(windows.slice(0, 3).map(item => item.part), ['Morning', 'Afternoon', 'Evening']);
+  assert.equal(windows.length, 14);
+  assert.deepEqual(windows.slice(0, 2).map(item => item.part), ['Afternoon', 'Evening']);
+  assert.equal(windows.some(item => item.day.startsWith('Wednesday') && item.part === 'Morning'), false);
   assert.equal(windows.some(item => /Saturday|Sunday/.test(item.day)), false);
 });
 

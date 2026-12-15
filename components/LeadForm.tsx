@@ -54,7 +54,7 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
       } else if (data.queued) {
         setStatus('Your inquiry is saved and awaiting delivery. If it is urgent, call 519 473 9992. Reference ' + data.reference);
       } else {
-        setStatus('Thank you. Your inquiry has been sent to PRIME. Reference ' + data.reference);
+        setStatus('Thank you. The PRIME team has your inquiry. Reference ' + data.reference);
       }
     } catch {
       setStatus('Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca.');

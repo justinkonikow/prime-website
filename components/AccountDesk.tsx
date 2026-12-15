@@ -19,7 +19,7 @@ export function AccountDesk({
   sourcePage?: string;
 }) {
   const [step, setStep] = useState<'signup' | 'terms' | 'welcome' | 'check'>(preview === 'welcome' ? 'welcome' : preview === 'terms' ? 'terms' : 'signup');
-  const [terms, setTerms] = useState(preview === 'terms' ? TERMS_PREVIEW : '');
+  const [terms] = useState(preview === 'terms' ? TERMS_PREVIEW : '');
   const [receipt, setReceipt] = useState(preview ? 'preview' : '');
   const [status, setStatus] = useState('');
   const [pending, setPending] = useState(false);
@@ -41,25 +41,17 @@ export function AccountDesk({
     window.history.replaceState(null, '', window.location.pathname);
   }, [preview]);
 
-  async function openTerms() {
+  async function recordTerms() {
     if (preview) {
-      setTerms(TERMS_PREVIEW);
       setReceipt('preview');
-      setStep('terms');
       return;
     }
-    setPending(true);
     try {
       const response = await fetch('/api/account/terms/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'The terms could not be opened.');
-      setTerms(data.text || '');
-      setReceipt(data.receipt || '');
-      setStep('terms');
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'The terms could not be opened.');
-    } finally {
-      setPending(false);
+      if (response.ok && data.receipt) setReceipt(data.receipt);
+    } catch {
+      setStatus('Open the Terms of Use link, then try again.');
     }
   }
 
@@ -154,7 +146,7 @@ export function AccountDesk({
     return (
       <div className="account-welcome">
         <h1>Check your email</h1>
-        <p>Open the verification link before any sold prices are shown. The link expires in 30 minutes.</p>
+        <p>Open the verification link to see sold home prices. The link expires in 30 minutes.</p>
       </div>
     );
   }
@@ -183,7 +175,7 @@ export function AccountDesk({
         <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
-          <p><button type="button" onClick={openTerms} disabled={pending}>Read the terms</button> <a href="/vow-terms/">Terms of use</a></p>
+          <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
           <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the terms of use.</span></label>
           <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
           <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>

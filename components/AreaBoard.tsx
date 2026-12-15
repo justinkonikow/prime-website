@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { BOARD_CATALOG } from '../lib/board-catalog.mjs';
+import { formatTypedPrice } from '../lib/search-widen.mjs';
 import { listingTypeLabel } from '../lib/listing-type.mjs';
 import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs';
 import { MapCanvas, type MapBounds } from './MapCanvas';
@@ -90,8 +91,8 @@ export function AreaBoard({
     if (board.city) params.set('city', board.city);
     if (board.community) params.set('community', board.community);
     params.set('type', type || 'residential');
-    if (minPrice) params.set('minPrice', minPrice);
-    if (maxPrice) params.set('maxPrice', maxPrice);
+    if (minPrice) params.set('minPrice', minPrice.replace(/\D/g, ''));
+    if (maxPrice) params.set('maxPrice', maxPrice.replace(/\D/g, ''));
     if (beds) params.set('beds', beds);
     fetch('/api/area-listings/?' + params.toString(), { signal: controller.signal })
       .then(response => response.json())
@@ -128,10 +129,10 @@ export function AreaBoard({
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
         <label>Minimum price
-          <input aria-label="Minimum price" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(event.target.value.replace(/\D/g, '').slice(0, 12))} />
+          <input aria-label="Minimum price" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(formatTypedPrice(event.target.value))} />
         </label>
         <label>Maximum price
-          <input aria-label="Maximum price" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(event.target.value.replace(/\D/g, '').slice(0, 12))} />
+          <input aria-label="Maximum price" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} />
         </label>
         <label>Bedrooms
           <input aria-label="Minimum bedrooms" inputMode="numeric" value={beds} onChange={event => setBeds(event.target.value.replace(/\D/g, '').slice(0, 2))} />

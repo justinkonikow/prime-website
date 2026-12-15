@@ -16,7 +16,7 @@ import {
   valuationType,
 } from '../lib/seller-copy.mjs';
 import { areaWatchHref } from '../lib/area-watch.mjs';
-import { businessDays } from '../lib/call-times.mjs';
+import { callWindows } from '../lib/call-times.mjs';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 
 export { valuationType };
@@ -68,18 +68,26 @@ function CallPicker({
   onBook: (value: string) => void;
   pending: boolean;
 }) {
-  const days = useMemo(() => businessDays(new Date(), 5), []);
+  const days = useMemo(() => {
+    const grouped: { day: string; parts: string[] }[] = [];
+    for (const window of callWindows(new Date(), 5)) {
+      const last = grouped[grouped.length - 1];
+      if (!last || last.day !== window.day) grouped.push({ day: window.day, parts: [window.part] });
+      else last.parts.push(window.part);
+    }
+    return grouped;
+  }, []);
   const [choice, setChoice] = useState('');
   const [note, setNote] = useState('');
   return (
     <form className="call-picker" onSubmit={event => { event.preventDefault(); if (!choice) { setNote('Pick a morning, afternoon, or evening.'); return; } onBook(choice); }}>
       <h2>Pick a time for your call</h2>
-      <p>The next 5 business days. Morning, afternoon, or evening. This sends your preferred time to the PRIME team. It does not book a calendar.</p>
+      <p>Choose a time at least two hours from now. Past times are not offered. This sends your preferred time to the PRIME team. It does not book a calendar.</p>
       {days.map(day => (
-        <fieldset key={day}>
-          <legend>{day}</legend>
-          {['Morning', 'Afternoon', 'Evening'].map(part => {
-            const value = day + ', ' + part;
+        <fieldset key={day.day}>
+          <legend>{day.day}</legend>
+          {day.parts.map(part => {
+            const value = day.day + ', ' + part;
             return (
               <label key={value}>
                 <input type="radio" name="call-window" value={value} checked={choice === value} onChange={() => setChoice(value)} />
