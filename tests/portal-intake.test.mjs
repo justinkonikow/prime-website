@@ -8,7 +8,7 @@ import {createVowAccounts} from '../lib/vow-accounts.mjs';
 import {createPortalIntake} from '../lib/portal-intake.mjs';
 import {acceptLead,leadEvent,routeLead,notification,validateLead,retryPending} from '../lib/leads.mjs';
 const text='SYNTHETIC nonbinding terms for intake tests only.';
-const registration={name:'Synthetic Portal Intake',email:'synthetic@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
+const registration={name:'Synthetic Portal Intake',email:'synthetic@example.invalid',password:'SYNTHETIC-isolated-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
 const password='SYNTHETIC-isolated-password-2026';
 async function fixture(t,deliverVerifiedAccount){
  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'prime-portal-intake-'));t.after(()=>fs.rm(directory,{recursive:true,force:true}));

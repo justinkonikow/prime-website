@@ -27,7 +27,7 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
   const query = await searchParams;
   const jar = await cookies();
   const session = await readActiveMemberSession(jar.get('prime_member')?.value, process.env, Date.now());
-  const agent = readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
+  const agent = await readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
   const input = { city: 'London', preset: '90', ...query };
 
   return (

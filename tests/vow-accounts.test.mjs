@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import { createVowAccounts } from '../lib/vow-accounts.mjs';
 import { createVowClient } from '../lib/vow-client.mjs';
 
-const registration = {name:'Synthetic Portal Test',email:'synthetic@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,role:'agent'};
+const registration = {name:'Synthetic Portal Test',email:'synthetic@example.invalid',password:'SYNTHETIC-test-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,role:'agent'};
 async function request(store,input) {const {receipt}=await store.recordTermsView('SYNTHETIC nonbinding account terms for isolated tests only.');return store.requestVerification({...input,termsReceipt:receipt});}
 async function fixture(t, extra={}) {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(),'prime-vow-account-test-'));

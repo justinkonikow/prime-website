@@ -38,6 +38,7 @@ test('registration stores the relationship and terms timestamps', async () => {
   await store.requestVerification({
     name: 'Synthetic Consumer',
     email: 'synthetic@example.invalid',
+    password: 'Local-preview-1',
     termsAccepted: true,
     privacyAccepted: true,
     bonaFideInterest: true,
@@ -76,6 +77,7 @@ test('a passwordless sign-in must be accepted again after 90 days', async () => 
     await store.requestVerification({
       name: 'Synthetic Consumer',
       email: 'synthetic@example.invalid',
+      password: 'Local-preview-1',
       termsAccepted: true,
       privacyAccepted: true,
       bonaFideInterest: true,
@@ -99,19 +101,26 @@ test('a passwordless sign-in must be accepted again after 90 days', async () => 
   assert.equal((await store.resolveSession(second.sessionToken)).role, 'client');
 });
 
-test('draft terms and privacy pages are linked and marked for review', async () => {
+test('approved terms and privacy pages are linked without a draft banner', async () => {
   const terms = await fs.readFile('app/vow-terms/page.tsx', 'utf8');
   const privacy = await fs.readFile('app/prime-privacy-policy/page.tsx', 'utf8');
+  const policy = await fs.readFile('public/privacy.json', 'utf8');
   const account = await fs.readFile('components/AccountDesk.tsx', 'utf8');
   const footer = await fs.readFile('components/Chrome.tsx', 'utf8');
   const board = await fs.readFile('components/AreaBoard.tsx', 'utf8');
   const idx = await fs.readFile('lib/active-listings.mjs', 'utf8');
-  assert.match(terms, /Pending Justin/);
-  assert.match(terms, /Broker of Record/);
+  assert.equal(terms.includes('Pending Justin'), false);
+  assert.equal(terms.includes('data-draft'), false);
+  assert.equal(privacy.includes('Pending Justin'), false);
+  assert.equal(privacy.includes('data-draft'), false);
   assert.match(terms, /VOW_TERMS_TEXT/);
-  assert.match(terms, /confirmation expires after 90 days/);
-  assert.match(privacy, /Pending Justin/);
-  assert.match(privacy, /Broker of Record/);
+  assert.match(VOW_TERMS_TEXT, /no more than 90 days/);
+  assert.match(VOW_TERMS_TEXT, /any AI system or technology/);
+  assert.match(policy, /Privacy Officer/);
+  assert.match(policy, /December 15, 2026/);
+  assert.equal(policy.includes('business-grade AI'), false);
+  assert.match(account, /Choose a password of 8 to 128 characters/);
+  assert.equal(account.includes('A password is optional'), false);
   assert.match(account, /name="terms"/);
   assert.match(account, /name="relationship"/);
   assert.match(account, /lawful broker-consumer relationship/);

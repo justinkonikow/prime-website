@@ -14,7 +14,7 @@ export const metadata = pageMeta(
 export default async function AgentAdminPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const query = await searchParams;
   const jar = await cookies();
-  const session = readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
+  const session = await readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
   if (!session || session.admin !== true) {
     return (
       <main className="page">
@@ -53,8 +53,13 @@ export default async function AgentAdminPage({ searchParams }: { searchParams: P
           </li>
         ))}
       </ul>
+      <h2>PropTx password audit</h2>
+      <p>Download the recoverable consumer password record for a PropTx audit request. The download is logged. It is not shown on this page.</p>
+      <form action="/api/account/password-audit" method="post">
+        <button type="submit">Download the PropTx password audit</button>
+      </form>
       <h2>Search and view log</h2>
-      <p>Who searched or opened a record, and the filters they used. Entries older than 12 months are removed.</p>
+      <p>Sign-ins, concurrent sign-ins, searches, and record views. Entries older than 12 months are removed.</p>
       <table className="agent-comp-table">
         <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Filters</th><th>Record</th></tr></thead>
         <tbody>

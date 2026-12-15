@@ -37,7 +37,7 @@ test('HTTP verification sets an opaque cookie, resolves server state, gates sold
   const origin=await serve(t,()=>handler);
   handler=createPortalHandler({enabled:true,origin,accounts,soldClient,termsText:"Synthetic nonbinding test terms only"});
   const post=(route,data,cookie)=>fetch(origin+'/api/portal/'+route,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{})},body:JSON.stringify(data)});
-  const registration={name:'Synthetic HTTP Test',email:'synthetic@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true};
+  const registration={name:'Synthetic HTTP Test',email:'synthetic@example.invalid',password:'SYNTHETIC-test-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true};
   const viewed=await post('terms',{});assert.equal(viewed.status,200);registration.termsReceipt=(await viewed.json()).receipt;
   assert.equal((await post('register',registration)).status,202);
   assert.equal(mail.length,1);
@@ -98,7 +98,7 @@ test('HTTP verification dispatches only acknowledged verified account intake and
  const mail=[],jobs=[];const accounts=createVowAccounts({directory,termsVersion:'synthetic-terms',termsDigest:'eb69df2704f1ad11fb3e42f7386cf060966c7d5ce13f1426cb6d3fde0ebac960',privacyVersion:'synthetic-privacy',sendVerification:async m=>mail.push(m),deliverVerifiedAccount:async job=>{jobs.push(job);return {delivered:true,reference:'synthetic-http-intake'};}});
  let handler;const origin=await serve(t,()=>handler);handler=createPortalHandler({enabled:true,origin,accounts,termsText:'Synthetic nonbinding test terms only',documents:{termsUrl:'/terms',privacyUrl:'/privacy',serviceIntakeRequired:true}});
  const post=(route,data)=>fetch(origin+'/api/portal/'+route,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(data)});
- const registration={name:'Synthetic HTTP Intake',email:'synthetic@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true};
+ const registration={name:'Synthetic HTTP Intake',email:'synthetic@example.invalid',password:'SYNTHETIC-http-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true};
  registration.termsReceipt=(await (await post('terms',{})).json()).receipt;
  assert.equal((await post('register',registration)).status,400);assert.equal(mail.length,0);
  assert.equal((await post('register',{...registration,portalServiceAcknowledged:true})).status,202);assert.equal(mail.length,1);assert.equal(jobs.length,0);

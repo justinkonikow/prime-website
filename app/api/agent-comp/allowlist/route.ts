@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const back = publicUrl(request, '/sold/agents/');
   const jar = await cookies();
-  const session = readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
+  const session = await readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
   try {
     if (String(form.get('action') || '') === 'remove') {
       await removeAllowlistPerson({ actor: session, email: String(form.get('email') || ''), env: process.env });

@@ -18,7 +18,7 @@ const FOOTER = [
   ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
-  ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy (draft)', '/prime-privacy-policy'], ['Terms of use (draft)', '/vow-terms']]],
+  ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy'], ['Terms of use', '/vow-terms']]],
 ];
 
 const MOBILE = [

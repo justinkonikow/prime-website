@@ -37,7 +37,6 @@ export default async function AgentProfile({ params }: { params: Promise<{ slug:
             <p>Reach {first} directly at <a href={'mailto:' + agent.email}>{agent.email}</a>{agent.phone ? <> or <a href={'tel:' + agent.phone.replace(/\s/g, '')}>{agent.phone}</a></> : null} for a conversation about your search.</p>
           </>
         )}
-        {agent.slug === 'justin-konikow' && <p className="notice">The Broker of Record line is taken from the recovered roster and still needs confirmation.</p>}
         <h2>Contact this agent</h2>
         <LeadForm sourcePage={'/agents/' + agent.slug} agentEmail={agent.email} subject={'Inquiry for ' + agent.name} />
         <p><Link href="/our-team/">Back to the team</Link></p>

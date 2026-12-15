@@ -103,7 +103,7 @@ test('signed-out sold routes and area markup carry no feed rows', async () => {
   }
 });
 
-test('a verification link signs in without a password', async () => {
+test('a verification link signs in with the password chosen at registration', async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'vow-passwordless-'));
   let token = '';
   const store = createVowAccounts({
@@ -119,6 +119,7 @@ test('a verification link signs in without a password', async () => {
     name: 'Synthetic Consumer',
     email: 'synthetic@example.invalid',
     phone: '5195550100',
+    password: 'Later-preview-1',
     termsAccepted: true,
     privacyAccepted: true,
     bonaFideInterest: true,
@@ -130,17 +131,18 @@ test('a verification link signs in without a password', async () => {
   const session = await store.completeVerification(token);
   const raw = await fs.readFile(path.join(directory, 'accounts.json'), 'utf8');
   const account = JSON.parse(raw).accounts[0];
-  assert.equal(account.password, undefined);
+  assert.match(account.password.hash, /^[a-f0-9]{128}$/);
+  assert.equal(raw.includes('Later-preview-1'), false);
   assert.equal(account.termsVersion, VOW_TERMS_VERSION);
   assert.equal(typeof account.termsAcceptedAt, 'number');
   assert.equal(account.marketingConsent, false);
   assert.equal(account.verified, true);
   const active = await store.resolveSession(session.sessionToken);
   assert.equal(active.role, 'client');
-  await store.setPassword(session.sessionToken, 'Later-preview-1');
+  await store.setPassword(session.sessionToken, 'Later-preview-2');
   const after = JSON.parse(await fs.readFile(path.join(directory, 'accounts.json'), 'utf8'));
   assert.match(after.accounts[0].password.hash, /^[a-f0-9]{128}$/);
-  assert.equal(JSON.stringify(after).includes('Later-preview-1'), false);
+  assert.equal(JSON.stringify(after).includes('Later-preview-2'), false);
 });
 
 test('round 8 visitor copy stays on the decided words', async () => {

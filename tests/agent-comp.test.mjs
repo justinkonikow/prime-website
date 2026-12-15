@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { signMemberSession } from '../lib/member-session.mjs';
 import {
-  COMP_LIST_CAP, appendAgentLog, compsPdf, findAgent, readAgentCompSession, readAgentLog,
-  redeemAgentLink, removeAllowlistPerson, requestAgentLink, saveAllowlistPerson, saveCompSelection,
+  appendAgentLog, claimAgentSession, findAgent, readAgentCompSession, readAgentLog,
+  redeemAgentLink, removeAllowlistPerson, requestAgentLink, saveAllowlistPerson,
   searchAgentComps,
 } from '../lib/agent-comp.mjs';
 
@@ -80,12 +80,17 @@ test('licensed agents sign in by work email and allowlist, and other sessions do
   assert.equal(first.payload.purpose, 'agent-comp');
   assert.equal(first.payload.admin, false);
   await assert.rejects(() => redeemAgentLink({ token, env, now: now + 2000 }), /not valid/);
-  const session = readAgentCompSession(first.token, env, now + 2000);
+  const session = await readAgentCompSession(first.token, env, now + 2000);
   assert.equal(session.email, 'agent@primebrokerage.ca');
+  assert.equal(session.acknowledged, false);
   const consumer = signMemberSession({ purpose: 'consumer', email: 'agent@primebrokerage.ca', licensed: true, board: 'trreb_vow', lastActivityAt: now, expiresAt: now + 10000 }, SECRET);
-  assert.equal(readAgentCompSession(consumer, env, now), null);
+  assert.equal(await readAgentCompSession(consumer, env, now), null);
   const member = signMemberSession({ role: 'agent', purpose: 'residential-consumer-service', email: 'agent@primebrokerage.ca', cities: ['London'], lastActivityAt: now, expiresAt: now + 10000 }, SECRET);
-  assert.equal(readAgentCompSession(member, env, now), null);
+  assert.equal(await readAgentCompSession(member, env, now), null);
+  const second = await claimAgentSession({ email: 'agent@primebrokerage.ca', licensed: true, admin: false }, env, now + 3000);
+  assert.equal(second.concurrent, true);
+  assert.equal(await readAgentCompSession(first.token, env, now + 3000), null);
+  assert.equal((await readAgentCompSession(second.token, env, now + 3000)).email, 'agent@primebrokerage.ca');
   const mode = (await fs.stat(path.join(dir, 'allowlist.json'))).mode & 0o777;
   assert.equal(mode, 0o600);
   await removeAllowlistPerson({ actor: admin, email: 'agent@primebrokerage.ca', env });
@@ -102,6 +107,7 @@ test('agent comps stay residential, fresh, and free of hidden streets', async ()
     email: 'agent@primebrokerage.ca',
     lastActivityAt: now,
     expiresAt: now + 60 * 60 * 1000,
+    acknowledged: true,
   };
   const rows = [
     row({ ListingKey: 'SYN-HOME' }),
@@ -135,28 +141,11 @@ test('agent comps stay residential, fresh, and free of hidden streets', async ()
     () => searchAgentComps({ city: 'London', preset: '90' }, { session, now, today: '2026-12-06', fetchPage: feed(rows, now - 25 * 60 * 60 * 1000) }),
     /older than 24 hours/,
   );
-  const chosen = await saveCompSelection({
-    session,
-    ids: result.listings.map(item => item.id),
-    listings: result.displayable,
-    env: envFor(await fs.mkdtemp(path.join(os.tmpdir(), 'prime-comps-'))),
-    now,
-  });
-  assert.equal(chosen.find(item => item.id === 'SYN-HIDDEN').address, null);
-  const pdf = compsPdf(chosen);
-  assert.match(pdf, /^%PDF-1\.4/);
-  assert.match(pdf, /Address withheld/);
-  assert.match(pdf, /Synthetic North Brokerage/);
-  assert.equal(pdf.includes(HIDDEN), false);
-  const tooMany = Array.from({ length: COMP_LIST_CAP + 5 }, (_, index) => 'SYN-' + index);
-  const capped = await saveCompSelection({
-    session,
-    ids: tooMany,
-    listings: tooMany.map(id => ({ id, address: null, listOfficeName: 'Synthetic North Brokerage' })),
-    env: envFor(await fs.mkdtemp(path.join(os.tmpdir(), 'prime-cap-'))),
-    now,
-  });
-  assert.equal(capped.length, COMP_LIST_CAP);
+  const quiet = { ...session, acknowledged: false };
+  await assert.rejects(
+    () => searchAgentComps({ city: 'London', preset: '365' }, { session: quiet, now, today: '2026-12-06', fetchPage: feed(rows, now) }),
+    /acknowledgement/,
+  );
 });
 
 test('agent search logs keep the query for 12 months and skip raw records', async () => {
@@ -206,6 +195,12 @@ test('the sold page keeps the member form and the export stays closed', async ()
   assert.match(sold, /AgentCompPanel/);
   const exported = await fs.readFile('app/api/sold/export/route.ts', 'utf8');
   assert.match(exported, /403/);
+  const panel = await fs.readFile('components/AgentCompPanel.tsx', 'utf8');
+  assert.equal(panel.includes('Save selected comps'), false);
+  assert.equal(panel.includes('/api/agent-comp/pdf'), false);
+  assert.match(panel, /NoBulkCopy/);
+  assert.equal(await fs.access('app/api/agent-comp/pdf/route.ts').then(() => true, () => false), false);
+  assert.equal(await fs.access('app/sold/comps/page.tsx').then(() => true, () => false), false);
   const gate = await fs.readFile('lib/sold-gate.mjs', 'utf8');
   assert.match(gate, /action: '\/api\/member\/login'/);
 });

@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { agentCompResult, appendAgentLog } from '../lib/agent-comp.mjs';
 import { VowError } from '../lib/vow-client.mjs';
 import { formatCad } from '../lib/sold-search.mjs';
+import { NoBulkCopy } from './NoBulkCopy';
 
 type Query = Record<string, string | undefined>;
-type Agent = { email: string; admin?: boolean; licensed?: boolean; purpose?: string; board?: string };
+type Agent = { email: string; admin?: boolean; licensed?: boolean; purpose?: string; board?: string; acknowledged?: boolean };
 
 export async function AgentCompPanel({ agent, query }: { agent: Agent | null; query: Query }) {
   if (!agent) {
@@ -17,6 +18,19 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
         <form action="/api/agent-comp/link" method="post" className="agent-comp-signin">
           <label>Work email <input name="email" type="email" autoComplete="username" required maxLength={120} /></label>
           <button type="submit">Email me a sign-in link</button>
+        </form>
+      </section>
+    );
+  }
+
+  if (agent.acknowledged !== true) {
+    return (
+      <section className="agent-comp" aria-labelledby="agent-comp-heading">
+        <h2 id="agent-comp-heading">Licensed agent sold comps</h2>
+        <p>Signed in as {agent.email}. Accept this before any sold search.</p>
+        <form action="/api/agent-comp/acknowledge" method="post" className="agent-comp-signin">
+          <label className="check"><input name="ack" type="checkbox" value="yes" required /><span>I am a licensed PRIME broker or salesperson. I will use this residential sold search only to provide residential brokerage services to a consumer. I will not export, download, copy in bulk, share this information, or put it into an AI system. This sign-in is not a consumer account.</span></label>
+          <button type="submit">Accept and continue</button>
         </form>
       </section>
     );
@@ -81,21 +95,11 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
         </article>
       ) : null}
       {result ? (
-        <form action="/api/agent-comp/comps" method="post">
-          <input type="hidden" name="city" value={city} />
-          <input type="hidden" name="propertyType" value={query.propertyType || ''} />
-          <input type="hidden" name="minBeds" value={query.minBeds || ''} />
-          <input type="hidden" name="minBaths" value={query.minBaths || ''} />
-          <input type="hidden" name="maxBaths" value={query.maxBaths || ''} />
-          <input type="hidden" name="preset" value={query.preset || '90'} />
-          <input type="hidden" name="soldFrom" value={query.soldFrom || ''} />
-          <input type="hidden" name="soldTo" value={query.soldTo || ''} />
-          <input type="hidden" name="minPrice" value={query.minPrice || ''} />
-          <input type="hidden" name="maxPrice" value={query.maxPrice || ''} />
+        <NoBulkCopy>
+          <p>These results stay on this screen. Download, export, and bulk copy are not available.</p>
           <table className="agent-comp-table">
             <thead>
               <tr>
-                <th>Pick</th>
                 <th>Address</th>
                 <th>City</th>
                 <th>Type</th>
@@ -109,7 +113,6 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
             <tbody>
               {result.listings.filter((row): row is NonNullable<typeof row> => Boolean(row && row.id)).map(row => (
                 <tr key={row.id}>
-                  <td><input type="checkbox" name="id" value={row.id} aria-label={'Select ' + (row.address || 'withheld address')} /></td>
                   <td><Link href={'/sold/?city=' + encodeURIComponent(city) + '&focus=' + encodeURIComponent(row.id)}>{row.address || 'Address withheld'}</Link></td>
                   <td>{row.city}</td>
                   <td>{row.propertyType}</td>
@@ -123,8 +126,7 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
             </tbody>
           </table>
           <p>{result.displayableCount} residential {result.displayableCount === 1 ? 'sale' : 'sales'} in this search. One search returns at most {result.inquiryCap}.</p>
-          <button type="submit">Save selected comps</button>
-        </form>
+        </NoBulkCopy>
       ) : null}
     </section>
   );
