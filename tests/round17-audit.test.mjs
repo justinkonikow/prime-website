@@ -138,12 +138,13 @@ test('vow terms renew per board and sarnia keeps its own access rules', () => {
   assert.equal(state.sarnia_idx.access[0].action, 'view');
 });
 
-test('the map stays off and the smoke command prints only pass or fail', async () => {
+test('the scatter map stays off and the smoke command prints only pass or fail', async () => {
   const board = await fs.readFile('components/AreaBoard.tsx', 'utf8');
   const sections = await fs.readFile('components/BoardSections.tsx', 'utf8');
   const smoke = await fs.readFile('scripts/smoke.mjs', 'utf8');
   const ci = await fs.readFile('.github/workflows/ci.yml', 'utf8');
-  assert.doesNotMatch(board, /area-map|setView\('map'\)/);
+  assert.match(board, /data-map-panel/);
+  assert.doesNotMatch(board, /area-map|area-pin/);
   assert.match(sections, /data-board=\{block\.namespace\}/);
   assert.match(sections, /block\.disclaimer/);
   assert.match(sections, /Listing brokerage:/);

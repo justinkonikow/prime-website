@@ -129,7 +129,10 @@ test('live adapter refuses to call the feed without approval and stays on the AM
   let requested = '';
   const fetchPage = createAmpreSoldFeed({
     env: { TREB_VOW_TOKEN: 'synthetic-token', VOW_MEMBER_DISPLAY_APPROVED: '1', TREB_VOW_BASE_URL: 'https://query.ampre.ca/odata' },
-    fetchImpl: async url => { requested = url; return { ok: true, json: async () => ({ value: [], '@odata.count': 0 }) }; },
+    fetchImpl: async url => {
+      requested = url;
+      return { ok: true, headers: { get: () => new Date().toUTCString() }, json: async () => ({ value: [], '@odata.count': 0 }) };
+    },
   });
   await fetchPage({ city: 'London', filters: {}, top: 100, skip: 0, includeCount: true });
   const url = new URL(requested);

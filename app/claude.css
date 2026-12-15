@@ -536,8 +536,13 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .area-search { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
 .area-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
 .area-search input, .area-search select, .area-filters-close { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
-.area-view { display: flex; gap: 8px; margin: 0 0 12px; }
-.area-view button { min-height: 44px; padding: 8px 14px; }
+.search-view { display: none; }
+.search-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 16px; align-items: start; }
+.search-map { position: relative; min-height: 560px; background: #e7efe8; border: 1px solid #d7d3c8; }
+.search-map-canvas { height: 420px; }
+.search-map-note, .search-map article { margin: 8px 12px; }
+.search-map-pins { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.search-map button { min-height: 44px; margin: 0 12px 12px; }
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .area-card { display: grid; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e3dfd6; }
 .area-card img, .area-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #d7d3c8; display: block; }
@@ -573,6 +578,11 @@ nav[aria-label="Related"] a { color: #1b2562; }
   .area-fold .hc-lede { font-size: 15px; line-height: 1.3; margin-bottom: 4px; }
   .area-fold .pilot-stat { margin-bottom: 4px; }
   .area-filter-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .search-view { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
+  .search-split { grid-template-columns: 1fr; }
+  .search-split.is-list .search-map { display: none; }
+  .search-split.is-map .search-list { display: none; }
+  .search-map { min-height: 70vh; }
   .area-filters-open, .area-type-chip { min-height: 40px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
   .area-type-chip { display: inline-flex; align-items: center; }
   .area-search { display: none; margin: 0; }

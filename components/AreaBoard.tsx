@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { BOARD_CATALOG } from '../lib/board-layer.mjs';
 import { listingTypeLabel } from '../lib/listing-type.mjs';
+import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs';
+import { MapCanvas, type MapBounds } from './MapCanvas';
 
 export type BoardCard = {
   id: string;
@@ -65,6 +68,10 @@ export function AreaBoard({
   const [payload, setPayload] = useState<Payload | null>(initial);
   const [shown, setShown] = useState(PAGE);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [bounds, setBounds] = useState<MapBounds | null>(null);
+  const [view, setView] = useState<'list' | 'map'>('list');
+  const [selected, setSelected] = useState('');
+  const [fitToken, setFitToken] = useState(0);
 
   useEffect(() => {
     if (!filtersOpen) return undefined;
@@ -96,6 +103,7 @@ export function AreaBoard({
           hasCoordinates: Boolean(data.hasCoordinates),
         });
         setShown(PAGE);
+        setBounds(null);
       })
       .catch(() => {
         if (!controller.signal.aborted) setPayload({ available: false, capped: false, listings: [], hasCoordinates: false });
@@ -104,13 +112,18 @@ export function AreaBoard({
   }, [board.area, board.city, board.community, type, minPrice, maxPrice, beds, initial]);
 
   const listings = payload?.listings || [];
-  const visible = listings.slice(0, shown);
+  const inView = listingsInView(listings, bounds);
+  const pins = mapPins(listings);
+  const visible = inView.slice(0, shown);
+  const disclaimer = BOARD_CATALOG.trreb_idx.disclaimer;
+  const active = inView.find(card => card.id === selected && card.address) || inView.find(card => card.address && card.lat != null) || null;
 
   return (
     <div data-area-grid="true">
       <div className="area-filter-bar">
         <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
+        <button type="button" className="search-view" aria-pressed={view === 'map'} onClick={() => setView(current => current === 'map' ? 'list' : 'map')}>{view === 'map' ? 'List' : 'Map'}</button>
       </div>
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
@@ -137,25 +150,44 @@ export function AreaBoard({
         {!payload ? <p role="status">Listings load here.</p> : null}
         {payload && !listings.length ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
         {listings.length ? (
-          <>
-            <div className="area-cards">
-              {visible.map(card => (
-                <a className="area-card" data-listing-card="true" href={'/listings/' + card.id + '/'} key={card.id}>
-                  {card.photo ? <img src={card.photo} alt="" /> : <span className="area-photo" aria-hidden="true" />}
-                  <span className="area-card-body">
-                    <strong>{money(card.listPrice)}</strong>
-                    {facts(card) ? <span>{facts(card)}</span> : null}
-                    <span>{placeLine(card)}</span>
-                    <span>Listing brokerage: {card.listOfficeName}</span>
-                    <span className="area-badge">{card.status || 'Active'}</span>
-                  </span>
-                </a>
-              ))}
+          <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
+            <div className="search-list">
+              <div className="area-cards">
+                {visible.map(card => (
+                  <a className="area-card" data-listing-card="true" href={'/listings/' + card.id + '/'} key={card.id}>
+                    {card.photo ? <img src={card.photo} alt="" /> : <span className="area-photo" aria-hidden="true" />}
+                    <span className="area-card-body">
+                      <strong>{money(card.listPrice)}</strong>
+                      {facts(card) ? <span>{facts(card)}</span> : null}
+                      <span>{placeLine(card)}</span>
+                      <span>Listing brokerage: {card.listOfficeName}</span>
+                      <span className="area-badge">{card.status || 'Active'}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+              {shown < inView.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
+              {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
+              <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>
             </div>
-            {shown < listings.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
-            {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
-            <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>
-          </>
+            <aside className="search-map" data-map-panel="true">
+              <MapCanvas pins={pins} onBounds={setBounds} onSelect={setSelected} fitToken={fitToken} />
+              <p className="search-map-note">{MAP_ATTRIBUTION}</p>
+              <p className="search-map-note">{disclaimer}</p>
+              {active ? (
+                <article data-map-card="true">
+                  <p>{active.address}</p>
+                  <p>Listing brokerage: {active.listOfficeName}</p>
+                </article>
+              ) : null}
+              <div className="search-map-pins">
+                {pins.map(pin => (
+                  <button type="button" data-map-pin={pin.id} key={pin.id} onClick={() => setSelected(pin.id)}>Listing brokerage: {pin.listOfficeName}</button>
+                ))}
+              </div>
+              <button type="button" onClick={() => { setBounds(null); setFitToken(value => value + 1); }}>Show the whole area</button>
+            </aside>
+          </div>
         ) : null}
       </div>
     </div>

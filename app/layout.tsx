@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '../src/responsive.css';
 import './claude.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import { Chrome } from '../components/Chrome';
 import { LegalFinePrint } from '../components/LegalFinePrint';
 import { JsonLd } from '../components/JsonLd';
