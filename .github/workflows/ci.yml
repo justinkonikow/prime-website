@@ -16,7 +16,9 @@ jobs:
       - run: npm run build:next
       - name: smoke
         run: |
-          for attempt in 1 2 3; do
+          # The prototype disk turns off zero-downtime deploys, so the site can
+          # refuse traffic for a minute or two while a deploy finishes.
+          for attempt in 1 2 3 4 5 6 7 8; do
             npm run smoke && exit 0
             sleep 20
           done
