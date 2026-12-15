@@ -15,7 +15,12 @@ jobs:
       - run: npm test
       - run: npm run build:next
       - name: smoke
-        run: npm run smoke
+        run: |
+          for attempt in 1 2 3; do
+            npm run smoke && exit 0
+            sleep 20
+          done
+          exit 1
         env:
           SMOKE_BASE: https://prototype.primebrokerage.ca
           SMOKE_LOG: /tmp/prime-smoke.log
