@@ -1,0 +1,131 @@
+import Link from 'next/link';
+import { agentCompResult, appendAgentLog } from '../lib/agent-comp.mjs';
+import { VowError } from '../lib/vow-client.mjs';
+import { formatCad } from '../lib/sold-search.mjs';
+
+type Query = Record<string, string | undefined>;
+type Agent = { email: string; admin?: boolean; licensed?: boolean; purpose?: string; board?: string };
+
+export async function AgentCompPanel({ agent, query }: { agent: Agent | null; query: Query }) {
+  if (!agent) {
+    return (
+      <section className="agent-comp" aria-labelledby="agent-comp-heading">
+        <h2 id="agent-comp-heading">Licensed agent sold comps</h2>
+        <p>Licensed PRIME agents sign in with a primebrokerage.ca work email. Unlicensed staff are blocked. This is separate from a free consumer account.</p>
+        {query.agent === 'sent' ? <p role="status">If that work email is on the licensed list, a sign-in link is on its way.</p> : null}
+        {query.agentError ? <p role="alert">{query.agentError}</p> : null}
+        <form action="/api/agent-comp/link" method="post" className="agent-comp-signin">
+          <label>Work email <input name="email" type="email" autoComplete="username" required maxLength={120} /></label>
+          <button type="submit">Email me a sign-in link</button>
+        </form>
+      </section>
+    );
+  }
+
+  const city = String(query.city || '').trim();
+  let result = null;
+  let message = '';
+  if (city) {
+    try {
+      const found = await agentCompResult(query, agent);
+      result = found.result;
+      await appendAgentLog({ who: agent.email, action: 'search', query, env: process.env });
+      if (query.focus && result.displayable.some(row => row && row.id === query.focus)) {
+        await appendAgentLog({ who: agent.email, action: 'view', query, viewId: query.focus, env: process.env });
+      }
+    } catch (error) {
+      message = error instanceof VowError ? error.message : 'Sold search is unavailable.';
+    }
+  }
+  const focus = result && query.focus ? result.displayable.find(row => row && row.id === query.focus) : null;
+
+  return (
+    <section className="agent-comp" aria-labelledby="agent-comp-heading">
+      <h2 id="agent-comp-heading">Licensed agent sold comps</h2>
+      <p>Signed in as {agent.email}. Residential sales only, on the TRREB VOW. {result ? result.disclaimer : 'TRREB VOW. Signed-in use only. Listing information is courtesy of the listing brokerage and is deemed reliable but not guaranteed.'}</p>
+      <form action="/api/agent-comp/logout" method="post"><button type="submit">Sign out of agent comps</button></form>
+      {agent.admin ? <p><Link href="/sold/agents/">Add or remove a licensed agent</Link></p> : null}
+      <form className="agent-comp-form" method="get">
+        <label>Area <input name="city" defaultValue={city} maxLength={100} required /></label>
+        <label>Type
+          <select name="propertyType" defaultValue={query.propertyType || ''}>
+            <option value="">Residential</option>
+            <option value="Residential">Residential</option>
+            <option value="Residential Freehold">Residential Freehold</option>
+            <option value="Residential Condo &amp; Other">Residential Condo &amp; Other</option>
+          </select>
+        </label>
+        <label>Min beds <input name="minBeds" inputMode="numeric" defaultValue={query.minBeds || ''} /></label>
+        <label>Min baths <input name="minBaths" inputMode="numeric" defaultValue={query.minBaths || ''} /></label>
+        <label>Max baths <input name="maxBaths" inputMode="numeric" defaultValue={query.maxBaths || ''} /></label>
+        <label>Sold dates
+          <select name="preset" defaultValue={query.preset || '90'}>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="365">Last 365 days</option>
+            <option value="custom">Custom range</option>
+          </select>
+        </label>
+        <label>From <input name="soldFrom" type="date" defaultValue={query.soldFrom || ''} /></label>
+        <label>To <input name="soldTo" type="date" defaultValue={query.soldTo || ''} /></label>
+        <label>Min price <input name="minPrice" inputMode="numeric" defaultValue={query.minPrice || ''} /></label>
+        <label>Max price <input name="maxPrice" inputMode="numeric" defaultValue={query.maxPrice || ''} /></label>
+        <button type="submit">Search residential sales</button>
+      </form>
+      {message ? <p role="alert">{message}</p> : null}
+      {focus ? (
+        <article className="agent-comp-detail">
+          <h3>{focus.address || 'Address withheld'}</h3>
+          <p>{[focus.city, focus.propertyType, focus.soldDate, formatCad(focus.soldPrice)].filter(Boolean).join(' · ')}</p>
+          <p>Listing brokerage: {focus.listOfficeName}</p>
+        </article>
+      ) : null}
+      {result ? (
+        <form action="/api/agent-comp/comps" method="post">
+          <input type="hidden" name="city" value={city} />
+          <input type="hidden" name="propertyType" value={query.propertyType || ''} />
+          <input type="hidden" name="minBeds" value={query.minBeds || ''} />
+          <input type="hidden" name="minBaths" value={query.minBaths || ''} />
+          <input type="hidden" name="maxBaths" value={query.maxBaths || ''} />
+          <input type="hidden" name="preset" value={query.preset || '90'} />
+          <input type="hidden" name="soldFrom" value={query.soldFrom || ''} />
+          <input type="hidden" name="soldTo" value={query.soldTo || ''} />
+          <input type="hidden" name="minPrice" value={query.minPrice || ''} />
+          <input type="hidden" name="maxPrice" value={query.maxPrice || ''} />
+          <table className="agent-comp-table">
+            <thead>
+              <tr>
+                <th>Pick</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Type</th>
+                <th>Beds</th>
+                <th>Baths</th>
+                <th>Sold</th>
+                <th>Price</th>
+                <th>Brokerage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.listings.filter((row): row is NonNullable<typeof row> => Boolean(row && row.id)).map(row => (
+                <tr key={row.id}>
+                  <td><input type="checkbox" name="id" value={row.id} aria-label={'Select ' + (row.address || 'withheld address')} /></td>
+                  <td><Link href={'/sold/?city=' + encodeURIComponent(city) + '&focus=' + encodeURIComponent(row.id)}>{row.address || 'Address withheld'}</Link></td>
+                  <td>{row.city}</td>
+                  <td>{row.propertyType}</td>
+                  <td>{row.beds ?? ''}</td>
+                  <td>{row.baths ?? ''}</td>
+                  <td>{row.soldDate}</td>
+                  <td>{formatCad(row.soldPrice)}</td>
+                  <td>{row.listOfficeName}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{result.displayableCount} residential {result.displayableCount === 1 ? 'sale' : 'sales'} in this search. One search returns at most {result.inquiryCap}.</p>
+          <button type="submit">Save selected comps</button>
+        </form>
+      ) : null}
+    </section>
+  );
+}

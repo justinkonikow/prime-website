@@ -10,6 +10,8 @@ import { appendVowAudit, auditDirectory } from '../../lib/vow-audit.mjs';
 import { assertVowRateLimit } from '../../lib/vow-rate-limit.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
 import { MemberSoldSignIn } from '../../lib/sold-gate.mjs';
+import { AgentCompPanel } from '../../components/AgentCompPanel';
+import { AGENT_COMP_COOKIE, readAgentCompSession } from '../../lib/agent-comp.mjs';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
@@ -25,6 +27,7 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
   const query = await searchParams;
   const jar = await cookies();
   const session = await readActiveMemberSession(jar.get('prime_member')?.value, process.env, Date.now());
+  const agent = readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
   const input = { city: 'London', preset: '90', ...query };
 
   return (
@@ -34,6 +37,7 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
       <p>Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden. A missing price stays missing. One search returns at most 100 listings.</p>
       {session && <VowSessionTouch />}
       {session && <form action="/api/member/logout" method="post"><button type="submit">Sign out {session.name}</button></form>}
+      <AgentCompPanel agent={agent} query={query} />
       {!session ? <MemberSoldSignIn error={query.error} /> : <Results session={session} input={input} query={query} />}
       <p className="notice">{VOW_RELIABLE_NOTICE}</p>
       <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
