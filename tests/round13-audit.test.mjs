@@ -19,7 +19,7 @@ const built = await esbuild.build({
   platform: 'node',
   write: false,
   jsx: 'automatic',
-  external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl'],
+  external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl', 'pmtiles'],
 });
 const outfile = path.join(process.cwd(), 'node_modules', '.cache', 'prime-area-board-test.mjs');
 await fs.mkdir(path.dirname(outfile), { recursive: true });
@@ -62,7 +62,7 @@ test('the listing grid renders before about copy, with search and a first card',
   assert.match(html, /data-map-panel/);
   assert.match(html, /data-map-pin="SYNTH-1"/);
   assert.doesNotMatch(html, /data-map-pin="SYNTH-2"/);
-  assert.match(html, /OpenFreeMap © OpenMapTiles Data from OpenStreetMap/);
+  assert.match(html, /© OpenStreetMap contributors/);
   assert.doesNotMatch(html, /area-map|area-pin/);
   assert.match(html, /Listing information is courtesy of the listing brokerage/);
   assert.match(html, /3 bd · 2 ba/);

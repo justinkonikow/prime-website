@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import { createAmpreSoldFeed, searchMemberSold } from '../lib/sold-search.mjs';
 import { loginMember } from '../lib/member-session.mjs';
 import { geocodeAddress, geocoderAllowed } from '../lib/geocode.mjs';
-import { clusterPins, listingsInView, mapPins, mapStyleAllowed } from '../lib/map-search.mjs';
+import { activeMapStyle, clusterPins, listingsInView, mapPins, mapStyleAllowed } from '../lib/map-search.mjs';
+import { loadLocalIndex, indexFromPoints, lookupLocal, pointFromFeature, pointFromOpl } from '../lib/local-geocode.mjs';
+import { readTileRange, tileArchivePath } from '../lib/map-tiles.mjs';
 import { createBoardState, fillMissingCoordinates, geocodeStoredRecords, ingest } from '../lib/board-layer.mjs';
 
 const NOW = Date.parse('2026-12-15T12:00:00Z');
@@ -69,7 +71,27 @@ test('geocoding stays on an allowed host and coordinates stay with one board', a
   assert.equal(geocoderAllowed('https://maps.googleapis.com/maps'), false);
   assert.equal(mapStyleAllowed('https://maps.google.com/vt'), false);
   assert.equal(mapStyleAllowed('http://tiles.example/style'), false);
-  assert.equal(mapStyleAllowed('https://tiles.openfreemap.org/styles/liberty'), true);
+  assert.equal(mapStyleAllowed('https://tiles.openfreemap.org/styles/liberty'), false);
+  assert.equal(activeMapStyle({}).sources.protomaps.url, 'pmtiles:///api/map/tiles/');
+  assert.equal(activeMapStyle({ MAP_ORIGIN: 'https://prototype.primebrokerage.ca' }).sources.protomaps.url, 'pmtiles://https://prototype.primebrokerage.ca/api/map/tiles/');
+  let localCalls = 0;
+  const localIndex = indexFromPoints([
+    pointFromOpl('n1 v1 dV x-81.24970 y42.98420 Taddr:housenumber=1,addr:street=Synthetic Example Street,addr:city=London'),
+    pointFromOpl('n2 v1 dV x-79.00000 y43.00000 Taddr:housenumber=9,addr:street=Outside Road,addr:city=Toronto'),
+  ]);
+  const localPoint = await geocodeAddress('1 Synthetic Example Street, London, ON N6A 1A1', {
+    index: localIndex,
+    fetchImpl: async () => { localCalls += 1; return { ok: false }; },
+  });
+  assert.deepEqual(localPoint, { lat: 42.9842, lng: -81.2497 });
+  assert.equal(lookupLocal('9 Outside Road, Toronto', localIndex), null);
+  const building = pointFromFeature({
+    type: 'Feature',
+    geometry: { type: 'Polygon', coordinates: [[[-81.25, 42.984], [-81.249, 42.984], [-81.249, 42.985], [-81.25, 42.984]]] },
+    properties: { 'addr:housenumber': '2', 'addr:street': 'Synthetic Example Street', 'addr:city': 'London' },
+  });
+  assert.equal(lookupLocal('2 Synthetic Example Street, London', indexFromPoints([building])).lat, building.lat);
+  assert.equal(localCalls, 0);
   let calls = 0;
   const blocked = await geocodeAddress('Synthetic 1 Example Street', {
     baseUrl: 'https://nominatim.openstreetmap.org',
@@ -133,6 +155,17 @@ test('geocoding stays on an allowed host and coordinates stay with one board', a
   assert.equal(JSON.stringify(other).includes('Synthetic Hidden Road'), false);
 });
 
+test('the local index places public towns inside the map', () => {
+  const index = loadLocalIndex();
+  const london = lookupLocal('London', index);
+  const bend = lookupLocal('Grand Bend', index);
+  const hall = lookupLocal('300 Dufferin Avenue, London', index);
+  assert.ok(london && london.lat > 42.9 && london.lat < 43.1 && london.lng > -81.4 && london.lng < -81.1);
+  assert.ok(bend && bend.lat > 43.2 && bend.lat < 43.4 && bend.lng > -81.9 && bend.lng < -81.6);
+  assert.ok(hall && Math.abs(hall.lat - london.lat) < 0.05 && Math.abs(hall.lng - london.lng) < 0.05);
+  assert.equal(JSON.stringify(hall).includes('ListingKey'), false);
+});
+
 test('map pins skip hidden and expired rows and follow the map bounds', async () => {
   const listings = [
     { id: 'SYNTH-1', address: 'Synthetic 1 Example Street', listOfficeName: 'Synthetic Brokerage', lat: 43, lng: -81.2, status: 'Active' },
@@ -155,5 +188,21 @@ test('map pins skip hidden and expired rows and follow the map bounds', async ()
   assert.match(css, /\.search-split\.is-list \.search-map \{ display: none/);
   assert.match(board, /trreb_idx\.disclaimer/);
   assert.match(board, /Listing brokerage: \{pin\.listOfficeName\}/);
-  assert.match(style, /https:\/\/tiles\.openfreemap\.org\/styles\/liberty/);
+  assert.match(style, /pmtiles:\/\//);
+  assert.match(style, /\/api\/map\/tiles\//);
+  assert.doesNotMatch(style, /tiles\.openfreemap\.org/);
+  const header = await readTileRange(tileArchivePath(), 'bytes=0-6');
+  assert.equal(header.status, 206);
+  assert.equal(Buffer.from(header.body).toString(), 'PMTiles');
+  const stored = createBoardState();
+  const fixtureIndex = indexFromPoints([
+    pointFromOpl('n1 v1 dV x-81.24970 y42.98420 Taddr:housenumber=1,addr:street=Synthetic Example Street,addr:city=London'),
+  ]);
+  const placed = await fillMissingCoordinates([
+    { id: 'SYNTH-9', address: '1 Synthetic Example Street, London', listOfficeName: 'Synthetic Brokerage', lat: null, lng: null, status: 'Active' },
+    { id: 'SYNTH-E', address: '1 Synthetic Example Street, London', listOfficeName: 'Synthetic Brokerage', lat: null, lng: null, status: 'Expired' },
+  ], { state: stored, namespace: 'trreb_idx', now: NOW, index: fixtureIndex });
+  assert.equal(placed[0].lat, 42.9842);
+  assert.equal(placed[1].lat, null);
+  assert.equal(stored.trreb_idx.records.length, 1);
 });

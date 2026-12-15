@@ -21,7 +21,7 @@ const built = await esbuild.build({
   platform: 'node',
   write: false,
   jsx: 'automatic',
-  external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl'],
+  external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl', 'pmtiles'],
 });
 const outfile = path.join(process.cwd(), 'node_modules', '.cache', 'prime-area-board-round14.mjs');
 await fs.mkdir(path.dirname(outfile), { recursive: true });

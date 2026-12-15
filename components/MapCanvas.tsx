@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { activeMapStyle } from '../lib/map-search.mjs';
+import { MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle } from '../lib/map-search.mjs';
 
 export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string };
 export type MapBounds = { west: number; south: number; east: number; north: number };
@@ -31,13 +31,17 @@ export function MapCanvas({
     let cancelled = false;
     (async () => {
       const maplibregl = await import('maplibre-gl');
+      const { Protocol } = await import('pmtiles');
       if (cancelled || !ref.current) return;
+      installPmtiles(maplibregl, Protocol);
       const first = pinsRef.current[0];
       map = new maplibregl.Map({
         container: ref.current,
-        style: activeMapStyle({ NEXT_PUBLIC_MAP_STYLE_URL: process.env.NEXT_PUBLIC_MAP_STYLE_URL }),
+        style: activeMapStyle({ MAP_ORIGIN: window.location.origin }) as any,
         center: first ? [first.lng, first.lat] : [-81.25, 43],
         zoom: first ? 10 : 6,
+        maxZoom: MAP_MAX_ZOOM,
+        maxBounds: [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]],
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       map.on('load', () => {
@@ -112,6 +116,14 @@ export function MapCanvas({
   }, [fitToken]);
 
   return <div ref={ref} className="search-map-canvas" data-map-canvas="true" />;
+}
+
+function installPmtiles(maplibregl: any, Protocol: any) {
+  const root = globalThis as any;
+  if (root.__primePmtilesInstalled) return;
+  const protocol = new Protocol({ metadata: true });
+  maplibregl.addProtocol('pmtiles', protocol.tile);
+  root.__primePmtilesInstalled = true;
 }
 
 function fitPins(map: any, pins: MapPin[]) {

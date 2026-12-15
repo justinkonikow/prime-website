@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BOARD_CATALOG } from '../lib/board-layer.mjs';
+import { BOARD_CATALOG } from '../lib/board-catalog.mjs';
 import { listingTypeLabel } from '../lib/listing-type.mjs';
 import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs';
 import { MapCanvas, type MapBounds } from './MapCanvas';
