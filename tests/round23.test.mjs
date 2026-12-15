@@ -120,6 +120,26 @@ test('search and area card urls resolve to that listing, even when extra rows co
   assert.match(area, /\/listings\/' \+ card\.id \+ '\/'/);
 });
 
+test('the detail page lookup uses platform fetch when no fetch is passed', async () => {
+  const row = listing({ ListingKey: 'PAGEKEY01' });
+  const previous = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    const response = jsonResponse(row);
+    response.headers = { get: name => (name.toLowerCase() === 'date' ? new Date().toUTCString() : null) };
+    return response;
+  };
+  try {
+    const detail = await getActiveResidentialListing('PAGEKEY01', { env: { AMPRE_IDX_TOKEN: 'fixture-token' } });
+    assert.equal(detail.available, true);
+    assert.equal(detail.listing && detail.listing.id, 'PAGEKEY01');
+    assert.ok(calls >= 1);
+  } finally {
+    globalThis.fetch = previous;
+  }
+});
+
 test('a card opened by listing id still resolves when the provider returns extra rows', async () => {
   const row = listing({ ListingKey: 'INTERNALKEY1', ListingId: 'MLSFIXTURE1' });
   const fetchImpl = async url => {
