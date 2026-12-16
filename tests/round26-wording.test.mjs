@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+import { areaFaqs, farmFaqs, TYPE_OVERVIEW_NAMES } from '../lib/area-faqs.mjs';
+import { publishedAreaPages } from '../lib/area-directory.mjs';
+import { allPages } from '../lib/seo-catalog.mjs';
+
+const TYPE_AS_PLACE = /\b(?:in|about|for) (?:Waterfront|Recreational|Farms|Commercial)\b/;
+
+test('type overview FAQs never use the type name as a place', () => {
+  assert.deepEqual(TYPE_OVERVIEW_NAMES, ['Waterfront', 'Recreational', 'Farms', 'Commercial']);
+  for (const name of TYPE_OVERVIEW_NAMES) {
+    const items = areaFaqs(name);
+    assert.equal(items.length, 4);
+    const text = items.map(item => item.q + ' ' + item.a).join('\n');
+    assert.doesNotMatch(text, TYPE_AS_PLACE, name);
+    assert.equal(items.some(item => /\d/.test(item.a)), false, name);
+  }
+  assert.equal(areaFaqs('Waterfront')[3].q, 'Who can I talk to about waterfront property?');
+  assert.equal(areaFaqs('Recreational')[3].q, 'Who can I talk to about recreational property?');
+  assert.equal(areaFaqs('Farms')[3].q, 'Who can I talk to about farms and land?');
+  assert.equal(areaFaqs('Commercial')[3].q, 'Who can I talk to about commercial property?');
+  assert.match(areaFaqs('Grand Bend').map(item => item.q).join(' '), /in Grand Bend/);
+  assert.match(farmFaqs('Huron County').map(item => item.q).join(' '), /in Huron County/);
+});
+
+test('homepage step labels match the action under them', async () => {
+  const home = await fs.readFile('app/page.tsx', 'utf8');
+  assert.match(home, /\['01\. Buy a home', 'Buying a home\.'/);
+  assert.match(home, /\['02\. Watch a search', 'Ask PRIME to watch a search\.'/);
+  assert.match(home, /\['03\. Read the brief', 'Market Insights\.'/);
+  assert.doesNotMatch(home, /Search every listing/);
+});
+
+test('phone bar uses plain-case Listings and Team', async () => {
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
+  const css = await fs.readFile('app/claude.css', 'utf8');
+  assert.match(chrome, /\['\/listings', 'Listings'/);
+  assert.match(chrome, /\['\/our-team', 'Team'/);
+  assert.doesNotMatch(chrome, /'MLS'|'Agents'|Browse/);
+  assert.match(css, /\.proto-mobile-bar a \{[^}]*text-transform:\s*none/);
+});
+
+test('listings page hides the internal brokerage sentence and still filters those rows', async () => {
+  const page = await fs.readFile('app/listings/page.tsx', 'utf8');
+  const feed = await fs.readFile('lib/active-listings.mjs', 'utf8');
+  assert.doesNotMatch(page, /Rows without a listing brokerage are hidden/);
+  assert.match(feed, /row\.ListOfficeName\.trim\(\)/);
+});
+
+test('communities start list includes every published area page', async () => {
+  const page = await fs.readFile('app/communities/page.tsx', 'utf8');
+  const published = publishedAreaPages();
+  const paths = new Set(published.map(area => area.path));
+  const expected = allPages().filter(area => area.priority !== 'HOLD' && (
+    area.pageTemplate === 'community_hub' ||
+    area.pageTemplate === 'community_asset' ||
+    area.pageType === 'Neighbourhood'
+  ));
+  for (const area of expected) assert.equal(paths.has(area.path), true, area.path);
+  for (const path of ['/residential/', '/waterfront/', '/recreational/', '/commercial/', '/london/byron/', '/exeter/', '/sarnia/residential/']) {
+    assert.equal(paths.has(path), true, path);
+  }
+  for (const path of ['/farms/', '/huron-county/farms/', '/south-huron/farms/']) {
+    assert.equal(paths.has(path), false, path);
+  }
+  assert.ok(published.length > 6);
+  assert.match(page, /See all areas/);
+  assert.match(page, /publishedAreaGroups/);
+});

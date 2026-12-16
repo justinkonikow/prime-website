@@ -22,10 +22,10 @@ const FOOTER = [
 
 const MOBILE = [
   ['/', 'Home', 'M3 11l9-8 9 8M5 9.5V21h14V9.5'],
-  ['/listings', 'Browse', 'M4 6h16M4 12h16M4 18h16'],
-  ['/sold', 'MLS', 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.5-4.5'],
+  ['/communities', 'Communities', 'M4 6h16M4 12h16M4 18h16'],
+  ['/listings', 'Listings', 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-4.5-4.5'],
   ['/home-valuation', 'Sell', 'M3 21V8l9-5 9 5v13M9 21v-7h6v7'],
-  ['/our-team', 'Agents', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
+  ['/our-team', 'Team', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
 export function Chrome({ children, notices = null }: { children: React.ReactNode; notices?: React.ReactNode }) {

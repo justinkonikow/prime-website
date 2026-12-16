@@ -18,9 +18,9 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01. Buy', 'Buying a home.', 'Open the home search and choose a city, a price, and a property type.', '', '', ''],
-  ['02. Search every listing', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/alerts/', ''],
-  ['03. Read', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
+  ['01. Buy a home', 'Buying a home.', 'Open the home search and choose a city, a price, and a property type.', '', '', ''],
+  ['02. Watch a search', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/alerts/', ''],
+  ['03. Read the brief', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
 const assets = [

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { allPages } from '../../lib/seo-catalog.mjs';
+import { publishedAreaGroups } from '../../lib/area-directory.mjs';
 
 export const metadata = pageMeta(
   'Southwestern Ontario Communities | PRIME Real Estate',
@@ -24,6 +25,19 @@ export default function CommunitiesPage() {
           <li><Link href="/london/commercial/">London commercial</Link></li>
           <li><Link href="/goderich/waterfront/">Goderich waterfront</Link></li>
         </ul>
+        <details>
+          <summary>See all areas</summary>
+          {publishedAreaGroups().map((group: { name: string; pages: { path: string; label: string }[] }) => (
+            <div key={group.name}>
+              <h3>{group.name}</h3>
+              <ul>
+                {group.pages.map(area => (
+                  <li key={area.path}><Link href={area.path}>{area.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
       </nav>
       <div className="listing-grid">
         {allPages().filter(page => page.pageType === 'Community hub').map(page => (
