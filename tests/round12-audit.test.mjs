@@ -94,16 +94,22 @@ test('Places details uses a 24 hour cache and the review field mask only', async
   assert.doesNotMatch(source, /googleMapsUri'/);
 });
 
-test('badges keep the confirmed lines and hide Consumer Choice without a year', () => {
+test('badges keep the confirmed lines and hide Consumer Choice without a year', async () => {
   const items = proofItems(reviewsFallback(), {});
   assert.equal(items.includes('5.0 from 140+ Google reviews'), true);
   assert.equal(items.includes('The PRIME platform since 2015'), true);
-  assert.equal(items.includes('As seen on Lakefront Luxury'), false);
+  assert.equal(items.includes('As seen on Lakefront Luxury'), true);
   assert.equal(items.includes('McGillivray Trusted Agents'), true);
   assert.equal(items.includes('London Inc. Best Places to Work, 2021'), true);
   assert.equal(items.some(item => /Consumer Choice/.test(item)), false);
   const dated = proofItems(reviewsFallback(), { COMMERCIAL_AWARD_YEAR: '2024' });
+  assert.equal(dated.includes('As seen on Lakefront Luxury'), true);
   assert.equal(dated.some(item => item.includes('Consumer Choice Award')), true);
+  const about = await fs.readFile('app/about/page.tsx', 'utf8');
+  assert.match(about, /As seen on Lakefront Luxury/);
+  assert.match(about, /McGillivray Trusted Agents/);
+  assert.match(about, /London Inc\. Best Places to Work, 2021/);
+  assert.doesNotMatch(about, /Consumer Choice/);
 });
 
 test('marketing pages do not mount agent faces, and founders stay on about and the team page', async () => {

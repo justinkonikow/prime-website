@@ -30,6 +30,7 @@ export default function AboutPage() {
       <ul>
         <li>McGillivray Trusted Agents</li>
         <li>London Inc. Best Places to Work, 2021</li>
+        <li>As seen on Lakefront Luxury</li>
       </ul>
       <h2>Next steps</h2>
       <p>

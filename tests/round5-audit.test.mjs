@@ -142,6 +142,7 @@ test('google reviews fall back without a key and do not store review text', asyn
     'The PRIME platform since 2015',
     'London Inc. Best Places to Work, 2021',
     'McGillivray Trusted Agents',
+    'As seen on Lakefront Luxury',
   ]);
   const live = normalizePlace({
     rating: 4.8,
