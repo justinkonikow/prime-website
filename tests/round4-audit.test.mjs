@@ -24,7 +24,7 @@ test('team strip names the person and the role, with Justin and Shannon first', 
     assert.equal(AGENTS.find(row => row.slug === agent.slug).title, agent.title);
     assert.match(agent.name + ', ' + agent.title, new RegExp(agent.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
-  assert.match(source[0].title, /Broker of Record/);
+  assert.match(source[0].title, /Co-founder, PRIME Real Estate/);
 });
 
 test('area and asset titles use one descriptive pattern', () => {

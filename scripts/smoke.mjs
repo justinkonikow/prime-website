@@ -64,7 +64,7 @@ export function smokeFindings(samples) {
       need(!visible.includes(PROMISE), flag + ' does not repeat the email sentence');
       need(dayCount === 1, flag + ' says within one business day once');
       need(visible.includes(PICKER_NOTE), flag + ' renders the picker note');
-      need(visible.includes('Book a free Pricing Strategy Session'), flag + ' renders the session button');
+      need(visible.includes('Request this time'), flag + ' renders the session button');
       need(!/call you today|business morning/i.test(visible), flag + ' does not promise a same-day call');
     }
     if (path === 'curious') {
@@ -74,7 +74,8 @@ export function smokeFindings(samples) {
       need(visible.includes(WATCH), flag + ' renders the area watch link');
       need(visible.includes('tel:+15194739992'), flag + ' renders the office phone link');
       need(!visible.includes('Pick a time for your call'), flag + ' does not open the picker');
-      need(!visible.includes('Book a free Pricing Strategy Session'), flag + ' does not offer a session');
+      need(visible.includes("Thanks, we've got your request."), flag + ' thanks the visitor');
+      need(!visible.includes('Request this time'), flag + ' does not offer a session');
     }
   }
   return errors;

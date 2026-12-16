@@ -149,7 +149,7 @@ test('email templates have no em dash or en dash, and the home value subject sta
     sourcePage: '/account/',
   }, { allowPortal: true });
   const watch = validateLead({ ...person, kind: 'alert', intent: 'buy', subject: 'Watch this area', sourcePage: '/london/byron/' });
-  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value - Byron: Tuesday, December 16, Morning');
+  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value, Byron: Tuesday, December 16, Morning');
   const mails = [
     notification({ id: 'fixture-receipt-1', lead: hot, channels: { crm: { done: false } }, newsletterRequest: false }, env),
     notification({ id: 'fixture-receipt-2', lead: warm, channels: { crm: { done: false } }, newsletterRequest: false }, env),

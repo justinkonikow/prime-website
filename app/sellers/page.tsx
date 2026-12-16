@@ -13,7 +13,7 @@ export default function SellersPage() {
     <PlatformLanding
       image="/images/homepage/asset-residential.jpg"
       imageAlt="Neighbourhood street photographed by PRIME Media"
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Sell Your Home in Southwestern Ontario"
       lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: the PRIME team, a wider reach, and a plan for price, presentation, and negotiation."
       actions={[

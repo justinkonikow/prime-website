@@ -10,17 +10,17 @@ function money(value: number | null) {
   return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
 }
 
-export function SoldPlaceholder({ area }: { area: string }) {
-  return <SoldGatePlaceholder area={area} />;
+export function SoldPlaceholder({ area, noun = 'homes' }: { area: string; noun?: string }) {
+  return <SoldGatePlaceholder area={area} noun={noun} />;
 }
 
-export async function SoldNearby({ city, area }: { city: string; area: string }) {
+export async function SoldNearby({ city, area, noun = 'homes' }: { city: string; area: string; noun?: string }) {
   const jar = await cookies();
   const token = jar.get('prime_consumer')?.value || '';
   let session = null;
   try { session = token ? await consumerAccounts().resolveSession(token, 'sold.search.requested') : null; }
   catch { session = null; }
-  if (!session) return <SoldPlaceholder area={area} />;
+  if (!session) return <SoldPlaceholder area={area} noun={noun} />;
   if (!consumerSoldEnabled()) {
     return (
       <aside className="sold-nearby" data-sold-gate="signed-in">

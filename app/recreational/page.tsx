@@ -15,7 +15,7 @@ export default function RecreationalPage() {
     <PlatformLanding
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Recreational property."
       lede="Some properties are for living, and some are for getting away."
       actions={[

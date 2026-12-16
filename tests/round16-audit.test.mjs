@@ -119,7 +119,7 @@ test('approved terms and privacy pages are linked without a draft banner', async
   assert.match(policy, /Privacy Officer/);
   assert.match(policy, /December 15, 2026/);
   assert.equal(policy.includes('business-grade AI'), false);
-  assert.match(account, /Choose a password of 8 to 128 characters/);
+  assert.match(account, /Choose a password of 12 to 128 characters/);
   assert.equal(account.includes('A password is optional'), false);
   assert.match(account, /name="terms"/);
   assert.match(account, /name="relationship"/);

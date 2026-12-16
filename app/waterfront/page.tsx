@@ -5,7 +5,6 @@ import { AreaBoard } from '../../components/AreaBoard';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { SoldNearby } from '../../components/SoldNearby';
-import { AreaCount } from '../../components/AreaCount';
 import { AreaFaq } from '../../components/AreaFaq';
 import { areaFaqs } from '../../lib/area-faqs.mjs';
 
@@ -21,7 +20,7 @@ export default function WaterfrontPage() {
     <PlatformLanding
       image="/images/homepage/asset-recreational.jpg"
       imageAlt="Waterfront property at dusk photographed by PRIME Media"
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Waterfront Homes and Cottages for Sale in Southwestern Ontario"
       lede="Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point."
       actions={[
@@ -38,8 +37,7 @@ export default function WaterfrontPage() {
         { title: 'Dedicated specialists', body: 'Recreational property stays with people who know the lakes and the communities along them.' },
       ]}
     >
-      <AreaCount area="lake-huron" label="active listings along this shore." />
-      <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} />
+      <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} countLabel="active listings along this shore." />
       <section className="area-actions" data-cta-group="shore">
         <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my property worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>

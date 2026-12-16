@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Property Search | PRIME Real Estate',
-  'Search active residential listings across Southwestern Ontario and beyond. The city list is a start, and more areas are available. This is not full MLS® access.',
+  'Search active residential listings across Southwestern Ontario and beyond. Showing current listings from Ontario brokerages. Create a free account to see recently sold prices.',
   '/listings',
 );
 

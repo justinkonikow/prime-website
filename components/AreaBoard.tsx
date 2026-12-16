@@ -31,6 +31,7 @@ export type BoardQuery = {
 type Payload = {
   available: boolean;
   capped: boolean;
+  count?: number;
   listings: BoardCard[];
   hasCoordinates: boolean;
 };
@@ -58,9 +59,11 @@ function facts(card: BoardCard) {
 export function AreaBoard({
   board,
   initial = null,
+  countLabel = '',
 }: {
   board: BoardQuery;
   initial?: Payload | null;
+  countLabel?: string;
 }) {
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -97,22 +100,25 @@ export function AreaBoard({
     fetch('/api/area-listings/?' + params.toString(), { signal: controller.signal })
       .then(response => response.json())
       .then(data => {
+        const rows = Array.isArray(data.listings) ? data.listings : [];
         setPayload({
           available: Boolean(data.available),
           capped: Boolean(data.capped),
-          listings: Array.isArray(data.listings) ? data.listings : [],
+          count: Number.isInteger(data.count) ? data.count : rows.length,
+          listings: rows,
           hasCoordinates: Boolean(data.hasCoordinates),
         });
         setShown(PAGE);
         setBounds(null);
       })
       .catch(() => {
-        if (!controller.signal.aborted) setPayload({ available: false, capped: false, listings: [], hasCoordinates: false });
+        if (!controller.signal.aborted) setPayload({ available: false, capped: false, count: 0, listings: [], hasCoordinates: false });
       });
     return () => controller.abort();
   }, [board.area, board.city, board.community, type, minPrice, maxPrice, beds, initial]);
 
   const listings = payload?.listings || [];
+  const reported = !payload ? null : Number.isInteger(payload.count) ? payload.count : listings.length;
   const inView = listingsInView(listings, bounds);
   const pins = mapPins(listings);
   const visible = inView.slice(0, shown);
@@ -121,6 +127,9 @@ export function AreaBoard({
 
   return (
     <div data-area-grid="true">
+      {payload && countLabel && reported != null && reported > 0 && payload.available && !payload.capped ? (
+        <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {countLabel}</p>
+      ) : null}
       <div className="area-filter-bar">
         <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
@@ -149,7 +158,7 @@ export function AreaBoard({
       </form>
       <div id="area-listings">
         {!payload ? <p role="status">Listings load here.</p> : null}
-        {payload && !listings.length ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
+        {payload && reported === 0 ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
         {listings.length ? (
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
             <div className="search-list">
@@ -176,14 +185,14 @@ export function AreaBoard({
               <p className="search-map-note">{MAP_ATTRIBUTION}</p>
               <p className="search-map-note">{disclaimer}</p>
               {active ? (
-                <article data-map-card="true">
+                <article data-listing-card="true" data-map-card="true">
                   <p>{active.address}</p>
                   <p>Listing brokerage: {active.listOfficeName}</p>
                 </article>
               ) : null}
               <div className="search-map-pins">
                 {pins.map(pin => (
-                  <button type="button" data-map-pin={pin.id} key={pin.id} onClick={() => setSelected(pin.id)}>Listing brokerage: {pin.listOfficeName}</button>
+                  <button type="button" data-listing-card="true" data-map-pin={pin.id} key={pin.id} onClick={() => setSelected(pin.id)}>Listing brokerage: {pin.listOfficeName}</button>
                 ))}
               </div>
               <button type="button" onClick={() => { setBounds(null); setFitToken(value => value + 1); }}>Show the whole area</button>

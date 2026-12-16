@@ -97,9 +97,10 @@ test('Places details uses a 24 hour cache and the review field mask only', async
 test('badges keep the confirmed lines and hide Consumer Choice without a year', () => {
   const items = proofItems(reviewsFallback(), {});
   assert.equal(items.includes('5.0 from 140+ Google reviews'), true);
-  assert.equal(items.includes('Full-service brokerage since 2015'), true);
+  assert.equal(items.includes('The PRIME platform since 2015'), true);
+  assert.equal(items.includes('As seen on Lakefront Luxury'), false);
   assert.equal(items.includes('McGillivray Trusted Agents'), true);
-  assert.equal(items.includes('London Inc. Best Places to Work 2021, an accreditation PRIME won'), true);
+  assert.equal(items.includes('London Inc. Best Places to Work, 2021'), true);
   assert.equal(items.some(item => /Consumer Choice/.test(item)), false);
   const dated = proofItems(reviewsFallback(), { COMMERCIAL_AWARD_YEAR: '2024' });
   assert.equal(dated.some(item => item.includes('Consumer Choice Award')), true);

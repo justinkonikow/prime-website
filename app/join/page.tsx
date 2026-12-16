@@ -17,9 +17,6 @@ export default function JoinPage() {
   return (
     <>
       <section className="join-hero">
-        <div className="photo-slot" role="img" aria-label="Placeholder. Photo needed: a London street or the PRIME office interior.">
-          <span>Placeholder · Photo needed: London street or PRIME office</span>
-        </div>
         <div className="copy">
           <div className="hc-kicker">About PRIME · Why we exist</div>
           <h1>A brokerage built on three things.</h1>

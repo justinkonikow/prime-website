@@ -4,7 +4,6 @@ import { SpecialistInquiry } from './SpecialistInquiry';
 import { AreaBoard } from './AreaBoard';
 import { SoldNearby } from './SoldNearby';
 import { MobileActionBar } from './MobileActionBar';
-import { AreaCount } from './AreaCount';
 import { listingCountPlan } from '../lib/area-count-line.mjs';
 import { listingTypeFor } from '../lib/listing-type.mjs';
 import { AreaFaq } from './AreaFaq';
@@ -124,6 +123,7 @@ export function AreaPilot({
 }) {
   const showStats = Boolean(stats && stats.available && !stats.capped && stats.count != null && stats.count > 0);
   const countPlan = listingCountPlan({ countArea: Boolean(countArea), statsCount: showStats });
+  const soldNoun = assetClass === 'commercial' || assetClass === 'farms_land' ? 'properties' : 'homes';
   const valueHref = worthHref || '/home-valuation/?type=' + encodeURIComponent(valuationTypeParam(assetClass)) + '&area=' + encodeURIComponent(area);
   const boardType = listingTypeFor(sourcePage, assetClass);
   return (
@@ -133,11 +133,10 @@ export function AreaPilot({
         <p className="hc-kicker">{eyebrow}</p>
         <h1>{title}</h1>
         <p className="hc-lede">{lede}</p>
-        {countPlan.includes('server') && countArea ? <AreaCount area={countArea} label={'active listings in ' + area + '.'} /> : null}
         {countPlan.includes('stats') && stats && stats.count != null ? (
-          <p className="pilot-stat"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
+          <p className="pilot-stat" data-listing-count="true"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}
-        <AreaBoard board={{ area: countArea, city: boardCity || area, community: boardCommunity, type: boardType }} />
+        <AreaBoard board={{ area: countArea, city: boardCity || area, community: boardCommunity, type: boardType }} countLabel={countArea ? 'active listings in ' + area + '.' : ''} />
       </section>
       <section className="area-actions" data-cta-group="hero">
         <a data-cta="primary" data-hero-primary="" className="button" href={valueHref}>What&apos;s my property worth?</a>
@@ -173,7 +172,7 @@ export function AreaPilot({
         </details>
         {faqs.length ? <AreaFaq items={faqs} /> : null}
       </section>
-      <SoldNearby city={soldCity || area} area={area} />
+      <SoldNearby city={soldCity || area} area={area} noun={soldNoun} />
       <ReviewsBlock />
       <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
     </>

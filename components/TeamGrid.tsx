@@ -7,7 +7,7 @@ export function TeamGrid() {
   return (
     <>
       <section className="agent-hero">
-        <div className="hc-kicker">Our Agents</div>
+        <div className="hc-kicker">OUR FOUNDERS</div>
         <h1>Find your PRIME connection.</h1>
         <div className="bar" />
         <p>Meet the people at PRIME Real Estate, Brokerage. Open a profile to contact someone directly, or call <a href="tel:+15194739992">519 473 9992</a> for help finding the right person for your property plans.</p>

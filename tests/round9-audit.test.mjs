@@ -34,11 +34,11 @@ test('the active listing count renders once above the grid', () => {
 test('area pages keep a single count source above the listing grid', async () => {
   const pilot = await fs.readFile('components/AreaPilot.tsx', 'utf8');
   const deferred = await fs.readFile('components/DeferredListings.tsx', 'utf8');
-  const countAt = pilot.indexOf('<AreaCount');
   const gridAt = pilot.indexOf('<AreaBoard');
   const aboutAt = pilot.indexOf('data-area-about');
-  assert.equal((pilot.match(/<AreaCount/g) || []).length, 1);
-  assert.ok(countAt > -1 && gridAt > countAt && aboutAt > gridAt);
+  assert.equal((pilot.match(/<AreaCount/g) || []).length, 0);
+  assert.match(pilot, /countLabel=\{countArea \? 'active listings in ' \+ area \+ '\.' : ''\}/);
+  assert.ok(gridAt > -1 && aboutAt > gridAt);
   assert.match(pilot, /listingCountPlan/);
   assert.doesNotMatch(deferred, /pilot-stat/);
   const byron = await fs.readFile('components/pilots/byron.tsx', 'utf8');
@@ -95,7 +95,8 @@ test('thank-you copy drops the automatic products and the curious session link',
   assert.equal((thanks.match(/VALUE_RANGE_PROMISE/g) || []).length, 1);
   assert.doesNotMatch(thanks, /market snapshot|Seller Prep|home value update|Want a full pricing plan|comparable sales|sold /i);
   assert.match(thanks, /path === 'soon' \|\| path === 'plan'/);
-  assert.match(form, /Book a free Pricing Strategy Session/);
+  assert.match(form, /Request this time/);
+  assert.match(form, /Thanks, we&apos;ve got your request\./);
   assert.equal(VALUE_RANGE_PROMISE, 'A PRIME specialist will email your value range within one business day.');
 });
 

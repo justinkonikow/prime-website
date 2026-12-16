@@ -47,9 +47,11 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   const showTop = bare === '/' || bare.startsWith('/agents') || bare.startsWith('/our-team') || bare.startsWith('/join') || bare.startsWith('/about');
   const top = bare.startsWith('/agents') || bare.startsWith('/our-team')
     ? ['MEET THE PRIME TEAM', 'PRIME REAL ESTATE BROKERAGE']
-    : path.startsWith('/join') || path.startsWith('/about')
+    : path.startsWith('/join')
       ? ['SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE', `JOIN PRIME · ${year}`]
-      : null;
+      : path.startsWith('/about')
+        ? ['MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM', 'ABOUT PRIME']
+        : null;
   const current = (href: string) => {
     const target = href.length > 1 ? href.replace(/\/$/, '') : href;
     return target === '/' ? bare === '/' : bare === target || bare.startsWith(target + '/');
@@ -103,8 +105,8 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent.</p>
         <div className="footer-rule" />
         <div className="footer-mls">
-          <div className="footer-heading">MLS® data · deemed reliable but not guaranteed</div>
-          <p>The information provided herein must only be used by consumers that have a bona fide interest in the purchase, sale or lease of real estate and may not be used for any commercial purpose or any other purpose. Listing information is courtesy of the listing brokerage. Information deemed reliable but not guaranteed accurate by the Toronto Regional Real Estate Board. For property history or detailed market information, contact a PRIME agent. © Toronto Regional Real Estate Board. All rights reserved.</p>
+          <div className="footer-heading">Listing information</div>
+          <p>Listing information is courtesy of the listing brokerage.</p>
           {notices}
         </div>
         <div className="footer-base">

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { pageMeta } from '../../../components/seo';
 import { ListingActions } from '../../../components/ListingActions';
 import { SoldPrompt } from '../../../components/SoldPrompt';
+import { ListingFacts, listingMoney } from '../../../components/ListingFacts';
 import { ViewGate } from '../../../components/ViewGate';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
@@ -13,15 +14,10 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Listing | PRIME Real Estate',
-  'An active residential listing. This is not full MLS® access.',
+  'An active residential listing. Showing current listings from Ontario brokerages.',
   '/listings',
   false,
 );
-
-function money(value: number | null) {
-  if (value == null) return 'Price not reported';
-  return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
-}
 
 function Notices() {
   return (
@@ -66,13 +62,9 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   return (
     <main className="page listing-detail">
       <p><Link href="/listings/">Back to listings</Link></p>
-      <div className="eyebrow">Active residential listing</div>
-      <h1>{listing.address || 'Address withheld by the seller'}</h1>
-      <p className="sold-price">{money(listing.listPrice)}</p>
-      <p>Listing brokerage: {listing.listOfficeName}</p>
-      <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType, listing.listAgentName].filter(Boolean).join(' · ')}</p>
+      <ListingFacts listing={listing} />
       {photos.length ? (
-        <div className="listing-gallery">
+        <div className="listing-gallery" data-listing-card="true">
           {photos.map(src => <img key={src} src={src} alt="" />)}
         </div>
       ) : (
@@ -91,7 +83,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
         {similar.length ? similar.map((row: { id: string; address: string | null; city: string | null; listPrice: number | null; listOfficeName: string }) => (
           <article key={row.id} className="sold-card" data-listing-card="true">
             <div>
-              <p className="sold-price">{money(row.listPrice)}</p>
+              <p className="sold-price">{listingMoney(row.listPrice)}</p>
               <p><Link href={'/listings/' + row.id + '/'}>{row.address || 'Address withheld by the seller'}</Link></p>
               <p>Listing brokerage: {row.listOfficeName}</p>
               <p>{row.city}</p>

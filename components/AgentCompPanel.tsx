@@ -7,6 +7,74 @@ import { NoBulkCopy } from './NoBulkCopy';
 type Query = Record<string, string | undefined>;
 type Agent = { email: string; admin?: boolean; licensed?: boolean; purpose?: string; board?: string; acknowledged?: boolean };
 
+type CompRow = {
+  id: string;
+  address: string | null;
+  city: string | null;
+  propertyType: string | null;
+  beds: number | null;
+  baths: number | null;
+  soldDate: string | null;
+  soldPrice: number | null;
+  listOfficeName: string | null;
+};
+
+export function AgentCompResults({
+  city,
+  focus,
+  result,
+}: {
+  city: string;
+  focus: CompRow | null | undefined;
+  result: { listings: Array<CompRow | null | undefined>; displayableCount: number; inquiryCap?: number } | null;
+}) {
+  return (
+    <>
+      {focus ? (
+        <article className="agent-comp-detail" data-listing-card="true">
+          <h3>{focus.address || 'Address withheld'}</h3>
+          <p>{[focus.city, focus.propertyType, focus.soldDate, formatCad(focus.soldPrice)].filter(Boolean).join(' · ')}</p>
+          <p>Listing brokerage: {focus.listOfficeName}</p>
+        </article>
+      ) : null}
+      {result ? (
+        <NoBulkCopy>
+          <p>These results stay on this screen. Download, export, and bulk copy are not available.</p>
+          <table className="agent-comp-table">
+            <thead>
+              <tr>
+                <th>Address</th>
+                <th>City</th>
+                <th>Type</th>
+                <th>Beds</th>
+                <th>Baths</th>
+                <th>Sold</th>
+                <th>Price</th>
+                <th>Brokerage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.listings.filter((row): row is CompRow => Boolean(row && row.id)).map(row => (
+                <tr key={row.id} data-listing-card="true">
+                  <td><Link href={'/sold/?city=' + encodeURIComponent(city) + '&focus=' + encodeURIComponent(row.id)}>{row.address || 'Address withheld'}</Link></td>
+                  <td>{row.city}</td>
+                  <td>{row.propertyType}</td>
+                  <td>{row.beds ?? ''}</td>
+                  <td>{row.baths ?? ''}</td>
+                  <td>{row.soldDate}</td>
+                  <td>{formatCad(row.soldPrice)}</td>
+                  <td>{row.listOfficeName}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p data-listing-count="true">{result.displayableCount} residential {result.displayableCount === 1 ? 'sale' : 'sales'} in this search. One search returns at most {result.inquiryCap}.</p>
+        </NoBulkCopy>
+      ) : null}
+    </>
+  );
+}
+
 export async function AgentCompPanel({ agent, query }: { agent: Agent | null; query: Query }) {
   if (!agent) {
     return (
@@ -87,47 +155,7 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
         <button type="submit">Search residential sales</button>
       </form>
       {message ? <p role="alert">{message}</p> : null}
-      {focus ? (
-        <article className="agent-comp-detail">
-          <h3>{focus.address || 'Address withheld'}</h3>
-          <p>{[focus.city, focus.propertyType, focus.soldDate, formatCad(focus.soldPrice)].filter(Boolean).join(' · ')}</p>
-          <p>Listing brokerage: {focus.listOfficeName}</p>
-        </article>
-      ) : null}
-      {result ? (
-        <NoBulkCopy>
-          <p>These results stay on this screen. Download, export, and bulk copy are not available.</p>
-          <table className="agent-comp-table">
-            <thead>
-              <tr>
-                <th>Address</th>
-                <th>City</th>
-                <th>Type</th>
-                <th>Beds</th>
-                <th>Baths</th>
-                <th>Sold</th>
-                <th>Price</th>
-                <th>Brokerage</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.listings.filter((row): row is NonNullable<typeof row> => Boolean(row && row.id)).map(row => (
-                <tr key={row.id}>
-                  <td><Link href={'/sold/?city=' + encodeURIComponent(city) + '&focus=' + encodeURIComponent(row.id)}>{row.address || 'Address withheld'}</Link></td>
-                  <td>{row.city}</td>
-                  <td>{row.propertyType}</td>
-                  <td>{row.beds ?? ''}</td>
-                  <td>{row.baths ?? ''}</td>
-                  <td>{row.soldDate}</td>
-                  <td>{formatCad(row.soldPrice)}</td>
-                  <td>{row.listOfficeName}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>{result.displayableCount} residential {result.displayableCount === 1 ? 'sale' : 'sales'} in this search. One search returns at most {result.inquiryCap}.</p>
-        </NoBulkCopy>
-      ) : null}
+      <AgentCompResults city={city} focus={focus} result={result} />
     </section>
   );
 }

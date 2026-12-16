@@ -162,9 +162,9 @@ test('thanks timeline query is a preview alias and does not apply without the pr
 
 test('the smoke checker stays on status and aggregate markup', () => {
   const shell = path => '<div class="thank-you" data-value-path="' + path + '">';
-  const soon = shell('soon') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
-  const plan = shell('plan') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Book a free Pricing Strategy Session</button>';
-  const curious = shell('curious') + '<p>' + VALUE_RANGE_PROMISE + '</p><a href="/alerts/">Ask PRIME to watch this area</a><a href="tel:+15194739992">519 473 9992</a>';
+  const soon = shell('soon') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Request this time</button>';
+  const plan = shell('plan') + '<p>' + SESSION_FOLLOW_UP + '</p><p>' + PICKER_NOTE + '</p><button>Request this time</button>';
+  const curious = shell('curious') + '<p>Thanks, we\'ve got your request.</p><p>' + VALUE_RANGE_PROMISE + '</p><a href="/alerts/">Ask PRIME to watch this area</a><a href="tel:+15194739992">519 473 9992</a>';
   const sample = (body, status = 200) => ({ status, robots: 'noindex, nofollow', body });
   const previews = {
     soon: sample(soon),

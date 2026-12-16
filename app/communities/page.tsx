@@ -4,7 +4,7 @@ import { allPages } from '../../lib/seo-catalog.mjs';
 
 export const metadata = pageMeta(
   'Southwestern Ontario Communities | PRIME Real Estate',
-  'Browse homes and connect with a local agent. Some communities appear under their wider municipality in the listing feed.',
+  'Browse homes and talk to a PRIME area specialist. Some communities appear under their wider municipality in the listing feed.',
   '/communities',
 );
 
@@ -13,7 +13,7 @@ export default function CommunitiesPage() {
     <main className="page">
       <div className="eyebrow">Local experts, broad reach</div>
       <h1>Explore Southwestern Ontario.</h1>
-      <p>Browse homes and connect with a local agent. Some communities appear under their wider municipality.</p>
+      <p>Browse homes and talk to a PRIME area specialist. Some communities appear under their wider municipality.</p>
       <nav className="area-types" aria-label="Featured areas">
         <h2>Start with an area</h2>
         <ul>

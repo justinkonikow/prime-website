@@ -80,8 +80,8 @@ function CallPicker({
   const [choice, setChoice] = useState('');
   const [note, setNote] = useState('');
   return (
-    <form className="call-picker" onSubmit={event => { event.preventDefault(); if (!choice) { setNote('Pick a morning, afternoon, or evening.'); return; } onBook(choice); }}>
-      <h2>Pick a time for your call</h2>
+    <form className="call-picker" onSubmit={event => { event.preventDefault(); if (!choice) { setNote('Choose a morning, afternoon, or evening.'); return; } onBook(choice); }}>
+      <h2>Choose a time that works for your call</h2>
       <p>Choose a time at least two hours from now. Past times are not offered. This sends your preferred time to the PRIME team. It does not book a calendar.</p>
       {days.map(day => (
         <fieldset key={day.day}>
@@ -97,7 +97,7 @@ function CallPicker({
           })}
         </fieldset>
       ))}
-      <button className="button" type="submit" disabled={pending}>{pending ? 'Sending…' : 'Book a free Pricing Strategy Session'}</button>
+      <button className="button" type="submit" disabled={pending}>{pending ? 'Sending…' : 'Request this time'}</button>
       {note ? <p role="alert">{note}</p> : null}
     </form>
   );
@@ -261,9 +261,12 @@ export function ValuationForm({
         {session ? (
           <p>Thanks, {firstName || 'there'}. {SESSION_FOLLOW_UP}</p>
         ) : (
-          <p>{VALUE_RANGE_PROMISE}</p>
+          <>
+            <p>Thanks, we&apos;ve got your request.</p>
+            <p>{VALUE_RANGE_PROMISE}</p>
+          </>
         )}
-        {path === 'plan' ? <p>Pick a time for a free Pricing Strategy Session.</p> : null}
+        {path === 'plan' ? <p>Choose a time that works for your call. A PRIME specialist will confirm by email.</p> : null}
         {path === 'curious' ? (
           <p>
             <a href={areaWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>
@@ -273,7 +276,7 @@ export function ValuationForm({
         ) : null}
         {session ? <SessionOffer /> : null}
         {booked ? (
-          <p>You&apos;re booked for {booked}. You&apos;ll get a confirmation email from info@primebrokerage.ca with what to have handy.</p>
+          <p>Your preferred time is {booked}. A PRIME specialist will confirm by email.</p>
         ) : null}
         {session && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
         {session && !booked ? <p>{PICKER_NOTE}</p> : null}
@@ -297,7 +300,7 @@ export function ValuationForm({
           <ul className="what-you-get">
             <li>A real person reviews your property: house, condo, cottage, farm or commercial.</li>
             <li>Your range arrives by email from a PRIME specialist.</li>
-            <li>Want the full picture? Book a free PRIME Pricing Strategy Session.</li>
+            <li>Want the full picture? Request a call with a PRIME specialist.</li>
           </ul>
         </div>
       ) : null}

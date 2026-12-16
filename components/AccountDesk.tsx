@@ -132,7 +132,7 @@ export function AccountDesk({
         <p><a href="/alerts/">Watch a search</a></p>
         <form className="inquiry-form" onSubmit={savePassword}>
           <h2>Change your password</h2>
-          <p>You are signed in. You can change the password you chose when you registered. It lasts 90 days.</p>
+          <p>You are signed in. You can change the password you chose when you registered. Use 12 to 128 characters. It lasts 90 days.</p>
           <label className="field"><span>New password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required /></label>
           <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save password'}</button>
           {status ? <p role="status">{status}</p> : null}
@@ -171,8 +171,8 @@ export function AccountDesk({
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>Choose a password of 8 to 128 characters. We email a verification link to confirm your email. The link can also sign you in. Your password lasts 90 days. After that, renew it, open the terms again, and confirm your email before sold information is shown.</p>
-        <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
+        <p>Choose a password of 12 to 128 characters. We email a verification link to confirm your email. The link can also sign you in. Your password lasts 90 days. After that, renew it, open the terms again, and confirm your email before sold information is shown.</p>
+        <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required={preview === ''} /></label>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
           <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
@@ -182,7 +182,7 @@ export function AccountDesk({
           <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>
         </fieldset>
         <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
-        <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create my free account'}</button>
+        <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create free account'}</button>
         {status ? <p role="status">{status}</p> : null}
       </form>
     </div>
@@ -209,7 +209,7 @@ function MagicLink({ preview }: { preview: boolean }) {
   return (
     <form className="inquiry-form" onSubmit={submit}>
       <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} /></label>
-      <button type="submit">Email me a sign-in link</button>
+      <button type="submit">Log in</button>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

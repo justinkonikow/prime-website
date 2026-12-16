@@ -19,7 +19,7 @@ export function BoardSections({ blocks }: { blocks: BoardBlock[] }) {
         <section key={block.namespace} data-board={block.namespace}>
           <p>{block.disclaimer}</p>
           {block.listings.map(row => (
-            <article key={row.id}>
+            <article key={row.id} data-listing-card="true">
               <p>{row.address || 'Address withheld'}</p>
               <p>Listing brokerage: {row.listOfficeName}</p>
             </article>

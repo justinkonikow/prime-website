@@ -165,7 +165,7 @@ test('round 8 visitor copy stays on the decided words', async () => {
   assert.match(reviews, /Read our reviews on Google/);
   assert.match(form, /Send me my value range/);
   assert.doesNotMatch(form, /Want a full pricing plan instead/);
-  assert.match(form, /Book a free Pricing Strategy Session/);
+  assert.match(form, /Request this time/);
   assert.match(form, /call_time_selected/);
   assert.doesNotMatch(form, /session-step/);
   assert.match(form, /A PRIME specialist prepares your value within one business day/);

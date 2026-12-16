@@ -5,7 +5,7 @@ export function SoldPrompt({ area = '' }: { area?: string }) {
   return (
     <aside className="sold-prompt">
       <p>See what similar homes sold for.</p>
-      <p><Link className="button" href={'/account/?intent=sold' + query}>Sign in free to see sold prices nearby</Link></p>
+      <p><Link className="button" href={'/account/?intent=sold' + query}>Create free account</Link></p>
     </aside>
   );
 }

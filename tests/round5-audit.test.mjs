@@ -22,12 +22,12 @@ test('home value subjects, tags, and the award flag stay exact', () => {
     timeline: '0-3',
     sourcePage: '/home-valuation/',
   });
-  assert.equal(homeValueSubject(hot), '[HOT 0-3mo] Home value - Byron');
+  assert.equal(homeValueSubject(hot), '[HOT 0-3mo] Home value, Byron');
   assert.ok(routeLead(hot).tags.includes('Hot - 0-3 mo'));
   assert.ok(routeLead(hot).tags.includes('Timeline: 0-3 months'));
   assert.equal(routeLead(hot).owner, undefined);
   const warm = { ...hot, timeline: '3-12', preferredTime: 'Tuesday, December 16, Morning' };
-  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value - Byron: Tuesday, December 16, Morning');
+  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value, Byron: Tuesday, December 16, Morning');
   assert.ok(routeLead(warm).tags.includes('Warm - 3-12 mo'));
   const curious = { ...hot, timeline: 'curious', city: '' };
   assert.equal(homeValueSubject(curious), '[NURTURE] Home value');
@@ -36,7 +36,7 @@ test('home value subjects, tags, and the award flag stay exact', () => {
   assert.equal(commercialAwardProof({}), '');
   assert.match(commercialAwardSentence({ COMMERCIAL_AWARD_YEAR: '2024' }), /Commercial Brokerage of the Year by the Consumer Choice Award 2024/);
   const mail = notification({ id: 'synthetic-value', lead: hot, channels: { crm: { done: false } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
-  assert.equal(mail.subject, '[HOT 0-3mo] Home value - Byron');
+  assert.equal(mail.subject, '[HOT 0-3mo] Home value, Byron');
   assert.equal(mail.to, 'info@primebrokerage.ca');
   assert.match(mail.text, /Timeline: Within 3 months/);
   assert.doesNotMatch(mail.text, /assignedTo|assignedUserId/);
@@ -139,10 +139,9 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.match(fallback.mapsUrl, /query_place_id=ChIJvWzs9QDyLogRB9YT58bQLWQ/);
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
     '5.0 from 140+ Google reviews',
-    'Full-service brokerage since 2015',
-    'London Inc. Best Places to Work 2021, an accreditation PRIME won',
+    'The PRIME platform since 2015',
+    'London Inc. Best Places to Work, 2021',
     'McGillivray Trusted Agents',
-    'As seen on Lakefront Luxury',
   ]);
   const live = normalizePlace({
     rating: 4.8,

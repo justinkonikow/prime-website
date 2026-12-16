@@ -39,7 +39,7 @@ export default function BayfieldHomesPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title={visibleHeading(pageByPath('/bayfield/residential/'))}
       lede="Bayfield homes for sale: a heritage village on Lake Huron."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}

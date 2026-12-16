@@ -38,7 +38,7 @@ export default function GrandBendHomesPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Grand Bend Homes for Sale"
       lede="Houses, townhomes and new builds in Grand Bend, Lambton Shores."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}

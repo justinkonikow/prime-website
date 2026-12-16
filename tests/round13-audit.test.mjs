@@ -57,7 +57,9 @@ test('the listing grid renders before about copy, with search and a first card',
   assert.ok(html.indexOf('data-area-grid') < html.indexOf('data-area-about'));
   assert.ok(html.indexOf('Minimum price') < html.indexOf('data-listing-card'));
   assert.ok(html.indexOf('data-listing-card') < html.indexOf('About Synthetic Town'));
-  assert.equal((html.match(/data-listing-card="true"/g) || []).length, 12);
+  assert.equal((html.match(/class="area-card"/g) || []).length, 12);
+  assert.equal((html.match(/<button type="button" data-listing-card="true" data-map-pin="/g) || []).length, 12);
+  assert.match(html, /data-listing-card="true" data-map-card="true"/);
   assert.match(html, /Show more/);
   assert.match(html, /data-map-panel/);
   assert.match(html, /data-map-pin="SYNTH-1"/);

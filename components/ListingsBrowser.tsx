@@ -111,7 +111,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         </div>
       ) : feed.live ? (
         <div>
-          <p>{feed.capped ? 'A selection of active residential listings. This is not full MLS® access. Results are limited to 100 listings.' : <><strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'}. This is not full MLS® access.</>}</p>
+          <p data-listing-count="true">{feed.capped ? 'Showing current listings from Ontario brokerages. Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>Showing current listings from Ontario brokerages. <strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
           {feed.listings.map(listing => (
             <article key={listing.id} className="result-row" data-listing-card="true">
               <RowThumb id={listing.id} />

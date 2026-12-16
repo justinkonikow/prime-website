@@ -95,8 +95,9 @@ test('signed-out sold markup and the soft gate do not carry sold records', async
   const nearby = await fs.readFile('components/SoldNearby.tsx', 'utf8');
   const placeholder = await fs.readFile('lib/sold-gate.mjs', 'utf8');
   assert.match(nearby, /SoldGatePlaceholder/);
-  assert.match(placeholder, /Sign in free to see sold prices nearby/);
-  assert.match(placeholder, /See what similar homes sold for/);
+  assert.match(placeholder, /Create free account/);
+  assert.match(placeholder, /See what similar /);
+  assert.doesNotMatch(placeholder, /Sign in free/);
   assert.doesNotMatch(placeholder, /soldPrice|ClosePrice|\$[0-9]/);
   const gate = await fs.readFile('components/ViewGate.tsx', 'utf8');
   assert.match(gate, /prime-detail-views/);

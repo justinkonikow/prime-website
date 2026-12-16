@@ -5,11 +5,11 @@ async function fixture(t){const directory=await fs.mkdtemp(path.join(os.tmpdir()
  const c={accountId:p.accountId,caseId:'synthetic-case',purpose:'residential-consumer-service',lawfulConsumerRelationship:true,cities:['Synthetic City'],expiresAt:p.expiresAt};
  const opts={directory,resolvePrincipal:async id=>id===p.accountId?p:null,listServiceCases:async()=>[c],sendInvitation:async value=>{mail=value;},acknowledgementVersion:'SYNTHETIC-NONBINDING',now:()=>time};
  return {directory,p,c,opts,accounts:createMemberAccounts(opts),mail:()=>mail,advance:ms=>time+=ms};}
-const password='Synthe8!'; // Exactly eight characters: exercise the new lower boundary throughout.
+const password='Synthetic12!'; // Twelve characters: the shared lower boundary.
 test('Member invitation, independent acknowledgement, persistent session and live roster/case removal',async t=>{
  const f=await fixture(t),a=f.accounts;assert.deepEqual(await a.invite(f.p.accountId),{invited:true});
  await assert.rejects(a.redeem(f.mail().token,password,'consumer-terms'),{status:400});
- await assert.rejects(a.redeem(f.mail().token,'seven77',f.opts.acknowledgementVersion),{status:400});
+ await assert.rejects(a.redeem(f.mail().token,'Synthe8!',f.opts.acknowledgementVersion),{status:400});
  const auth=await a.redeem(f.mail().token,password,f.opts.acknowledgementVersion);await assert.rejects(a.redeem(f.mail().token,password,f.opts.acknowledgementVersion),{status:403});
  const reload=createMemberAccounts(f.opts),session=await reload.resolveSession(auth.sessionToken);assert.equal(session.role,'agent');assert.equal(session.termsAcceptedAt,undefined);assert(session.memberAcknowledgedAt);assert.deepEqual(session.permissions,['vow:member:residential-service']);
  assert.equal((await reload.listCases(session.accountId)).length,1);f.c.lawfulConsumerRelationship=false;assert.equal((await reload.listCases(session.accountId)).length,0);

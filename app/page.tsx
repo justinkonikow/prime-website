@@ -18,9 +18,9 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01 · BUY', 'Buying a home.', 'Search PRIME\'s current listings, or ask our team to look for you.', '', '', ''],
-  ['02 · MLS', 'Ask PRIME to watch a search.', 'Search PRIME\'s current listings, or ask our team to look for you. A specialist follows up. This is not an automated alert.', '', '', ''],
-  ['03 · READ', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
+  ['01. Buy', 'Buying a home.', 'Open the home search and choose a city, a price, and a property type.', '', '', ''],
+  ['02. Search every listing', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/alerts/', ''],
+  ['03. Read', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
 ];
 
 const assets = [
@@ -247,7 +247,7 @@ export default function HomePage() {
 
       <section className="hc-trust">
         <div className="hc-trust-grid">
-          <div><strong>PRIME</strong><b>real estate brokerage</b><span>southwestern Ontario</span></div>
+          <div><strong>The PRIME platform</strong><b>buyers, sellers and investors</b><span>Southwestern Ontario</span></div>
           <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
           <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
         </div>
@@ -277,7 +277,7 @@ async function FeaturedHomes() {
   return (
     <>
       {feed.live && !feed.capped && feed.count > 0 ? (
-        <p><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
+        <p data-listing-count="true"><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
       ) : null}
       {featured.length ? (
         <div>

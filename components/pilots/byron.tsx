@@ -35,7 +35,7 @@ export default function ByronPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Byron Homes for Sale in London, Ontario"
       lede="Byron homes for sale: village feel, London address."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}

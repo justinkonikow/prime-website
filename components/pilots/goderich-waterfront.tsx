@@ -36,7 +36,7 @@ export default function GoderichWaterfrontPage() {
     <AreaPilot
       image={hero.src}
       imageAlt={hero.alt}
-      eyebrow="Full-service brokerage"
+      eyebrow="The PRIME platform"
       title="Goderich Waterfront Homes for Sale"
       lede="Residential listings in Goderich, Central Huron, and Ashfield-Colborne-Wawanosh."
       cta={{ href: '#area-alert', label: 'Ask PRIME to watch this' }}
