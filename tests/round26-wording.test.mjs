@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import test from 'node:test';
 import { areaFaqs, farmFaqs, TYPE_OVERVIEW_NAMES } from '../lib/area-faqs.mjs';
 import { publishedAreaPages } from '../lib/area-directory.mjs';
@@ -27,7 +28,7 @@ test('type overview FAQs never use the type name as a place', () => {
 test('homepage step labels match the action under them', async () => {
   const home = await fs.readFile('app/page.tsx', 'utf8');
   assert.match(home, /\['01\. Buy a home', 'Buying a home\.'/);
-  assert.match(home, /\['02\. Watch a search', 'Ask PRIME to watch a search\.'/);
+  assert.match(home, /\['02\. Get new listings sent to you', 'Ask PRIME to watch a search\.'/);
   assert.match(home, /\['03\. Read the brief', 'Market Insights\.'/);
   assert.doesNotMatch(home, /Search every listing/);
 });
@@ -67,4 +68,23 @@ test('communities start list includes every published area page', async () => {
   assert.ok(published.length > 6);
   assert.match(page, /See all areas/);
   assert.match(page, /publishedAreaGroups/);
+});
+
+test('estimate copy says automated, not robot', async () => {
+  const valuation = await fs.readFile('app/home-valuation/page.tsx', 'utf8');
+  assert.match(valuation, /Not an automated estimate\. A PRIME specialist looks at your property/);
+  const files = ['lib/visitor-mail.mjs', 'lib/leads.mjs', 'lib/seller-copy.mjs', 'lib/portal-intake.mjs'];
+  async function walk(dir) {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) await walk(full);
+      else if (/\.(tsx|jsx|mjs|md)$/.test(entry.name)) files.push(full);
+    }
+  }
+  await walk('app');
+  await walk('components');
+  for (const file of files) {
+    const source = await fs.readFile(file, 'utf8');
+    assert.doesNotMatch(source, /No robot|robot estimate/i, file);
+  }
 });
