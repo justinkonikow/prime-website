@@ -13,6 +13,12 @@ function sentence(value: string) {
   return String(value || '').replace(/\.+$/g, '').trim();
 }
 
+function readablePlace(value: string) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  return raw.split(/[-_\s]+/).filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()).join(' ');
+}
+
 export function SaveSearch({
   sourcePage,
   alertKind = 'saved_search',
@@ -42,6 +48,7 @@ export function SaveSearch({
   const [status, setStatus] = useState('');
   const [done, setDone] = useState(false);
   const [pending, setPending] = useState(false);
+  const [place, setPlace] = useState(readablePlace(area));
   const cover = sentence(criteria);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -67,7 +74,7 @@ export function SaveSearch({
       body: JSON.stringify({
         name: data.get('name'),
         email: data.get('email'),
-        city: area,
+        city: place || readablePlace(area),
         message,
         frequency: data.get('frequency'),
         minPrice,
@@ -110,7 +117,10 @@ export function SaveSearch({
   return (
     <form className="lead-form alert-form" onSubmit={submit}>
       <h2>{heading}</h2>
-      {cover ? <p>This request covers {cover}.</p> : <p>Ask the PRIME team to watch this search.</p>}
+      {cover ? <p>This request covers {cover}.</p> : <p>Name the area and how PRIME should follow up.</p>}
+      <label>Area or neighbourhood
+        <input name="area" value={place} onChange={event => setPlace(event.target.value)} autoComplete="address-level2" maxLength={120} />
+      </label>
       <input className="sr-only" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label>First name<input name="name" required autoComplete="given-name" minLength={2} maxLength={80} /></label>
       <label>Email<input type="email" name="email" required autoComplete="email" /></label>
@@ -130,6 +140,7 @@ export function SaveSearch({
         <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
       </label>
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Ask PRIME to watch this'}</button>
+      <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

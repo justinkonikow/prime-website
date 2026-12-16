@@ -1,7 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
-import { FormProof } from '../../components/FormProof';
 
 export const metadata = pageMeta(
   'Sell Your Home in Southwestern Ontario | PRIME Real Estate',
@@ -39,7 +38,6 @@ export default function SellersPage() {
           <li>A specialist through showings, offers, and closing.</li>
         </ul>
         <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
-        <FormProof />
       </section>
     </PlatformLanding>
   );

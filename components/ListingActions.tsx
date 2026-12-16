@@ -114,7 +114,7 @@ export function ListingActions({
         <p><a href="/our-team/">Meet the team</a></p>
       </section>
       <section>
-        <h2>Ask about this home</h2>
+        <h2 id="ask-about">Ask about this home</h2>
         <p>One request covers a question, a showing, or asking PRIME to watch this property. Nothing here sends automated listing emails. Book a showing is a request, not a confirmed booking.</p>
         <div className="day-strip" role="listbox" aria-label="Requested day">
           {days().map(item => (

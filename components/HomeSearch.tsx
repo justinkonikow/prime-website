@@ -29,7 +29,7 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
       {mode === 'value' && showValue ? (
         <form className="hc-search-row" onSubmit={openValue}>
           <div className="hc-search-input">
-            <input aria-label="Property address" value={address} onChange={event => setAddress(event.target.value)} placeholder="Address, city or postal code" />
+            <input aria-label="Property address" value={address} onChange={event => setAddress(event.target.value)} placeholder="Your home's address" />
           </div>
           <div className="hero-actions" data-cta-group="home-search">
             <button className="hc-search-btn btn btn--lg" type="submit" data-cta="primary" data-hero-primary="">What&apos;s my property worth?</button>
@@ -45,7 +45,7 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
         </form>
       )}
       <div className="hc-search-meta">
-        <span>{status}</span>
+        <span>{mode === 'value' && showValue ? 'Tell us the property. A PRIME specialist looks at what it could be worth.' : status}</span>
       </div>
     </div>
   );

@@ -10,14 +10,15 @@ const LINKS = [
   ['/market-insights', 'Market Insights'],
   ['/sellers', 'Sellers'],
   ['/our-team', 'Our Team'],
-  ['/join', 'Join PRIME'],
+  ['/about', 'About'],
+  ['/join', 'Apply to PRIME'],
 ];
 
 const FOOTER = [
   ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
-  ['Join', [['Why PRIME', '/join'], ['Agent sold search', '/sold'], ['Compensation', '/join#compensation'], ['Cloud', '/join#cloud'], ['Community', '/join#community']]],
-  ['Read', [['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy'], ['Terms of use', '/vow-terms']]],
+  ['Apply', [['Apply to PRIME', '/join'], ['The platform', '/join#platform'], ['Media', '/join#media'], ['Agent sold search', '/sold']]],
+  ['Read', [['About PRIME', '/about'], ['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/prime-privacy-policy'], ['Terms of use', '/vow-terms']]],
 ];
 
 const MOBILE = [
@@ -57,12 +58,19 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       .catch(() => {});
     return () => { live = false; };
   }, []);
+  useEffect(() => {
+    if (/^\/listings\/[^/]+/.test(path)) return;
+    const head = path.split('/').filter(Boolean)[0] || '';
+    const listish = head === 'listings' || (head && !CONTENT_ROUTES.has(head));
+    if (!listish) return;
+    try { sessionStorage.setItem('prime-list-return', path + window.location.search); } catch { /* storage can be blocked */ }
+  }, [path]);
   const year = new Date().getFullYear();
   const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
   const top = bare.startsWith('/agents') || bare.startsWith('/our-team')
     ? ['MEET THE PRIME TEAM', 'PRIME REAL ESTATE BROKERAGE']
     : path.startsWith('/join')
-      ? ['SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE', `JOIN PRIME · ${year}`]
+      ? ['SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE', `APPLY TO PRIME · ${year}`]
       : path.startsWith('/about')
         ? ['MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM', 'ABOUT PRIME']
         : null;
@@ -112,12 +120,12 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <p className="footer-blurb">More than a brokerage, a real estate platform.<br />PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
-            <details className="footer-fold" key={String(heading)}>
-              <summary className="footer-heading">{heading}</summary>
+            <div className="footer-col" key={String(heading)}>
+              <div className="footer-heading">{heading}</div>
               <div className="footer-links">
                 {(links as [string, string][]).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
               </div>
-            </details>
+            </div>
           ))}
         </div>
         <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent.</p>

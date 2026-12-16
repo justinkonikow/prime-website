@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SaveSearch } from './SaveSearch';
 import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mjs';
+import { MAP_ATTRIBUTION, mapPins } from '../lib/map-search.mjs';
+import { MapCanvas, type MapBounds } from './MapCanvas';
+
+const PAGE_SIZE = 12;
 
 const CITIES = ['All', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
 
@@ -17,6 +21,8 @@ export type ActiveCard = {
   propertyType: string | null;
   listOfficeName: string;
   listAgentName: string | null;
+  lat?: number | null;
+  lng?: number | null;
 };
 
 export type ActiveFeed = {
@@ -64,6 +70,22 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
   const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
   const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [sort, setSort] = useState('newest');
+  const [shown, setShown] = useState(PAGE_SIZE);
+  const [view, setView] = useState<'list' | 'map'>('list');
+  const [, setBounds] = useState<MapBounds | null>(null);
+  const backQuery = new URLSearchParams();
+  for (const [key, value] of Object.entries(initial)) {
+    if (value) backQuery.set(key, value);
+  }
+  const returnPath = '/listings/' + (backQuery.toString() ? '?' + backQuery.toString() : '');
+  const sorted = [...feed.listings].sort((left, right) => {
+    if (sort === 'price-asc') return (left.listPrice ?? Number.POSITIVE_INFINITY) - (right.listPrice ?? Number.POSITIVE_INFINITY);
+    if (sort === 'price-desc') return (right.listPrice ?? Number.NEGATIVE_INFINITY) - (left.listPrice ?? Number.NEGATIVE_INFINITY);
+    return 0;
+  });
+  const visible = sorted.slice(0, shown);
+  const pins = mapPins(sorted.map(row => ({ id: row.id, lat: row.lat ?? null, lng: row.lng ?? null, address: row.address, listOfficeName: row.listOfficeName })));
   const watchArea = initial.city && initial.city !== 'All' ? initial.city : (initial.q || '');
   const watchHref = '/alerts/' + (watchArea ? '?area=' + encodeURIComponent(watchArea) : '');
   const criteria = [
@@ -91,6 +113,14 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
           <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
         </label>
         <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}>Filters</button>
+        <label>Sort
+          <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+          </select>
+        </label>
+        <button type="button" className="search-view" aria-pressed={view === 'map'} onClick={() => setView(current => current === 'map' ? 'list' : 'map')}>{view === 'map' ? 'List' : 'Map'}</button>
         <button className="btn btn--primary" type="submit">Search</button>
         <div className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
         <label>City
@@ -121,17 +151,26 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
       ) : feed.live ? (
         <div>
           <p data-listing-count="true">{feed.capped ? 'Showing current listings from Ontario brokerages. Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>Showing current listings from Ontario brokerages. <strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
-          {feed.listings.map(listing => (
+          <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
+            <div className="search-list">
+          {visible.map(listing => (
             <article key={listing.id} className="result-row" data-listing-card="true">
               <RowThumb id={listing.id} />
               <div>
                 <p className="sold-price">{money(listing.listPrice)}</p>
-                <p><Link href={'/listings/' + listing.id + '/'}>{listing.address || 'Address withheld by the seller'}</Link></p>
+                <p><Link href={'/listings/' + listing.id + '/' + '?from=' + encodeURIComponent(returnPath)}>{listing.address || 'Address withheld by the seller'}</Link></p>
                 <p>Listing brokerage: {listing.listOfficeName}</p>
                 <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType].filter(Boolean).join(' · ')}</p>
               </div>
             </article>
           ))}
+          {shown < sorted.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE_SIZE)}>Show more</button> : null}
+            </div>
+            <aside className="search-map" data-map-panel="true">
+              <MapCanvas pins={pins} onBounds={setBounds} onSelect={() => {}} fitToken={0} />
+              <p className="search-map-note">{MAP_ATTRIBUTION}</p>
+            </aside>
+          </div>
         </div>
       ) : (
         <div role="alert" className="notice">

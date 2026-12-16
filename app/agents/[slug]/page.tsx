@@ -14,14 +14,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) return {};
-  return pageMeta(agent.name + ' | PRIME Real Estate', 'Contact ' + agent.name + ' at PRIME Real Estate, Brokerage.', '/agents/' + slug);
+  return pageMeta(agent.name + ' | PRIME Real Estate', agent.name + ' at PRIME Real Estate, Brokerage. Inquiries go to the brokerage.', '/agents/' + slug);
 }
 
 export default async function AgentProfile({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) notFound();
-  const first = agent.name.split('&')[0].trim().split(' ')[0];
   return (
     <article className="agent-profile">
       <JsonLd data={agentJsonLd(agent)} />
@@ -29,16 +28,13 @@ export default async function AgentProfile({ params }: { params: Promise<{ slug:
       <div className="copy">
         <div className="hc-kicker">{agent.title}</div>
         <h1>{agent.name}</h1>
-        <p><a href={'mailto:' + agent.email}>{agent.email}</a>{agent.phone ? <> · <a href={'tel:' + agent.phone.replace(/\s/g, '')}>{agent.phone}</a></> : null}</p>
+        <p><a href="tel:+15194739992">519-473-9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
         <div className="accent-rule" />
         {agent.bio ? <p>{agent.bio}</p> : (
-          <>
-            <p>Contact {agent.name} at PRIME Real Estate, Brokerage to discuss your property plans, the area you are considering and the services you need.</p>
-            <p>Reach {first} directly at <a href={'mailto:' + agent.email}>{agent.email}</a>{agent.phone ? <> or <a href={'tel:' + agent.phone.replace(/\s/g, '')}>{agent.phone}</a></> : null} for a conversation about your search.</p>
-          </>
+          <p>{agent.name} is part of PRIME Real Estate, Brokerage. Share your plans through the brokerage and the team will follow up.</p>
         )}
-        <h2>Contact this agent</h2>
-        <LeadForm sourcePage={'/agents/' + agent.slug} agentEmail={agent.email} subject={'Inquiry for ' + agent.name} />
+        <h2>Connect with PRIME</h2>
+        <LeadForm sourcePage={'/agents/' + agent.slug} subject={'Connect with PRIME about ' + agent.name} />
         <p><Link href="/our-team/">Back to the team</Link></p>
       </div>
     </article>

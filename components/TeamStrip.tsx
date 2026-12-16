@@ -6,7 +6,7 @@ export function TeamStrip({ slugs }: { slugs?: string[] }) {
   return (
     <section className="team-strip" aria-labelledby="meet-the-team">
       <h2 id="meet-the-team">Meet the team</h2>
-      <p>These are people on the PRIME roster. Open a profile, or call 519 473 9992.</p>
+      <p>These are people on the PRIME roster. Inquiries come through the brokerage at 519-473-9992.</p>
       <ul>
         {agents.map(agent => (
           <li key={agent.slug}>

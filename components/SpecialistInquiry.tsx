@@ -83,6 +83,7 @@ export function SpecialistInquiry({
       ) : null}
       {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
       <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send'}</button>
+      <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

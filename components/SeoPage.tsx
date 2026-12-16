@@ -6,6 +6,9 @@ import { CommunityPilot } from './CommunityPilot';
 import { visibleHeading } from '../lib/page-heading.mjs';
 import { JsonLd } from './JsonLd';
 import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
+import { ServiceHub } from './ServiceHub';
+
+const SERVICE_PATHS = new Set(['/commercial/sell/', '/commercial/properties/', '/commercial/guides/', '/residential/']);
 
 export function seoMetadata(path: string) {
   const page = pageByPath(path);
@@ -23,6 +26,7 @@ function communityJsonLd(page: { path?: string; title?: string; h1: string }) {
 export async function SeoPage({ path }: { path: string }) {
   const page = pageByPath(path);
   if (!page) notFound();
+  if (SERVICE_PATHS.has(path)) return <ServiceHub page={page} />;
   if (page.pageTemplate === 'community_hub' || page.pageTemplate === 'community_asset') {
     const qualified = page.pageTemplate === 'community_hub' ? await qualifiedAssetPaths() : null;
     return (

@@ -1,7 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { ValuationForm } from '../../components/ValuationForm';
 import { FormProof } from '../../components/FormProof';
-import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { VALUE_BULLETS } from '../../lib/seller-copy.mjs';
 import { JsonLd } from '../../components/JsonLd';
 import { breadcrumbJsonLd } from '../../lib/structured-data.mjs';
@@ -31,7 +30,6 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
       <h1>What Is My Home Worth?</h1>
       <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} bullets={VALUE_BULLETS} leadIn="Not an automated estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation." />
       <FormProof />
-      <ReviewsBlock />
       <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );

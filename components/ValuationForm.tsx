@@ -396,6 +396,7 @@ export function ValuationForm({
           <p className="form-note">We never sell your information. {OFFICE_LINE}.</p>
           {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send me my value range'}</button>
+          <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
         </form>
         </>
       )}

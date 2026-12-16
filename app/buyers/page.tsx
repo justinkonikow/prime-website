@@ -15,11 +15,19 @@ export default function BuyersPage() {
       <h1>Search homes, then see sold prices with a free account.</h1>
       <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>
       <HomeSearch status="Search PRIME's current listings, or ask our team to look for you." showValue={false} />
+      <h2>How a PRIME search works</h2>
+      <ul className="what-you-get">
+        <li>Search active homes by community, then open a listing for photos, price, and the listing brokerage.</li>
+        <li>Ask PRIME to watch a search. A specialist emails you. It is not an automated alert.</li>
+        <li>Create a free account when you want recently sold prices for a home you are comparing.</li>
+      </ul>
       <p>
         <Link className="button" href="/account/?intent=sold">Create free account</Link>
         {' '}
         <Link className="button secondary" href="/account/">Log in</Link>
       </p>
+      <p><Link href="/communities/">Browse communities</Link> · <Link href="/home-valuation/">What is my home worth?</Link></p>
+      <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
     </main>
   );
 }

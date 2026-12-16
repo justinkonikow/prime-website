@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { SaveSearch } from '../../components/SaveSearch';
+import { readablePlace } from '../../lib/community-search.mjs';
 
 export const metadata = pageMeta(
   'Watch a search | PRIME Real Estate',
@@ -10,7 +11,8 @@ export const metadata = pageMeta(
 
 export default async function AlertsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
-  const area = typeof query.area === 'string' ? query.area.replace(/[\r\n]/g, ' ').trim().slice(0, 120) : '';
+  const rawArea = typeof query.area === 'string' ? query.area.replace(/[\r\n]/g, ' ').trim().slice(0, 120) : '';
+  const area = readablePlace(rawArea);
   return (
     <main className="page narrow valuation-page form-page">
       <div className="eyebrow">One request · no automated emails</div>

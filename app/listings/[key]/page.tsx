@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { pageMeta } from '../../../components/seo';
 import { ListingActions } from '../../../components/ListingActions';
+import { ListingGallery, ListingMobileBar } from '../../../components/ListingGallery';
+import { BackToListings } from '../../../components/BackToListings';
 import { SoldPrompt } from '../../../components/SoldPrompt';
 import { ListingFacts, listingMoney } from '../../../components/ListingFacts';
 import { ViewGate } from '../../../components/ViewGate';
@@ -30,8 +32,16 @@ function Notices() {
   );
 }
 
-export default async function ListingDetailPage({ params }: { params: Promise<{ key: string }> }) {
+function safeFrom(value: string) {
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('://')) return '';
+  if (value.length > 240 || /[\s\\]/.test(value)) return '';
+  return value;
+}
+
+export default async function ListingDetailPage({ params, searchParams }: { params: Promise<{ key: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { key } = await params;
+  const query = await searchParams;
+  const from = safeFrom(typeof query.from === 'string' ? query.from : '');
   const decoded = decodeURIComponent(key);
   const fallback = listingAreaFallback('/listings/' + decoded);
   let result: Awaited<ReturnType<typeof getActiveResidentialListing>>;
@@ -45,7 +55,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   if (!result.available || !result.listing) {
     return (
       <main className="page" data-listing-state="unavailable">
-        <p><Link href="/listings/">Back to listings</Link></p>
+        <p><BackToListings from={from} /></p>
         <h1>Listing unavailable</h1>
         <p role="alert">{result.error || 'This listing is not available to show. Go back to search and open another home.'}</p>
         <Notices />
@@ -61,12 +71,10 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   const specialist = specialistArea('residential');
   return (
     <main className="page listing-detail">
-      <p><Link href="/listings/">Back to listings</Link></p>
+      <p><BackToListings from={from} /></p>
       <ListingFacts listing={listing} />
       {photos.length ? (
-        <div className="listing-gallery" data-listing-card="true">
-          {photos.map(src => <img key={src} src={src} alt="" />)}
-        </div>
+        <ListingGallery photos={photos} />
       ) : (
         <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
       )}
@@ -92,6 +100,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
         )) : <p>No other active listings were returned for this area.</p>}
       </section>
       <Notices />
+      <ListingMobileBar />
     </main>
   );
 }

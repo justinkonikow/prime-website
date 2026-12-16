@@ -123,6 +123,7 @@ export function AreaBoard({
   const pins = mapPins(listings);
   const visible = inView.slice(0, shown);
   const disclaimer = BOARD_CATALOG.trreb_idx.disclaimer;
+  const watchName = board.community || board.city || '';
   const active = inView.find(card => card.id === selected && card.address) || inView.find(card => card.address && card.lat != null) || null;
 
   return (
@@ -134,7 +135,7 @@ export function AreaBoard({
         <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
         <button type="button" className="search-view" aria-pressed={view === 'map'} onClick={() => setView(current => current === 'map' ? 'list' : 'map')}>{view === 'map' ? 'List' : 'Map'}</button>
-        <a className="btn btn--secondary watch-search" href={'/alerts/' + ((board.area || board.city || board.community) ? '?area=' + encodeURIComponent(board.area || board.city || board.community || '') : '')}>Ask PRIME to watch this search</a>
+        <a className="btn btn--secondary watch-search" href={'/alerts/' + (watchName ? '?area=' + encodeURIComponent(watchName) : '')}>Ask PRIME to watch this search</a>
       </div>
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>

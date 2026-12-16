@@ -24,9 +24,9 @@ export default function FarmsPage() {
       lede="Farms are businesses, homes and legacies all at once, and selling or buying one takes more than a real estate licence."
       actions={[
         { href: '#area-alert', label: 'Talk with a farm and land specialist' },
-        { href: '/home-valuation/?type=farms_land&area=Huron%20County', label: "What's my property worth?", secondary: true },
+        { href: '/home-valuation/?type=farms_land', label: "What's my property worth?", secondary: true },
       ]}
-      valueHref="/home-valuation/?type=farms_land&area=Huron%20County"
+      valueHref="/home-valuation/?type=farms_land"
       path="/farms/"
       crumb="Farms and land"
       points={[

@@ -10,15 +10,15 @@ const hero = areaHero('london', 'commercial');
 const award = commercialAwardSentence();
 const copy = `London is the commercial centre of Southwestern Ontario. It sits at the junction of Highways 401 and 402, with direct routes to Toronto, Windsor and Sarnia and easy access to three U.S. border crossings. Western University, Fanshawe College and the city's major hospitals anchor a large education and health care sector, alongside manufacturing, financial services and technology.
 
-That mix means London needs every kind of commercial property: industrial buildings and land near the highways, retail and mixed-use space, offices, multifamily investments and development sites.
+That mix means London needs every kind of commercial property: industrial buildings and land near the highways, retail and mixed-use space, offices, multi-family investments and development sites.
 
-PRIME's commercial team works on all of it, from land development to multifamily, industrial, retail and office${award ? ', and ' + award.replace(/\.$/, '') : ''}. Whether you're buying your first building, leasing space for a growing business or selling an investment, we start with your intended use, the zoning, the leases and the numbers, then bring the right specialist and our in-house media team to the deal.
+PRIME's commercial team works on all of it, from land development to multi-family, industrial, retail and office${award ? ', and ' + award.replace(/\.$/, '') : ''}. Whether you're buying your first building, leasing space for a growing business or selling an investment, we start with your intended use, the zoning, the leases and the numbers, then bring the right specialist and our in-house media team to the deal.
 
 Tell us what you need, and a PRIME commercial specialist will send matching properties or a confidential opinion of value.`;
 
 export const metadata = pageMeta(
   TITLES.londonCommercial,
-  'London, Ontario commercial real estate for sale and lease: industrial, retail, office, multifamily and land. Work with PRIME\'s commercial team.',
+  'London, Ontario commercial real estate for sale and lease: industrial, retail, office, multi-family and land. Work with PRIME\'s commercial team.',
   '/london/commercial/',
 );
 
@@ -31,7 +31,7 @@ const typeLinks = [
 
 const faqs = [
   { q: 'Where does London commercial property sit?', a: 'London is the commercial centre of Southwestern Ontario, at the junction of Highways 401 and 402, with routes to Toronto, Windsor and Sarnia.' },
-  { q: 'What kinds of property does this cover?', a: 'Industrial buildings and land, retail and mixed-use space, offices, multifamily investments and development sites.' },
+  { q: 'What kinds of property does this cover?', a: 'Industrial buildings and land, retail and mixed-use space, offices, multi-family investments and development sites.' },
   { q: 'How does a conversation start?', a: 'PRIME starts with the intended use, the zoning, the leases and the numbers, then brings a commercial specialist and the in-house media team.' },
   { q: 'Where do I search or sell?', a: 'Search commercial property for sale and for lease, or start a sale plan with PRIME Commercial.' },
 ];

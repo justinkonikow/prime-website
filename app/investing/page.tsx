@@ -4,8 +4,8 @@ import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 
 export const metadata = pageMeta(
-  'Commercial and Income Property | PRIME Real Estate',
-  'Ask PRIME about commercial property and income property in London and Southwestern Ontario. A specialist follows up.',
+  'Real Estate Investing | PRIME Real Estate',
+  'Multi-family, cash-flow, and portfolio advice for real estate investors in Southwestern Ontario. Off-market deal flow through PRIME.',
   '/investing',
 );
 
@@ -13,17 +13,22 @@ export default function InvestingPage() {
   return (
     <PlatformLanding
       image="/images/homepage/asset-commercial.jpg"
-      imageAlt="Commercial property photographed by PRIME Media"
+      imageAlt="Income property photographed by PRIME Media"
       eyebrow="Investing"
-      title="Commercial and income property."
-      lede="Tell PRIME what the property needs to do: a purchase, a lease, or an income property in London or Southwestern Ontario."
-      actions={[{ href: '#area-alert', label: 'Talk with a commercial specialist' }]}
-      points={[]}
+      title="A platform for real estate investors."
+      lede="PRIME works with investors on multi-family, cash flow, and the next property in a portfolio, including opportunities that never hit a public listing."
+      actions={[{ href: '#area-alert', label: 'Talk with an investment specialist' }]}
       path="/investing/"
       crumb="Investing"
       reviewSlot={quotesFor('commercial').length ? 'commercial' : ''}
+      points={[
+        { title: 'Multi-family', body: 'Apartments and small multi-family buildings are underwritten for the income, the expenses, and the plan for the hold.' },
+        { title: 'Cash flow', body: 'A specialist walks through cap rate, cash flow, and what has to be true for the numbers to work.' },
+        { title: 'Off-market deal flow', body: 'Some opportunities are shared privately. Tell PRIME the asset, the area, and the return you need.' },
+        { title: 'Portfolio strategy', body: 'Buy, hold, refinance, or sell is a portfolio question. PRIME looks at the next move with the rest of what you own.' },
+      ]}
     >
-      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Ask about commercial and income property" showAgreement />
+      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement />
     </PlatformLanding>
   );
 }

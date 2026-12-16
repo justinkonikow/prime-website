@@ -10,9 +10,22 @@ type Props = {
   subject?: string;
   kind?: string;
   asset?: string;
+  recruitingLabel?: string;
+  submitLabel?: string;
+  nextStep?: string;
 };
 
-export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject = 'Website inquiry', kind = 'contact', asset = 'residential' }: Props) {
+export function LeadForm({
+  sourcePage,
+  intent = 'general',
+  agentEmail,
+  subject = 'Website inquiry',
+  kind = 'contact',
+  asset = 'residential',
+  recruitingLabel = 'Joining the team',
+  submitLabel = 'Send to PRIME',
+  nextStep = 'A PRIME specialist reviews your request and follows up within one business day.',
+}: Props) {
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -74,8 +87,8 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
           <option value="sell">Selling</option>
           <option value="rent">Renting</option>
           <option value="invest">Investing</option>
-          <option value="recruiting">Joining the team</option>
-          <option value="general">A general question</option>
+          <option value="recruiting">{recruitingLabel}</option>
+          {intent === 'recruiting' ? null : <option value="general">A general question</option>}
         </select>
       </label>
       <label className="field"><span>Area</span><input name="city" placeholder="Any Southwestern Ontario community" maxLength={120} /></label>
@@ -85,7 +98,8 @@ export function LeadForm({ sourcePage, intent = 'general', agentEmail, subject =
         <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email. This is not a newsletter signup.</span>
       </label>
       <p className="representation-note">An inquiry does not create a representation agreement.</p>
-      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send to PRIME'}</button>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : submitLabel}</button>
+      <p className="what-next">{nextStep}</p>
       {status && <p className="notice" role="status">{status}</p>}
     </form>
   );

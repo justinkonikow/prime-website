@@ -156,6 +156,7 @@ export function AccountDesk({
       <h1>Create a free account</h1>
       <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
       <p><a href="/alerts/">Watch a search</a></p>
+      <p><a href="/sold/">PRIME agent? Sign in to agent comp search</a></p>
       {step === 'terms' ? (
         <section className="account-terms" data-account-step="terms">
           <h2>VOW terms of use</h2>
@@ -163,15 +164,15 @@ export function AccountDesk({
           <button type="button" onClick={() => setStep('signup')}>Back to sign up</button>
         </section>
       ) : null}
-      <h2>Email me a sign-in link</h2>
-      <p>Already registered? This is the usual way back in.</p>
+      <h2>Sign in with a one-time email link</h2>
+      <p>Sign in with a one-time email link.</p>
       <MagicLink preview={preview !== ''} />
       <h2>New account</h2>
       <form className="inquiry-form" onSubmit={register}>
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>Choose a password of 12 to 128 characters. We email a verification link to confirm your email. The link can also sign you in. Your password lasts 90 days. After that, renew it, open the terms again, and confirm your email before sold information is shown.</p>
+        <p>Choose a password of 12 to 128 characters. We email a link to confirm your address. Your password lasts 90 days, then you renew it before sold information is shown.</p>
         <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required={preview === ''} /></label>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
@@ -183,6 +184,7 @@ export function AccountDesk({
         </fieldset>
         <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
         <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create free account'}</button>
+        <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
         {status ? <p role="status">{status}</p> : null}
       </form>
     </div>
@@ -209,7 +211,7 @@ function MagicLink({ preview }: { preview: boolean }) {
   return (
     <form className="inquiry-form" onSubmit={submit}>
       <label className="field"><span>Email</span><input name="email" type="email" required maxLength={254} /></label>
-      <button type="submit">Log in</button>
+      <button type="submit">Email me a sign-in link</button>
       {status ? <p role="status">{status}</p> : null}
     </form>
   );

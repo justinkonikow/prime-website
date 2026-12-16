@@ -19,8 +19,9 @@ export default async function AgentAdminPage({ searchParams }: { searchParams: P
     return (
       <main className="page">
         <h1>Licensed agents</h1>
-        <p>This page is for a licensed agent administrator.</p>
-        <p><Link href="/sold/">Back to sold search</Link></p>
+        <p>Sign in with your PRIME administrator email to manage agent access.</p>
+        <p><Link href="/sold/">Sign in on the agent sold search</Link></p>
+        <p>An agent asks the brokerage to be added. An administrator then confirms the work email on this page.</p>
       </main>
     );
   }
@@ -32,7 +33,7 @@ export default async function AgentAdminPage({ searchParams }: { searchParams: P
   return (
     <main className="page">
       <h1>Licensed agents</h1>
-      <p>Add a primebrokerage.ca work email and mark the person licensed. Unlicensed staff stay blocked, even with a work email. People in the administrator setting stay licensed without being on this list.</p>
+      <p>Add a primebrokerage.ca work email for an agent the brokerage has approved. People in the administrator setting stay able to sign in without being on this list.</p>
       {query.saved ? <p role="status">The list was updated.</p> : null}
       {query.error ? <p role="alert">{query.error}</p> : null}
       <form action="/api/agent-comp/allowlist" method="post" className="agent-comp-form">

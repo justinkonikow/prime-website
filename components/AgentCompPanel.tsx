@@ -79,9 +79,9 @@ export async function AgentCompPanel({ agent, query }: { agent: Agent | null; qu
   if (!agent) {
     return (
       <section className="agent-comp" aria-labelledby="agent-comp-heading">
-        <h2 id="agent-comp-heading">Licensed agent sold comps</h2>
-        <p>Licensed PRIME agents sign in with a primebrokerage.ca work email. Unlicensed staff are blocked. This is separate from a free consumer account.</p>
-        {query.agent === 'sent' ? <p role="status">If that work email is on the licensed list, a sign-in link is on its way.</p> : null}
+        <h2 id="agent-comp-heading">PRIME Agent Sold Search</h2>
+        <p>Enter your @primebrokerage.ca email and we&apos;ll send a one-time sign-in link. Check your inbox or spam folder; the link stays active for 30 minutes.</p>
+        {query.agent === 'sent' ? <p role="status">If that work email is on the licensed list, a one-time sign-in link is on its way. Check your inbox or spam folder. The link stays active for 30 minutes.</p> : null}
         {query.agentError ? <p role="alert">{query.agentError}</p> : null}
         <form action="/api/agent-comp/link" method="post" className="agent-comp-signin">
           <label>Work email <input name="email" type="email" autoComplete="username" required maxLength={120} /></label>

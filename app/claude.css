@@ -518,6 +518,10 @@ nav[aria-label="Related"] a { color: #1b2562; }
 
 .agent-comp { margin: 28px 0 36px; }
 .agent-comp-form, .agent-comp-signin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 24px; align-items: end; }
+@media (max-width: 767px) {
+  .agent-comp-form, .agent-comp-signin { grid-template-columns: 1fr; }
+  .agent-comp-signin button, .agent-comp-form button { width: 100%; }
+}
 .agent-comp-form label, .agent-comp-signin label { display: grid; gap: 6px; font-size: 14px; }
 .agent-comp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .agent-comp-table th, .agent-comp-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3dfd6; vertical-align: top; }
@@ -884,7 +888,7 @@ main.form-page.page .account-welcome {
   color: var(--navy, #1b2562);
   text-decoration: none;
 }
-.agent-social svg { width: 32px; height: 32px; display: block; }
+.agent-social svg { width: 22px; height: 22px; display: block; }
 @media (min-width: 768px) {
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

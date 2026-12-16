@@ -34,7 +34,8 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
     <main className="page">
       <div className="eyebrow">Members · residential sold data</div>
       <h1>Sold search</h1>
-      <p>Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden. A missing price stays missing. One search returns at most 100 listings.</p>
+      <p>Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden. One search returns at most 100 listings.</p>
+      <p><a href="/account/">Looking for sold home prices as a buyer or seller? Create a free PRIME account</a></p>
       {session && <VowSessionTouch />}
       {session && <form action="/api/member/logout" method="post"><button type="submit">Sign out {session.name}</button></form>}
       <AgentCompPanel agent={agent} query={query} />

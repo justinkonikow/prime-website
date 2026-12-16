@@ -38,21 +38,25 @@ export default function CommunitiesPage() {
         </ul>
         <details>
           <summary>See all areas</summary>
-          {publishedAreaGroups().map((group: { name: string; pages: { path: string; label: string }[] }) => (
+          {publishedAreaGroups().map((group: { name: string; pages: { path: string; label: string }[] }) => {
+            const hub = group.pages.find(area => area.label === group.name);
+            const rest = group.pages.filter(area => area !== hub);
+            return (
             <div key={group.name}>
-              <h3>{group.name}</h3>
+              <h3>{hub ? <Link href={hub.path}>{group.name}</Link> : group.name}</h3>
               <ul>
-                {group.pages.map(area => (
+                {rest.map(area => (
                   <li key={area.path}><Link href={area.path}>{area.label}</Link></li>
                 ))}
               </ul>
             </div>
-          ))}
+            );
+          })}
         </details>
       </nav>
       <div className="start-areas community-cards">
         <ul>
-          {allPages().filter(page => page.pageType === 'Community hub').map(page => (
+          {allPages().filter(page => page.pageType === 'Community hub').filter((page, index, list) => list.findIndex(item => item.communityName === page.communityName) === index).map(page => (
             <li key={page.path}>
               <Link href={page.path}>
                 <img src={areaPhoto(page.path)} alt="" />
