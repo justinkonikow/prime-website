@@ -8,6 +8,7 @@ import { listingCountPlan } from '../lib/area-count-line.mjs';
 import { listingTypeFor } from '../lib/listing-type.mjs';
 import { AreaFaq } from './AreaFaq';
 import { ReviewsBlock } from './ReviewsBlock';
+import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
@@ -173,7 +174,7 @@ export function AreaPilot({
         {faqs.length ? <AreaFaq items={faqs} /> : null}
       </section>
       <SoldNearby city={soldCity || area} area={area} noun={soldNoun} />
-      <ReviewsBlock />
+      <ReviewsBlock quotes={assetClass === 'commercial' ? quotesFor('commercial') : []} />
       <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
     </>
   );

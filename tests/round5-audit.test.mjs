@@ -33,7 +33,8 @@ test('home value subjects, tags, and the award flag stay exact', () => {
   assert.equal(homeValueSubject(curious), '[NURTURE] Home value');
   assert.ok(routeLead(curious).tags.includes('Nurture - home value'));
   assert.equal(commercialAwardSentence({}), '');
-  assert.equal(commercialAwardProof({}), '');
+  assert.equal(commercialAwardProof({}), 'Consumer Choice Award: Commercial Brokerage of the Year');
+  assert.equal(commercialAwardProof({ COMMERCIAL_AWARD_YEAR: '2024' }), 'Consumer Choice Award: Commercial Brokerage of the Year 2024');
   assert.match(commercialAwardSentence({ COMMERCIAL_AWARD_YEAR: '2024' }), /Commercial Brokerage of the Year by the Consumer Choice Award 2024/);
   const mail = notification({ id: 'synthetic-value', lead: hot, channels: { crm: { done: false } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
   assert.equal(mail.subject, '[HOT 0-3mo] Home value, Byron');
@@ -140,6 +141,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
     '5.0 from 140+ Google reviews',
     'The PRIME platform since 2015',
+    'Consumer Choice Award: Commercial Brokerage of the Year',
     'London Inc. Best Places to Work, 2021',
     'McGillivray Trusted Agents',
     'As seen on Lakefront Luxury',

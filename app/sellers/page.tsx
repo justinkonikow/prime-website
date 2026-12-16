@@ -23,6 +23,7 @@ export default function SellersPage() {
       valueHref="#seller-value"
       path="/sellers/"
       crumb="Sellers"
+      reviewSlot="sellers"
       points={[
         { title: 'Better pricing', body: 'Your price is built from the property, the class it belongs to, and the market a buyer will actually compare it with.' },
         { title: 'Better marketing', body: 'Photography, positioning, and launch are fitted to the property, whether it is a home, land, a commercial asset, or a new build.' },

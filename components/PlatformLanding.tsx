@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { MobileActionBar } from './MobileActionBar';
 import { ReviewsBlock } from './ReviewsBlock';
+import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 
@@ -22,6 +23,7 @@ export function PlatformLanding({
   path = '',
   crumb = '',
   listingsFirst = false,
+  reviewSlot = '',
 }: {
   image: string;
   imageAlt: string;
@@ -36,7 +38,9 @@ export function PlatformLanding({
   path?: string;
   crumb?: string;
   listingsFirst?: boolean;
+  reviewSlot?: '' | 'sellers' | 'commercial';
 }) {
+  const reviewQuotes = reviewSlot ? quotesFor(reviewSlot) : [];
   if (listingsFirst) {
     return (
       <>
@@ -58,7 +62,7 @@ export function PlatformLanding({
             ))}
           </div>
         </section>
-        <ReviewsBlock />
+        <ReviewsBlock quotes={reviewQuotes} />
         <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
       </>
     );
@@ -92,7 +96,7 @@ export function PlatformLanding({
             ))}
           </div>
           <div id="area-alert">{children}</div>
-          <ReviewsBlock />
+          <ReviewsBlock quotes={reviewQuotes} />
         </div>
       </section>
       <MobileActionBar alertsHref={(actions.find(action => !action.secondary) || actions[0])?.href || alertsHref} primaryLabel={(actions.find(action => !action.secondary) || actions[0])?.label || 'Ask'} />

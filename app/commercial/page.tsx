@@ -33,6 +33,7 @@ export default function CommercialPage() {
       valueHref="/home-valuation/?type=commercial&area=Southwestern%20Ontario"
       path="/commercial/"
       crumb="Commercial"
+      reviewSlot="commercial"
       points={[
         { title: 'Better pricing', body: 'Income, use, and location are priced in the open, for owners selling and for people buying or investing.' },
         { title: 'Better marketing', body: 'The property is presented to the right buyers, tenants, and investors, not buried in a generic listing.' },

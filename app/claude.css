@@ -514,6 +514,9 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .no-bulk-copy, .no-bulk-copy * { user-select: none; -webkit-user-select: none; }
 .proof-bar { background: #fff; color: #10173f; padding: 18px 48px; border-bottom: 1px solid #e3dfd6; }
 .proof-bar ul { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 0; padding: 0; font-weight: 650; }
+.google-review-list { display: grid; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; max-width: 72ch; font-weight: 450; }
+.google-review-list blockquote { margin: 0 0 6px; }
+.google-review-list blockquote p { margin: 0; }
 .reviews-block { background: #f7f4ee; color: #10173f; padding: 28px 48px; }
 .reviews-score { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; }
 .review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }

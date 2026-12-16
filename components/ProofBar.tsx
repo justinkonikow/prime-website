@@ -1,5 +1,6 @@
 import { placeDetails, proofItems } from '../lib/google-place.mjs';
-import { ReviewsMarquee } from './ReviewsMarquee';
+import { quotesFor } from '../lib/review-quotes.mjs';
+import { GoogleReviewQuotes } from './GoogleReviewQuotes';
 
 export async function ProofBar() {
   const place = await placeDetails();
@@ -9,8 +10,8 @@ export async function ProofBar() {
       <ul>
         {items.map(item => <li key={item}>{item}</li>)}
       </ul>
-      {place.live && place.reviews.length ? <ReviewsMarquee reviews={place.reviews} mapsUrl={place.mapsUrl} /> : null}
-      {place.live ? <p className="reviews-attribution"><a href={place.mapsUrl}>See all reviews on Google</a>. Reviews from Google.</p> : null}
+      <GoogleReviewQuotes quotes={quotesFor('home')} />
+      <p className="reviews-attribution"><a href={place.mapsUrl}>See all reviews on Google</a>. Reviews from Google.</p>
     </section>
   );
 }

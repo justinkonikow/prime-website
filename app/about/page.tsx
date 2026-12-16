@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { Founders } from '../../components/Founders';
+import { GoogleReviewQuotes } from '../../components/GoogleReviewQuotes';
+import { commercialAwardProof } from '../../lib/seller-copy.mjs';
+import { quotesFor } from '../../lib/review-quotes.mjs';
 
 export const metadata = pageMeta(
   'About PRIME | PRIME Real Estate',
@@ -31,7 +34,9 @@ export default function AboutPage() {
         <li>McGillivray Trusted Agents</li>
         <li>London Inc. Best Places to Work, 2021</li>
         <li>As seen on Lakefront Luxury</li>
+        <li>{commercialAwardProof()}</li>
       </ul>
+      <GoogleReviewQuotes quotes={quotesFor('about')} />
       <h2>Next steps</h2>
       <p>
         <Link className="button" href="/listings/">Search homes</Link>
