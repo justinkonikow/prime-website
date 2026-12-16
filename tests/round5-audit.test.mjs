@@ -27,7 +27,7 @@ test('home value subjects, tags, and the award flag stay exact', () => {
   assert.ok(routeLead(hot).tags.includes('Timeline: 0-3 months'));
   assert.equal(routeLead(hot).owner, undefined);
   const warm = { ...hot, timeline: '3-12', preferredTime: 'Tuesday, December 16, Morning' };
-  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value - Byron — Tuesday, December 16, Morning');
+  assert.equal(homeValueSubject(warm), '[WARM 3-12mo] Home value - Byron: Tuesday, December 16, Morning');
   assert.ok(routeLead(warm).tags.includes('Warm - 3-12 mo'));
   const curious = { ...hot, timeline: 'curious', city: '' };
   assert.equal(homeValueSubject(curious), '[NURTURE] Home value');

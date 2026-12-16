@@ -120,7 +120,7 @@ export function SoldView({ result, query, mode, focus }: { result: Result; query
         <div className="sold-list-pane">
           <p className="sold-count"><strong>{result.displayableCount.toLocaleString('en-CA')}</strong> sales in this search in {result.city}{result.filters.soldFrom ? ` · ${result.filters.soldFrom} to ${result.filters.soldTo}` : ''}{result.capped ? ` · limited to ${result.inquiryCap || 100} listings for this search` : ''}</p>
           <p>Last updated {updated}. Data older than 24 hours is not shown.</p>
-          <p>{result.displayableCount ? `Showing ${start}–${end} of ${result.displayableCount}. ` : 'No sales to show on this page. '}{result.feedMatchCount != null ? `The source reported ${result.feedMatchCount.toLocaleString('en-CA')} matches before these results were filtered. ` : ''}{result.withheld.attribution ? `${result.withheld.attribution} hidden without a listing brokerage. ` : ''}This is not every sale in the market.</p>
+          <p>{result.displayableCount ? `Showing ${start} to ${end} of ${result.displayableCount}. ` : 'No sales to show on this page. '}{result.feedMatchCount != null ? `The source reported ${result.feedMatchCount.toLocaleString('en-CA')} matches before these results were filtered. ` : ''}{result.withheld.attribution ? `${result.withheld.attribution} hidden without a listing brokerage. ` : ''}This is not every sale in the market.</p>
           {listings.map(row => (
             <article key={row.id} id={'sold-' + row.id} data-listing-card="true" className={focus === row.id ? 'sold-card is-focus' : 'sold-card'}>
               <div className="sold-swatch">{row.daysOnMarket == null ? 'DOM not reported' : `${row.daysOnMarket} days`}</div>
