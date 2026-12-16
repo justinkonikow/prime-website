@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function BuyersPage() {
   return (
-    <main className="page narrow">
+    <main className="page narrow form-page">
       <div className="eyebrow">Buyers</div>
       <h1>Search homes, then see sold prices with a free account.</h1>
       <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>

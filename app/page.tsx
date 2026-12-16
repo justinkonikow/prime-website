@@ -275,9 +275,9 @@ async function FeaturedHomes() {
         <p data-listing-count="true"><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
       ) : null}
       {featured.length ? (
-        <div>
+        <div className="featured-grid">
           {featured.map((listing: { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null }) => (
-            <article key={listing.id} className="sold-card" data-listing-card="true">
+            <article key={listing.id} className="featured-card" data-listing-card="true">
               <div>
                 <p>{listing.address || 'Address withheld by the seller'}</p>
                 <p>Listing brokerage: {listing.listOfficeName}</p>

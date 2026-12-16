@@ -12,7 +12,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
   const query = await searchParams;
   const area = typeof query.area === 'string' ? query.area.replace(/[\r\n]/g, ' ').trim().slice(0, 120) : '';
   return (
-    <main className="page narrow valuation-page">
+    <main className="page narrow valuation-page form-page">
       <div className="eyebrow">One request · no automated emails</div>
       <h1>Ask PRIME to watch a search.</h1>
       <p>Leave your email and the area you care about. A PRIME specialist follows up, including when you want an area update. This is not an automated alert.</p>

@@ -773,3 +773,209 @@ summary { display: flex; align-items: center; }
   input, select, textarea { font-size: 16px; }
   body:has(.context-bar) .proto-mobile-bar { display: none; }
 }
+
+/* r31: later stylesheets still set .page, .button and .nav-links.open.
+   These selectors are more specific so the shared tokens keep winning. */
+main.form-page.page {
+  max-width: var(--container);
+  width: 100%;
+  margin-left: 0;
+  margin-right: auto;
+  padding-inline: var(--gutter);
+  box-sizing: border-box;
+}
+main.form-page.page .valuation-steps,
+main.form-page.page .inquiry-form,
+main.form-page.page form,
+main.form-page.page .account-desk,
+main.form-page.page .account-welcome,
+main.form-page.page .hc-search {
+  max-width: 640px;
+  margin-left: 0;
+  margin-right: auto;
+}
+main.form-page.page .account-desk,
+main.form-page.page .account-welcome {
+  padding-inline: 0;
+}
+.start-areas p a.see-all {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--navy, #1b2562);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.start-areas p a.see-all:hover { text-decoration: underline; }
+.hc-search .hc-search-row { align-items: center; }
+.hc-search .hc-search-input,
+.hc-search .hc-search-input input,
+.hc-search .hc-search-btn.btn--lg,
+.hc-search .hc-search-row .hero-actions .hc-search-btn {
+  height: 56px;
+  min-height: 56px;
+  box-sizing: border-box;
+}
+.hc-search .hc-search-input input { padding: 0; border: 0; min-height: 0; }
+.hc-search .hc-search-row .hero-actions { padding: 0; margin: 0; align-self: center; }
+.hc-search .hc-search-btn.btn--lg { white-space: nowrap; align-self: center; }
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.featured-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e8edf5;
+  padding: 12px;
+  color: inherit;
+}
+.featured-card p { margin: 2px 0; font-size: 14px; }
+.sold-prompt a.btn--primary,
+[data-sold-gate] a.btn--primary {
+  min-height: 48px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+.agent-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.agent-card { min-width: 0; overflow: visible; }
+.agent-card .agent-card-link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.agent-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  position: static;
+}
+.agent-social a,
+.agent-card .agent-social a {
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy, #1b2562);
+  text-decoration: none;
+}
+.agent-social svg { width: 32px; height: 32px; display: block; }
+@media (min-width: 768px) {
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 768px) {
+  .agent-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .hc-search .hc-search-row { align-items: stretch; flex-direction: column; }
+  .hc-search .hc-search-btn.btn--lg { width: 100%; }
+  body:has(.nav-links.open) .context-bar,
+  body:has(.nav-links.open) .proto-mobile-bar { display: none; }
+  .site-chrome .prime-nav .nav-links.open {
+    position: fixed;
+    top: 116px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: none;
+    height: auto;
+    width: 100%;
+    padding: 8px 16px calc(env(safe-area-inset-bottom) + 16px);
+    box-sizing: border-box;
+    overflow: auto;
+    background: #fff;
+  }
+  .site-chrome .prime-nav .nav-links.open > a {
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  main.lead-page.form-page.page {
+    padding-top: 0;
+    padding-bottom: 16px;
+    padding-inline: var(--gutter);
+  }
+  main.lead-page.page > h1,
+  main.lead-page.page .account-desk > h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  main.lead-page.page > p,
+  main.lead-page.page .valuation-steps > p,
+  main.lead-page.page .reply-promise,
+  main.lead-page.page .reply-promise p,
+  main.lead-page.page .what-you-get,
+  main.lead-page.page .account-desk > p,
+  main.lead-page.page .account-desk > h2,
+  main.lead-page.page .eyebrow {
+    margin-top: 0;
+    margin-bottom: 2px;
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  main.lead-page.page .what-you-get li { margin: 0; line-height: 1.2; font-size: 13px; }
+  main.lead-page.page .valuation-steps > p,
+  main.lead-page.page .reply-promise p { font-size: 13px; line-height: 1.2; margin-bottom: 2px; }
+  main.lead-page.page .account-desk > h2 { font-size: 1.15rem; line-height: 1.2; }
+  main.lead-page.page .valuation-steps,
+  main.lead-page.page .step-progress { margin-top: 0; margin-bottom: 4px; }
+  main.lead-page.page .step-progress span { padding-top: 2px; font-size: 10px; line-height: 1.15; letter-spacing: 0; }
+  main.lead-page.page nav[aria-label="Breadcrumb"] ol { margin: 0; }
+  main.lead-page.page .account-desk,
+  main.lead-page.page .account-welcome { padding: 0; }
+  main.lead-page.page .inquiry-form { gap: 4px; }
+  main.lead-page.page .field { display: flex; flex-direction: column; gap: 0; }
+  main.lead-page.page .field > span { font-size: 13px; line-height: 1.15; }
+  main.lead-page.page .inquiry-form input,
+  main.lead-page.page .inquiry-form select {
+    height: 48px;
+    min-height: 48px;
+    padding: 8px 10px;
+  }
+  main.lead-page.page textarea {
+    height: 48px;
+    min-height: 48px;
+  }
+  main.lead-page.page input,
+  main.lead-page.page select,
+  main.lead-page.page textarea,
+  main.lead-page.page button[type="submit"] {
+    scroll-margin-bottom: calc(var(--mobile-bar-h, 66px) + 24px);
+  }
+}

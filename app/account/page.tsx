@@ -17,7 +17,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const asset = typeof query.asset === 'string' ? query.asset.slice(0, 40) : '';
   const sourcePage = typeof query.source === 'string' && query.source.startsWith('/') ? query.source.slice(0, 200) : '/account/';
   return (
-    <main className="page narrow">
+    <main className="page narrow form-page lead-page">
       <p className="eyebrow">Consumer account</p>
       <AccountDesk preview={preview} area={area} asset={asset} sourcePage={sourcePage} />
     </main>

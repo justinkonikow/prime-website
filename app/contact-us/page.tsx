@@ -10,7 +10,7 @@ export const metadata = pageMeta(
 
 export default function ContactPage() {
   return (
-    <main className="page narrow">
+    <main className="page narrow form-page lead-page">
       <h1>Talk to PRIME.</h1>
       <p>Tell us where you’re looking, what you’re selling, or which property caught your eye.</p>
       <LeadForm sourcePage="/contact-us/" />
