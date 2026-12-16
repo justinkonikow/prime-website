@@ -134,6 +134,7 @@ export function AreaBoard({
         <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
         <button type="button" className="search-view" aria-pressed={view === 'map'} onClick={() => setView(current => current === 'map' ? 'list' : 'map')}>{view === 'map' ? 'List' : 'Map'}</button>
+        <a className="btn btn--secondary watch-search" href={'/alerts/' + ((board.area || board.city || board.community) ? '?area=' + encodeURIComponent(board.area || board.city || board.community || '') : '')}>Ask PRIME to watch this search</a>
       </div>
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
@@ -157,7 +158,13 @@ export function AreaBoard({
         <button type="button" className="area-filters-close" onClick={() => setFiltersOpen(false)}>Show listings</button>
       </form>
       <div id="area-listings">
-        {!payload ? <p role="status">Listings load here.</p> : null}
+        {!payload ? (
+          <div className="area-cards" aria-busy="true">
+            <div className="area-card area-skeleton" />
+            <div className="area-card area-skeleton" />
+            <div className="area-card area-skeleton" />
+          </div>
+        ) : null}
         {payload && reported === 0 ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
         {listings.length ? (
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>

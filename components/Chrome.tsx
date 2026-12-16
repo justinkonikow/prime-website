@@ -28,6 +28,21 @@ const MOBILE = [
   ['/our-team', 'Team', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
+const CONTENT_ROUTES = new Set(['about', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing']);
+const SEARCH_ROUTES = new Set(['listings', 'communities', 'waterfront', 'farms', 'recreational']);
+
+export function contextBar(pathname: string) {
+  const path = (pathname || '/').split('?')[0];
+  if (path.includes('commercial') || path.startsWith('/investing')) {
+    return { href: '/contact-us/', label: 'Talk with a commercial specialist' };
+  }
+  const head = path.split('/').filter(Boolean)[0] || '';
+  if (SEARCH_ROUTES.has(head) || (head && !CONTENT_ROUTES.has(head))) {
+    return { href: '/alerts/', label: 'Ask PRIME to watch' };
+  }
+  return { href: '/home-valuation/', label: "What's my property worth?" };
+}
+
 export function Chrome({ children, notices = null }: { children: React.ReactNode; notices?: React.ReactNode }) {
   const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
@@ -44,7 +59,6 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   }, []);
   const year = new Date().getFullYear();
   const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
-  const showTop = bare === '/' || bare.startsWith('/agents') || bare.startsWith('/our-team') || bare.startsWith('/join') || bare.startsWith('/about');
   const top = bare.startsWith('/agents') || bare.startsWith('/our-team')
     ? ['MEET THE PRIME TEAM', 'PRIME REAL ESTATE BROKERAGE']
     : path.startsWith('/join')
@@ -52,6 +66,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       : path.startsWith('/about')
         ? ['MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM', 'ABOUT PRIME']
         : null;
+  const bar = contextBar(path);
   const current = (href: string) => {
     const target = href.length > 1 ? href.replace(/\/$/, '') : href;
     return target === '/' ? bare === '/' : bare === target || bare.startsWith(target + '/');
@@ -60,12 +75,10 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   return (
     <div className="prime-app-shell">
       <a className="prime-skip-link" href="#main">Skip to content</a>
-      {showTop && (
-        <div className="topbar">
-          <span className="topbar-lead">{top ? top[0] : 'MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM'}</span>
-          {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
-        </div>
-      )}
+      <div className="topbar">
+        <span className="topbar-lead">{top ? top[0] : 'MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM'}</span>
+        {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
+      </div>
       <div className="site-chrome">
       <nav className="prime-nav" aria-label="Main navigation">
         <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
@@ -75,9 +88,14 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           ))}
           <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
           <a href="tel:+15194739992">519 473 9992</a>
+          <div className="nav-menu-actions">
+            <Link className="btn btn--primary" href="/home-valuation/" onClick={() => setOpen(false)}>Home valuation</Link>
+            <a className="btn btn--secondary" href="tel:+15194739992">Call</a>
+            <a className="btn btn--secondary" href="mailto:info@primebrokerage.ca">Email</a>
+          </div>
         </div>
         <Link className="nav-account" href="/account">{accountLabel}</Link>
-        <button className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" onClick={() => setOpen(value => !value)}>Menu</button>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label="Menu" onClick={() => setOpen(value => !value)}>Menu</button>
       </nav>
       <nav className="site-actions" aria-label="Key actions">
         <Link href="/home-valuation/">Home valuation</Link>
@@ -114,6 +132,11 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           <span>© {year} PRIME Real Estate Brokerage</span>
         </div>
       </footer>
+      <nav className="context-bar" aria-label="Page actions">
+        <Link href={bar.href}>{bar.label}</Link>
+        <a href="tel:+15194739992">Call</a>
+        <a href="mailto:info@primebrokerage.ca">Email</a>
+      </nav>
       <nav className="proto-mobile-bar" aria-label="Mobile">
         {MOBILE.map(([href, label, icon]) => (
           <Link key={label} href={href}>

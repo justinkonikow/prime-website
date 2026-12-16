@@ -14,9 +14,14 @@ export const metadata = pageMeta(
 export default function AboutPage() {
   return (
     <main className="page">
-      <p className="hc-kicker">More than an agent. More than a brokerage.</p>
-      <h1>Think real estate. Think PRIME.</h1>
-      <p>More than an agent, more than a brokerage: a real estate platform that puts the power back in the hands of buyers, sellers and investors and walks them through every step.</p>
+      <div className="about-intro">
+        <div>
+          <p className="hc-kicker">More than an agent. More than a brokerage.</p>
+          <h1>Think real estate. Think PRIME.</h1>
+          <p>More than an agent, more than a brokerage: a real estate platform that puts the power back in the hands of buyers, sellers and investors and walks them through every step.</p>
+        </div>
+        <Founders />
+      </div>
       <h2>What the platform does</h2>
       <ul>
         <li>Search current listings.</li>
@@ -28,7 +33,6 @@ export default function AboutPage() {
       </ul>
       <h2>Who started PRIME</h2>
       <p>PRIME was founded by Justin Konikow and Shannon Grogan.</p>
-      <Founders />
       <h2>Recognition</h2>
       <ul>
         <li>McGillivray Trusted Agents</li>

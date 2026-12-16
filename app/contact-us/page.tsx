@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { LeadForm } from '../../components/LeadForm';
+import { FormProof } from '../../components/FormProof';
 
 export const metadata = pageMeta(
   'Contact PRIME Real Estate',
@@ -13,8 +14,9 @@ export default function ContactPage() {
       <h1>Talk to PRIME.</h1>
       <p>Tell us where you’re looking, what you’re selling, or which property caught your eye.</p>
       <LeadForm sourcePage="/contact-us/" />
-      <p><a href="tel:+15194739992">519 473 9992</a></p>
-      <p><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+      <FormProof />
+      <p className="contact-reach"><a href="tel:+15194739992">519 473 9992</a></p>
+      <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );
 }

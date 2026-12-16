@@ -9,6 +9,17 @@ export const metadata = pageMeta(
   '/communities',
 );
 
+const FALLBACK_AREA_PHOTO = '/images/homepage/asset-residential.jpg';
+
+function areaPhoto(path: string) {
+  const value = path.toLowerCase();
+  if (value.includes('byron')) return '/images/homepage/asset-luxury.jpg';
+  if (value.includes('waterfront') || value.includes('bayfield') || value.includes('grand-bend')) return '/images/homepage/asset-recreational.jpg';
+  if (value.includes('commercial')) return '/images/homepage/asset-commercial.jpg';
+  if (value.includes('farm')) return '/images/homepage/asset-farms.jpg';
+  return FALLBACK_AREA_PHOTO;
+}
+
 export default function CommunitiesPage() {
   return (
     <main className="page">
@@ -39,13 +50,17 @@ export default function CommunitiesPage() {
           ))}
         </details>
       </nav>
-      <div className="listing-grid">
-        {allPages().filter(page => page.pageType === 'Community hub').map(page => (
-          <Link className="notice" key={page.path} href={page.path}>
-            <h2>{page.communityName}</h2>
-            <p>Explore properties →</p>
-          </Link>
-        ))}
+      <div className="start-areas community-cards">
+        <ul>
+          {allPages().filter(page => page.pageType === 'Community hub').map(page => (
+            <li key={page.path}>
+              <Link href={page.path}>
+                <img src={areaPhoto(page.path)} alt="" />
+                <strong>{page.communityName}</strong>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </main>
   );

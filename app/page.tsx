@@ -129,7 +129,7 @@ export default function HomePage() {
           </div>
           <section className="start-areas" aria-labelledby="start-areas-heading">
             <h2 id="start-areas-heading">Popular areas</h2>
-            <p>More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent. <Link href="/communities/">See all communities</Link></p>
+            <p>More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent. <Link className="see-all" href="/communities/">See all communities →</Link></p>
             <ul>
               <li>
                 <Link href="/london/byron/">
@@ -198,14 +198,9 @@ export default function HomePage() {
           </div>
           <span className="hc-rail-link">Featured homes</span>
         </div>
-        <details className="home-fold">
-          <summary>Show featured homes</summary>
-          <div className="home-fold-body">
-            <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
-              <FeaturedHomes />
-            </Suspense>
-          </div>
-        </details>
+        <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
+          <FeaturedHomes />
+        </Suspense>
       </section>
 
       <section className="hc-coverage">
@@ -261,7 +256,7 @@ export default function HomePage() {
             <p>Buying, selling, or exploring your options? Ask the PRIME team.</p>
           </div>
           <div className="hc-cta-actions" data-cta-group="home-close">
-            <Link data-cta="primary" className="button" href="/contact-us/">Talk to a specialist</Link>
+            <Link data-cta="primary" className="button btn btn--on-dark" href="/contact-us/">Talk to a specialist</Link>
           </div>
         </div>
       </section>

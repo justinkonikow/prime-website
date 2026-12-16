@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { ValuationForm } from '../../components/ValuationForm';
+import { FormProof } from '../../components/FormProof';
 import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { VALUE_BULLETS } from '../../lib/seller-copy.mjs';
 import { JsonLd } from '../../components/JsonLd';
@@ -16,6 +17,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
   const query = await searchParams;
   const type = typeof query.type === 'string' ? query.type : 'residential';
   const area = typeof query.area === 'string' ? query.area : '';
+  const address = typeof query.address === 'string' ? query.address : '';
   const preview = valuationPreview(query) as '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
   return (
     <main className="page narrow valuation-page" data-page-template="home_valuation" data-community="" data-asset-class="seller">
@@ -27,9 +29,10 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
         </ol>
       </nav>
       <h1>What Is My Home Worth?</h1>
-      <ValuationForm initialType={type} initialArea={area} showAgreement intro={false} preview={preview} bullets={VALUE_BULLETS} leadIn="Not an automated estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation." />
+      <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} bullets={VALUE_BULLETS} leadIn="Not an automated estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation." />
+      <FormProof />
       <ReviewsBlock />
-      <p><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+      <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );
 }

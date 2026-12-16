@@ -1,6 +1,6 @@
 import { pageMeta } from '../../components/seo';
+import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
-import { GoogleReviewQuotes } from '../../components/GoogleReviewQuotes';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 
 export const metadata = pageMeta(
@@ -11,12 +11,19 @@ export const metadata = pageMeta(
 
 export default function InvestingPage() {
   return (
-    <main className="page narrow">
-      <div className="eyebrow">Investing</div>
-      <h1>Commercial and income property.</h1>
-      <p>Tell PRIME what the property needs to do: a purchase, a lease, or an income property in London or Southwestern Ontario.</p>
-      <GoogleReviewQuotes quotes={quotesFor('commercial')} />
+    <PlatformLanding
+      image="/images/homepage/asset-commercial.jpg"
+      imageAlt="Commercial property photographed by PRIME Media"
+      eyebrow="Investing"
+      title="Commercial and income property."
+      lede="Tell PRIME what the property needs to do: a purchase, a lease, or an income property in London or Southwestern Ontario."
+      actions={[{ href: '#area-alert', label: 'Talk with a commercial specialist' }]}
+      points={[]}
+      path="/investing/"
+      crumb="Investing"
+      reviewSlot={quotesFor('commercial').length ? 'commercial' : ''}
+    >
       <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Ask about commercial and income property" showAgreement />
-    </main>
+    </PlatformLanding>
   );
 }

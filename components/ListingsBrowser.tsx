@@ -63,6 +63,9 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
   const landing = asset === 'commercial' ? '/commercial/' : asset === 'farm' ? '/farms/' : asset === 'recreational' ? '/waterfront/' : '/listings/';
   const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
   const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const watchArea = initial.city && initial.city !== 'All' ? initial.city : (initial.q || '');
+  const watchHref = '/alerts/' + (watchArea ? '?area=' + encodeURIComponent(watchArea) : '');
   const criteria = [
     initial.q ? 'Search: ' + initial.q : '',
     initial.city && initial.city !== 'All' ? 'City: ' + initial.city : '',
@@ -82,10 +85,14 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
 
   return (
     <>
+      <div className="filter-tools">
       <form className="search-line" action="/listings/" method="get">
         <label className="grow">Search properties
           <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
         </label>
+        <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}>Filters</button>
+        <button className="btn btn--primary" type="submit">Search</button>
+        <div className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
         <label>City
           <select aria-label="City / municipality / county" name="city" defaultValue={initial.city || 'All'}>
             {CITIES.map(city => <option key={city}>{city}</option>)}
@@ -97,8 +104,10 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
         <input type="hidden" name="asset" value={offFeed ? asset : 'residential'} />
         <input type="hidden" name="transaction" value={offFeed ? transaction : 'sale'} />
-        <button type="submit">Search</button>
+        </div>
       </form>
+      <Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link>
+      </div>
       <p>This page shows active homes for sale. Farms, land, and commercial listings have their own pages.</p>
       {arrived ? <p role="status">{arrived}</p> : null}
       {offFeed ? (

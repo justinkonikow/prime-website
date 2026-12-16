@@ -108,6 +108,7 @@ export function ValuationForm({
   initialArea = '',
   showAgreement = false,
   intro = true,
+  initialAddress = '',
   sourcePage = '/home-valuation/',
   preview = '',
   leadIn = '',
@@ -117,6 +118,7 @@ export function ValuationForm({
   initialArea?: string;
   showAgreement?: boolean;
   intro?: boolean;
+  initialAddress?: string;
   sourcePage?: string;
   preview?: '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
   leadIn?: string;
@@ -128,7 +130,8 @@ export function ValuationForm({
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [rural, setRural] = useState(false);
-  const [address, setAddress] = useState(preview ? 'Sample property, Southwestern Ontario' : '');
+  const carried = initialAddress.trim().slice(0, 160);
+  const [address, setAddress] = useState(preview ? 'Sample property, Southwestern Ontario' : carried);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [timeline, setTimeline] = useState(preview === 'session' || previewPath === 'plan' ? '3-12' : previewPath === 'soon' ? '0-3' : previewPath === 'curious' ? 'curious' : '');
   const [firstName, setFirstName] = useState(preview ? 'Preview' : '');
@@ -137,7 +140,7 @@ export function ValuationForm({
   const [notes, setNotes] = useState('');
   const [booked, setBooked] = useState('');
   const [draft, setDraft] = useState({
-    address: preview ? 'Sample property, Southwestern Ontario' : '',
+    address: preview ? 'Sample property, Southwestern Ontario' : carried,
     assetClass: starting,
     area: initialArea,
   });
@@ -309,7 +312,6 @@ export function ValuationForm({
         <span className={step > 1 ? 'is-done' : 'is-current'}>1. About the property</span>
         <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
       </div>
-      <p className="eyebrow">Step {step} of 2{step === 1 ? ': About the property' : ': Where should we send your range?'}</p>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>
           <label className="check">
