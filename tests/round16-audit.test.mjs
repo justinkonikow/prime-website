@@ -128,7 +128,7 @@ test('approved terms and privacy pages are linked without a draft banner', async
   assert.match(account, /href="\/prime-privacy-policy\/"/);
   assert.match(account, /90 days/);
   assert.match(footer, /\/vow-terms/);
-  assert.match(footer, /\/prime-privacy-policy/);
+  assert.match(footer, /\/privacy-policy\//);
   assert.match(board, /Listing brokerage: \{card\.listOfficeName\}/);
   assert.match(board, /deemed reliable but is not guaranteed/);
   assert.match(idx, /cache: 'no-store'/);
