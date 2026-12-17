@@ -141,10 +141,6 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
     '5.0 from 140+ Google reviews',
     'The PRIME platform since 2015',
-    'Consumer Choice Award: Commercial Brokerage of the Year',
-    'London Inc. Best Places to Work, 2021',
-    'McGillivray Trusted Agents',
-    'As seen on Lakefront Luxury',
   ]);
   const live = normalizePlace({
     rating: 4.8,

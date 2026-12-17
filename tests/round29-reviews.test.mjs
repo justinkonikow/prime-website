@@ -46,7 +46,10 @@ test('the five Google quotes render exactly and the award has no year', async ()
   const home = markup('home');
   for (const quote of GOOGLE_QUOTES) {
     assert.equal(home.includes(quote.text), true, quote.id);
-    assert.equal(home.includes(quote.name + ', ' + quote.when + '. Google review.'), true, quote.id);
+    assert.equal(home.includes(quote.name), true, quote.id);
+    assert.equal(home.includes(quote.when), true, quote.id);
+    assert.equal(home.includes('5 out of 5 stars'), true, quote.id);
+    assert.equal(home.includes('Posted on Google'), true, quote.id);
   }
   assert.ok(home.indexOf(GOOGLE_QUOTES[0].text) < home.indexOf(GOOGLE_QUOTES[1].text));
   assert.ok(home.indexOf(GOOGLE_QUOTES[1].text) < home.indexOf(GOOGLE_QUOTES[2].text));
@@ -65,7 +68,8 @@ test('the five Google quotes render exactly and the award has no year', async ()
   const award = 'Consumer Choice Award: Commercial Brokerage of the Year';
   assert.equal(commercialAwardProof({}), award);
   assert.equal(commercialAwardProof({ COMMERCIAL_AWARD_YEAR: '2024' }), award + ' 2024');
-  assert.equal(proofItems(reviewsFallback(), {}).includes(award), true);
+  assert.equal(proofItems(reviewsFallback(), {}).includes('The PRIME platform since 2015'), true);
+  assert.equal(proofItems(reviewsFallback(), {}).includes(award), false);
   assert.equal(proofItems(reviewsFallback(), {}).some(item => /Consumer Choice Award:.*\d/.test(item)), false);
   const proof = await fs.readFile('components/ProofBar.tsx', 'utf8');
   const sellersPage = await fs.readFile('app/sellers/page.tsx', 'utf8');

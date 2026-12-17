@@ -9,6 +9,7 @@ import {
   trimReviewText,
   PLACE_REVALIDATE_SECONDS,
 } from '../lib/google-place.mjs';
+import { commercialAwardProof } from '../lib/seller-copy.mjs';
 
 const payload = {
   rating: 5,
@@ -98,19 +99,15 @@ test('badges keep the confirmed lines and show Consumer Choice without a year', 
   const items = proofItems(reviewsFallback(), {});
   assert.equal(items.includes('5.0 from 140+ Google reviews'), true);
   assert.equal(items.includes('The PRIME platform since 2015'), true);
-  assert.equal(items.includes('As seen on Lakefront Luxury'), true);
-  assert.equal(items.includes('McGillivray Trusted Agents'), true);
-  assert.equal(items.includes('London Inc. Best Places to Work, 2021'), true);
-  assert.equal(items.includes('Consumer Choice Award: Commercial Brokerage of the Year'), true);
-  assert.equal(items.some(item => /Consumer Choice Award: Commercial Brokerage of the Year \d{4}/.test(item)), false);
-  const dated = proofItems(reviewsFallback(), { COMMERCIAL_AWARD_YEAR: '2024' });
-  assert.equal(dated.includes('As seen on Lakefront Luxury'), true);
-  assert.equal(dated.includes('Consumer Choice Award: Commercial Brokerage of the Year 2024'), true);
+  assert.equal(items.includes('Consumer Choice Award: Commercial Brokerage of the Year'), false);
+  assert.equal(commercialAwardProof({}), 'Consumer Choice Award: Commercial Brokerage of the Year');
+  assert.equal(commercialAwardProof({ COMMERCIAL_AWARD_YEAR: '2024' }), 'Consumer Choice Award: Commercial Brokerage of the Year 2024');
   const about = await fs.readFile('app/about/page.tsx', 'utf8');
-  assert.match(about, /As seen on Lakefront Luxury/);
-  assert.match(about, /McGillivray Trusted Agents/);
-  assert.match(about, /London Inc\. Best Places to Work, 2021/);
+  const awards = await fs.readFile('app/accreditations/page.tsx', 'utf8');
+  assert.match(about, /See all media, awards and recognition/);
   assert.match(about, /commercialAwardProof\(\)/);
+  assert.match(awards, /Commercial Brokerage of the Year\./);
+  assert.doesNotMatch(awards, /Commercial Brokerage of the Year \d/);
 });
 
 test('marketing pages do not mount agent faces, and founders stay on about and the team page', async () => {
@@ -134,16 +131,16 @@ test('marketing pages do not mount agent faces, and founders stay on about and t
   assert.match(founders, /agentBySlug\('justin-konikow'\)/);
   assert.match(founders, /founders\.photo/);
   assert.doesNotMatch(founders, /\.bio|co-founder of PRIME/);
-  const marquee = await fs.readFile('components/ReviewsMarquee.tsx', 'utf8');
+  const marquee = await fs.readFile('components/ReviewFeed.tsx', 'utf8');
   const block = await fs.readFile('components/ReviewsBlock.tsx', 'utf8');
   const proof = await fs.readFile('components/ProofBar.tsx', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
   assert.match(marquee, /aria-hidden="true"/);
-  assert.match(marquee, /Read on Google/);
+  assert.match(marquee, /Posted on Google/);
   assert.match(marquee, /prefers-reduced-motion|reviews-static/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /\.reviews-clone \{ display: none; \}/);
-  assert.match(block, /See all reviews on Google/);
+  assert.match(marquee, /See all reviews on Google/);
   assert.match(block, /Reviews from Google/);
   assert.match(block, /5\.0 from 140\+ Google reviews/);
   assert.match(proof, /data-reviews=\{place\.live \? 'live' : 'fallback'\}/);

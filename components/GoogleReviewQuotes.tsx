@@ -1,3 +1,5 @@
+import { ReviewFeed, type ReviewCard } from './ReviewFeed';
+
 type CuratedQuote = {
   id: string;
   name: string;
@@ -7,16 +9,12 @@ type CuratedQuote = {
 
 export function GoogleReviewQuotes({ quotes }: { quotes: CuratedQuote[] }) {
   if (!quotes.length) return null;
-  return (
-    <ol className="google-review-list">
-      {quotes.map(quote => (
-        <li key={quote.id}>
-          <blockquote>
-            <p>{quote.text}</p>
-          </blockquote>
-          <p>{quote.name}, {quote.when}. Google review.</p>
-        </li>
-      ))}
-    </ol>
-  );
+  const cards: ReviewCard[] = quotes.map(quote => ({
+    id: quote.id,
+    name: quote.name,
+    when: quote.when,
+    text: quote.text,
+    rating: 5,
+  }));
+  return <ReviewFeed cards={cards} />;
 }

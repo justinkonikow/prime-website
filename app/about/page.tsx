@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { Founders } from '../../components/Founders';
-import { GoogleReviewQuotes } from '../../components/GoogleReviewQuotes';
+import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { commercialAwardProof } from '../../lib/seller-copy.mjs';
+import { credibilityLogo } from '../../lib/credibility.mjs';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 
 export const metadata = pageMeta(
@@ -34,13 +35,25 @@ export default function AboutPage() {
       <h2>Who started PRIME</h2>
       <p>PRIME was founded by Justin Konikow and Shannon Grogan.</p>
       <h2>Recognition</h2>
-      <ul>
-        <li>McGillivray Trusted Agents</li>
-        <li>London Inc. Best Places to Work, 2021</li>
-        <li>As seen on Lakefront Luxury</li>
-        <li>{commercialAwardProof()}</li>
+      <p><Link href="/accreditations/">See all media, awards and recognition</Link></p>
+      <ul className="recognition-row">
+        {[
+          ['consumer-choice-award.png', commercialAwardProof()],
+          ['best-places-to-work-2021.png', 'PRIME, 2021'],
+          ['twenty-under-forty.png', 'Justin, class of 2021'],
+          ['mcgillivray-trusted.png', 'Justin and Shannon'],
+          ['a-and-e.svg', 'Lakefront Luxury'],
+        ].map(([file, caption]) => {
+          const logo = credibilityLogo(file);
+          return (
+            <li key={file}>
+              <img src={'/shared/assets/credibility/' + file} alt={logo?.alt || ''} className={logo?.dark ? 'credibility-dark-ink' : undefined} />
+              <span>{caption}</span>
+            </li>
+          );
+        })}
       </ul>
-      <GoogleReviewQuotes quotes={quotesFor('about')} />
+      <ReviewsBlock quotes={quotesFor('about')} />
       <h2>Next steps</h2>
       <p>
         <Link className="button" href="/listings/">Search homes</Link>

@@ -811,3 +811,137 @@ button.area-filters-close {
 @media (min-width: 900px) {
   .join-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.credibility-banner {
+  background: #fbfaf7;
+  color: #10173f;
+  border-bottom: 1px solid #e3dfd6;
+  padding: 8px 0 10px;
+}
+.credibility-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1180px;
+  margin: 0 auto 4px;
+  padding: 0 48px;
+}
+.credibility-head a {
+  color: #5c6478;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.credibility-pause, .review-pause, .review-arrow {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #d7d3c8;
+  background: #fff;
+  color: #1b2562;
+  font-weight: 700;
+  padding: 0 12px;
+}
+.credibility-viewport { display: block; overflow: hidden; color: inherit; text-decoration: none; }
+.credibility-track { display: flex; width: max-content; animation: credibility-loop 100s linear infinite; }
+.credibility-banner:hover .credibility-track,
+.credibility-banner:focus-within .credibility-track,
+.credibility-banner[data-paused="true"] .credibility-track { animation-play-state: paused; }
+.credibility-row { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0 16px; list-style: none; }
+.credibility-logo { width: 140px; height: 42px; flex: 0 0 140px; display: grid; place-items: center; }
+.credibility-logo img { max-width: 140px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
+.credibility-logo.is-badge { width: 64px; flex-basis: 64px; }
+.credibility-logo.is-badge img { max-width: 64px; }
+.credibility-dark-ink { filter: brightness(0) saturate(0); }
+@keyframes credibility-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.g-review-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; }
+.g-review-summary img { height: 28px; width: auto; }
+.g-review-summary strong { font-size: 1.25rem; }
+.g-stars { display: inline-flex; gap: 2px; }
+.g-stars svg { width: 18px; height: 18px; display: block; }
+.review-controls { display: flex; gap: 8px; margin: 0 0 10px; }
+.review-scroller { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.review-set { display: flex; gap: 16px; }
+.g-review-card {
+  flex: 0 0 340px;
+  width: 340px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #e3dfd6;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(16, 23, 63, 0.06);
+  padding: 20px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.g-review-top { display: grid; grid-template-columns: 36px minmax(0, 1fr) 20px; gap: 10px; align-items: center; }
+.g-review-top strong { display: block; }
+.g-review-when { display: block; color: #5c6478; font-size: 13px; font-weight: 450; }
+.g-review-initial { width: 36px; height: 36px; border-radius: 50%; background: #1b2562; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.g-review-mark { width: 20px; height: 20px; }
+.g-review-text { margin: 0; font-size: 15.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.g-review-text.is-open { display: block; -webkit-line-clamp: unset; }
+.g-review-more { justify-self: start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #1b2562; font-weight: 700; }
+.g-review-posted { display: flex; align-items: center; gap: 6px; margin: 0; color: #5c6478; font-size: 12px; }
+.g-review-posted img { width: 14px; height: 14px; }
+.recognition-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 20px; padding: 0; }
+.recognition-row li { display: grid; gap: 6px; justify-items: center; text-align: center; font-size: 12px; }
+.recognition-row img { height: 48px; width: auto; max-width: 100%; object-fit: contain; }
+.accr-page { max-width: 1100px; }
+.accr-intro { max-width: 42rem; }
+.accr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 12px 0 28px; }
+.accr-card { display: grid; gap: 8px; align-content: start; background: #fff; border: 1px solid #e3dfd6; border-radius: 12px; padding: 16px; color: inherit; text-decoration: none; }
+.accr-logo { display: grid; place-items: center; height: 56px; }
+.accr-logo img { max-height: 56px; max-width: 100%; width: auto; object-fit: contain; }
+.accr-logo.is-badge img { max-width: 64px; }
+.accr-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 767px) {
+  .credibility-banner { padding: 4px 0 6px; }
+  .credibility-head { padding: 0 16px; margin-bottom: 0; }
+  .credibility-head a { min-height: 32px; }
+  button.credibility-pause { display: none !important; }
+  .credibility-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent);
+  }
+  .credibility-track { animation: none; }
+  .credibility-clone { display: none; }
+  .credibility-row { gap: 20px; }
+  .credibility-logo { width: 120px; height: 36px; flex-basis: 120px; scroll-snap-align: start; }
+  .credibility-logo img { max-width: 120px; max-height: 36px; }
+  .credibility-logo.is-badge { width: 54px; flex-basis: 54px; }
+  .credibility-logo.is-badge img { max-width: 54px; }
+  .reviews-clone { display: none; }
+  .g-review-card { flex: 0 0 300px; width: 300px; max-width: 85vw; }
+  .accr-grid, .recognition-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accr-logo { height: 44px; }
+  .accr-logo img { max-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credibility-track { animation: none; }
+  .credibility-clone { display: none; }
+  button.credibility-pause { display: none !important; }
+  .credibility-viewport { overflow-x: auto; }
+  .reviews-clone { display: none; }
+}
