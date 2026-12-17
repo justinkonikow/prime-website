@@ -25,7 +25,7 @@
 .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.3fr; gap: 40px; margin-bottom: 48px; }
 .site-footer img { height: 48px; width: auto; margin-bottom: 16px; mix-blend-mode: screen; }
 .footer-blurb { font-size: 13px; font-weight: 300; line-height: 1.6; color: rgba(255, 255, 255, 0.6); max-width: 32ch; margin: 0; }
-.footer-heading { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #39b2f8; margin-bottom: 14px; }
+.footer-heading { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
 .footer-links { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 300; }
 .footer-reco { font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
 .footer-reco a { color: #fff; }
@@ -626,6 +626,9 @@ nav[aria-label="Related"] a { color: #1b2562; }
   body:has(.page-mobile-actions:not([hidden])) .prime-app-shell { padding-bottom: 72px; }
   .page-mobile-actions { display: none !important; }
   .context-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 140; height: var(--mobile-bar-h, 66px); background: #fff; border-top: 2px solid #39b2f8; }
+  body:has(main.account-page) .context-bar { display: none !important; }
+  main.account-page .account-desk > p,
+  main.account-page .account-desk > h2 { margin-top: 8px; margin-bottom: 8px; }
   .context-bar a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 6px; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700; color: #1b2562; }
   .context-bar a:first-child { background: #1b2562; color: #fff; }
 }

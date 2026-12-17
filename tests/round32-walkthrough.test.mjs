@@ -41,21 +41,31 @@ function feed(rows) {
 
 test('a town name search returns the matching active fixture', async () => {
   assert.equal(readablePlace('grand-bend'), 'Grand Bend');
-  const filter = decodeURIComponent(activeListingQuery({ q: 'Grand Bend' }).get('$filter'));
+  const area = activeListingQuery({ city: 'Lambton Shores', community: 'Grand Bend' }).get('$filter');
+  assert.equal(activeListingQuery({ q: 'Grand Bend' }).get('$filter'), area);
+  assert.equal(activeListingQuery({ city: 'Grand Bend' }).get('$filter'), area);
+  const filter = decodeURIComponent(area);
   assert.match(filter, /CityRegion eq 'Grand Bend'/);
   assert.match(filter, /City eq 'Lambton Shores'/);
-  const cityFilter = decodeURIComponent(activeListingQuery({ city: 'Grand Bend' }).get('$filter'));
-  assert.match(cityFilter, /CityRegion eq 'Grand Bend'/);
-  assert.doesNotMatch(cityFilter, /City eq 'Grand Bend'/);
+  assert.doesNotMatch(filter, /City eq 'Grand Bend'/);
   const result = await searchActiveResidential({ q: 'Grand Bend' }, {
     env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([
-      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', CityRegion: 'Grand Bend', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', UnparsedAddress: '9 Fixture Lane' }),
       listing({ ListingKey: 'LONDON1', City: 'London', CityRegion: 'Byron' }),
     ]),
     now: NOW,
   });
   assert.deepEqual(result.listings.map(row => row.id), ['BEND1']);
+  const fromCity = await searchActiveResidential({ city: 'Grand Bend' }, {
+    env: { AMPRE_IDX_TOKEN: 'idx-token' },
+    fetchImpl: feed([
+      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'LONDON1', City: 'London' }),
+    ]),
+    now: NOW,
+  });
+  assert.deepEqual(fromCity.listings.map(row => row.id), ['BEND1']);
 });
 
 test('team pages do not publish direct agent emails, direct phones, or the old LinkedIn URL', async () => {
@@ -111,6 +121,11 @@ test('commercial search stays on the site and sold copy is for agents', async ()
   assert.equal(chrome.includes('<details className="footer-fold"'), false);
   assert.match(chrome, /className="footer-col"/);
   assert.match(chrome, /About/);
+  const claude = await fs.readFile('app/claude.css', 'utf8');
+  assert.match(claude, /\.footer-heading \{[^}]*color: #fff/);
+  assert.match(claude, /main\.account-page\) \.context-bar \{ display: none !important/);
+  const account = await fs.readFile('app/account/page.tsx', 'utf8');
+  assert.match(account, /account-page/);
 });
 
 test('changed copy has no em dash and keeps the office address', async () => {
