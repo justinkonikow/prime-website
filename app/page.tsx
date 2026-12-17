@@ -7,7 +7,6 @@ import { searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { ProofBar } from '../components/ProofBar';
-import { CredibilityBanner } from '../components/CredibilityBanner';
 import { MobileActionBar } from '../components/MobileActionBar';
 
 export const dynamic = 'force-dynamic';
@@ -90,7 +89,6 @@ export default function HomePage() {
           <HomeSearch status={status} />
         </div>
       </section>
-      <CredibilityBanner />
       <section className="hero-platform" aria-label="How PRIME works">
         <ul>
           <li>Asset class specialists.</li>

@@ -24,18 +24,16 @@ export function CredibilityBanner() {
   const [paused, setPaused] = useState(false);
   return (
     <section className="credibility-banner" data-paused={paused ? 'true' : 'false'} aria-label="As seen on, awards and partners">
-      <div className="credibility-head">
-        <Link href="/accreditations/">AS SEEN ON · AWARDS · PARTNERS</Link>
-        <button type="button" className="credibility-pause" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
-          {paused ? 'Play' : 'Pause'}
-        </button>
-      </div>
+      <Link href="/accreditations/" className="sr-only">AS SEEN ON · AWARDS · PARTNERS</Link>
       <Link href="/accreditations/" className="credibility-viewport" aria-label="Media, awards and recognition">
         <div className="credibility-track">
           <Row />
           <Row hidden />
         </div>
       </Link>
+      <button type="button" className="credibility-pause" aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+        {paused ? 'Play' : 'Pause'}
+      </button>
     </section>
   );
 }

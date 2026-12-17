@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { CredibilityBanner } from './CredibilityBanner';
 const LINKS = [
   ['/', 'Home'],
   ['/listings', 'Listings'],
@@ -105,6 +106,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <Link className="nav-account" href="/account">{accountLabel}</Link>
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label="Menu" onClick={() => setOpen(value => !value)}>Menu</button>
       </nav>
+      {bare === '/' ? <CredibilityBanner /> : null}
       <nav className="site-actions" aria-label="Key actions">
         <Link href="/home-valuation/">Home valuation</Link>
         <a href="tel:+15194739992">Call</a>

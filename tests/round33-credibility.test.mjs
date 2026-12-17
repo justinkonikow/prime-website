@@ -43,16 +43,21 @@ test('the credibility banner uses the 21 verified logos in source order', async 
   assert.ok(word.size > 100);
   const banner = await fs.readFile('components/CredibilityBanner.tsx', 'utf8');
   const home = await fs.readFile('app/page.tsx', 'utf8');
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
   const css = await fs.readFile('src/responsive.css', 'utf8');
   assert.match(banner, /AS SEEN ON · AWARDS · PARTNERS/);
   assert.match(banner, /href="\/accreditations\/"/);
   assert.doesNotMatch(banner, /https?:\/\//);
   assert.match(banner, /credibility-dark-ink/);
-  assert.ok(home.indexOf('<CredibilityBanner />') < home.indexOf('hero-platform'));
-  assert.ok(home.indexOf('hc-hero') < home.indexOf('<CredibilityBanner />'));
+  assert.equal(home.includes('CredibilityBanner'), false);
+  assert.ok(chrome.indexOf('prime-logo-navy') < chrome.indexOf('<CredibilityBanner />'));
+  assert.ok(chrome.indexOf('<CredibilityBanner />') < chrome.indexOf('site-actions'));
+  assert.match(chrome, /bare === '\/' \? <CredibilityBanner \/> : null/);
   assert.match(css, /credibility-loop 100s linear infinite/);
+  assert.match(css, /height: 48px/);
+  assert.match(css, /height: 40px/);
   assert.match(css, /brightness\(0\) saturate\(0\)/);
-  assert.doesNotMatch(banner + home, /\u2014|\u2013/);
+  assert.doesNotMatch(banner + home + chrome, /\u2014|\u2013/);
 });
 
 test('accreditations keeps the verified lines and omits an award year', async () => {

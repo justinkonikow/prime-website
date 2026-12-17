@@ -824,30 +824,19 @@ button.area-filters-close {
   border: 0;
 }
 .credibility-banner {
-  background: #fbfaf7;
-  color: #10173f;
-  border-bottom: 1px solid #e3dfd6;
-  padding: 8px 0 10px;
-}
-.credibility-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  max-width: 1180px;
-  margin: 0 auto 4px;
-  padding: 0 48px;
+  gap: 8px;
+  height: 48px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #10173f;
+  border-top: 1px solid #e3dfd6;
+  border-bottom: 1px solid #e3dfd6;
+  padding: 0 12px 0 0;
+  overflow: hidden;
 }
-.credibility-head a {
-  color: #5c6478;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
+.site-chrome:has(.credibility-banner) .prime-nav { border-bottom: 0; }
 .credibility-pause, .review-pause, .review-arrow {
   min-width: 44px;
   min-height: 44px;
@@ -857,16 +846,22 @@ button.area-filters-close {
   font-weight: 700;
   padding: 0 12px;
 }
-.credibility-viewport { display: block; overflow: hidden; color: inherit; text-decoration: none; }
+button.credibility-pause {
+  min-height: 36px !important;
+  height: 36px;
+  padding: 0 12px !important;
+  flex: 0 0 auto;
+}
+.credibility-viewport { display: block; min-width: 0; flex: 1 1 auto; overflow: hidden; color: inherit; text-decoration: none; }
 .credibility-track { display: flex; width: max-content; animation: credibility-loop 100s linear infinite; }
 .credibility-banner:hover .credibility-track,
 .credibility-banner:focus-within .credibility-track,
 .credibility-banner[data-paused="true"] .credibility-track { animation-play-state: paused; }
-.credibility-row { display: flex; align-items: center; gap: 32px; margin: 0; padding: 0 16px; list-style: none; }
-.credibility-logo { width: 140px; height: 42px; flex: 0 0 140px; display: grid; place-items: center; }
-.credibility-logo img { max-width: 140px; max-height: 42px; width: auto; height: auto; object-fit: contain; }
-.credibility-logo.is-badge { width: 64px; flex-basis: 64px; }
-.credibility-logo.is-badge img { max-width: 64px; }
+.credibility-row { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0 12px; list-style: none; }
+.credibility-logo { width: 112px; height: 28px; flex: 0 0 112px; display: grid; place-items: center; }
+.credibility-logo img { max-width: 112px; max-height: 28px; width: auto; height: auto; object-fit: contain; }
+.credibility-logo.is-badge { width: 36px; flex-basis: 36px; }
+.credibility-logo.is-badge img { max-width: 36px; }
 .credibility-dark-ink { filter: brightness(0) saturate(0); }
 @keyframes credibility-loop {
   from { transform: translateX(0); }
@@ -915,10 +910,9 @@ button.area-filters-close {
 .accr-logo.is-badge img { max-width: 64px; }
 .accr-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 767px) {
-  .credibility-banner { padding: 4px 0 6px; }
-  .credibility-head { padding: 0 16px; margin-bottom: 0; }
-  .credibility-head a { min-height: 32px; }
+  .credibility-banner { height: 40px; padding: 0; gap: 0; }
   button.credibility-pause { display: none !important; }
+  .site-chrome:has(.credibility-banner) .prime-nav .nav-links.open { top: 156px !important; }
   .credibility-viewport {
     overflow-x: auto;
     scroll-snap-type: x proximity;
@@ -927,11 +921,11 @@ button.area-filters-close {
   }
   .credibility-track { animation: none; }
   .credibility-clone { display: none; }
-  .credibility-row { gap: 20px; }
-  .credibility-logo { width: 120px; height: 36px; flex-basis: 120px; scroll-snap-align: start; }
-  .credibility-logo img { max-width: 120px; max-height: 36px; }
-  .credibility-logo.is-badge { width: 54px; flex-basis: 54px; }
-  .credibility-logo.is-badge img { max-width: 54px; }
+  .credibility-row { gap: 16px; }
+  .credibility-logo { width: 96px; height: 22px; flex-basis: 96px; scroll-snap-align: start; }
+  .credibility-logo img { max-width: 96px; max-height: 22px; }
+  .credibility-logo.is-badge { width: 28px; flex-basis: 28px; }
+  .credibility-logo.is-badge img { max-width: 28px; }
   .reviews-clone { display: none; }
   .g-review-card { flex: 0 0 300px; width: 300px; max-width: 85vw; }
   .accr-grid, .recognition-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
