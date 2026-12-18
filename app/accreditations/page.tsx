@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { ReviewsBlock } from '../../components/ReviewsBlock';
+import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
 import { credibilityLogo } from '../../lib/credibility.mjs';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 
@@ -69,6 +70,7 @@ export default function AccreditationsPage() {
       <p className="hc-kicker">PRIME Real Estate</p>
       <h1>Media, awards and recognition</h1>
       <p className="accr-intro">Where PRIME and its founders have been featured, recognized and connected.</p>
+      <EndorsementsShowcase />
 
       <h2>Lakefront Luxury, TV and streaming</h2>
       <p>Justin Konikow on Lakefront Luxury. 18 filming days. Multiple seasons. Multiple markets.</p>

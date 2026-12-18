@@ -1,6 +1,7 @@
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
+import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
 
 export const metadata = pageMeta(
   'Sell Your Home in Southwestern Ontario | PRIME Real Estate',
@@ -30,6 +31,7 @@ export default function SellersPage() {
         { title: 'Better negotiation', body: 'Showings, offers, and closing stay with a specialist who is accountable for the result, not a handoff.' },
       ]}
     >
+      <EndorsementsShowcase />
       <section id="seller-value">
         <h2>What you get</h2>
         <ul className="what-you-get">

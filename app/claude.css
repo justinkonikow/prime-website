@@ -811,6 +811,31 @@ summary { display: flex; align-items: center; }
   body:has(.context-bar) .proto-mobile-bar { display: none; }
 }
 
+.endorsements-showcase { background: #10173f; color: #fff; padding: 48px; }
+.endorsements-inner { max-width: var(--container, 1120px); margin: 0 auto; }
+.endorsements-showcase h2 { color: #fff; margin: 8px 0; }
+.endorsements-lede { color: rgba(255, 255, 255, 0.82); margin: 0 0 24px; }
+.endorsement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.endorsement-card { display: grid; background: #0c1233; border: 1px solid rgba(255, 255, 255, 0.12); }
+.endorsement-media { position: relative; aspect-ratio: 4 / 5; background: #0c1233; overflow: hidden; }
+.endorsement-media img, .endorsement-media iframe { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; border: 0; }
+.endorsement-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-height: 48px; padding: 0 18px; border: 0; background: #fff; color: #10173f; font-weight: 700; }
+.endorsement-copy { display: grid; gap: 10px; padding: 18px; }
+.endorsement-copy h3, .endorsement-copy p { margin: 0; }
+.endorsement-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #39b2f8; }
+.endorsement-logo { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 12px; width: fit-content; }
+.endorsement-logo.is-dark { background: #10173f; }
+.endorsement-logo.is-light { background: #fff; }
+.endorsement-logo img { max-height: 52px; width: auto; display: block; }
+.endorsement-media .endorsement-close { position: absolute; top: 10px; right: 10px; z-index: 2; min-height: 44px; padding: 0 12px; border: 0; background: #fff; color: #10173f; font-weight: 700; }
+.endorsement-label { font-weight: 700; }
+.endorsement-copy a { color: #fff; }
+.endorsement-close { justify-self: start; min-height: 44px; }
+@media (max-width: 800px) {
+  .endorsements-showcase { padding: 28px 16px; }
+  .endorsement-grid { grid-template-columns: 1fr; }
+}
+
 /* r31: later stylesheets still set .page, .button and .nav-links.open.
    These selectors are more specific so the shared tokens keep winning. */
 main.form-page.page {

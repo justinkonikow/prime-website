@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { Founders } from '../../components/Founders';
+import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
 import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { commercialAwardProof } from '../../lib/seller-copy.mjs';
 import { credibilityLogo } from '../../lib/credibility.mjs';
@@ -34,6 +35,7 @@ export default function AboutPage() {
       </ul>
       <h2>Who started PRIME</h2>
       <p>PRIME was founded by Justin Konikow and Shannon Grogan.</p>
+      <EndorsementsShowcase />
       <h2>Recognition</h2>
       <p><Link href="/accreditations/">See all media, awards and recognition</Link></p>
       <ul className="recognition-row">

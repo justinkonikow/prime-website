@@ -7,6 +7,7 @@ import { searchActiveListings, searchActiveResidential } from '../lib/active-lis
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { ProofBar } from '../components/ProofBar';
+import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
 
 export const dynamic = 'force-dynamic';
@@ -97,6 +98,7 @@ export default function HomePage() {
         </ul>
       </section>
       <ProofBar />
+      <EndorsementsShowcase />
 
       <section className="asset-class" aria-labelledby="asset-class-heading">
         <div className="asset-class-inner">
