@@ -1,0 +1,45 @@
+# Deployment reference. Not named render.yaml and not synced to Render.
+# Justin approved up to USD10/month before tax on October16, 2026.
+# Applied through Render UI to a new isolated website service; no domain cutover.
+# This describes deployment of a prepared release, not the source checkout.
+services:
+  - type: web
+    name: prime-website-backend
+    runtime: node
+    plan: 0.5c-512mb
+    region: ohio
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: node prepare.mjs && npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: prime-website-state
+      mountPath: /var/data/prime-website
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: LEAD_DIRECTORY
+        value: /var/data/prime-website/leads
+      - key: PORTAL_DIRECTORY
+        value: /var/data/prime-website/accounts
+      - key: PRIME_PORTAL_ENABLED
+        value: "0"
+      - key: PORTAL_ACCOUNT_SERVICE_NOTICE_APPROVED
+        value: "0"
+      - key: PRIME_PUBLIC
+        value: "0"
+      - key: PRIME_TEST_MODE
+        value: "1"
+# Review starts disabled with no live delivery. Existing secrets, fixed HTTPS
+# prototype origin, exact reviewed Terms file/hash and final flags are supplied
+# only at the appropriate authorized integration step, never committed here.
+# Persist the ENTIRE mount, including accounts/documents/, across releases.
+# Health is liveness only. Lead ready=true, real inbox delivery, account/document
+# restart/replacement, backup restore and licensed consumer journeys are separate
+# acceptance checks. Never bind or cut over primebrokerage.ca from this file.

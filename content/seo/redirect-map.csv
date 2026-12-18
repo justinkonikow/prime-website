@@ -1,0 +1,158 @@
+source_url,source_site,page_type,new_url,http_status,notes
+https://www.primebrokerage.ca/,primebrokerage.ca,home,/,none,Same URL. No redirect.
+https://www.primebrokerage.ca/agents/adnan-selimovic/,primebrokerage.ca,agent profile,/agents/adnan-selimovic/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/alana-pawlaszyk/,primebrokerage.ca,agent profile,/agents/alana-pawlaszyk/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/alex-bejenaru/,primebrokerage.ca,agent profile,/agents/alex-bejenaru/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/betty-fordyce/,primebrokerage.ca,agent profile,/agents/betty-fordyce/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/julie-varley/,primebrokerage.ca,agent profile,/agents/julie-varley/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/justin-konikow/,primebrokerage.ca,agent profile,/agents/justin-konikow/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/kellan-paniccia/,primebrokerage.ca,agent profile,/agents/kellan-paniccia/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/kimberley-depencier/,primebrokerage.ca,agent profile,/agents/kimberley-depencier/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/kyle-henry/,primebrokerage.ca,agent profile,/agents/kyle-henry/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/lynette-gonyou/,primebrokerage.ca,agent profile,/agents/lynette-gonyou/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/nathan-smith/,primebrokerage.ca,agent profile,/agents/nathan-smith/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/nolan-edmonds/,primebrokerage.ca,agent profile,/agents/nolan-edmonds/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/rob-james-pelchat/,primebrokerage.ca,agent profile,/agents/rob-james-pelchat/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/rob-sutherland/,primebrokerage.ca,agent profile,/agents/rob-sutherland/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/roger-horvath/,primebrokerage.ca,agent profile,/agents/roger-horvath/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/ryan-mclean/,primebrokerage.ca,agent profile,/agents/ryan-mclean/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/sam-gerofsky/,primebrokerage.ca,agent profile,/agents/sam-gerofsky/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/sandra-chenier/,primebrokerage.ca,agent profile,/agents/sandra-chenier/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/trevor-tyson/,primebrokerage.ca,agent profile,/agents/trevor-tyson/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/aios-custom-idx-broker-details-page/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/aios-custom-idx-broker-global-page/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/aios-custom-idx-broker-saved-link-page/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/all-residential/,primebrokerage.ca,asset hub,/residential/,301,
+https://www.primebrokerage.ca/author/agentimage/,primebrokerage.ca,author archive,/blog/,301,vendor account archive
+https://www.primebrokerage.ca/author/justinkonilow/,primebrokerage.ca,author archive,/blog/,301,typo slug in the old site
+https://www.primebrokerage.ca/buyer/choose-a-real-estate-agent/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyer/deciding-to-buy/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyer/escrow-inspections-appraisals/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyer/moving-in/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyer/preparing-to-buy/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyer/time-to-go-shopping/,primebrokerage.ca,buyer guide,/buyers/,301,"Six thin template pages consolidated into one buyer hub (or rewrite as real Ontario buying guides first, then map 1 to 1)"
+https://www.primebrokerage.ca/buyers/,primebrokerage.ca,buyer hub,/buyers/,none,same URL; old page was canonicalised to /buyer/deciding-to-buy/
+https://www.primebrokerage.ca/category/blog/,primebrokerage.ca,blog index,/blog/,301,
+https://www.primebrokerage.ca/commercial/,primebrokerage.ca,asset hub,/commercial/,none,Old page is a copy canonicalised to the subdomain; new page is the real commercial hub
+https://www.primebrokerage.ca/commercial/commercial-lease/,primebrokerage.ca,commercial service,/commercial/leasing/,301,
+https://www.primebrokerage.ca/connect-with-us-to-find-the-right-agent/,primebrokerage.ca,service page,/contact-us/,301,
+https://www.primebrokerage.ca/contact-us/,primebrokerage.ca,service page,/contact-us/,none,same URL
+https://www.primebrokerage.ca/details-page/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/development-details-template/,primebrokerage.ca,template,/new-development/,301,
+https://www.primebrokerage.ca/exclusive-listing/,primebrokerage.ca,listing,/listings/,301,"review: if it is a form or off-market page, point to /sellers/ instead"
+https://www.primebrokerage.ca/farms/,primebrokerage.ca,placeholder,/farms/,none,Farms is on hold. Keep the URL live with a short holding page (no expansion) so the old URL keeps resolving
+https://www.primebrokerage.ca/finance/applications-processing/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/finance/funding/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/finance/get-pre-approved/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/finance/getting-started/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/finance/know-the-numbers/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/finance/shop-for-a-loan/,primebrokerage.ca,finance guide,/buyers/,301,Thin template pages consolidated into the buyer hub
+https://www.primebrokerage.ca/financing/,primebrokerage.ca,buyer hub,/buyers/,301,old page canonicalised to /finance/getting-started/
+https://www.primebrokerage.ca/find-an-agent/,primebrokerage.ca,team,/our-team/,301,
+https://www.primebrokerage.ca/find-my-dream-home/,primebrokerage.ca,search,/listings/,301,
+https://www.primebrokerage.ca/help-me-relocate/,primebrokerage.ca,community index,/communities/,301,
+https://www.primebrokerage.ca/idx-map-search/,primebrokerage.ca,search,/listings/,301,map view is a mode of /listings/
+https://www.primebrokerage.ca/idx-wrapper/idx-wrapper/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/idx-wrapper/properties/,primebrokerage.ca,plugin page,/listings/,301,
+https://www.primebrokerage.ca/investing/,primebrokerage.ca,service page,/investing/,none,"keep URL, P3 refresh"
+https://www.primebrokerage.ca/listings/10-poole-crescent-st-thomas-on/,primebrokerage.ca,sold listing,/st-thomas/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/10223-pinetree-drive-grand-bend-ontario-n0m-1t0/,primebrokerage.ca,sold listing,/grand-bend/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/10224-lakeview-avenue/,primebrokerage.ca,listing detail,/listings/10224-lakeview-avenue/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
+https://www.primebrokerage.ca/listings/10607-glendon-drive-komoka-ontario-n0l-1r0/,primebrokerage.ca,sold listing,/middlesex-county/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/134-lake-margaret-trail/,primebrokerage.ca,listing detail,/listings/134-lake-margaret-trail/,301,"Use if the listing is live at launch. If sold or expired by then, send to /st-thomas/"
+https://www.primebrokerage.ca/listings/1963-whippoorwill-place-london-on-n6g-5l7/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/3442-silverleaf-chase-london-on/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/3497-singleton-avenue-london-on-n6l-0c5/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/42-scottsdale-street-london-on-n6p-1c7/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/49-compass-trail-port-stanley/,primebrokerage.ca,sold listing,/port-stanley/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/49-gill-road/,primebrokerage.ca,listing detail,/listings/49-gill-road/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
+https://www.primebrokerage.ca/listings/558-crumlin-sideroad/,primebrokerage.ca,listing detail,/listings/558-crumlin-sideroad/,301,"Use if the listing is live at launch. If sold or expired by then, send to /london/vacant-land/"
+https://www.primebrokerage.ca/listings/61-deer-ridge-lane-huron-bluewater-ontario/,primebrokerage.ca,new development,/new-development/the-chase-at-deer-ridge-bayfield/,301,Development project page
+https://www.primebrokerage.ca/listings/7292-leighton-drive-port-franks-on-n0m-2l0/,primebrokerage.ca,sold listing,/port-franks/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/83707-bowers-lane-port-albert-on/,primebrokerage.ca,sold listing,/huron-county/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/94-mill-pond-crescent-dorchester-ontario-n0l-1g5/,primebrokerage.ca,sold listing,/middlesex-county/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/9791-elviage-drive-middlesex-centre-ontario-n6p-1p2/,primebrokerage.ca,sold listing,/middlesex-county/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
+https://www.primebrokerage.ca/listings/halcyon-homes-heathwoods-lambeth/,primebrokerage.ca,new development,/new-development/halcyon-homes-heathwoods-lambeth/,301,Development project page
+https://www.primebrokerage.ca/listings/halcyon-homes/,primebrokerage.ca,new development,/new-development/halcyon-homes-heathwoods-lambeth/,301,Sample or duplicate page
+https://www.primebrokerage.ca/listings/landings-port-stanley-2/,primebrokerage.ca,new development,/new-development/landings-port-stanley/,301,Sample or duplicate page
+https://www.primebrokerage.ca/listings/landings-port-stanley/,primebrokerage.ca,new development,/new-development/landings-port-stanley/,301,Development project page
+https://www.primebrokerage.ca/listings/new-development-sample-2/,primebrokerage.ca,new development,/new-development/,301,Sample or duplicate page
+https://www.primebrokerage.ca/listings/new-development-sample/,primebrokerage.ca,new development,/new-development/,301,Sample or duplicate page
+https://www.primebrokerage.ca/listings/south-of-main-beach-town-villas-grand-bend/,primebrokerage.ca,new development,/new-development/south-of-main-grand-bend/,301,Development project page
+https://www.primebrokerage.ca/listings/sunningdale-court/,primebrokerage.ca,new development,/new-development/sunningdale-court/,301,Development project page
+https://www.primebrokerage.ca/listings/wasko-lucan-townhomes-kent-villas/,primebrokerage.ca,new development,/new-development/kent-villas-lucan/,301,Development project page
+https://www.primebrokerage.ca/listings/westwood-estates-subdivision/,primebrokerage.ca,new development,/new-development/westwood-estates-parkhill/,301,Development project page
+https://www.primebrokerage.ca/moving-to-sarnia-lambton-shores-with-kids-a-parents-guide-to-the-best-neighborhoods/,primebrokerage.ca,blog,/blog/moving-to-sarnia-and-lambton-shores-family-relocation-guide/,301,slug matches the prototype sitemap
+https://www.primebrokerage.ca/neighborhood/,primebrokerage.ca,community index,/communities/,301,
+https://www.primebrokerage.ca/neighborhood/rancho-santa-fe/,primebrokerage.ca,template,(none),410,Template page unrelated to PRIME markets. Return 410
+https://www.primebrokerage.ca/new-development-template/,primebrokerage.ca,template,/new-development/,301,
+https://www.primebrokerage.ca/new-development/,primebrokerage.ca,service page,/new-development/,none,same URL
+https://www.primebrokerage.ca/our-agents/,primebrokerage.ca,team,/our-team/,301,
+https://www.primebrokerage.ca/prime-privacy-policy/,primebrokerage.ca,legal,/prime-privacy-policy/,none,same URL
+https://www.primebrokerage.ca/property-states/canada/,primebrokerage.ca,taxonomy archive,/,301,thin archive
+https://www.primebrokerage.ca/property-states/ontario/,primebrokerage.ca,taxonomy archive,/communities/,301,thin archive
+https://www.primebrokerage.ca/property-statuses/for-sale/,primebrokerage.ca,taxonomy archive,/listings/,301,
+https://www.primebrokerage.ca/property-statuses/sold/,primebrokerage.ca,taxonomy archive,/listings/,301,sold search only if data agreement permits public sold display
+https://www.primebrokerage.ca/property-types/new-development/,primebrokerage.ca,taxonomy archive,/new-development/,301,
+https://www.primebrokerage.ca/property-types/residential/,primebrokerage.ca,taxonomy archive,/residential/,301,
+https://www.primebrokerage.ca/property-types/single-family/,primebrokerage.ca,taxonomy archive,/residential/,301,
+https://www.primebrokerage.ca/property-types/townhouse/,primebrokerage.ca,taxonomy archive,/residential/,301,
+https://www.primebrokerage.ca/remodeling-projects-that-will-boost-your-homes-value/,primebrokerage.ca,blog,/blog/remodeling-projects-that-will-boost-your-homes-value/,301,slug matches the prototype sitemap
+https://www.primebrokerage.ca/residential/,primebrokerage.ca,asset hub,/residential/,none,"same URL, rebuilt as asset class hub"
+https://www.primebrokerage.ca/schedule-your-investment-strategy-appointment/,primebrokerage.ca,service page,/investing/,301,booking form moves into /investing/
+https://www.primebrokerage.ca/seller/accepting-an-offer/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/seller/close-of-escrow/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/seller/deciding-to-sell/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/seller/escrow-inspections-appraisals/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/seller/prepare-to-sell/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/seller/select-an-agent-price/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
+https://www.primebrokerage.ca/sellers/,primebrokerage.ca,seller hub,/sellers/,none,same URL; old page was canonicalised to /seller/deciding-to-sell/
+https://www.primebrokerage.ca/signs-that-now-is-the-time-to-sell-your-home/,primebrokerage.ca,blog,/blog/signs-that-now-is-the-time-to-sell-your-home/,301,slug matches the prototype sitemap
+https://www.primebrokerage.ca/sitemap/,primebrokerage.ca,html sitemap,/,301,Replaced by XML sitemaps and /communities/
+https://www.primebrokerage.ca/test-2/,primebrokerage.ca,test page,(none),410,Return 410
+https://www.primebrokerage.ca/test/,primebrokerage.ca,test page,(none),410,Return 410
+https://www.primebrokerage.ca/testimonials/,primebrokerage.ca,service page,/testimonials/,none,"keep as short page, or fold into /our-team/ later"
+https://www.primebrokerage.ca/tips-for-first-time-homebuyers/,primebrokerage.ca,blog,/blog/tips-for-first-time-homebuyers/,301,slug matches the prototype sitemap
+https://www.primebrokerage.ca/what-is-my-home-worth/,primebrokerage.ca,service page,/home-valuation/,301,prototype URL
+https://commercial.primebrokerage.ca/,commercial.primebrokerage.ca,commercial hub,/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/sell-commercial-property,commercial.primebrokerage.ca,commercial service,/commercial/sell/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/buy-commercial-property,commercial.primebrokerage.ca,commercial service,/commercial/buy/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/commercial-leasing,commercial.primebrokerage.ca,commercial service,/commercial/leasing/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/industrial-real-estate,commercial.primebrokerage.ca,commercial service,/commercial/industrial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/land-development,commercial.primebrokerage.ca,commercial service,/commercial/land-development/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/properties,commercial.primebrokerage.ca,commercial search,/commercial/properties/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/southwestern-ontario,commercial.primebrokerage.ca,commercial regional,/commercial/southwestern-ontario/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/markets/st-thomas-elgin,commercial.primebrokerage.ca,community x commercial,/elgin-county/commercial/,301,Cross-host 301 (subdomain to main domain). St. Thomas hub links here
+https://commercial.primebrokerage.ca/markets/woodstock-oxford,commercial.primebrokerage.ca,community x commercial,/oxford-county/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/markets/strathroy-middlesex,commercial.primebrokerage.ca,community x commercial,/middlesex-county/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/markets/sarnia-lambton,commercial.primebrokerage.ca,community x commercial,/sarnia/commercial/,301,Cross-host 301 (subdomain to main domain). Page covers Sarnia and Lambton County; Lambton Shores gets its own commercial page
+https://commercial.primebrokerage.ca/markets/huron-county,commercial.primebrokerage.ca,community x commercial,/huron-county/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/markets/perth-county,commercial.primebrokerage.ca,community x commercial,/perth-county/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/markets/norfolk-county,commercial.primebrokerage.ca,community x commercial,/norfolk-county/commercial/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/guides,commercial.primebrokerage.ca,commercial guide,/commercial/guides/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/guides/commercial-property-sale-preparation,commercial.primebrokerage.ca,commercial guide,/commercial/guides/commercial-property-sale-preparation/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/guides/commercial-acquisition-checklist,commercial.primebrokerage.ca,commercial guide,/commercial/guides/commercial-acquisition-checklist/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/guides/commercial-lease-comparison,commercial.primebrokerage.ca,commercial guide,/commercial/guides/commercial-lease-comparison/,301,Cross-host 301 (subdomain to main domain)
+https://commercial.primebrokerage.ca/guides/london-industrial-location,commercial.primebrokerage.ca,commercial guide,/commercial/guides/london-industrial-location/,301,Cross-host 301 (subdomain to main domain)
+https://www.longpointliving.ca/,longpointliving.ca,project page,/long-point/bb-ranch-estates/,301,"Cross-domain 301 (retain domain, keep redirects permanently). Brand page: preserve BB Ranch brand rankings (214 impr, pos 2.3 for ""bb ranch estates"")"
+https://www.longpointliving.ca/blog,longpointliving.ca,guide index,/long-point/guides/,301,"Cross-domain 301 (retain domain, keep redirects permanently). "
+https://www.longpointliving.ca/blog/long-point-real-estate,longpointliving.ca,community hub,/long-point/,301,"Cross-domain 301 (retain domain, keep redirects permanently). Target ""long point real estate""; GSC pos 11.6 (870 impr)"
+https://www.longpointliving.ca/blog/living-in-long-point-ontario,longpointliving.ca,community guide,/long-point/living-in-long-point/,301,"Cross-domain 301 (retain domain, keep redirects permanently). Best page today: about 3,000 impr, pos 8.7, 1.8% CTR. Keep its text and improve the title and meta description"
+https://www.longpointliving.ca/blog/long-point-homes-for-sale,longpointliving.ca,community x residential,/long-point/residential/,301,"Cross-domain 301 (retain domain, keep redirects permanently). GSC pos 21.4 (470 impr); gets a proper listings page"
+https://primebrokerage.idxbroker.com/i/commercial-homes-for-sale,primebrokerage.idxbroker.com (third party host),idx community page,/commercial/properties/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/commercial-for-lease,primebrokerage.idxbroker.com (third party host),idx community page,/commercial/leasing/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/elgin-county,primebrokerage.idxbroker.com (third party host),idx community page,/elgin-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/huron-county,primebrokerage.idxbroker.com (third party host),idx community page,/huron-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/lambton-county,primebrokerage.idxbroker.com (third party host),idx community page,/sarnia/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/lambton-shores,primebrokerage.idxbroker.com (third party host),idx community page,/lambton-shores/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/london,primebrokerage.idxbroker.com (third party host),idx community page,/london/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/middlesex-county,primebrokerage.idxbroker.com (third party host),idx community page,/middlesex-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/sarnia,primebrokerage.idxbroker.com (third party host),idx community page,/sarnia/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/st-thomas,primebrokerage.idxbroker.com (third party host),idx community page,/st-thomas/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/norfolk-county,primebrokerage.idxbroker.com (third party host),idx community page,/norfolk-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/oxford-county,primebrokerage.idxbroker.com (third party host),idx community page,/oxford-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/perth-county,primebrokerage.idxbroker.com (third party host),idx community page,/perth-county/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/investments-homes-for-sale,primebrokerage.idxbroker.com (third party host),idx community page,/investing/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/land-listings,primebrokerage.idxbroker.com (third party host),idx community page,/vacant-land/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://primebrokerage.idxbroker.com/i/residential-homes-for-sale-2,primebrokerage.idxbroker.com (third party host),idx community page,/residential/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."

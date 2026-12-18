@@ -1,0 +1,106 @@
+'use client';
+
+import { useState } from 'react';
+import { reportConfirmedLead, reportNamedEvent } from './report-lead';
+
+type Props = {
+  sourcePage: string;
+  intent?: string;
+  agentEmail?: string;
+  subject?: string;
+  kind?: string;
+  asset?: string;
+  recruitingLabel?: string;
+  submitLabel?: string;
+  nextStep?: string;
+};
+
+export function LeadForm({
+  sourcePage,
+  intent = 'general',
+  agentEmail,
+  subject = 'Website inquiry',
+  kind = 'contact',
+  asset = 'residential',
+  recruitingLabel = 'Joining the team',
+  submitLabel = 'Send to PRIME',
+  nextStep = 'A PRIME specialist reviews your request and follows up within one business day.',
+}: Props) {
+  const [status, setStatus] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    if (form.get('consent') !== 'yes') {
+      setStatus('Please agree to be contacted about this inquiry.');
+      return;
+    }
+    setPending(true);
+    setStatus(null);
+    try {
+      const response = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: form.get('name'),
+          email: form.get('email'),
+          phone: form.get('phone'),
+          message: form.get('message'),
+          city: form.get('city'),
+          intent: form.get('intent'),
+          subject,
+          kind,
+          agentEmail,
+          sourcePage,
+          asset,
+          consent: true,
+        }),
+      });
+      const data = await response.json();
+      if (response.ok && data.ok !== false && kind === 'recruiting') reportNamedEvent('agent_recruiting', { source_page: sourcePage.split('?')[0] });
+      else if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: kind || 'contact', source_page: sourcePage, asset_class: asset, area: String(form.get('city') || '') });
+      if (!response.ok || data.ok === false) {
+        setStatus(data.error || 'Your inquiry could not be saved. Please call 519 473 9992.');
+      } else if (data.testOnly) {
+        setStatus('This preview saved the inquiry locally. Nothing was sent to the PRIME inbox. Reference ' + data.reference);
+      } else if (data.queued) {
+        setStatus('Your inquiry is saved and awaiting delivery. If it is urgent, call 519 473 9992. Reference ' + data.reference);
+      } else {
+        setStatus('Thank you. The PRIME team has your inquiry. Reference ' + data.reference);
+      }
+    } catch {
+      setStatus('Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca.');
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <form className="inquiry-form" onSubmit={onSubmit}>
+      <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
+      <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
+      <label className="field"><span>Phone (optional)</span><input name="phone" autoComplete="tel" maxLength={40} /></label>
+      <label className="field"><span>I am interested in</span>
+        <select name="intent" defaultValue={intent}>
+          <option value="buy">Buying</option>
+          <option value="sell">Selling</option>
+          <option value="rent">Renting</option>
+          <option value="invest">Investing</option>
+          <option value="recruiting">{recruitingLabel}</option>
+          {intent === 'recruiting' ? null : <option value="general">A general question</option>}
+        </select>
+      </label>
+      <label className="field"><span>Area</span><input name="city" placeholder="Any Southwestern Ontario community" maxLength={120} /></label>
+      <label className="field"><span>Message</span><textarea name="message" rows={5} maxLength={4000} /></label>
+      <label className="check">
+        <input name="consent" type="checkbox" value="yes" required />
+        <span>I agree to be contacted about this inquiry. The PRIME team will follow up by email. This is not a newsletter signup.</span>
+      </label>
+      <p className="representation-note">An inquiry does not create a representation agreement.</p>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : submitLabel}</button>
+      <p className="what-next">{nextStep}</p>
+      {status && <p className="notice" role="status">{status}</p>}
+    </form>
+  );
+}

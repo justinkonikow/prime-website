@@ -1,0 +1,307 @@
+import { Suspense } from 'react';
+import Link from 'next/link';
+import { pageMeta } from '../components/seo';
+import { HeroSlides } from '../components/HeroSlides';
+import { HomeSearch } from '../components/HomeSearch';
+import { searchActiveListings, searchActiveResidential } from '../lib/active-listings.mjs';
+import { featuredMix } from '../lib/featured-listings.mjs';
+import { SWO_REGIONS } from '../lib/regions.mjs';
+import { ProofBar } from '../components/ProofBar';
+import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
+import { MobileActionBar } from '../components/MobileActionBar';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata = pageMeta(
+  'PRIME Real Estate | More than a brokerage, a real estate platform',
+  'Buy, sell or invest anywhere in Southwestern Ontario and beyond with PRIME, the real estate platform with asset class specialists, local experts and partners worldwide.',
+  '/',
+);
+
+const tiles = [
+  ['01. Buy a home', 'Buying a home.', 'Open the home search and choose a city, a price, and a property type.', '', '', ''],
+  ['02. Get new listings sent to you', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/alerts/', ''],
+  ['03. Read the brief', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
+];
+
+const assets = [
+  ['Residential', 'Heritage, infill, new build, condo'],
+  ['Commercial', 'Multi-use, retail, office, industrial'],
+  ['Farm & Land', 'Cash crop, livestock, raw land, severance'],
+  ['Recreational', 'Cottage, waterfront, seasonal, hobby'],
+];
+
+const assetClasses = [
+  {
+    title: 'Residential',
+    body: 'Buy or sell neighbourhood homes and resale properties across Southwestern Ontario.',
+    href: '/listings/',
+    image: '/images/homepage/asset-residential.jpg',
+    alt: 'Neighbourhood home exterior photographed by PRIME Media',
+  },
+  {
+    title: 'Luxury',
+    body: 'Buy or sell custom estates and premier properties, marketed with editorial reach.',
+    href: '/listings/',
+    image: '/images/homepage/asset-luxury.jpg',
+    alt: 'Estate home at twilight photographed by PRIME Media',
+  },
+  {
+    title: 'Recreational',
+    body: 'Buy or sell waterfront retreats, cottages, and four-season escapes.',
+    href: '/recreational/',
+    image: '/images/homepage/asset-recreational.jpg',
+    alt: 'Waterfront property at dusk photographed by PRIME Media',
+  },
+  {
+    title: 'Farms & Land',
+    body: 'Buy or sell agricultural acreage, rural estates, and working farmland.',
+    href: '/farms/',
+    image: '/images/homepage/asset-farms.jpg',
+    alt: 'Aerial view of rural acreage photographed by PRIME Media',
+  },
+  {
+    title: 'Commercial & Investments',
+    body: 'Buy, sell, or invest in retail, industrial, multi-family, and income-producing assets.',
+    href: '/commercial/',
+    image: '/images/homepage/asset-commercial.jpg',
+    alt: 'Commercial property photographed by PRIME Media',
+  },
+  {
+    title: 'New Development',
+    body: 'Buy a new build, or sell and launch subdivisions and condo developments.',
+    href: '/new-development/',
+    image: '/images/homepage/asset-new-development.jpg',
+    alt: 'New-build model home photographed by PRIME Media',
+  },
+];
+
+export default function HomePage() {
+  const status = 'Search active listings from brokerages across Ontario, or ask our team to look for you.';
+  return (
+    <>
+      <section className="hc-hero">
+        <HeroSlides />
+        <div className="hc-hero-grad" />
+        <div className="hc-hero-content">
+          <div className="hc-kicker">More than an agent. More than a brokerage.</div>
+          <h1>Think real estate. Think PRIME.</h1>
+          <p className="hc-lede">The real estate platform that puts the power back in the hands of buyers, sellers and investors, then walks you through every step of the journey.</p>
+          <HomeSearch status={status} />
+        </div>
+      </section>
+      <section className="hero-platform" aria-label="How PRIME works">
+        <ul>
+          <li>Asset class specialists.</li>
+          <li>Local area experts across Southwestern Ontario.</li>
+          <li>PRIME partners wherever you are going.</li>
+        </ul>
+      </section>
+      <ProofBar />
+      <EndorsementsShowcase />
+
+      <section className="asset-class" aria-labelledby="asset-class-heading">
+        <div className="asset-class-inner">
+          <div className="eyebrow">The PRIME platform</div>
+          <h2 id="asset-class-heading">Every asset class. Dedicated specialists.</h2>
+          <p className="asset-lead">Whether you are buying or selling, you get the full PRIME platform and specialists who know your property class cold.</p>
+          <div className="asset-grid">
+            {assetClasses.map(item => (
+              <Link className="asset-card" href={item.href} key={item.title}>
+                <img src={item.image} alt={item.alt} />
+                <div className="asset-card-body">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-property-preview" aria-labelledby="home-property-heading">
+        <div className="home-property-preview-inner">
+          <div className="home-property-preview-heading">
+            <div>
+              <div className="eyebrow">Start exploring</div>
+              <h2 id="home-property-heading">Find a property that fits.</h2>
+              <p>Browse recent listings below, or search by location, price and property type.</p>
+            </div>
+            <Link className="home-property-primary" href="/listings" data-cta="primary">Search properties →</Link>
+          </div>
+          <section className="start-areas" aria-labelledby="start-areas-heading">
+            <h2 id="start-areas-heading">Popular areas</h2>
+            <p>More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent. <Link className="see-all" href="/communities/">See all communities →</Link></p>
+            <ul>
+              <li>
+                <Link href="/london/byron/">
+                  <img src="/images/homepage/asset-luxury.jpg" alt="Estate home photographed by PRIME Media" />
+                  <strong>Byron</strong>
+                </Link>
+              </li>
+              <li>
+                <Link href="/waterfront/">
+                  <img src="/images/homepage/asset-recreational.jpg" alt="Waterfront property at dusk photographed by PRIME Media" />
+                  <strong>Waterfront</strong>
+                </Link>
+              </li>
+              <li>
+                <Link href="/grand-bend/">
+                  <img src="/images/homepage/asset-farms.jpg" alt="Aerial view of rural acreage photographed by PRIME Media" />
+                  <strong>Grand Bend</strong>
+                </Link>
+              </li>
+            </ul>
+          </section>
+          <div className="home-property-preview-footer">
+            <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="hc-pulse">
+        <div className="hc-pulse-inner">
+          <div className="hc-pulse-grid">
+            {[
+              ['Property search', 'MLS®', 'Public active listings'],
+              ['PRIME', 'Platform', 'Asset class specialists'],
+              ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
+            ].map(([label, value, detail]) => (
+              <div className="hc-pulse-stat" key={label}>
+                <small>{label}</small>
+                <strong>{value}</strong>
+                <span>{detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="hc-tiles">
+        <div className="hc-tile-grid">
+          {tiles.map(([kicker, title, body, cta, href, tone]) => (
+            <article className={tone ? `hc-tile ${tone}` : 'hc-tile'} key={kicker}>
+              <div className="kicker">{kicker}</div>
+              <div className="rule" />
+              <h3>{title}</h3>
+              <p>{body}</p>
+              {href ? <Link href={href}>{cta} →</Link> : null}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="hc-section">
+        <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
+          <FeaturedHomes />
+        </Suspense>
+      </section>
+
+      <section className="hc-coverage">
+        <div className="hc-coverage-head">
+          <div>
+            <div className="hc-kicker">Coverage</div>
+            <h2>Local experts. Broad reach.</h2>
+            <div className="accent-rule" />
+          </div>
+          <p>Asset class specialists and local area experts across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent, with PRIME partners wherever you are going. Explore residential, luxury, waterfront, farms, commercial and investment, and new development. Ask the PRIME team about a property you cannot find here. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
+        </div>
+        <details className="home-fold">
+          <summary>Explore areas in Southwestern Ontario</summary>
+          <div className="home-fold-body">
+            <div className="hc-asset-strip">
+              {assets.map(([name, sub]) => <div key={name}><strong>{name}</strong><span>{sub}</span></div>)}
+            </div>
+            {SWO_REGIONS.map((region, index) => (
+              <Link className="hc-region" key={region.id} href={region.community ? '/communities/' + region.community : '/communities'}>
+                <div className="hc-region-index">{String(index + 1).padStart(2, '0')}</div>
+                <div>
+                  <h3>{region.name} <span className="hc-region-anchor">{region.anchor}</span></h3>
+                  <div className="hc-towns">
+                    {region.towns.map((town: string, townIndex: number) => (
+                      <span key={town}>{townIndex > 0 && <i>·</i>}{town}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="hc-region-meta">Explore this area</div>
+                <div className="hc-region-arrow">→</div>
+              </Link>
+            ))}
+          </div>
+        </details>
+        <div className="hc-coverage-foot">
+          <span>Looking in another community? Ask us about local availability.</span>
+        </div>
+      </section>
+
+      <section className="hc-trust">
+        <div className="hc-trust-grid">
+          <div><strong>The PRIME platform</strong><b>buyers, sellers and investors</b><span>Southwestern Ontario</span></div>
+          <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
+          <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
+        </div>
+      </section>
+
+      <section className="hc-cta">
+        <div className="hc-cta-inner">
+          <div>
+            <div className="hc-kicker">Talk to a specialist</div>
+            <h2>Talk to a specialist</h2>
+            <p>Buying, selling, or exploring your options? Ask the PRIME team.</p>
+          </div>
+          <div className="hc-cta-actions" data-cta-group="home-close">
+            <Link data-cta="primary" className="button btn btn--on-dark" href="/contact-us/">Talk to a specialist</Link>
+          </div>
+        </div>
+      </section>
+      <MobileActionBar alertsHref="/home-valuation/" primaryLabel="What's my property worth?" />
+    </>
+  );
+}
+
+type FeaturedCard = { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null; transactionType?: string | null };
+
+async function FeaturedHomes() {
+  const prime = await searchActiveListings({ primeOnly: true, asset: 'all', transaction: 'all', limit: 6 }, { env: process.env });
+  const primeListings = prime.live ? prime.listings.slice(0, 6) : [];
+  const showingPrime = primeListings.length > 0;
+  const feed = showingPrime
+    ? prime
+    : await searchActiveResidential({ city: 'London', asset: 'residential', transaction: 'sale' }, { env: process.env });
+  const mix = featuredMix(feed.listings);
+  const featured: FeaturedCard[] = showingPrime ? primeListings : (feed.live ? mix.listings : []);
+  return (
+    <>
+      <div className="hc-section-head">
+        <div>
+          <div className="hc-kicker">{showingPrime ? 'PRIME Featured Listings' : 'Just Listed · Featured'}</div>
+          <h2 className="hc-h2"><Link href="/featured-listings/">{showingPrime ? 'Featured listings' : 'Homes worth a walk-through.'}</Link></h2>
+          <div className="accent-rule" />
+        </div>
+        <span className="hc-rail-link">{showingPrime ? 'Featured listings' : 'Featured homes'}</span>
+      </div>
+      {!showingPrime && feed.live && !feed.capped && feed.count > 0 ? (
+        <p data-listing-count="true"><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
+      ) : null}
+      {featured.length ? (
+        <div className="featured-grid">
+          {featured.map(listing => (
+            <article key={listing.id} className="featured-card" data-listing-card="true">
+              <Link href={'/listings/' + listing.id + '/'}>
+                <p>{listing.address || 'Address withheld by the seller'}</p>
+                <p>Listing brokerage: {listing.listOfficeName}</p>
+                <p>{[listing.city, listing.propertyType, listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease' ? 'For Lease' : null].filter(Boolean).join(' · ')}</p>
+              </Link>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p role="status">Featured homes will appear here when the search returns them.</p>
+      )}
+      <p className="featured-links">
+        <Link href="/featured-listings/">View PRIME featured listings</Link>
+        <Link href="/listings/">Browse all listings</Link>
+      </p>
+    </>
+  );
+}

@@ -1,0 +1,53 @@
+{
+  "status": "INTERNAL REVIEW ONLY — not approved, published or an accepted agreement",
+  "source": "May20 PropTx VOW Best Practices, Appendix B pp12–13 and account/display requirements; Gmail message19e464f3d09d7509; original signed agreement",
+  "preparedAt": "2026-10-16",
+  "terms": {
+    "proposedVersion": "2026-10-16",
+    "text": "PRIME PROPERTY PORTAL — TERMS OF USE\nProposed version: 2026-10-16\n\n1. Operator and relationship\nThis portal is operated for Justin Konikow, Member, through PRIME Real Estate Brokerage. By accepting these terms you acknowledge entering a lawful broker-consumer relationship for the provision of real estate brokerage services through the portal. These terms do not create a representation agreement or impose a financial obligation on you.\n\n2. Personal property search\nYou confirm a bona fide interest in buying, selling or leasing real estate of the type offered through this portal. Information obtained through the portal is for your personal, non-commercial use in considering the purchase, sale or lease of an individual property. This consumer portal is not available for realtor, competing-service or other commercial use.\n\n3. Restrictions on use\nYou must not copy, redistribute, retransmit, display, post, disseminate, publish, broadcast, transfer, sell, sublicense or otherwise provide listing information to another individual or entity, except as permitted in connection with your consideration of an individual property under these terms. You must not scrape, screen-scrape, database-scrape, mine, collect, store, reorganize, summarize or manipulate listing information or related data through an automated or competing service. Do not provide portal listing information or derived fields to AI systems. Do not share your account or password.\n\n4. Ownership and permitted audit access\nYou acknowledge PropTx's ownership of, and the validity of its proprietary rights and copyright in, the MLS database, MLS data, MLS system and listing information. You expressly authorize PropTx, other PropTx Members and their duly authorized representatives to access the portal to verify compliance with MLS Rules and Policies, including VOW Rules, and to monitor the display of Members' listings.\n\n5. Accounts and access\nProvide your name and a valid email address, verify that address, and use your email address as your unique username. Passwords must be renewed or reconfirmed within 90 days. Inactive sessions expire after 60 minutes. Access may be restricted or revoked for misuse or breach of these terms. Keep your account information accurate and contact PRIME if you suspect unauthorized use.\n\n6. Listing information\nInformation is deemed reliable but is not guaranteed accurate by PropTx. The listing brokerage is identified with the listing. Coverage and fields vary, and the portal does not provide full access to the MLS system. A missing sold price is not an asking-price substitute. Listings or addresses subject to display restrictions are withheld. Contact PRIME for help interpreting available information and to report an error or privacy concern.\n\n7. Privacy and contact\nReview the portal privacy notice before accepting these terms. Account details, consent records and access activity are retained for portal operation, compliance and permitted auditing. Personal information may be disclosed to PropTx for auditing or legal purposes as described in that notice. Portal registration does not subscribe you to marketing.\n\nContact: info@primebrokerage.ca | 519 473 9992\n",
+    "sha256": "fde961f0e518a4ff34e483223cba8087918f38c3b5cc62c4d2d928be36479a17"
+  },
+  "privacy": {
+    "proposedVersion": "2026-10-16",
+    "text": "PRIME PROPERTY PORTAL — PRIVACY NOTICE ADDENDUM\nProposed version: 2026-10-16\n\nThis addendum describes the new PRIME consumer portal and supplements the website inquiry privacy notice. The separate existing IDX Broker service has its own registration, alert settings and privacy disclosures.\n\nWhat the portal collects\nWe collect your name, email address used as your username, email-verification records, a salted password hash, account status, document versions and consent history. Activity records include verification, session access, expiry, sign-out and sold-search attempts. Passwords are not stored as readable text. Do not send identity documents, banking information or other sensitive documents through this registration form.\n\nWhy we use it\nWe use account information to verify your email, provide permitted personal property search, recover or renew access, enforce consumer-use restrictions, investigate misuse and maintain compliance records. The Terms and privacy versions acknowledged by you are recorded with the exact Terms document and timestamps. Registration does not subscribe you to newsletters, listing-alert marketing or another promotional campaign.\n\nSharing and processing\nPRIME personnel responsible for the portal may access account and compliance records for these purposes. Render hosts the website backend in Ohio, United States; Cloudflare provides the prototype website connection, and Google Workspace/Gmail delivers requested verification and recovery emails through PRIME’s existing account. These providers process information to operate the portal. Processing may occur outside Canada; provider-wide processing and backup locations are not limited to the backend’s selected region. Personal information and access records may be shared with PropTx, its representatives or other authorized parties for auditing and/or legal purposes. This includes disclosures required to verify VOW compliance. We do not sell account information. After you verify your requested account, your name and email are sent to Follow Up Boss, PRIME’s client-service system, and the PRIME inbox to manage the portal relationship and account service. Unverified registrations are not sent to that workflow. Reverification and password renewal do not create another account-service lead. This processing does not request agent follow-up or subscribe you to marketing. A separate inquiry or agent follow-up request is handled through PRIME’s disclosed inquiry workflow. Passwords, verification links, session credentials and protected listing/search information are not sent to Follow Up Boss by this account-service workflow.\n\nRetention\nAccount, credential-history and access/consent records are retained for at least 180 days after the validity of the relevant password expires and may be retained longer for applicable brokerage, audit, legal and operational obligations. No automatic deletion period beyond those obligations is promised here. Retained credential records are hashes rather than readable passwords. Backup copies and restoration procedures must follow the same access restrictions and applicable retention requirements.\n\nYour choices and concerns\nContact info@primebrokerage.ca or 519 473 9992 to request access, correction, account closure or deletion, withdraw consent for future optional contact, or report a listing/address privacy issue. We will explain restrictions arising from required records or other obligations. Closing access does not erase legally or contractually required records immediately. Do not use the portal for property information if you do not accept the required account/compliance processing. You can contact PRIME directly instead. Listing-removal requests are reviewed and escalated through the applicable listing brokerage and PropTx process.\n"
+  },
+  "releaseGates": [
+    "Business review of final consumer Terms/privacy and account-service processing notice before staging consumer activation; no agent use through consumer VOW",
+    "Confirm current brokerage/member identity from PRIME registration records and internal privacy-request responsibility; existing public policy confirms info@primebrokerage.ca / 519-473-9992 as contact, not a named privacy officer",
+    "Operate and accept production recovery destination/key custody/cadence/monitoring and post-snapshot reconciliation before public launch; synthetic operator recovery is verified only",
+    "Publish matching versioned consumer documents only in approved scope; replace contradictory 2018 Canada-only/no-third-party statements rather than inherit them",
+    "Full deployed loopback HTTP journey passed Oct19 with actual runtime and synthetic nonbinding notice/mail/CRM/feed; real consumer browser verification/FUB/inbox/sold coverage acceptance still required",
+    "Final provider/destination check deferred until otherwise ready under owner direction; no outreach authorized",
+    "Do not promise full sold/archive coverage or agent/commercial research from the consumer feed"
+  ],
+  "observedProcessors": {
+    "verifiedAt": "2026-10-16",
+    "backend": "Render, Ohio service and persistent disk observed",
+    "websiteConnection": "Existing Cloudflare Pages prototype",
+    "verificationEmail": "Existing SMTP connection classified as Google Workspace/Gmail without exposing credentials",
+    "accountService": "Follow Up Boss and PRIME info inbox",
+    "remaining": "Provider-wide processing locations, backup/retention operation and current privacy responsibility remain to verify before notice approval"
+  },
+  "reviewedAt": "2026-10-19",
+  "publicPolicyReadback": {
+    "checkedAt": "2026-10-19",
+    "url": "https://www.primebrokerage.ca/prime-privacy-policy/",
+    "method": "Authenticated native browser rendered page; web text fetch timed out but page loaded",
+    "effectiveDate": "2018-10-27",
+    "contactConfirmed": true,
+    "namedPrivacyOfficerIdentified": false,
+    "reconciliation": "Legacy page says processing in Canada and no third-party sharing alongside service-provider access. New portal draft expressly discloses observed US hosting and account-service providers. Do not use legacy notice as portal approval."
+  },
+  "memberScopeCorrection": {
+    "reviewedAt": "2026-10-20",
+    "source": "Original signed May agreement, Gmail19e408388672eb18, clauses3.2 Member/Purpose and4.1",
+    "finding": "Separate bounded Member use tied directly to residential brokerage services to lawful Consumers is supported; Member definition includes Member brokers/salespersons.",
+    "notAuthorizedByThisFinding": [
+      "General/commercial research",
+      "Automatic access for all PRIME agents",
+      "Consumer-role substitution",
+      "AI use or redistribution"
+    ],
+    "remaining": "Actual current authorized affiliation, incorporated rules, staff authentication and server-owned residential consumer-service scope"
+  }
+}
