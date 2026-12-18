@@ -893,7 +893,7 @@ button.credibility-pause {
 .g-review-when { display: block; color: #5c6478; font-size: 13px; font-weight: 450; }
 .g-review-initial { width: 36px; height: 36px; border-radius: 50%; background: #1b2562; color: #fff; display: grid; place-items: center; font-weight: 700; }
 .g-review-mark { width: 20px; height: 20px; }
-.g-review-text { margin: 0; font-size: 15.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.g-review-text { margin: 0; font-size: 15.5px; line-height: 1.5; min-height: 6em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .g-review-text.is-open { display: block; -webkit-line-clamp: unset; }
 .g-review-more { justify-self: start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #1b2562; font-weight: 700; }
 .g-review-posted { display: flex; align-items: center; gap: 6px; margin: 0; color: #5c6478; font-size: 12px; }

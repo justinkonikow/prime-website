@@ -16,6 +16,7 @@ type Summary = {
   mapsUrl: string;
   note?: string;
   order?: string;
+  linkLabel?: string;
 };
 
 function Stars({ rating }: { rating: number }) {
@@ -77,7 +78,7 @@ export function ReviewFeed({ cards, summary }: { cards: ReviewCard[]; summary?: 
       if (el) {
         const half = el.scrollWidth / 2;
         if (half > 0) {
-          el.scrollLeft += ((half / 50000) * (now - last));
+          el.scrollLeft += (36 * (now - last)) / 1000;
           if (el.scrollLeft >= half) el.scrollLeft -= half;
         }
       }
@@ -120,7 +121,7 @@ export function ReviewFeed({ cards, summary }: { cards: ReviewCard[]; summary?: 
           <span>{summary.countLabel}</span>
           {summary.order === 'newest' ? <span>Most recent</span> : null}
           {summary.note ? <span>{summary.note}</span> : null}
-          <a className="button" href={summary.mapsUrl}>See all reviews on Google</a>
+          <a className="button" href={summary.mapsUrl}>{summary.linkLabel || 'See all reviews on Google'}</a>
         </div>
       ) : null}
       <div className="review-controls">
