@@ -10,6 +10,7 @@ function headers() {
 
 export async function GET(request: Request) {
   const query = Object.fromEntries(new URL(request.url).searchParams);
+  delete query.primeOnly;
   const result = await searchActiveResidential(query, { env: process.env });
   return NextResponse.json({
     available: result.available,

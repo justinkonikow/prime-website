@@ -14,6 +14,7 @@ export const metadata = pageMeta(
 export default async function ListingsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] || '' : value || '']));
+  delete initial.primeOnly;
   const asset = initial.asset || 'residential';
   const transaction = initial.transaction || 'sale';
   const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';

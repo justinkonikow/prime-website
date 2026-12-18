@@ -76,7 +76,7 @@ const assetClasses = [
 ];
 
 export default function HomePage() {
-  const status = 'Search PRIME\'s current listings, or ask our team to look for you.';
+  const status = 'Search active listings from brokerages across Ontario, or ask our team to look for you.';
   return (
     <>
       <section className="hc-hero">
@@ -190,14 +190,6 @@ export default function HomePage() {
       </section>
 
       <section className="hc-section">
-        <div className="hc-section-head">
-          <div>
-            <div className="hc-kicker">Just Listed · Featured</div>
-            <h2 className="hc-h2">Homes worth a walk-through.</h2>
-            <div className="accent-rule" />
-          </div>
-          <span className="hc-rail-link">Featured homes</span>
-        </div>
         <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
           <FeaturedHomes />
         </Suspense>
@@ -265,30 +257,49 @@ export default function HomePage() {
   );
 }
 
+type FeaturedCard = { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null };
+
 async function FeaturedHomes() {
-  const feed = await searchActiveResidential({ city: 'London', asset: 'residential', transaction: 'sale' }, { env: process.env });
+  const prime = await searchActiveResidential({ primeOnly: true, limit: 6 }, { env: process.env });
+  const primeListings = prime.live ? prime.listings.slice(0, 6) : [];
+  const showingPrime = primeListings.length > 0;
+  const feed = showingPrime
+    ? prime
+    : await searchActiveResidential({ city: 'London', asset: 'residential', transaction: 'sale' }, { env: process.env });
   const mix = featuredMix(feed.listings);
-  const featured = feed.live ? mix.listings : [];
+  const featured: FeaturedCard[] = showingPrime ? primeListings : (feed.live ? mix.listings : []);
   return (
     <>
-      {feed.live && !feed.capped && feed.count > 0 ? (
+      <div className="hc-section-head">
+        <div>
+          <div className="hc-kicker">{showingPrime ? 'PRIME Featured Listings' : 'Just Listed · Featured'}</div>
+          <h2 className="hc-h2"><Link href="/featured-listings/">{showingPrime ? 'Featured listings' : 'Homes worth a walk-through.'}</Link></h2>
+          <div className="accent-rule" />
+        </div>
+        <span className="hc-rail-link">{showingPrime ? 'Featured listings' : 'Featured homes'}</span>
+      </div>
+      {!showingPrime && feed.live && !feed.capped && feed.count > 0 ? (
         <p data-listing-count="true"><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
       ) : null}
       {featured.length ? (
         <div className="featured-grid">
-          {featured.map((listing: { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null }) => (
+          {featured.map(listing => (
             <article key={listing.id} className="featured-card" data-listing-card="true">
-              <div>
+              <Link href={'/listings/' + listing.id + '/'}>
                 <p>{listing.address || 'Address withheld by the seller'}</p>
                 <p>Listing brokerage: {listing.listOfficeName}</p>
                 <p>{[listing.city, listing.propertyType].filter(Boolean).join(' · ')}</p>
-              </div>
+              </Link>
             </article>
           ))}
         </div>
       ) : (
         <p role="status">Featured homes will appear here when the search returns them.</p>
       )}
+      <p className="featured-links">
+        <Link href="/featured-listings/">View PRIME featured listings</Link>
+        <Link href="/listings/">Browse all listings</Link>
+      </p>
     </>
   );
 }

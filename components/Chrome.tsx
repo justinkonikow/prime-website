@@ -7,6 +7,7 @@ import { CredibilityBanner } from './CredibilityBanner';
 const LINKS = [
   ['/', 'Home'],
   ['/listings', 'Listings'],
+  ['/featured-listings', 'Featured Listings'],
   ['/communities', 'Communities'],
   ['/market-insights', 'Market Insights'],
   ['/sellers', 'Sellers'],
@@ -16,7 +17,7 @@ const LINKS = [
 ];
 
 const FOOTER = [
-  ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
+  ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Featured Listings', '/featured-listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Apply', [['Apply to PRIME', '/join'], ['The platform', '/join#platform'], ['Media', '/join#media'], ['Agent sold search', '/sold']]],
   ['Read', [['About PRIME', '/about'], ['Media, awards and recognition', '/accreditations/'], ['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/vow-terms']]],
@@ -31,7 +32,7 @@ const MOBILE = [
 ];
 
 const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing']);
-const SEARCH_ROUTES = new Set(['listings', 'communities', 'waterfront', 'farms', 'recreational']);
+const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'waterfront', 'farms', 'recreational']);
 
 export function contextBar(pathname: string) {
   const path = (pathname || '/').split('?')[0];

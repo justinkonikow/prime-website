@@ -39,11 +39,15 @@ function feed(rows) {
 test('home featured cards are active listings only and are not sold cards', async () => {
   const page = await fs.readFile('app/page.tsx', 'utf8');
   const featured = page.slice(page.indexOf('async function FeaturedHomes'));
-  assert.match(featured, /searchActiveResidential\(/);
+  assert.match(featured, /searchActiveResidential\(\{ primeOnly: true/);
   assert.match(featured, /featuredMix\(feed\.listings\)/);
   assert.match(featured, /className="featured-grid"/);
   assert.match(featured, /className="featured-card"/);
   assert.match(featured, /data-listing-card="true"/);
+  assert.match(featured, /\/listings\/' \+ listing\.id/);
+  assert.match(page, /href="\/featured-listings\/"/);
+  assert.match(page, /View PRIME featured listings/);
+  assert.match(page, /Browse all listings/);
   assert.equal(featured.includes('sold-card'), false);
   assert.match(featured, /feed\.live \? mix\.listings : \[\]/);
 

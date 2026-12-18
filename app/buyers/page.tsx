@@ -14,7 +14,7 @@ export default function BuyersPage() {
       <div className="eyebrow">Buyers</div>
       <h1>Search homes, then see sold prices with a free account.</h1>
       <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>
-      <HomeSearch status="Search PRIME's current listings, or ask our team to look for you." showValue={false} />
+      <HomeSearch status="Search active listings from brokerages across Ontario, or ask our team to look for you." showValue={false} />
       <h2>How a PRIME search works</h2>
       <ul className="what-you-get">
         <li>Search active homes by community, then open a listing for photos, price, and the listing brokerage.</li>

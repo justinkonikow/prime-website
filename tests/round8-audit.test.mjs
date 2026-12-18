@@ -152,7 +152,11 @@ test('round 8 visitor copy stays on the decided words', async () => {
   const reviews = await fs.readFile('components/ReviewsBlock.tsx', 'utf8');
   const account = await fs.readFile('components/AccountDesk.tsx', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
-  assert.match(home, /Search PRIME\\'s current listings, or ask our team to look for you\./);
+  const buyers = await fs.readFile('app/buyers/page.tsx', 'utf8');
+  assert.match(home, /Search active listings from brokerages across Ontario, or ask our team to look for you\./);
+  assert.match(buyers, /Search active listings from brokerages across Ontario, or ask our team to look for you\./);
+  assert.doesNotMatch(home, /Search PRIME's/);
+  assert.doesNotMatch(buyers, /Search PRIME's/);
   assert.doesNotMatch(home, /This is not full MLS/);
   assert.doesNotMatch(home, /Request a valuation/);
   assert.doesNotMatch(home, /One conversation/);
