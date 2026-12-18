@@ -4,8 +4,23 @@ import { useEffect, useState } from 'react';
 import { reportConfirmedLead } from './report-lead';
 
 type Specialist = { label: string; email: string; contact: string };
+type Purpose = 'question' | 'showing' | 'details' | 'watch';
 
 const FAVOURITES = 'prime-favourites';
+
+const PURPOSES: { value: Purpose; label: string }[] = [
+  { value: 'question', label: 'Ask a question' },
+  { value: 'showing', label: 'Book a showing' },
+  { value: 'details', label: 'Request property details' },
+  { value: 'watch', label: 'Ask PRIME to watch this' },
+];
+
+function submitLabel(purpose: Purpose) {
+  if (purpose === 'showing') return 'Request showing';
+  if (purpose === 'details') return 'Request details';
+  if (purpose === 'watch') return 'Ask PRIME to watch';
+  return 'Send question';
+}
 
 function days() {
   const list = [];
@@ -34,6 +49,7 @@ export function ListingActions({
   specialist: Specialist;
 }) {
   const [saved, setSaved] = useState(false);
+  const [purpose, setPurpose] = useState<Purpose>('question');
   const [day, setDay] = useState(days()[0]?.iso || '');
   const [showingStatus, setShowingStatus] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
@@ -69,7 +85,7 @@ export function ListingActions({
         name: form.get('name'),
         email: form.get('email'),
         phone: form.get('phone'),
-        message: form.get('message') || (kind === 'showing' ? 'Showing request' : ''),
+        message: form.get('message') || (kind === 'showing' ? 'Showing request' : purpose === 'details' ? 'Please send property details.' : ''),
         city,
         listingId,
         listingAddr: address,
@@ -80,7 +96,7 @@ export function ListingActions({
         replyMethod: form.get('replyMethod'),
         preferredTime,
         sourcePage: '/listings/',
-        subject: kind === 'showing' ? 'Showing request' : kind === 'alert' ? 'Ask PRIME to watch this' : 'Listing question',
+        subject: kind === 'showing' ? 'Showing request' : kind === 'alert' ? 'Ask PRIME to watch this' : purpose === 'details' ? 'Request property details' : 'Listing question',
         consent: true,
       }),
     });
@@ -95,7 +111,6 @@ export function ListingActions({
   async function onShowing(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const purpose = String(form.get('purpose') || 'question');
     const kind = purpose === 'showing' ? 'showing' : purpose === 'watch' ? 'alert' : 'info';
     if (purpose === 'watch') form.set('message', String(form.get('message') || '') + ' Ask PRIME to watch this. Do not send automated listing emails.');
     setPending('showing');
@@ -115,27 +130,39 @@ export function ListingActions({
       </section>
       <section>
         <h2 id="ask-about">Ask about this home</h2>
-        <p>One request covers a question, a showing, or asking PRIME to watch this property. Nothing here sends automated listing emails. Book a showing is a request, not a confirmed booking.</p>
-        <div className="day-strip" role="listbox" aria-label="Requested day">
-          {days().map(item => (
-            <button type="button" key={item.iso} aria-pressed={day === item.iso} onClick={() => setDay(item.iso)}>{item.label}</button>
-          ))}
-        </div>
+        <p>Choose what you need first. A showing request is not a confirmed booking. Nothing here sends automated listing emails.</p>
         <form className="inquiry-form" onSubmit={onShowing}>
-          <label className="field"><span>What do you need?</span>
-            <select name="purpose" defaultValue="question">
-              <option value="question">Ask a question</option>
-              <option value="showing">Book a showing</option>
-              <option value="watch">Ask PRIME to watch this</option>
-            </select>
-          </label>
-          <label className="field"><span>Requested time, if you want a showing</span>
-            <select name="time" defaultValue="Morning">
-              <option>Morning</option>
-              <option>Afternoon</option>
-              <option>Evening</option>
-            </select>
-          </label>
+          <fieldset className="ask-intent">
+            <legend>What do you need?</legend>
+            {PURPOSES.map(item => (
+              <label key={item.value}>
+                <input
+                  type="radio"
+                  name="purpose"
+                  value={item.value}
+                  checked={purpose === item.value}
+                  onChange={() => setPurpose(item.value)}
+                />
+                <span>{item.label}</span>
+              </label>
+            ))}
+          </fieldset>
+          {purpose === 'showing' ? (
+            <>
+              <div className="day-strip" role="listbox" aria-label="Requested day">
+                {days().map(item => (
+                  <button type="button" key={item.iso} aria-pressed={day === item.iso} onClick={() => setDay(item.iso)}>{item.label}</button>
+                ))}
+              </div>
+              <label className="field"><span>Preferred time</span>
+                <select name="time" defaultValue="Morning">
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening</option>
+                </select>
+              </label>
+            </>
+          ) : null}
           <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
           <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
           <label className="field"><span>Phone</span><input name="phone" autoComplete="tel" maxLength={40} /></label>
@@ -151,7 +178,7 @@ export function ListingActions({
             <input name="consent" type="checkbox" value="yes" required />
             <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>
           </label>
-          <button type="submit" disabled={pending === 'showing'}>Send to PRIME</button>
+          <button type="submit" disabled={pending === 'showing'}>{submitLabel(purpose)}</button>
         </form>
         {showingStatus ? <p role="status">{showingStatus}</p> : null}
         <button type="button" onClick={toggleFavourite}>{saved ? 'Saved on this device' : 'Save on this device'}</button>

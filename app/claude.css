@@ -567,10 +567,38 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .area-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
 .area-search input, .area-search select, .area-filters-close { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
 .search-view { display: none; }
-.search-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 16px; align-items: start; }
+form.listings-filters { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: flex-end; width: 100%; }
+form.listings-filters .grow { grid-column: 1 / -1; width: 100%; }
+form.listings-filters .grow input { width: 100%; }
+.listings-filters .listings-filter-panel { display: contents; }
+.listings-filters button.listings-filters-toggle { display: none !important; }
+.listings-filters input[type="hidden"] { display: none; min-height: 0; }
+.listings-filters .btn--primary { justify-self: start; }
+.results-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; }
+.results-head p { margin: 0; flex: 1 1 280px; }
+.results-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.view-toggle { display: inline-flex; border: 1px solid #d7d3c8; background: #fff; }
+.view-toggle button { min-height: 44px; padding: 0 16px; border: 0; background: #fff; color: #10173f; font-weight: 700; }
+.view-toggle button[aria-pressed="true"] { background: #10173f; color: #fff; }
+.map-search-links { display: inline-flex; flex-wrap: wrap; gap: 12px; }
+.map-search-links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+.search-split { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.search-split.is-list .search-map { display: none; }
+.search-split.is-map .search-list { display: none; }
 .search-map { position: relative; min-height: 560px; background: #e7efe8; border: 1px solid #d7d3c8; }
-.search-map-canvas { height: 420px; }
+.search-map-canvas { height: 520px; }
+.search-this-area { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; min-height: 44px; padding: 0 16px; border: 1px solid #10173f; background: #fff; color: #10173f; font-weight: 700; }
+.map-preview { position: absolute; left: 12px; right: 12px; bottom: 36px; z-index: 3; display: grid; gap: 4px; max-width: 360px; padding: 12px; background: #fff; border: 1px solid #d7d3c8; box-shadow: 0 8px 24px rgba(16, 23, 63, 0.16); }
+.map-preview img, .map-preview-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e8edf5; display: block; }
+.map-preview-close { justify-self: end; min-height: 44px; }
 .search-map-note, .search-map article { margin: 8px 12px; }
+.ask-intent { border: 1px solid #d7d3c8; margin: 0 0 12px; display: grid; gap: 8px; }
+.ask-intent legend { font-weight: 700; padding: 0 6px; }
+.ask-intent label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.mortgage-estimate { display: grid; gap: 10px; max-width: 28rem; margin: 16px 0 24px; padding: 16px; border: 1px solid #d7d3c8; background: #fff; }
+.mortgage-estimate label { display: grid; gap: 4px; font-weight: 650; }
+.mortgage-down { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.mortgage-payment { font-size: 1.25rem; font-weight: 700; margin: 0; }
 .search-map-pins { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .search-map button { min-height: 44px; margin: 0 12px 12px; }
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -614,6 +642,7 @@ nav[aria-label="Related"] a { color: #1b2562; }
   .search-split.is-list .search-map { display: none; }
   .search-split.is-map .search-list { display: none; }
   .search-map { min-height: 70vh; }
+  .search-map-canvas { height: 70vh; }
   .area-filters-open, .area-type-chip { min-height: 44px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
   .area-type-chip { display: inline-flex; align-items: center; }
   .area-search { display: none; margin: 0; }
@@ -768,9 +797,10 @@ summary { display: flex; align-items: center; }
   .hero-live-labels { display: none; }
   .hero-indicator { left: 0; right: 0; width: 100%; max-width: 100%; justify-content: center; padding-inline: var(--gutter); box-sizing: border-box; }
   .hero-dots { gap: 0; }
-  .listings-filters-toggle { display: inline-flex; }
-  .listings-filter-panel { display: none; }
-  .listings-filter-panel.is-open { display: grid; gap: var(--space-3); width: 100%; }
+  .listings-filters button.listings-filters-toggle { display: inline-flex !important; }
+  .listings-filters .listings-filter-panel { display: none; }
+  .listings-filters .listings-filter-panel.is-open { display: grid; gap: var(--space-3); width: 100%; grid-column: 1 / -1; max-height: none; overflow: visible !important; padding-bottom: 0 !important; }
+  .listings-filters .btn--primary { grid-column: 1 / -1; }
   .google-review-list { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; max-width: none; padding-bottom: var(--space-3); }
   .google-review-list li { flex: 0 0 85%; scroll-snap-align: start; display: flex; flex-direction: column; }
   .community-cards ul { grid-template-columns: 1fr; }

@@ -184,8 +184,9 @@ test('map pins skip hidden and expired rows and follow the map bounds', async ()
   const css = await fs.readFile('app/claude.css', 'utf8');
   const board = await fs.readFile('components/AreaBoard.tsx', 'utf8');
   const style = await fs.readFile('lib/map-search.mjs', 'utf8');
-  assert.match(css, /\.search-split \{ display: grid; grid-template-columns: minmax\(0, 1\.1fr\) minmax\(280px, 0\.9fr\)/);
+  assert.match(css, /\.search-split \{ display: grid; grid-template-columns: 1fr/);
   assert.match(css, /\.search-split\.is-list \.search-map \{ display: none/);
+  assert.match(css, /\.view-toggle/);
   assert.match(board, /trreb_idx\.disclaimer/);
   assert.match(board, /Listing brokerage: \{pin\.listOfficeName\}/);
   assert.match(style, /pmtiles:\/\//);

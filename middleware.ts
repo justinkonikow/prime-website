@@ -22,7 +22,7 @@ export function middleware(request: Request) {
   }
   const response = NextResponse.next();
   const keys = [...url.searchParams.keys()];
-  const filtered = keys.some(key => key === 'sid' || key.startsWith('utm_') || ['sort', 'price', 'bedrooms', 'baths', 'bounds'].includes(key));
+  const filtered = keys.some(key => key === 'sid' || key.startsWith('utm_') || ['sort', 'price', 'bedrooms', 'baths', 'bounds', 'north', 'south', 'east', 'west', 'minLat', 'maxLat', 'minLng', 'maxLng', 'mapLat', 'mapLng', 'mapZoom'].includes(key));
   if (filtered || !publiclyIndexable(url.pathname, process.env)) {
     response.headers.set('X-Robots-Tag', filtered && process.env.PRIME_PUBLIC === '1' ? 'noindex, follow' : 'noindex, nofollow');
   }

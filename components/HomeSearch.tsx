@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 
@@ -46,6 +47,12 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
       )}
       <div className="hc-search-meta">
         <span>{mode === 'value' && showValue ? 'Tell us the property. A PRIME specialist looks at what it could be worth.' : status}</span>
+        {mode === 'search' || !showValue ? (
+          <span className="map-search-links">
+            <Link href="/listings/?view=map">Explore on Map</Link>
+            <Link href="/listings/?view=map">Map Search</Link>
+          </span>
+        ) : null}
       </div>
     </div>
   );

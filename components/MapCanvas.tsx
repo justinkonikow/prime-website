@@ -1,30 +1,48 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle } from '../lib/map-search.mjs';
+import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle } from '../lib/map-search.mjs';
 
 export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string };
 export type MapBounds = { west: number; south: number; east: number; north: number };
+export type MapView = { lng: number; lat: number; zoom: number };
 
 export function MapCanvas({
   pins,
   onBounds,
   onSelect,
+  onViewport,
+  onUserMove,
   fitToken = 0,
+  initialView = null,
+  fitPinsOnLoad = false,
+  visible = true,
 }: {
   pins: MapPin[];
   onBounds: (bounds: MapBounds) => void;
   onSelect: (id: string) => void;
+  onViewport?: (view: MapView) => void;
+  onUserMove?: () => void;
   fitToken?: number;
+  initialView?: MapView | null;
+  fitPinsOnLoad?: boolean;
+  visible?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const pinsRef = useRef(pins);
   const onBoundsRef = useRef(onBounds);
   const onSelectRef = useRef(onSelect);
+  const onViewportRef = useRef(onViewport);
+  const onUserMoveRef = useRef(onUserMove);
+  const initialViewRef = useRef(initialView);
+  const fitPinsOnLoadRef = useRef(fitPinsOnLoad);
+  const readyRef = useRef(false);
   pinsRef.current = pins;
   onBoundsRef.current = onBounds;
   onSelectRef.current = onSelect;
+  onViewportRef.current = onViewport;
+  onUserMoveRef.current = onUserMove;
 
   useEffect(() => {
     let map: any = null;
@@ -34,12 +52,14 @@ export function MapCanvas({
       const { Protocol } = await import('pmtiles');
       if (cancelled || !ref.current) return;
       installPmtiles(maplibregl, Protocol);
+      const saved = initialViewRef.current;
       const first = pinsRef.current[0];
+      const start = saved || (fitPinsOnLoadRef.current && first ? { lng: first.lng, lat: first.lat, zoom: 10 } : LONDON_HOME_VIEW);
       map = new maplibregl.Map({
         container: ref.current,
         style: activeMapStyle({ MAP_ORIGIN: window.location.origin }) as any,
-        center: first ? [first.lng, first.lat] : [-81.25, 43],
-        zoom: first ? 10 : 6,
+        center: [start.lng, start.lat],
+        zoom: start.zoom,
         maxZoom: MAP_MAX_ZOOM,
         maxBounds: [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]],
       });
@@ -91,15 +111,19 @@ export function MapCanvas({
         });
         map.on('moveend', () => {
           if (!map) return;
-          const bounds = map.getBounds();
-          onBoundsRef.current({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() });
+          reportMap(map, onBoundsRef.current, onViewportRef.current);
+          if (readyRef.current) onUserMoveRef.current?.();
         });
-        fitPins(map, pinsRef.current);
+        if (!saved && fitPinsOnLoadRef.current) fitPins(map, pinsRef.current);
+        else if (saved) map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom });
         mapRef.current = map;
+        reportMap(map, onBoundsRef.current, onViewportRef.current);
+        readyRef.current = true;
       });
     })();
     return () => {
       cancelled = true;
+      readyRef.current = false;
       if (map) map.remove();
       mapRef.current = null;
     };
@@ -115,7 +139,19 @@ export function MapCanvas({
     fitPins(mapRef.current, pinsRef.current);
   }, [fitToken]);
 
+  useEffect(() => {
+    if (!visible || !mapRef.current) return;
+    mapRef.current.resize();
+  }, [visible]);
+
   return <div ref={ref} className="search-map-canvas" data-map-canvas="true" />;
+}
+
+function reportMap(map: any, onBounds: (bounds: MapBounds) => void, onViewport?: (view: MapView) => void) {
+  const bounds = map.getBounds();
+  const center = map.getCenter();
+  onBounds({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() });
+  onViewport?.({ lng: center.lng, lat: center.lat, zoom: map.getZoom() });
 }
 
 function installPmtiles(maplibregl: any, Protocol: any) {

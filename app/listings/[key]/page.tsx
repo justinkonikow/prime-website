@@ -6,6 +6,7 @@ import { ListingGallery, ListingMobileBar } from '../../../components/ListingGal
 import { BackToListings } from '../../../components/BackToListings';
 import { SoldPrompt } from '../../../components/SoldPrompt';
 import { ListingFacts, listingMoney } from '../../../components/ListingFacts';
+import { MortgageEstimate } from '../../../components/MortgageEstimate';
 import { ViewGate } from '../../../components/ViewGate';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
@@ -73,6 +74,9 @@ export default async function ListingDetailPage({ params, searchParams }: { para
     <main className="page listing-detail">
       <p><BackToListings from={from} /></p>
       <ListingFacts listing={listing} />
+      {listing.transactionType !== 'For Lease' && listing.transactionType !== 'For Sale or Lease' && listing.listPrice != null ? (
+        <MortgageEstimate price={listing.listPrice} />
+      ) : null}
       {photos.length ? (
         <ListingGallery photos={photos} />
       ) : (

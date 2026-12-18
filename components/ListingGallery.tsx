@@ -1,15 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export function ListingGallery({ photos }: { photos: string[] }) {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [touchX, setTouchX] = useState<number | null>(null);
-  if (!photos.length) return null;
   const count = photos.length;
   const prev = () => setIndex(current => (current + count - 1) % count);
   const next = () => setIndex(current => (current + 1) % count);
+  useEffect(() => {
+    if (count < 2) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setIndex(current => (current + count - 1) % count);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setIndex(current => (current + 1) % count);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [count]);
+  if (!photos.length) return null;
   const onTouchEnd = (event: React.TouchEvent) => {
     if (touchX == null) return;
     const delta = event.changedTouches[0].clientX - touchX;
