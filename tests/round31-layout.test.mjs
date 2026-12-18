@@ -39,7 +39,7 @@ function feed(rows) {
 test('home featured cards are active listings only and are not sold cards', async () => {
   const page = await fs.readFile('app/page.tsx', 'utf8');
   const featured = page.slice(page.indexOf('async function FeaturedHomes'));
-  assert.match(featured, /searchActiveResidential\(\{ primeOnly: true/);
+  assert.match(featured, /searchActiveListings\(\{ primeOnly: true, asset: 'all', transaction: 'all'/);
   assert.match(featured, /featuredMix\(feed\.listings\)/);
   assert.match(featured, /className="featured-grid"/);
   assert.match(featured, /className="featured-card"/);

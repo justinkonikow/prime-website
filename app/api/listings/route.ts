@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { searchActiveResidential } from '../../../lib/active-listings.mjs';
+import { searchActiveListings } from '../../../lib/active-listings.mjs';
 
 function headers() {
   return {
@@ -11,7 +11,11 @@ function headers() {
 export async function GET(request: Request) {
   const query = Object.fromEntries(new URL(request.url).searchParams);
   delete query.primeOnly;
-  const result = await searchActiveResidential(query, { env: process.env });
+  if (query.q && !query.asset && !query.transaction) {
+    query.asset = 'all';
+    query.transaction = 'all';
+  }
+  const result = await searchActiveListings(query, { env: process.env });
   return NextResponse.json({
     available: result.available,
     live: result.live,

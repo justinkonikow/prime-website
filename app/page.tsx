@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pageMeta } from '../components/seo';
 import { HeroSlides } from '../components/HeroSlides';
 import { HomeSearch } from '../components/HomeSearch';
-import { searchActiveResidential } from '../lib/active-listings.mjs';
+import { searchActiveListings, searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
 import { ProofBar } from '../components/ProofBar';
@@ -257,10 +257,10 @@ export default function HomePage() {
   );
 }
 
-type FeaturedCard = { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null };
+type FeaturedCard = { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null; transactionType?: string | null };
 
 async function FeaturedHomes() {
-  const prime = await searchActiveResidential({ primeOnly: true, limit: 6 }, { env: process.env });
+  const prime = await searchActiveListings({ primeOnly: true, asset: 'all', transaction: 'all', limit: 6 }, { env: process.env });
   const primeListings = prime.live ? prime.listings.slice(0, 6) : [];
   const showingPrime = primeListings.length > 0;
   const feed = showingPrime
@@ -288,7 +288,7 @@ async function FeaturedHomes() {
               <Link href={'/listings/' + listing.id + '/'}>
                 <p>{listing.address || 'Address withheld by the seller'}</p>
                 <p>Listing brokerage: {listing.listOfficeName}</p>
-                <p>{[listing.city, listing.propertyType].filter(Boolean).join(' · ')}</p>
+                <p>{[listing.city, listing.propertyType, listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease' ? 'For Lease' : null].filter(Boolean).join(' · ')}</p>
               </Link>
             </article>
           ))}

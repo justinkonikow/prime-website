@@ -19,6 +19,7 @@ export type ActiveCard = {
   beds: number | null;
   baths: number | null;
   propertyType: string | null;
+  transactionType?: string | null;
   listOfficeName: string;
   listAgentName: string | null;
   lat?: number | null;
@@ -35,9 +36,14 @@ export type ActiveFeed = {
   reason: string;
 };
 
-function money(value: number | null) {
+function money(value: number | null, transactionType?: string | null) {
   if (value == null) return 'Price not reported';
-  return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
+  const formatted = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
+  return transactionType === 'For Lease' || transactionType === 'For Sale or Lease' ? formatted + '/mo' : formatted;
+}
+
+function leaseLabel(transactionType?: string | null) {
+  return transactionType === 'For Lease' || transactionType === 'For Sale or Lease' ? 'For Lease' : null;
 }
 
 function RowThumb({ id }: { id: string }) {
@@ -62,11 +68,11 @@ function RowThumb({ id }: { id: string }) {
   return <span className="result-thumb" ref={ref}>{src ? <img src={src} alt="" loading="lazy" /> : null}</span>;
 }
 
-export function ListingsBrowser({ initial, feed }: { initial: Record<string, string>; feed: ActiveFeed }) {
+export function ListingsBrowser({ initial, feed, action = '/listings/' }: { initial: Record<string, string>; feed: ActiveFeed; action?: string }) {
   const asset = initial.asset || 'residential';
   const transaction = initial.transaction || 'sale';
-  const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';
-  const landing = asset === 'commercial' ? '/commercial/' : asset === 'farm' ? '/farms/' : asset === 'recreational' ? '/waterfront/' : '/listings/';
+  const offFeed = asset === 'recreational';
+  const landing = '/waterfront/';
   const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
   const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -78,7 +84,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
   for (const [key, value] of Object.entries(initial)) {
     if (value) backQuery.set(key, value);
   }
-  const returnPath = '/listings/' + (backQuery.toString() ? '?' + backQuery.toString() : '');
+  const returnPath = action + (backQuery.toString() ? '?' + backQuery.toString() : '');
   const sorted = [...feed.listings].sort((left, right) => {
     if (sort === 'price-asc') return (left.listPrice ?? Number.POSITIVE_INFINITY) - (right.listPrice ?? Number.POSITIVE_INFINITY);
     if (sort === 'price-desc') return (right.listPrice ?? Number.NEGATIVE_INFINITY) - (left.listPrice ?? Number.NEGATIVE_INFINITY);
@@ -108,7 +114,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
   return (
     <>
       <div className="filter-tools">
-      <form className="search-line" action="/listings/" method="get">
+      <form className="search-line" action={action} method="get">
         <label className="grow">Search properties
           <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
         </label>
@@ -128,39 +134,53 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
             {CITIES.map(city => <option key={city}>{city}</option>)}
           </select>
         </label>
+        <label>Asset type
+          <select aria-label="Asset type" name="asset" defaultValue={asset}>
+            <option value="all">All</option>
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+            <option value="farm">Farm & Land</option>
+            <option value="recreational">Waterfront</option>
+          </select>
+        </label>
+        <label>Sale or lease
+          <select aria-label="Sale or lease" name="transaction" defaultValue={transaction}>
+            <option value="all">All</option>
+            <option value="sale">For Sale</option>
+            <option value="lease">Lease</option>
+          </select>
+        </label>
         <label>Minimum price<input aria-label="Minimum price" name="minPrice" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(formatTypedPrice(event.target.value))} /></label>
         <label>Maximum price<input aria-label="Maximum price" name="maxPrice" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} /></label>
         <label>Minimum bedrooms<input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" defaultValue={initial.beds || ''} /></label>
         <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
-        <input type="hidden" name="asset" value={offFeed ? asset : 'residential'} />
-        <input type="hidden" name="transaction" value={offFeed ? transaction : 'sale'} />
         </div>
       </form>
       <Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link>
       </div>
-      <p>This page shows active homes for sale. Farms, land, and commercial listings have their own pages.</p>
+      <p>{asset === 'all' || transaction === 'all' ? 'This search can include residential, commercial, farm, land, and lease listings.' : 'This page shows active listings for the asset type and sale or lease choice you selected.'}</p>
       {arrived ? <p role="status">{arrived}</p> : null}
       {offFeed ? (
         <div role="status" className="notice">
           <h2>We kept this search as you set it.</h2>
-          <p>Farm, commercial, and waterfront searches stay on their own pages. Residential listings are a separate choice.</p>
+          <p>Waterfront searches stay on their own page. Other asset types can be searched here.</p>
           <p><Link href={landing}>Continue to the specialist page</Link></p>
           <p><Link href={'/listings/?' + widen.toString()}>Show residential listings instead</Link></p>
-          <SaveSearch sourcePage="/listings/" assetClass={asset === 'farm' ? 'farms_land' : asset === 'recreational' ? 'waterfront' : asset === 'commercial' ? 'commercial' : 'residential'} area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria} buttonLabel="Ask PRIME to watch this" />
+          <SaveSearch sourcePage="/listings/" assetClass="waterfront" area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria} buttonLabel="Ask PRIME to watch this" />
         </div>
       ) : feed.live ? (
         <div>
-          <p data-listing-count="true">{feed.capped ? 'Showing current listings from Ontario brokerages. Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>Showing current listings from Ontario brokerages. <strong>{feed.count.toLocaleString('en-CA')}</strong> active residential listing{feed.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
+          <p data-listing-count="true">{feed.capped ? 'Showing current listings from Ontario brokerages. Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>Showing current listings from Ontario brokerages. <strong>{feed.count.toLocaleString('en-CA')}</strong> {asset === 'residential' && transaction === 'sale' ? 'active residential listing' : 'active listing'}{feed.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
             <div className="search-list">
           {visible.map(listing => (
             <article key={listing.id} className="result-row" data-listing-card="true">
               <RowThumb id={listing.id} />
               <div>
-                <p className="sold-price">{money(listing.listPrice)}</p>
+                <p className="sold-price">{money(listing.listPrice, listing.transactionType)}</p>
                 <p><Link href={'/listings/' + listing.id + '/' + '?from=' + encodeURIComponent(returnPath)}>{listing.address || 'Address withheld by the seller'}</Link></p>
                 <p>Listing brokerage: {listing.listOfficeName}</p>
-                <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType].filter(Boolean).join(' · ')}</p>
+                <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType, leaseLabel(listing.transactionType)].filter(Boolean).join(' · ')}</p>
               </div>
             </article>
           ))}
@@ -174,7 +194,7 @@ export function ListingsBrowser({ initial, feed }: { initial: Record<string, str
         </div>
       ) : (
         <div role="alert" className="notice">
-          <h2>{!feed.available ? 'Active residential listings are unavailable.' : recovery.addressMiss ? 'No exact address match' : 'No active residential listings in this search.'}</h2>
+          <h2>{!feed.available ? 'Active listings are unavailable.' : recovery.addressMiss ? 'No exact address match' : 'No active listings in this search.'}</h2>
           <p>{feed.available ? (recovery.note || 'Choose a wider search below.') : (feed.error || 'This page is not showing sample listings.')}</p>
           {feed.available && recovery.suggestion ? <p>Did you mean {recovery.suggestion}?</p> : null}
           {feed.available ? (

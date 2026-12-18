@@ -42,8 +42,10 @@ test('featured listings page, nav, and sitemap stay on the PRIME office search',
   const api = await fs.readFile('app/api/listings/route.ts', 'utf8');
   const home = await fs.readFile('app/page.tsx', 'utf8');
   assert.match(page, /PRIME Featured Listings/);
-  assert.match(page, /Active properties listed by PRIME Real Estate Brokerage/);
-  assert.match(page, /searchActiveResidential\(\{ primeOnly: true \}/);
+  assert.match(page, /Active residential, commercial, farm, and lease properties listed by PRIME Real Estate Brokerage/);
+  assert.match(page, /primeOnly: true/);
+  assert.match(page, /chosen\(query\.asset\) \|\| 'all'/);
+  assert.match(page, /chosen\(query\.transaction\) \|\| 'all'/);
   assert.match(page, /ListingsBrowser/);
   assert.match(page, /Listing brokerage:|ListingsBrowser/);
   assert.match(page, /href="\/listings\/"/);

@@ -1,6 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { ListingsBrowser } from '../../components/ListingsBrowser';
-import { searchActiveResidential } from '../../lib/active-listings.mjs';
+import { searchActiveListings } from '../../lib/active-listings.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -11,22 +11,28 @@ export const metadata = pageMeta(
   '/listings',
 );
 
+function chosen(value: string | undefined) {
+  return typeof value === 'string' && value.trim() ? value.trim() : '';
+}
+
 export default async function ListingsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] || '' : value || '']));
   delete initial.primeOnly;
-  const asset = initial.asset || 'residential';
-  const transaction = initial.transaction || 'sale';
-  const offFeed = asset === 'commercial' || asset === 'farm' || asset === 'recreational' || transaction === 'lease';
+  const q = chosen(initial.q);
+  const asset = chosen(initial.asset) || (q ? 'all' : 'residential');
+  const transaction = chosen(initial.transaction) || (q ? 'all' : 'sale');
+  const search = { ...initial, asset, transaction };
+  const offFeed = asset === 'recreational';
   const feed = offFeed
     ? { available: true, live: false, count: 0, listings: [], error: null, capped: false, reason: 'kept' }
-    : await searchActiveResidential({ ...initial, asset: 'residential', transaction: 'sale' }, { env: process.env });
+    : await searchActiveListings(search, { env: process.env });
   return (
     <main className="page">
-      <div className="eyebrow">Residential listings</div>
+      <div className="eyebrow">Property search</div>
       <h1>Find your place in Southwestern Ontario.</h1>
-      <p>Search active residential listings across Southwestern Ontario and beyond. Popular areas are a start, and more areas are on the communities page.</p>
-      <ListingsBrowser initial={initial} feed={feed} />
+      <p>Search active listings across Southwestern Ontario and beyond. Popular areas are a start, and more areas are on the communities page.</p>
+      <ListingsBrowser initial={search} feed={feed} />
       <div className="fine-print">
         <p>{VOW_RELIABLE_NOTICE}</p>
         <p>{VOW_BONA_FIDE_NOTICE}</p>
