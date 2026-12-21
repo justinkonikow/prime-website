@@ -25,7 +25,7 @@ export default function WaterfrontPage() {
       lede="Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point."
       actions={[
         { href: '#area-alert', label: 'Talk with a waterfront specialist' },
-        { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my property worth?", secondary: true },
+        { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my home worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
       listingsFirst
@@ -39,7 +39,7 @@ export default function WaterfrontPage() {
     >
       <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} countLabel="active listings along this shore." />
       <section className="area-actions" data-cta-group="shore">
-        <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my property worth?</a>
+        <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my home worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
       </section>
       <section className="page" id="area-alert">

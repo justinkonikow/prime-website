@@ -27,9 +27,12 @@ test('type overview FAQs never use the type name as a place', () => {
 
 test('homepage step labels match the action under them', async () => {
   const home = await fs.readFile('app/page.tsx', 'utf8');
-  assert.match(home, /\['01\. Buy a home', 'Buying a home\.'/);
+  assert.match(home, /\['01\. Search homes', 'Search homes\.'/);
   assert.match(home, /\['02\. Get new listings sent to you', 'Ask PRIME to watch a search\.'/);
-  assert.match(home, /\['03\. Read the brief', 'Market Insights\.'/);
+  assert.match(home, /\['03\. Selling\? Find out what your home is worth'/);
+  assert.match(home, /'\/listings\/'/);
+  assert.match(home, /'\/buyers\/'/);
+  assert.match(home, /'\/home-valuation\/'/);
   assert.doesNotMatch(home, /Search every listing/);
 });
 

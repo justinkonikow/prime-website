@@ -8,7 +8,7 @@ export function SiteFooter() {
           <strong>PRIME Real Estate Brokerage</strong>
           <p>More than a brokerage, a real estate platform.</p>
           <p>302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
-          <p><a href="tel:+15194739992">519 473 9992</a><br /><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+          <p><a href="tel:+15194739992">519-473-9992</a><br /><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
           <p className="fine">An inquiry on this website asks for a conversation. <a href="https://infoguide.reco.on.ca/">Read the RECO Information Guide</a>.</p>
         </div>
         <div>

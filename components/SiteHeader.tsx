@@ -15,7 +15,7 @@ export function SiteHeader() {
       <a className="skip" href="#content">Skip to content</a>
       <div className="topbar">
         <span>Southwestern Ontario · PRIME Real Estate, Brokerage</span>
-        <a href="tel:+15194739992">519 473 9992</a>
+        <a href="tel:+15194739992">519-473-9992</a>
       </div>
       <header className="site-header">
         <div className="nav-row">

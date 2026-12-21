@@ -88,7 +88,7 @@ function fitTitle(title) {
 export function fitDescription(text) {
   let value = text.replace(/\s+/g, ' ').trim();
   const pads = [
-    ' Call PRIME at 519 473 9992.',
+    ' Call PRIME at 519-473-9992.',
     ' Email info@primebrokerage.ca.',
     ' Ask the PRIME team.',
   ];

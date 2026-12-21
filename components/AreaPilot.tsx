@@ -140,7 +140,7 @@ export function AreaPilot({
         <AreaBoard board={{ area: countArea, city: boardCity || area, community: boardCommunity, type: boardType }} countLabel={countArea ? 'active listings in ' + area + '.' : ''} />
       </section>
       <section className="area-actions" data-cta-group="hero">
-        <a data-cta="primary" data-hero-primary="" className="button" href={valueHref}>What&apos;s my property worth?</a>
+        <a data-cta="primary" data-hero-primary="" className="button" href={valueHref}>What&apos;s my home worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
       </section>
       <section className="page" id="area-alert">

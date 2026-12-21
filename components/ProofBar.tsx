@@ -16,7 +16,7 @@ export async function ProofBar() {
         cards={cards}
         summary={{
           rating: place.live && place.rating ? place.rating : '5.0',
-          countLabel: place.live && place.count != null ? place.count.toLocaleString('en-CA') + ' Google reviews' : '140+ Google reviews',
+          countLabel: place.live && place.count != null ? place.count.toLocaleString('en-CA') + ' Google reviews' : '142 Google reviews',
           mapsUrl: place.mapsUrl,
           note: items[1],
           order: place.reviewOrder || '',

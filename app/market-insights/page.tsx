@@ -19,7 +19,7 @@ export default function InsightsPage() {
         <h2>Request a market update</h2>
         <p>Send this form. The PRIME team will reply about your neighbourhood.</p>
         <LeadForm sourcePage="/market-insights/" intent="general" kind="market" subject="Market update request" />
-        <p><a href="tel:+15194739992">Or call 519 473 9992</a></p>
+        <p><a href="tel:+15194739992">Or call 519-473-9992</a></p>
       </div>
     </main>
   );

@@ -101,7 +101,7 @@ export function ListingActions({
       }),
     });
     const data = await response.json();
-    if (!response.ok || data.ok === false) return data.error || 'The request was not saved. Call 519 473 9992.';
+    if (!response.ok || data.ok === false) return data.error || 'The request was not saved. Call 519-473-9992.';
     if (kind === 'showing') reportConfirmedLead(data, { lead_type: 'showing', source_page: '/listings/', asset_class: 'residential', area: city });
     return kind === 'showing'
       ? 'Request received. This is a requested time, not a confirmed booking. Reference ' + data.reference
@@ -115,7 +115,7 @@ export function ListingActions({
     if (purpose === 'watch') form.set('message', String(form.get('message') || '') + ' Ask PRIME to watch this. Do not send automated listing emails.');
     setPending('showing');
     try { setShowingStatus(await send(kind, form)); }
-    catch { setShowingStatus('The request was not saved. Call 519 473 9992.'); }
+    catch { setShowingStatus('The request was not saved. Call 519-473-9992.'); }
     finally { setPending(null); }
   }
 

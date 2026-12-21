@@ -6,7 +6,7 @@ const page = pageByPath('/testimonials/');
 
 export const metadata = pageMeta(
   page?.title || 'Testimonials | PRIME Real Estate',
-  '5.0 from 140+ Google reviews. Read PRIME Real Estate Brokerage reviews on Google.',
+  '5.0 from 142 Google reviews. Read PRIME Real Estate Brokerage reviews on Google.',
   '/testimonials/',
   Boolean(page?.copyApproved),
 );

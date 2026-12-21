@@ -15,7 +15,7 @@ export default function ContactPage() {
       <p>Tell us where you’re looking, what you’re selling, or which property caught your eye.</p>
       <LeadForm sourcePage="/contact-us/" />
       <FormProof />
-      <p className="contact-reach"><a href="tel:+15194739992">519 473 9992</a></p>
+      <p className="contact-reach"><a href="tel:+15194739992">519-473-9992</a></p>
       <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );

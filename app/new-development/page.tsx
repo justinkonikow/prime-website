@@ -19,7 +19,7 @@ export default function NewHomesPage() {
       lede="More than an agent or a traditional brokerage. Buy a new build, or bring a subdivision or condo development to market, with specialists for custom homes and new communities."
       actions={[
         { href: '#crown-sunningdale', label: 'Crown Homes · Sunningdale' },
-        { href: '/home-valuation/?type=residential&area=London', label: "What's my property worth?", secondary: true },
+        { href: '/home-valuation/?type=residential&area=London', label: "What's my home worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=residential&area=London"
       path="/new-development/"

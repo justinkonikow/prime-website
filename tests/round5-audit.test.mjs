@@ -86,7 +86,7 @@ test('visitor confirmation emails use the seller and buyer copy once per submit'
   assert.doesNotMatch(message.text, /market snapshot/);
   assert.doesNotMatch(message.text, /seller-prep-checklist/);
   assert.match(message.text, /Unsubscribe/);
-  assert.match(message.text, /519 473 9992/);
+  assert.match(message.text, /519-473-9992/);
   assert.match(message.text, /N5X 0A6/);
   const buyer = visitorMessage({
     ...seller,
@@ -139,7 +139,7 @@ test('google reviews fall back without a key and do not store review text', asyn
   assert.deepEqual(fallback.reviews, []);
   assert.match(fallback.mapsUrl, /query_place_id=ChIJvWzs9QDyLogRB9YT58bQLWQ/);
   assert.deepEqual(proofItems(reviewsFallback(), {}), [
-    '5.0 from 140+ Google reviews',
+    '5.0 from 142 Google reviews',
     'The PRIME platform since 2015',
   ]);
   const live = normalizePlace({
@@ -196,7 +196,7 @@ test('new area filters, copy, and pages stay on the published words', async () =
   assert.match(text, /South Huron/);
   assert.match(text, /Ashfield-Colborne-Wawanosh/);
   assert.match(await fs.readFile('app/page.tsx', 'utf8'), /Think real estate\. Think PRIME\./);
-  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /What&apos;s my property worth\?/);
+  assert.match(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /What&apos;s my home worth\?/);
   assert.doesNotMatch(await fs.readFile('components/HomeSearch.tsx', 'utf8'), /Get matching listings by email/);
   assert.match(await fs.readFile('components/ValuationForm.tsx', 'utf8'), /When are you thinking of moving/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /Within 3 months/);

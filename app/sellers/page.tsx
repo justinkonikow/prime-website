@@ -18,8 +18,8 @@ export default function SellersPage() {
       title="Sell Your Home in Southwestern Ontario"
       lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: the PRIME team, a wider reach, and a plan for price, presentation, and negotiation."
       actions={[
-        { href: '#seller-value', label: "What's my property worth?" },
-        { href: 'tel:+15194739992', label: 'Call 519 473 9992', secondary: true },
+        { href: '#seller-value', label: "What's my home worth?" },
+        { href: 'tel:+15194739992', label: 'Call 519-473-9992', secondary: true },
       ]}
       valueHref="#seller-value"
       path="/sellers/"

@@ -36,6 +36,6 @@ test('asset-class landings use PRIME photography and platform voice', async () =
   const sellers = await fs.readFile('app/sellers/page.tsx', 'utf8');
   assert.match(sellers, /ValuationForm/);
   assert.match(sellers, /What you get/);
-  assert.match(sellers, /Call 519 473 9992/);
+  assert.match(sellers, /Call 519-473-9992/);
   assert.doesNotMatch(sellers, /Talk with a selling specialist/);
 });

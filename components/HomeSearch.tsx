@@ -33,7 +33,7 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
             <input aria-label="Property address" value={address} onChange={event => setAddress(event.target.value)} placeholder="Your home's address" />
           </div>
           <div className="hero-actions" data-cta-group="home-search">
-            <button className="hc-search-btn btn btn--lg" type="submit" data-cta="primary" data-hero-primary="">What&apos;s my property worth?</button>
+            <button className="hc-search-btn btn btn--lg" type="submit" data-cta="primary" data-hero-primary="">What&apos;s my home worth?</button>
           </div>
         </form>
       ) : (

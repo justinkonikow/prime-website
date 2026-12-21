@@ -165,7 +165,7 @@ test('round 8 visitor copy stays on the decided words', async () => {
   assert.equal((home.match(/<h1/g) || []).length, 1);
   assert.match(css, /\.hc-search-meta \{[^}]*text-transform: none/);
   assert.match(inquiry, /Also tell me about new listings here \(a person emails you\)/);
-  assert.match(reviews, /5\.0 from 140\+ Google reviews/);
+  assert.match(reviews, /5\.0 from 142 Google reviews/);
   assert.match(reviews, /Reviews from Google/);
   assert.match(form, /Send me my value range/);
   assert.doesNotMatch(form, /Want a full pricing plan instead/);

@@ -11,7 +11,7 @@ export function ChecklistPage({ file, kicker }: { file: string; kicker: string }
         if (block.type === 'item') return <p className="check-item" key={index}>{block.text}</p>;
         return <p key={index}>{block.text}</p>;
       })}
-      <p><a href="tel:+15194739992">Call 519 473 9992</a></p>
+      <p><a href="tel:+15194739992">Call 519-473-9992</a></p>
     </main>
   );
 }

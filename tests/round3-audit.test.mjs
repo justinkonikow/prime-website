@@ -39,7 +39,7 @@ test('visitor copy does not promise an automatic listing alert', async () => {
   assert.match(combined, /As they come up/);
   assert.match(combined, /Weekly summary/);
   assert.match(combined, /Just call me/);
-  assert.match(combined, /Call 519 473 9992/);
+  assert.match(combined, /Call 519-473-9992/);
   assert.match(combined, /farm: 'farms_land'/);
   assert.match(combined, /step-progress/);
   assert.match(combined, /rural parcel, lot, or concession/);

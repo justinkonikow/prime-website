@@ -37,10 +37,10 @@ export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: s
       const data = await response.json();
       if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: 'sales', source_page: sourcePage, asset_class: 'residential', area });
       setStatus(!response.ok || data.ok === false
-        ? (data.error || 'The request was not saved. Call 519 473 9992.')
+        ? (data.error || 'The request was not saved. Call 519-473-9992.')
         : 'Thank you. The PRIME team has your request. Reference ' + data.reference);
     } catch {
-      setStatus('The request was not saved. Call 519 473 9992 or email info@primebrokerage.ca.');
+      setStatus('The request was not saved. Call 519-473-9992 or email info@primebrokerage.ca.');
     } finally {
       setPending(false);
     }

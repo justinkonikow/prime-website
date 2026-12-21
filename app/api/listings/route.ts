@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { searchActiveListings } from '../../../lib/active-listings.mjs';
 
-function headers() {
+function headers(cacheable: boolean) {
   return {
-    'cache-control': 'no-store',
+    'cache-control': cacheable ? 'public, s-maxage=60, stale-while-revalidate=300' : 'no-store',
     'x-robots-tag': 'noindex, nofollow',
   };
 }
@@ -25,5 +25,5 @@ export async function GET(request: Request) {
     capped: result.capped,
     reason: result.reason,
     error: result.error,
-  }, { headers: headers() });
+  }, { headers: headers(result.available === true) });
 }

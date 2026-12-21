@@ -61,16 +61,16 @@ export function LeadForm({
       if (response.ok && data.ok !== false && kind === 'recruiting') reportNamedEvent('agent_recruiting', { source_page: sourcePage.split('?')[0] });
       else if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: kind || 'contact', source_page: sourcePage, asset_class: asset, area: String(form.get('city') || '') });
       if (!response.ok || data.ok === false) {
-        setStatus(data.error || 'Your inquiry could not be saved. Please call 519 473 9992.');
+        setStatus(data.error || 'Your inquiry could not be saved. Please call 519-473-9992.');
       } else if (data.testOnly) {
         setStatus('This preview saved the inquiry locally. Nothing was sent to the PRIME inbox. Reference ' + data.reference);
       } else if (data.queued) {
-        setStatus('Your inquiry is saved and awaiting delivery. If it is urgent, call 519 473 9992. Reference ' + data.reference);
+        setStatus('Your inquiry is saved and awaiting delivery. If it is urgent, call 519-473-9992. Reference ' + data.reference);
       } else {
         setStatus('Thank you. The PRIME team has your inquiry. Reference ' + data.reference);
       }
     } catch {
-      setStatus('Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca.');
+      setStatus('Your inquiry could not be saved. Please call 519-473-9992 or email info@primebrokerage.ca.');
     } finally {
       setPending(false);
     }

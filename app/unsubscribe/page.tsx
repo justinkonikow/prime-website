@@ -18,9 +18,9 @@ export default function UnsubscribePage() {
         body: JSON.stringify({ email: form.get('email') }),
       });
       const data = await response.json();
-      setStatus(response.ok && data.ok ? 'The PRIME team will stop market updates to that email.' : (data.error || 'Call 519 473 9992.'));
+      setStatus(response.ok && data.ok ? 'The PRIME team will stop market updates to that email.' : (data.error || 'Call 519-473-9992.'));
     } catch {
-      setStatus('Call 519 473 9992 or email info@primebrokerage.ca.');
+      setStatus('Call 519-473-9992 or email info@primebrokerage.ca.');
     } finally {
       setPending(false);
     }
@@ -35,7 +35,7 @@ export default function UnsubscribePage() {
         <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Unsubscribe'}</button>
       </form>
       {status ? <p role="status">{status}</p> : null}
-      <p><a href="tel:+15194739992">Call 519 473 9992</a></p>
+      <p><a href="tel:+15194739992">Call 519-473-9992</a></p>
     </main>
   );
 }

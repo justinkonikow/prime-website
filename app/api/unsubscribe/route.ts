@@ -13,7 +13,7 @@ export async function POST(request: Request) {
   const env = process.env;
   if (env.PRIME_TEST_MODE === '1') return NextResponse.json({ ok: true, testOnly: true });
   if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS || !env.MAIL_FROM) {
-    return NextResponse.json({ ok: false, error: 'Email info@primebrokerage.ca with Unsubscribe in the subject, or call 519 473 9992.' }, { status: 503 });
+    return NextResponse.json({ ok: false, error: 'Email info@primebrokerage.ca with Unsubscribe in the subject, or call 519-473-9992.' }, { status: 503 });
   }
   const transport = createMailTransport(env);
   const result = await transport.sendMail({
@@ -21,11 +21,11 @@ export async function POST(request: Request) {
     from: { name: 'PRIME Website', address: env.MAIL_FROM },
     replyTo: email,
     subject: 'Unsubscribe',
-    text: 'Unsubscribe market updates for ' + email + '.\nPRIME Real Estate Brokerage\n519 473 9992',
+    text: 'Unsubscribe market updates for ' + email + '.\nPRIME Real Estate Brokerage\n519-473-9992',
   });
   const accepted = Array.isArray(result.accepted) ? result.accepted : [];
   if (!accepted.some(value => String(value).toLowerCase() === INBOX)) {
-    return NextResponse.json({ ok: false, error: 'Call 519 473 9992.' }, { status: 503 });
+    return NextResponse.json({ ok: false, error: 'Call 519-473-9992.' }, { status: 503 });
   }
   return NextResponse.json({ ok: true }, { headers: { 'cache-control': 'no-store' } });
 }

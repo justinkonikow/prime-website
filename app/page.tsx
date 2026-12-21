@@ -19,9 +19,9 @@ export const metadata = pageMeta(
 );
 
 const tiles = [
-  ['01. Buy a home', 'Buying a home.', 'Open the home search and choose a city, a price, and a property type.', '', '', ''],
-  ['02. Get new listings sent to you', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/alerts/', ''],
-  ['03. Read the brief', 'Market Insights.', 'Read PRIME’s published articles or ask the PRIME team for a market update.', 'Read the brief', '/market-insights', 'deep'],
+  ['01. Search homes', 'Search homes.', 'Open the home search and choose a city, a price, and a property type.', 'Search homes', '/listings/', ''],
+  ['02. Get new listings sent to you', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/buyers/', ''],
+  ['03. Selling? Find out what your home is worth', 'Find out what your home is worth.', 'Request a home valuation and a PRIME specialist will walk you through recent comparable sales.', "What's my home worth?", '/home-valuation/', 'deep'],
 ];
 
 const assets = [
@@ -192,7 +192,7 @@ export default function HomePage() {
       </section>
 
       <section className="hc-section">
-        <Suspense fallback={<p role="status">Featured homes will appear here when the search returns them.</p>}>
+        <Suspense fallback={<p role="status">Loading featured PRIME listings...</p>}>
           <FeaturedHomes />
         </Suspense>
       </section>
@@ -230,7 +230,7 @@ export default function HomePage() {
           </div>
         </details>
         <div className="hc-coverage-foot">
-          <span>Looking in another community? Ask us about local availability.</span>
+          <span>Looking somewhere else? Ask the PRIME team.</span>
         </div>
       </section>
 
@@ -254,7 +254,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <MobileActionBar alertsHref="/home-valuation/" primaryLabel="What's my property worth?" />
+      <MobileActionBar alertsHref="/home-valuation/" primaryLabel="What's my home worth?" />
     </>
   );
 }
@@ -270,6 +270,7 @@ async function FeaturedHomes() {
     : await searchActiveResidential({ city: 'London', asset: 'residential', transaction: 'sale' }, { env: process.env });
   const mix = featuredMix(feed.listings);
   const featured: FeaturedCard[] = showingPrime ? primeListings : (feed.live ? mix.listings : []);
+  const featuredError = !prime.available && !feed.available;
   return (
     <>
       <div className="hc-section-head">
@@ -295,9 +296,9 @@ async function FeaturedHomes() {
             </article>
           ))}
         </div>
-      ) : (
-        <p role="status">Featured homes will appear here when the search returns them.</p>
-      )}
+      ) : featuredError ? (
+        <p role="status">Featured listings are unavailable right now.</p>
+      ) : null}
       <p className="featured-links">
         <Link href="/featured-listings/">View PRIME featured listings</Link>
         <Link href="/listings/">Browse all listings</Link>

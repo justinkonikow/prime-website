@@ -55,10 +55,10 @@ export function SpecialistInquiry({
       const data = await response.json();
       if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: 'specialist', source_page: sourcePage, asset_class: assetClass, area });
       setStatus(!response.ok || data.ok === false
-        ? (data.error || 'The inquiry was not saved. Call 519 473 9992.')
+        ? (data.error || 'The inquiry was not saved. Call 519-473-9992.')
         : 'Thank you. The PRIME team has your question. Reference ' + data.reference);
     } catch {
-      setStatus('The inquiry was not saved. Call 519 473 9992 or email info@primebrokerage.ca.');
+      setStatus('The inquiry was not saved. Call 519-473-9992 or email info@primebrokerage.ca.');
     } finally {
       setPending(false);
     }

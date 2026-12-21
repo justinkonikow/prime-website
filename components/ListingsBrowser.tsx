@@ -111,7 +111,7 @@ function writeUrl(action: string, params: URLSearchParams) {
   window.history.replaceState(null, '', next);
 }
 
-export function ListingsBrowser({ initial, feed, action = '/listings/' }: { initial: Record<string, string>; feed: ActiveFeed; action?: string }) {
+export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnly = false }: { initial: Record<string, string>; feed: ActiveFeed; action?: string; primeOnly?: boolean }) {
   const asset = initial.asset || 'residential';
   const transaction = initial.transaction || 'sale';
   const offFeed = asset === 'recreational';
@@ -262,7 +262,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/' }: { init
       ) : feedState.available && (feedState.live || view === 'map') ? (
         <div>
           <div className="results-head">
-            <p data-listing-count="true">{!feedState.live ? 'No active listings in this map area. Move the map and search this area again.' : feedState.capped ? 'Showing current listings from Ontario brokerages. Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>Showing current listings from Ontario brokerages. <strong>{feedState.count.toLocaleString('en-CA')}</strong> {asset === 'residential' && transaction === 'sale' ? 'active residential listing' : 'active listing'}{feedState.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
+            <p data-listing-count="true">{!feedState.live ? 'No active listings in this map area. Move the map and search this area again.' : feedState.capped ? (primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.') + ' Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>{primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.'} <strong>{feedState.count.toLocaleString('en-CA')}</strong> {asset === 'residential' && transaction === 'sale' ? 'active residential listing' : 'active listing'}{feedState.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
             <div className="results-tools">
               <label>Sort
                 <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>

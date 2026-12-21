@@ -2,6 +2,7 @@ import { seoMetadata, SeoPage } from '../../../../components/SeoPage';
 import { dynamicPages } from '../../../../lib/seo-catalog.mjs';
 
 export const dynamicParams = false;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return dynamicPages(3).map(page => ({

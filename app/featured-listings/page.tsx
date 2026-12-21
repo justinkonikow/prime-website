@@ -33,7 +33,7 @@ export default async function FeaturedListingsPage({ searchParams }: { searchPar
       <h1>PRIME Featured Listings</h1>
       <p>Active residential, commercial, farm, and lease properties listed by PRIME Real Estate Brokerage. Looking for the full market? Search active listings from every brokerage on our <Link href="/listings/">main listings page</Link>.</p>
       {listings.length || filtered ? (
-        <ListingsBrowser initial={{ ...initial, asset, transaction }} feed={feed} action="/featured-listings/" />
+        <ListingsBrowser initial={{ ...initial, asset, transaction }} feed={feed} action="/featured-listings/" primeOnly />
       ) : (
         <div role="status" className="notice">
           <p>Our newest brokerage listings are being synced to this feed. In the meantime, browse all active listings across the market or reach out and our team will send you PRIME&apos;s current inventory directly.</p>

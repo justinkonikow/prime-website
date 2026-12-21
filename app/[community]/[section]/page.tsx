@@ -3,6 +3,7 @@ import { pilotFor } from '../../../components/pilots/registry';
 import { dynamicPages } from '../../../lib/seo-catalog.mjs';
 
 export const dynamicParams = false;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return dynamicPages(2).map(page => ({ community: page.segments[0], section: page.segments[1] }));

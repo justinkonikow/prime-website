@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({
       ok: false,
-      error: 'Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca.',
+      error: 'Your inquiry could not be saved. Please call 519-473-9992 or email info@primebrokerage.ca.',
     }, { status: 503 });
   }
 }

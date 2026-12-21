@@ -69,7 +69,7 @@ test('review text cleanup keeps the English translation and maps star names', ()
   assert.equal(cleanReviewComment('Can&#39;t beat the team.'), "Can't beat the team.");
   assert.equal(reviewMonthLabel('2026-11-30T15:00:00Z'), 'Nov 2026');
   assert.equal(readAllLabel(142), 'Read all 142 reviews on Google');
-  assert.equal(readAllLabel(null), 'Read all 140+ reviews on Google');
+  assert.equal(readAllLabel(null), 'Read all 142 reviews on Google');
   assert.doesNotMatch(readAllLabel(142), /\u2014|\u2013/);
 });
 
@@ -351,7 +351,7 @@ test('the reviews route and the home feed stay free of secrets and partnership c
   const live = await fs.readFile('components/LiveReviews.tsx', 'utf8');
   assert.match(live, /data-reviews-source=\{source\}/);
   assert.match(live, /\/api\/google-reviews\//);
-  assert.match(block, /5\.0 from 140\+ Google reviews/);
+  assert.match(block, /5\.0 from 142 Google reviews/);
   assert.match(block, /Reviews from Google/);
   assert.doesNotMatch(block, /reviewFeed\(/);
   assert.match(feed, /See all reviews on Google/);

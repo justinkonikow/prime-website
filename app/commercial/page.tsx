@@ -29,7 +29,7 @@ export default function CommercialPage() {
       lede="Commercial real estate starts with the business, not the building."
       actions={[
         { href: '#area-alert', label: 'Talk with a commercial specialist' },
-        { href: '/home-valuation/?type=commercial&area=Southwestern%20Ontario', label: "What's my property worth?", secondary: true },
+        { href: '/home-valuation/?type=commercial&area=Southwestern%20Ontario', label: "What's my home worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=commercial&area=Southwestern%20Ontario"
       path="/commercial/"

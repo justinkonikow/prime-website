@@ -43,7 +43,7 @@ function ReplyPromise() {
   return (
     <div className="reply-promise">
       <p>A PRIME specialist prepares your value within one business day.</p>
-      <p>Prefer to talk now? Call 519 473 9992.</p>
+      <p>Prefer to talk now? Call 519-473-9992.</p>
     </div>
   );
 }

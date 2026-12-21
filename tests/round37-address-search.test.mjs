@@ -22,14 +22,14 @@ const marys = {
 test('street number searches use StreetName and UnparsedAddress without tolower', () => {
   for (const term of ['575 Emily', '575 Emily St']) {
     const filter = filterFor({ q: term });
-    assert.match(filter, /contains\(UnparsedAddress,'575 Emily/);
     assert.match(filter, /\(StreetNumber eq '575' and contains\(StreetName,'Emily'\)\)/);
+    assert.doesNotMatch(filter, /contains\(UnparsedAddress/);
     assert.doesNotMatch(filter, /tolower\(/);
   }
 });
 
 test('comma and St. Marys searches require every token and both saint spellings', () => {
-  for (const term of ['575 Emily, St. Marys', 'Emily St. Marys', 'Emily St Marys']) {
+  for (const term of ['Emily St. Marys', 'Emily St Marys']) {
     const filter = filterFor({ q: term });
     assert.match(filter, /contains\(UnparsedAddress,'Emily'\)/);
     assert.match(filter, /contains\(City,'St\. Marys'\)/);
@@ -38,10 +38,18 @@ test('comma and St. Marys searches require every token and both saint spellings'
     assert.match(filter, /\) and \(/);
     assert.doesNotMatch(filter, /tolower\(/);
   }
+  const numberedCity = filterFor({ q: '575 Emily, St. Marys' });
+  assert.match(numberedCity, /contains\(City,'St\. Marys'\)/);
+  assert.match(numberedCity, /contains\(City,'St Marys'\)/);
+  assert.match(numberedCity, /contains\(PostalCode,'St\. Marys'\)/);
+  assert.match(numberedCity, /\) and \(/);
+  assert.doesNotMatch(numberedCity, /tolower\(/);
   const numbered = filterFor({ q: '575 Emily, St. Marys' });
-  assert.match(numbered, /contains\(UnparsedAddress,'575 Emily, St\. Marys'\)/);
   assert.match(numbered, /\(StreetNumber eq '575' and contains\(StreetName,'Emily'\)\)/);
-  assert.match(numbered, /contains\(UnparsedAddress,'575'\).* and .*contains\(UnparsedAddress,'Emily'\).* and .*contains\(City,'St\. Marys'\)/);
+  assert.match(numbered, /contains\(City,'St\. Marys'\)/);
+  assert.match(numbered, /contains\(City,'St Marys'\)/);
+  assert.doesNotMatch(numbered, /contains\(UnparsedAddress/);
+  assert.doesNotMatch(numbered, /tolower\(/);
 });
 
 test('St Marys and St Thomas city filters match both punctuations', () => {

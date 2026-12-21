@@ -46,6 +46,7 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
   const hidden = page.assetClass === 'farms_land' || page.path.includes('/farms');
   const countArea = hidden ? '' : countKeyFor(page.path);
   const grandBendIntro = 'Grand Bend is Lake Huron\'s beach town in the Municipality of Lambton Shores. The main beach, the marina, and the shops sit where the Ausable River meets the lake, with year-round homes, cottages, and the beach communities around them. Pinery Provincial Park is just south of town.';
+  const londonIntro = 'London is PRIME\'s home market. Buyers and sellers look across established neighbourhoods, new builds, commercial corridors, and investment properties, and nearby Middlesex County communities are part of the same search. Homes, commercial property, and land are separate searches.';
   return (
     <AreaPilot
       image={hero.src}
@@ -56,7 +57,7 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
       cta={{ href: '#specialist', label: 'Ask a ' + name + ' specialist' }}
       worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
       guide=""
-      intro={page.path === '/grand-bend/' ? grandBendIntro : (page.pageTemplate === 'community_asset' ? copy.intro : '')}
+      intro={page.path === '/grand-bend/' ? grandBendIntro : page.path === '/london/' ? londonIntro : (page.pageTemplate === 'community_asset' ? copy.intro : '')}
       copyApproved={false}
       specialist={specialist}
       stats={null}

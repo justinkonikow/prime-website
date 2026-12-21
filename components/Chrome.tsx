@@ -36,14 +36,20 @@ const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', '
 
 export function contextBar(pathname: string) {
   const path = (pathname || '/').split('?')[0];
-  if (path.includes('commercial') || path.startsWith('/investing')) {
+  if (path.startsWith('/investing')) {
+    return { href: '/contact-us/', label: 'Talk with an investment specialist' };
+  }
+  if (path.includes('commercial')) {
     return { href: '/contact-us/', label: 'Talk with a commercial specialist' };
+  }
+  if (path.startsWith('/farms')) {
+    return { href: '/farms/#area-alert', label: 'Talk with a farm specialist' };
   }
   const head = path.split('/').filter(Boolean)[0] || '';
   if (SEARCH_ROUTES.has(head) || (head && !CONTENT_ROUTES.has(head))) {
     return { href: '/alerts/', label: 'Ask PRIME to watch' };
   }
-  return { href: '/home-valuation/', label: "What's my property worth?" };
+  return { href: '/home-valuation/', label: "What's my home worth?" };
 }
 
 export function Chrome({ children, notices = null }: { children: React.ReactNode; notices?: React.ReactNode }) {
@@ -97,7 +103,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
-          <a href="tel:+15194739992">519 473 9992</a>
+          <a href="tel:+15194739992">519-473-9992</a>
           <div className="nav-menu-actions">
             <Link className="btn btn--primary" href="/home-valuation/" onClick={() => setOpen(false)}>Home valuation</Link>
             <a className="btn btn--secondary" href="tel:+15194739992">Call</a>
@@ -139,7 +145,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           {notices}
         </div>
         <div className="footer-base">
-          <span>primebrokerage.ca · <a href="tel:+15194739992">519 473 9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
+          <span>primebrokerage.ca · <a href="tel:+15194739992">519-473-9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
           <span>© {year} PRIME Real Estate Brokerage</span>
         </div>
       </footer>

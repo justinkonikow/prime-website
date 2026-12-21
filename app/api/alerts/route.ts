@@ -13,6 +13,6 @@ export async function POST(request: Request) {
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Invalid alert.';
     const status = /email|consent|name|Invalid/.test(message) ? 400 : 503;
-    return NextResponse.json({ ok: false, error: status === 400 ? message : 'The alert could not be saved. Call 519 473 9992.' }, { status });
+    return NextResponse.json({ ok: false, error: status === 400 ? message : 'The alert could not be saved. Call 519-473-9992.' }, { status });
   }
 }

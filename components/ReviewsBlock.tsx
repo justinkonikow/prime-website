@@ -10,7 +10,7 @@ type CuratedQuote = {
   text: string;
 };
 
-const FALLBACK_LINE = '5.0 from 140+ Google reviews';
+const FALLBACK_LINE = '5.0 from 142 Google reviews';
 
 export async function ReviewsBlock({ quotes = [] }: { quotes?: CuratedQuote[] }) {
   const curated = quotes.length ? quotes : GOOGLE_QUOTES;
@@ -24,7 +24,7 @@ export async function ReviewsBlock({ quotes = [] }: { quotes?: CuratedQuote[] })
       cards={cards}
       summary={{
         rating: '5.0',
-        countLabel: '140+ Google reviews',
+        countLabel: '142 Google reviews',
         mapsUrl,
         line: FALLBACK_LINE,
         order: '',

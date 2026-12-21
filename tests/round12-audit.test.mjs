@@ -97,7 +97,7 @@ test('Places details uses a 24 hour cache and the review field mask only', async
 
 test('badges keep the confirmed lines and show Consumer Choice without a year', async () => {
   const items = proofItems(reviewsFallback(), {});
-  assert.equal(items.includes('5.0 from 140+ Google reviews'), true);
+  assert.equal(items.includes('5.0 from 142 Google reviews'), true);
   assert.equal(items.includes('The PRIME platform since 2015'), true);
   assert.equal(items.includes('Consumer Choice Award: Commercial Brokerage of the Year'), false);
   assert.equal(commercialAwardProof({}), 'Consumer Choice Award: Commercial Brokerage of the Year');
@@ -142,7 +142,7 @@ test('marketing pages do not mount agent faces, and founders stay on about and t
   assert.match(css, /\.reviews-clone \{ display: none; \}/);
   assert.match(marquee, /See all reviews on Google/);
   assert.match(block, /Reviews from Google/);
-  assert.match(block, /5\.0 from 140\+ Google reviews/);
+  assert.match(block, /5\.0 from 142 Google reviews/);
   assert.match(proof, /data-reviews=\{place\.live \? 'live' : 'fallback'\}/);
   assert.doesNotMatch(proof, /reviews-score/);
 });

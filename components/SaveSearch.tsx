@@ -97,7 +97,7 @@ export function SaveSearch({
       setDone(true);
       return;
     }
-    setStatus(body.error || 'PRIME could not save that request. Call 519 473 9992.');
+    setStatus(body.error || 'PRIME could not save that request. Call 519-473-9992.');
   }
 
   if (done) {
@@ -105,7 +105,7 @@ export function SaveSearch({
       <div className="thank-you" role="status">
         <p>Thanks. A PRIME specialist will email you matching properties. This isn't an automated alert.</p>
         <p>You can expect a reply within one business day.</p>
-        <p><a className="button" href="tel:+15194739992">Call 519 473 9992</a></p>
+        <p><a className="button" href="tel:+15194739992">Call 519-473-9992</a></p>
       </div>
     );
   }

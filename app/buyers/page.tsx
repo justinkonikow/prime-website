@@ -12,8 +12,8 @@ export default function BuyersPage() {
   return (
     <main className="page narrow form-page">
       <div className="eyebrow">Buyers</div>
-      <h1>Search homes, then see sold prices with a free account.</h1>
-      <p>Start with the search. Active listings stay open. Sold prices stay behind a free account.</p>
+      <h1>Find your next home across Southwestern Ontario.</h1>
+      <p>Search active listings from brokerages across Ontario on the list or map. Create a free account anytime to compare sold prices, or ask a PRIME specialist to watch your search for you.</p>
       <HomeSearch status="Search active listings from brokerages across Ontario, or ask our team to look for you." showValue={false} />
       <h2>How a PRIME search works</h2>
       <ul className="what-you-get">
@@ -26,7 +26,7 @@ export default function BuyersPage() {
         {' '}
         <Link className="button secondary" href="/account/">Log in</Link>
       </p>
-      <p><Link href="/communities/">Browse communities</Link> · <Link href="/home-valuation/">What is my home worth?</Link></p>
+      <p><Link href="/communities/">Browse communities</Link> · <Link href="/home-valuation/">What&apos;s my home worth?</Link></p>
       <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
     </main>
   );
