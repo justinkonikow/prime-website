@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { AGENTS } from '../lib/roster.mjs';
 import { Founders } from './Founders';
 import { LeadForm } from './LeadForm';
@@ -32,14 +31,14 @@ export function TeamGrid() {
       <section className="agent-grid" aria-labelledby="team-heading">
         {AGENTS.map((agent, index) => (
           <article className="agent-card" key={agent.slug}>
-            <Link className="agent-card-link" href={'/agents/' + agent.slug + '/'} aria-label={`Open ${agent.name}'s profile`}>
+            <div className="agent-card-link">
               <div className="frame">
                 <img src={agent.photo} alt={agent.name} />
                 <span className="num">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <strong>{agent.name}</strong>
               <div className="title">{agent.title}</div>
-            </Link>
+            </div>
             <div className="agent-social">
               {SOCIAL.map(item => (
                 <a key={item.label} href={item.href} aria-label={item.label} target="_blank" rel="noopener noreferrer">

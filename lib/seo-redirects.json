@@ -1,5 +1,100 @@
 [
   {
+    "source": "/agents/adnan-selimovic",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/alana-pawlaszyk",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/alex-bejenaru",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/betty-fordyce",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/julie-varley",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/justin-konikow",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/kellan-paniccia",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/kimberley-depencier",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/kyle-henry",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/lynette-gonyou",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/nathan-smith",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/nolan-edmonds",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/rob-james-pelchat",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/rob-sutherland",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/roger-horvath",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/ryan-mclean",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/sam-gerofsky",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/sandra-chenier",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/trevor-tyson",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
     "source": "/aios-custom-idx-broker-details-page",
     "destination": "https://www.primebrokerage.ca/listings/",
     "statusCode": 301
@@ -316,7 +411,7 @@
   },
   {
     "source": "/property-states/canada",
-    "destination": "https://www.primebrokerage.ca/",
+    "destination": "https://www.primebrokerage.ca/communities/",
     "statusCode": 301
   },
   {
@@ -401,7 +496,7 @@
   },
   {
     "source": "/sitemap",
-    "destination": "https://www.primebrokerage.ca/",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
     "statusCode": 301
   },
   {
@@ -412,6 +507,181 @@
   {
     "source": "/what-is-my-home-worth",
     "destination": "https://www.primebrokerage.ca/home-valuation/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/amanda-pittao",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/nick-vergeer",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/jon-baker",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/mark-tyson",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/taylor-majerle",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents/jodie-baker",
+    "destination": "https://www.primebrokerage.ca/our-team/",
+    "statusCode": 301
+  },
+  {
+    "source": "/post-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/page-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-neighborhood-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-agents-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-listings-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-rm-buyers-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-rm-financing-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/aios-rm-sellers-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/idx-wrapper-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/idx_page-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/category-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-types-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-statuses-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/property-states-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/author-sitemap.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/sitemap_index.xml",
+    "destination": "https://www.primebrokerage.ca/sitemap.xml",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/grand-bend-homes",
+    "destination": "https://www.primebrokerage.ca/grand-bend/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/bayfield-homes",
+    "destination": "https://www.primebrokerage.ca/bayfield/residential/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/london-commercial",
+    "destination": "https://www.primebrokerage.ca/london/commercial/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/byron",
+    "destination": "https://www.primebrokerage.ca/london/byron/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/goderich-waterfront",
+    "destination": "https://www.primebrokerage.ca/goderich/waterfront/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/lake-huron-waterfront",
+    "destination": "https://www.primebrokerage.ca/waterfront/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/huron-county-farms",
+    "destination": "https://www.primebrokerage.ca/huron-county/farms/",
+    "statusCode": 301
+  },
+  {
+    "source": "/areas/south-huron-farms",
+    "destination": "https://www.primebrokerage.ca/south-huron/farms/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/chatham",
+    "destination": "https://www.primebrokerage.ca/chatham-kent/",
+    "statusCode": 301
+  },
+  {
+    "source": "/communities/woodstock",
+    "destination": "https://www.primebrokerage.ca/oxford-county/",
+    "statusCode": 301
+  },
+  {
+    "source": "/contact",
+    "destination": "https://www.primebrokerage.ca/contact-us/",
+    "statusCode": 301
+  },
+  {
+    "source": "/privacy",
+    "destination": "https://www.primebrokerage.ca/prime-privacy-policy/",
+    "statusCode": 301
+  },
+  {
+    "source": "/agents",
+    "destination": "https://www.primebrokerage.ca/our-team/",
     "statusCode": 301
   },
   {
@@ -512,36 +782,6 @@
   {
     "source": "/communities/ailsa-craig",
     "destination": "https://www.primebrokerage.ca/ailsa-craig/",
-    "statusCode": 301
-  },
-  {
-    "source": "/communities/chatham",
-    "destination": "https://www.primebrokerage.ca/chatham-kent/",
-    "statusCode": 301
-  },
-  {
-    "source": "/communities/woodstock",
-    "destination": "https://www.primebrokerage.ca/oxford-county/",
-    "statusCode": 301
-  },
-  {
-    "source": "/contact",
-    "destination": "https://www.primebrokerage.ca/contact-us/",
-    "statusCode": 301
-  },
-  {
-    "source": "/privacy",
-    "destination": "https://www.primebrokerage.ca/prime-privacy-policy/",
-    "statusCode": 301
-  },
-  {
-    "source": "/agents",
-    "destination": "https://www.primebrokerage.ca/our-team/",
-    "statusCode": 301
-  },
-  {
-    "source": "/agents/amanda-pittao",
-    "destination": "https://www.primebrokerage.ca/our-team/",
     "statusCode": 301
   },
   {

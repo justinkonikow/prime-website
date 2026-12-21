@@ -85,7 +85,7 @@ test('team pages do not publish direct agent emails, direct phones, or the old L
   assert.equal(team.includes('Open a profile to contact someone directly'), false);
   assert.match(team, /Connect with PRIME/);
   const profile = await fs.readFile('app/agents/[slug]/page.tsx', 'utf8');
-  assert.match(profile, /Connect with PRIME/);
+  assert.match(profile, /permanentRedirect\('\/our-team\/'\)/);
   assert.equal(profile.includes('Contact this agent'), false);
   assert.equal(profile.includes('Reach '), false);
   const roster = await fs.readFile('lib/roster.mjs', 'utf8');

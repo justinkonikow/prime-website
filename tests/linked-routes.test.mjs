@@ -31,7 +31,7 @@ function hasPage(value) {
   const parts = bare.split('/').filter(Boolean);
   if (parts.length === 0) return fs.existsSync('app/page.tsx');
   if (fs.existsSync(path.join('app', ...parts, 'page.tsx'))) return true;
-  if (parts[0] === 'agents' && parts.length === 2 && AGENTS.some(agent => agent.slug === parts[1])) return true;
+  if (parts[0] === 'agents' && parts.length === 2) return false;
   if (parts[0] === 'listings' && parts.length === 2) return true;
   if (parts[0] === 'blog' && parts.length <= 2) return fs.existsSync(parts.length === 1 ? 'app/blog/page.tsx' : 'app/blog/[slug]/page.tsx');
   if (parts[0] === 'new-development' && parts.length === 2) return fs.existsSync('app/new-development/[slug]/page.tsx');

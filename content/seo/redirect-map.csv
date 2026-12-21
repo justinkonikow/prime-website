@@ -1,24 +1,24 @@
 source_url,source_site,page_type,new_url,http_status,notes
 https://www.primebrokerage.ca/,primebrokerage.ca,home,/,none,Same URL. No redirect.
-https://www.primebrokerage.ca/agents/adnan-selimovic/,primebrokerage.ca,agent profile,/agents/adnan-selimovic/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/alana-pawlaszyk/,primebrokerage.ca,agent profile,/agents/alana-pawlaszyk/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/alex-bejenaru/,primebrokerage.ca,agent profile,/agents/alex-bejenaru/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/betty-fordyce/,primebrokerage.ca,agent profile,/agents/betty-fordyce/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/julie-varley/,primebrokerage.ca,agent profile,/agents/julie-varley/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/justin-konikow/,primebrokerage.ca,agent profile,/agents/justin-konikow/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/kellan-paniccia/,primebrokerage.ca,agent profile,/agents/kellan-paniccia/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/kimberley-depencier/,primebrokerage.ca,agent profile,/agents/kimberley-depencier/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/kyle-henry/,primebrokerage.ca,agent profile,/agents/kyle-henry/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/lynette-gonyou/,primebrokerage.ca,agent profile,/agents/lynette-gonyou/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/nathan-smith/,primebrokerage.ca,agent profile,/agents/nathan-smith/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/nolan-edmonds/,primebrokerage.ca,agent profile,/agents/nolan-edmonds/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/rob-james-pelchat/,primebrokerage.ca,agent profile,/agents/rob-james-pelchat/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/rob-sutherland/,primebrokerage.ca,agent profile,/agents/rob-sutherland/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/roger-horvath/,primebrokerage.ca,agent profile,/agents/roger-horvath/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/ryan-mclean/,primebrokerage.ca,agent profile,/agents/ryan-mclean/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/sam-gerofsky/,primebrokerage.ca,agent profile,/agents/sam-gerofsky/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/sandra-chenier/,primebrokerage.ca,agent profile,/agents/sandra-chenier/,none,"Same URL. Profile pages are protected URLs, not listing content."
-https://www.primebrokerage.ca/agents/trevor-tyson/,primebrokerage.ca,agent profile,/agents/trevor-tyson/,none,"Same URL. Profile pages are protected URLs, not listing content."
+https://www.primebrokerage.ca/agents/adnan-selimovic/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/alana-pawlaszyk/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/alex-bejenaru/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/betty-fordyce/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/julie-varley/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/justin-konikow/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/kellan-paniccia/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/kimberley-depencier/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/kyle-henry/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/lynette-gonyou/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/nathan-smith/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/nolan-edmonds/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/rob-james-pelchat/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/rob-sutherland/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/roger-horvath/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/ryan-mclean/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/sam-gerofsky/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/sandra-chenier/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
+https://www.primebrokerage.ca/agents/trevor-tyson/,primebrokerage.ca,agent profile,/our-team/,301,"Approved Dec 21, 2026. Individual agent pages redirect to the team page."
 https://www.primebrokerage.ca/aios-custom-idx-broker-details-page/,primebrokerage.ca,plugin page,/listings/,301,
 https://www.primebrokerage.ca/aios-custom-idx-broker-global-page/,primebrokerage.ca,plugin page,/listings/,301,
 https://www.primebrokerage.ca/aios-custom-idx-broker-saved-link-page/,primebrokerage.ca,plugin page,/listings/,301,
@@ -57,16 +57,16 @@ https://www.primebrokerage.ca/idx-wrapper/properties/,primebrokerage.ca,plugin p
 https://www.primebrokerage.ca/investing/,primebrokerage.ca,service page,/investing/,none,"keep URL, P3 refresh"
 https://www.primebrokerage.ca/listings/10-poole-crescent-st-thomas-on/,primebrokerage.ca,sold listing,/st-thomas/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/10223-pinetree-drive-grand-bend-ontario-n0m-1t0/,primebrokerage.ca,sold listing,/grand-bend/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
-https://www.primebrokerage.ca/listings/10224-lakeview-avenue/,primebrokerage.ca,listing detail,/listings/10224-lakeview-avenue/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
+https://www.primebrokerage.ca/listings/10224-lakeview-avenue/,primebrokerage.ca,listing detail,/grand-bend/waterfront/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
 https://www.primebrokerage.ca/listings/10607-glendon-drive-komoka-ontario-n0l-1r0/,primebrokerage.ca,sold listing,/middlesex-county/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
-https://www.primebrokerage.ca/listings/134-lake-margaret-trail/,primebrokerage.ca,listing detail,/listings/134-lake-margaret-trail/,301,"Use if the listing is live at launch. If sold or expired by then, send to /st-thomas/"
+https://www.primebrokerage.ca/listings/134-lake-margaret-trail/,primebrokerage.ca,listing detail,/st-thomas/,301,"Use if the listing is live at launch. If sold or expired by then, send to /st-thomas/"
 https://www.primebrokerage.ca/listings/1963-whippoorwill-place-london-on-n6g-5l7/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/3442-silverleaf-chase-london-on/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/3497-singleton-avenue-london-on-n6l-0c5/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/42-scottsdale-street-london-on-n6p-1c7/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/49-compass-trail-port-stanley/,primebrokerage.ca,sold listing,/port-stanley/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
-https://www.primebrokerage.ca/listings/49-gill-road/,primebrokerage.ca,listing detail,/listings/49-gill-road/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
-https://www.primebrokerage.ca/listings/558-crumlin-sideroad/,primebrokerage.ca,listing detail,/listings/558-crumlin-sideroad/,301,"Use if the listing is live at launch. If sold or expired by then, send to /london/vacant-land/"
+https://www.primebrokerage.ca/listings/49-gill-road/,primebrokerage.ca,listing detail,/grand-bend/waterfront/,301,"Use if the listing is live at launch. If sold or expired by then, send to /grand-bend/waterfront/"
+https://www.primebrokerage.ca/listings/558-crumlin-sideroad/,primebrokerage.ca,listing detail,/london/vacant-land/,301,"Use if the listing is live at launch. If sold or expired by then, send to /london/vacant-land/"
 https://www.primebrokerage.ca/listings/61-deer-ridge-lane-huron-bluewater-ontario/,primebrokerage.ca,new development,/new-development/the-chase-at-deer-ridge-bayfield/,301,Development project page
 https://www.primebrokerage.ca/listings/7292-leighton-drive-port-franks-on-n0m-2l0/,primebrokerage.ca,sold listing,/port-franks/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
 https://www.primebrokerage.ca/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4/,primebrokerage.ca,sold listing,/london/residential/,301,Sold listing: do not carry a thin detail page forward. Send to the community page. Keep a detail page only if board rules permit public sold display.
@@ -90,7 +90,7 @@ https://www.primebrokerage.ca/new-development-template/,primebrokerage.ca,templa
 https://www.primebrokerage.ca/new-development/,primebrokerage.ca,service page,/new-development/,none,same URL
 https://www.primebrokerage.ca/our-agents/,primebrokerage.ca,team,/our-team/,301,
 https://www.primebrokerage.ca/prime-privacy-policy/,primebrokerage.ca,legal,/prime-privacy-policy/,none,same URL
-https://www.primebrokerage.ca/property-states/canada/,primebrokerage.ca,taxonomy archive,/,301,thin archive
+https://www.primebrokerage.ca/property-states/canada/,primebrokerage.ca,taxonomy archive,/communities/,301,"Approved Dec 21, 2026."
 https://www.primebrokerage.ca/property-states/ontario/,primebrokerage.ca,taxonomy archive,/communities/,301,thin archive
 https://www.primebrokerage.ca/property-statuses/for-sale/,primebrokerage.ca,taxonomy archive,/listings/,301,
 https://www.primebrokerage.ca/property-statuses/sold/,primebrokerage.ca,taxonomy archive,/listings/,301,sold search only if data agreement permits public sold display
@@ -109,7 +109,7 @@ https://www.primebrokerage.ca/seller/prepare-to-sell/,primebrokerage.ca,seller g
 https://www.primebrokerage.ca/seller/select-an-agent-price/,primebrokerage.ca,seller guide,/sellers/,301,Thin template pages consolidated into the seller hub
 https://www.primebrokerage.ca/sellers/,primebrokerage.ca,seller hub,/sellers/,none,same URL; old page was canonicalised to /seller/deciding-to-sell/
 https://www.primebrokerage.ca/signs-that-now-is-the-time-to-sell-your-home/,primebrokerage.ca,blog,/blog/signs-that-now-is-the-time-to-sell-your-home/,301,slug matches the prototype sitemap
-https://www.primebrokerage.ca/sitemap/,primebrokerage.ca,html sitemap,/,301,Replaced by XML sitemaps and /communities/
+https://www.primebrokerage.ca/sitemap/,primebrokerage.ca,html sitemap,/sitemap.xml,301,"Approved Dec 21, 2026."
 https://www.primebrokerage.ca/test-2/,primebrokerage.ca,test page,(none),410,Return 410
 https://www.primebrokerage.ca/test/,primebrokerage.ca,test page,(none),410,Return 410
 https://www.primebrokerage.ca/testimonials/,primebrokerage.ca,service page,/testimonials/,none,"keep as short page, or fold into /our-team/ later"
@@ -156,3 +156,58 @@ https://primebrokerage.idxbroker.com/i/perth-county,primebrokerage.idxbroker.com
 https://primebrokerage.idxbroker.com/i/investments-homes-for-sale,primebrokerage.idxbroker.com (third party host),idx community page,/investing/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
 https://primebrokerage.idxbroker.com/i/land-listings,primebrokerage.idxbroker.com (third party host),idx community page,/vacant-land/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
 https://primebrokerage.idxbroker.com/i/residential-homes-for-sale-2,primebrokerage.idxbroker.com (third party host),idx community page,/residential/,n/a,"PRIME cannot 301 a third-party host. Action: (1) replace every link to this URL on the new site with the new page, (2) in the IDX Broker dashboard unpublish the page or, if available, set its canonical and noindex to the new URL, (3) keep it out of the new sitemaps. Indexation not verified."
+https://www.primebrokerage.ca/agents/amanda-pittao/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/nick-vergeer/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/jon-baker/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/mark-tyson/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/taylor-majerle/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/jodie-baker/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/post-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/page-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-neighborhood-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-agents-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-listings-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-rm-buyers-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-rm-financing-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/aios-rm-sellers-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/idx-wrapper-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/idx_page-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/category-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/property-types-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/property-statuses-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/property-states-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/author-sitemap.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/sitemap_index.xml,primebrokerage.ca,approved redirect,/sitemap.xml,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/grand-bend-homes/,primebrokerage.ca,approved redirect,/grand-bend/residential/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/bayfield-homes/,primebrokerage.ca,approved redirect,/bayfield/residential/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/london-commercial/,primebrokerage.ca,approved redirect,/london/commercial/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/byron/,primebrokerage.ca,approved redirect,/london/byron/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/goderich-waterfront/,primebrokerage.ca,approved redirect,/goderich/waterfront/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/lake-huron-waterfront/,primebrokerage.ca,approved redirect,/waterfront/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/huron-county-farms/,primebrokerage.ca,approved redirect,/huron-county/farms/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/areas/south-huron-farms/,primebrokerage.ca,approved redirect,/south-huron/farms/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/chatham/,primebrokerage.ca,approved redirect,/chatham-kent/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/woodstock/,primebrokerage.ca,approved redirect,/oxford-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/contact/,primebrokerage.ca,approved redirect,/contact-us/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/privacy/,primebrokerage.ca,approved redirect,/prime-privacy-policy/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/agents/,primebrokerage.ca,approved redirect,/our-team/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/grand-bend/,primebrokerage.ca,approved redirect,/grand-bend/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/lambton-shores/,primebrokerage.ca,approved redirect,/lambton-shores/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/bayfield/,primebrokerage.ca,approved redirect,/bayfield/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/huron-county/,primebrokerage.ca,approved redirect,/huron-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/long-point/,primebrokerage.ca,approved redirect,/long-point/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/port-franks/,primebrokerage.ca,approved redirect,/port-franks/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/exeter/,primebrokerage.ca,approved redirect,/exeter/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/london/,primebrokerage.ca,approved redirect,/london/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/sarnia/,primebrokerage.ca,approved redirect,/sarnia/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/st-thomas/,primebrokerage.ca,approved redirect,/st-thomas/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/port-stanley/,primebrokerage.ca,approved redirect,/port-stanley/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/elgin-county/,primebrokerage.ca,approved redirect,/elgin-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/middlesex-county/,primebrokerage.ca,approved redirect,/middlesex-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/oxford-county/,primebrokerage.ca,approved redirect,/oxford-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/perth-county/,primebrokerage.ca,approved redirect,/perth-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/norfolk-county/,primebrokerage.ca,approved redirect,/norfolk-county/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/chatham-kent/,primebrokerage.ca,approved redirect,/chatham-kent/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/lucan/,primebrokerage.ca,approved redirect,/lucan/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/ilderton/,primebrokerage.ca,approved redirect,/ilderton/,301,"Approved Dec 21, 2026."
+https://www.primebrokerage.ca/communities/ailsa-craig/,primebrokerage.ca,approved redirect,/ailsa-craig/,301,"Approved Dec 21, 2026."

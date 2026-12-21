@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getRequestOrigin } from './lib/request-origin.mjs';
 import { hostRedirectTarget, lookupRedirect, publiclyIndexable } from './lib/seo-catalog.mjs';
+import { isGonePath, isKeepPath } from './lib/approved-redirects.mjs';
 import { slashlessApiRewrite } from './lib/api-rewrite.mjs';
 
 export function middleware(request: Request) {
@@ -8,11 +9,16 @@ export function middleware(request: Request) {
   const host = request.headers.get('host') || url.host;
   const folded = hostRedirectTarget(host, url.pathname, process.env);
   if (folded) return NextResponse.redirect(folded, 301);
+  if (isGonePath(url.pathname)) return new NextResponse('Gone', { status: 410 });
   const destination = lookupRedirect(url.pathname);
   if (destination) return NextResponse.redirect(getRequestOrigin(request) + destination, 301);
   const rewritten = slashlessApiRewrite(url.pathname);
   if (rewritten) {
     url.pathname = rewritten;
+    return NextResponse.rewrite(url);
+  }
+  if (isKeepPath(url.pathname) && url.pathname !== '/' && !url.pathname.endsWith('/')) {
+    url.pathname = url.pathname + '/';
     return NextResponse.rewrite(url);
   }
   const last = url.pathname.split('/').pop() || '';

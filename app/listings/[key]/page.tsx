@@ -10,7 +10,7 @@ import { MortgageEstimate } from '../../../components/MortgageEstimate';
 import { ViewGate } from '../../../components/ViewGate';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
-import { listingAreaFallback } from '../../../lib/seo-catalog.mjs';
+import { listingAreaFallback, lookupRedirect } from '../../../lib/seo-catalog.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -44,6 +44,8 @@ export default async function ListingDetailPage({ params, searchParams }: { para
   const query = await searchParams;
   const from = safeFrom(typeof query.from === 'string' ? query.from : '');
   const decoded = decodeURIComponent(key);
+  const mapped = lookupRedirect('/listings/' + decoded);
+  if (mapped) redirect(mapped);
   const fallback = listingAreaFallback('/listings/' + decoded);
   let result: Awaited<ReturnType<typeof getActiveResidentialListing>>;
   try {

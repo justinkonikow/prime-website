@@ -1,12 +1,5 @@
-import { pageMeta } from '../../components/seo';
-import { TeamGrid } from '../../components/TeamGrid';
-
-export const metadata = pageMeta(
-  'Our Team | PRIME Real Estate',
-  'Meet the people at PRIME Real Estate, Brokerage.',
-  '/our-team/',
-);
+import { permanentRedirect } from 'next/navigation';
 
 export default function AgentsIndex() {
-  return <TeamGrid />;
+  permanentRedirect('/our-team/');
 }

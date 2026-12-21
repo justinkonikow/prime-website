@@ -37,7 +37,7 @@ test('brand lines and area routes stay on the final addresses', () => {
     assert.equal(allPages().some(page => page.path === from + '/'), false);
     assert.equal(appRedirects().find(rule => rule.source === from).statusCode, 301);
   }
-  assert.equal(lookupRedirect('/listings/49-gill-road'), null);
+  assert.equal(lookupRedirect('/listings/49-gill-road'), '/grand-bend/waterfront/');
   assert.equal(listingAreaFallback('/listings/558-crumlin-sideroad'), '/london/vacant-land/');
   assert.equal(specialistAsk('Exeter'), 'Ask an Exeter specialist');
   assert.equal(specialistAsk('Grand Bend'), 'Ask a Grand Bend specialist');

@@ -35,12 +35,12 @@ test('the page catalog is generated from the approved page table', () => {
 test('redirects follow the map and leave the test pages off the site', () => {
   const rows = parseCsv(fs.readFileSync('content/seo/redirect-map.csv', 'utf8'));
   const current = rows.filter(row => !row.source_site.includes('idxbroker'));
-  assert.equal(current.length, 141);
+  assert.equal(current.length, 196);
   for (const omitted of OMITTED_PATHS) assert.equal(lookupRedirect(omitted), null);
   assert.equal(lookupRedirect('/all-residential'), '/residential/');
   assert.equal(lookupRedirect('/communities/london'), '/london/');
   assert.equal(lookupRedirect('/communities/woodstock'), '/oxford-county/');
-  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), null);
+  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(listingAreaFallback('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(hostRedirectTarget('commercial.primebrokerage.ca', '/sell-commercial-property', {}), null);
   assert.equal(

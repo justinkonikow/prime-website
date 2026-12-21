@@ -10,7 +10,7 @@ export function TeamStrip({ slugs }: { slugs?: string[] }) {
       <ul>
         {agents.map(agent => (
           <li key={agent.slug}>
-            <Link href={'/agents/' + agent.slug + '/'}>
+            <Link href="/our-team/">
               <img src={agent.photo} alt={agent.name + ', ' + agent.title} />
               <strong>{agent.name}</strong>
               <span>{agent.title}</span>

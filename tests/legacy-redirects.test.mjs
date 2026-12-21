@@ -20,10 +20,11 @@ test('every legacy public URL lands on a page or a redirect', async () => {
     assert.ok(target, url);
     const bare = (target.path || '/').replace(/\/+$/, '') || '/';
     if (omitted.has(bare)) {
-      assert.equal(target.status, 404, url);
+      assert.equal(target.status, 410, url);
       continue;
     }
     const location = (target.location || '').replace(/\/+$/, '') || '/';
+    if (location === '/sitemap.xml') continue;
     if (listingAreaFallback(location)) continue;
     assert.ok(pages.has(location), url + ' -> ' + location);
     if (target.status === 301) assert.notEqual(location, bare);
@@ -31,7 +32,7 @@ test('every legacy public URL lands on a page or a redirect', async () => {
   assert.equal(legacyTarget('/agents/amanda-pittao').location, '/our-team');
   assert.equal(legacyTarget('/listings/42-scottsdale-street-london-on-n6p-1c7/').location, '/london/residential');
   assert.equal(legacyTarget('/tips-for-first-time-homebuyers').location, '/blog/tips-for-first-time-homebuyers');
-  assert.equal(legacyTarget('/agents/alex-bejenaru').status, 200);
+  assert.equal(legacyTarget('/agents/alex-bejenaru').location, '/our-team');
   assert.equal(legacyTarget('/contact-us').status, 200);
   const rules = legacyRedirectRules();
   assert.equal(rules.some(rule => rule.source === '/test' || rule.source === '/test/' || rule.source.includes('rancho')), false);

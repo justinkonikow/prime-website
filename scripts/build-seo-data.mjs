@@ -271,7 +271,7 @@ export function buildSeoData() {
     if (OMITTED_PATHS.includes(from)) return;
     if (seen.has(from)) return;
     const destPath = destination.startsWith('http') ? new URL(destination).pathname : destination;
-    const dest = destPath.endsWith('/') ? destPath : destPath + '/';
+    const dest = destPath.endsWith('.xml') ? destPath : (destPath.endsWith('/') ? destPath : destPath + '/');
     if (from === dest.replace(/\/+$/, '') || from + '/' === dest) return;
     seen.add(from);
     pathRedirects.push({ source: from, destination: SITE + dest, statusCode: 301 });

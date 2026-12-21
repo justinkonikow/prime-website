@@ -1,0 +1,932 @@
+{
+  "keep": [
+    "/",
+    "/buyers/",
+    "/commercial/",
+    "/contact-us/",
+    "/farms/",
+    "/investing/",
+    "/new-development/",
+    "/prime-privacy-policy/",
+    "/residential/",
+    "/sellers/",
+    "/testimonials/"
+  ],
+  "gone": [
+    "/neighborhood/rancho-santa-fe/",
+    "/test-2/",
+    "/test/"
+  ],
+  "redirects": [
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/adnan-selimovic/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/alana-pawlaszyk/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/alex-bejenaru/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/betty-fordyce/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/julie-varley/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/justin-konikow/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/kellan-paniccia/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/kimberley-depencier/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/kyle-henry/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/lynette-gonyou/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/nathan-smith/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/nolan-edmonds/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/rob-james-pelchat/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/rob-sutherland/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/roger-horvath/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/ryan-mclean/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/sam-gerofsky/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/sandra-chenier/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/trevor-tyson/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-custom-idx-broker-details-page/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-custom-idx-broker-global-page/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-custom-idx-broker-saved-link-page/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/all-residential/",
+      "destination": "/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/author/agentimage/",
+      "destination": "/blog/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/author/justinkonilow/",
+      "destination": "/blog/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/choose-a-real-estate-agent/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/deciding-to-buy/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/escrow-inspections-appraisals/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/moving-in/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/preparing-to-buy/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/buyer/time-to-go-shopping/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/category/blog/",
+      "destination": "/blog/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/commercial/commercial-lease/",
+      "destination": "/commercial/leasing/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/connect-with-us-to-find-the-right-agent/",
+      "destination": "/contact-us/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/details-page/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/development-details-template/",
+      "destination": "/new-development/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/exclusive-listing/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/applications-processing/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/funding/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/get-pre-approved/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/getting-started/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/know-the-numbers/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/finance/shop-for-a-loan/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/financing/",
+      "destination": "/buyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/find-an-agent/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/find-my-dream-home/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/help-me-relocate/",
+      "destination": "/communities/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/idx-map-search/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/idx-wrapper/idx-wrapper/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/idx-wrapper/properties/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/10-poole-crescent-st-thomas-on/",
+      "destination": "/st-thomas/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/10223-pinetree-drive-grand-bend-ontario-n0m-1t0/",
+      "destination": "/grand-bend/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/10224-lakeview-avenue/",
+      "destination": "/grand-bend/waterfront/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/10607-glendon-drive-komoka-ontario-n0l-1r0/",
+      "destination": "/middlesex-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/134-lake-margaret-trail/",
+      "destination": "/st-thomas/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/1963-whippoorwill-place-london-on-n6g-5l7/",
+      "destination": "/london/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/3442-silverleaf-chase-london-on/",
+      "destination": "/london/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/3497-singleton-avenue-london-on-n6l-0c5/",
+      "destination": "/london/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/42-scottsdale-street-london-on-n6p-1c7/",
+      "destination": "/london/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/49-compass-trail-port-stanley/",
+      "destination": "/port-stanley/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/49-gill-road/",
+      "destination": "/grand-bend/waterfront/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/558-crumlin-sideroad/",
+      "destination": "/london/vacant-land/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/61-deer-ridge-lane-huron-bluewater-ontario/",
+      "destination": "/new-development/the-chase-at-deer-ridge-bayfield/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/7292-leighton-drive-port-franks-on-n0m-2l0/",
+      "destination": "/port-franks/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4/",
+      "destination": "/london/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/83707-bowers-lane-port-albert-on/",
+      "destination": "/huron-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/94-mill-pond-crescent-dorchester-ontario-n0l-1g5/",
+      "destination": "/middlesex-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/9791-elviage-drive-middlesex-centre-ontario-n6p-1p2/",
+      "destination": "/middlesex-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/halcyon-homes-heathwoods-lambeth/",
+      "destination": "/new-development/halcyon-homes-heathwoods-lambeth/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/halcyon-homes/",
+      "destination": "/new-development/halcyon-homes-heathwoods-lambeth/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/landings-port-stanley-2/",
+      "destination": "/new-development/landings-port-stanley/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/landings-port-stanley/",
+      "destination": "/new-development/landings-port-stanley/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/new-development-sample-2/",
+      "destination": "/new-development/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/new-development-sample/",
+      "destination": "/new-development/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/south-of-main-beach-town-villas-grand-bend/",
+      "destination": "/new-development/south-of-main-grand-bend/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/sunningdale-court/",
+      "destination": "/new-development/sunningdale-court/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/wasko-lucan-townhomes-kent-villas/",
+      "destination": "/new-development/kent-villas-lucan/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/westwood-estates-subdivision/",
+      "destination": "/new-development/westwood-estates-parkhill/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/moving-to-sarnia-lambton-shores-with-kids-a-parents-guide-to-the-best-neighborhoods/",
+      "destination": "/blog/moving-to-sarnia-and-lambton-shores-family-relocation-guide/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/neighborhood/",
+      "destination": "/communities/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/new-development-template/",
+      "destination": "/new-development/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/our-agents/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-states/canada/",
+      "destination": "/communities/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-states/ontario/",
+      "destination": "/communities/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-statuses/for-sale/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-statuses/sold/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-types/new-development/",
+      "destination": "/new-development/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-types/residential/",
+      "destination": "/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-types/single-family/",
+      "destination": "/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-types/townhouse/",
+      "destination": "/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/remodeling-projects-that-will-boost-your-homes-value/",
+      "destination": "/blog/remodeling-projects-that-will-boost-your-homes-value/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/schedule-your-investment-strategy-appointment/",
+      "destination": "/investing/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/accepting-an-offer/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/close-of-escrow/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/deciding-to-sell/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/escrow-inspections-appraisals/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/prepare-to-sell/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/seller/select-an-agent-price/",
+      "destination": "/sellers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/signs-that-now-is-the-time-to-sell-your-home/",
+      "destination": "/blog/signs-that-now-is-the-time-to-sell-your-home/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/sitemap/",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/tips-for-first-time-homebuyers/",
+      "destination": "/blog/tips-for-first-time-homebuyers/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/what-is-my-home-worth/",
+      "destination": "/home-valuation/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/",
+      "destination": "/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/sell-commercial-property",
+      "destination": "/commercial/sell/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/buy-commercial-property",
+      "destination": "/commercial/buy/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/commercial-leasing",
+      "destination": "/commercial/leasing/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/industrial-real-estate",
+      "destination": "/commercial/industrial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/land-development",
+      "destination": "/commercial/land-development/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/properties",
+      "destination": "/commercial/properties/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/southwestern-ontario",
+      "destination": "/commercial/southwestern-ontario/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/st-thomas-elgin",
+      "destination": "/elgin-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/woodstock-oxford",
+      "destination": "/oxford-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/strathroy-middlesex",
+      "destination": "/middlesex-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/sarnia-lambton",
+      "destination": "/sarnia/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/huron-county",
+      "destination": "/huron-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/perth-county",
+      "destination": "/perth-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/markets/norfolk-county",
+      "destination": "/norfolk-county/commercial/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/guides",
+      "destination": "/commercial/guides/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/guides/commercial-property-sale-preparation",
+      "destination": "/commercial/guides/commercial-property-sale-preparation/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/guides/commercial-acquisition-checklist",
+      "destination": "/commercial/guides/commercial-acquisition-checklist/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/guides/commercial-lease-comparison",
+      "destination": "/commercial/guides/commercial-lease-comparison/"
+    },
+    {
+      "host": "commercial.primebrokerage.ca",
+      "source": "/guides/london-industrial-location",
+      "destination": "/commercial/guides/london-industrial-location/"
+    },
+    {
+      "host": "www.longpointliving.ca",
+      "source": "/",
+      "destination": "/long-point/bb-ranch-estates/"
+    },
+    {
+      "host": "www.longpointliving.ca",
+      "source": "/blog",
+      "destination": "/long-point/guides/"
+    },
+    {
+      "host": "www.longpointliving.ca",
+      "source": "/blog/long-point-real-estate",
+      "destination": "/long-point/"
+    },
+    {
+      "host": "www.longpointliving.ca",
+      "source": "/blog/living-in-long-point-ontario",
+      "destination": "/long-point/living-in-long-point/"
+    },
+    {
+      "host": "www.longpointliving.ca",
+      "source": "/blog/long-point-homes-for-sale",
+      "destination": "/long-point/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/amanda-pittao/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/nick-vergeer/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/jon-baker/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/mark-tyson/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/taylor-majerle/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/jodie-baker/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-neighborhood-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-agents-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-listings-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-rm-buyers-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-rm-financing-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/aios-rm-sellers-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/idx-wrapper-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/idx_page-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-types-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-statuses-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/property-states-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/author-sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/grand-bend-homes/",
+      "destination": "/grand-bend/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/bayfield-homes/",
+      "destination": "/bayfield/residential/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/london-commercial/",
+      "destination": "/london/commercial/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/byron/",
+      "destination": "/london/byron/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/goderich-waterfront/",
+      "destination": "/goderich/waterfront/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/lake-huron-waterfront/",
+      "destination": "/waterfront/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/huron-county-farms/",
+      "destination": "/huron-county/farms/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/areas/south-huron-farms/",
+      "destination": "/south-huron/farms/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/chatham/",
+      "destination": "/chatham-kent/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/woodstock/",
+      "destination": "/oxford-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/contact/",
+      "destination": "/contact-us/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/privacy/",
+      "destination": "/prime-privacy-policy/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/agents/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/grand-bend/",
+      "destination": "/grand-bend/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/lambton-shores/",
+      "destination": "/lambton-shores/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/bayfield/",
+      "destination": "/bayfield/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/huron-county/",
+      "destination": "/huron-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/long-point/",
+      "destination": "/long-point/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/port-franks/",
+      "destination": "/port-franks/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/exeter/",
+      "destination": "/exeter/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/london/",
+      "destination": "/london/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/sarnia/",
+      "destination": "/sarnia/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/st-thomas/",
+      "destination": "/st-thomas/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/port-stanley/",
+      "destination": "/port-stanley/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/elgin-county/",
+      "destination": "/elgin-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/middlesex-county/",
+      "destination": "/middlesex-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/oxford-county/",
+      "destination": "/oxford-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/perth-county/",
+      "destination": "/perth-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/norfolk-county/",
+      "destination": "/norfolk-county/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/chatham-kent/",
+      "destination": "/chatham-kent/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/lucan/",
+      "destination": "/lucan/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/ilderton/",
+      "destination": "/ilderton/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/communities/ailsa-craig/",
+      "destination": "/ailsa-craig/"
+    }
+  ]
+}

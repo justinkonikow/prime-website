@@ -1,4 +1,5 @@
 import { appRedirects } from './lib/seo-catalog.mjs';
+import { APPROVED_REDIRECTS, approvedPathRedirect } from './lib/approved-redirects.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -8,12 +9,28 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   async redirects() {
     const rules = [];
-    for (const rule of appRedirects()) {
+    const seen = new Set();
+    const add = rule => {
+      if (!rule.source || seen.has(rule.source)) return;
+      seen.add(rule.source);
       rules.push(rule);
       if (!rule.source.includes(':') && rule.source !== '/' && !rule.source.endsWith('/')) {
-        rules.push({ ...rule, source: rule.source + '/' });
+        const slashed = rule.source + '/';
+        if (!seen.has(slashed)) {
+          seen.add(slashed);
+          rules.push({ ...rule, source: slashed });
+        }
       }
+    };
+    for (const row of APPROVED_REDIRECTS) {
+      const destination = approvedPathRedirect(row.source);
+      if (!destination) continue;
+      const source = row.source.replace(/\/+$/, '') || '/';
+      if (source === '/') continue;
+      add({ source, destination, permanent: true });
     }
+    add({ source: '/agents/:slug', destination: '/our-team/', permanent: true });
+    for (const rule of appRedirects()) add(rule);
     return rules;
   },
 };

@@ -19,7 +19,7 @@ test('internal redirects stay on the request host and listing keys still render'
   assert.equal(lookupRedirect('/communities/exeter'), '/exeter/');
   assert.equal(lookupRedirect('/listings/W1234567'), null);
   assert.equal(isPublicListingKey('W1234567'), true);
-  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), null);
+  assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(listingAreaFallback('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(appRedirects().some(rule => rule.source === '/listings/:slug'), false);
   assert.equal(nextRedirects().some(rule => rule.source === '/listings/:slug'), true);
@@ -30,8 +30,8 @@ test('middleware redirects path aliases with the request origin', async () => {
   assert.match(source, /getRequestOrigin\(request\) \+ destination/);
   assert.doesNotMatch(source, /SITE \+ destination/);
   const agents = await fs.readFile('app/agents/page.tsx', 'utf8');
-  assert.doesNotMatch(agents, /permanentRedirect/);
-  assert.match(agents, /TeamGrid/);
+  assert.match(agents, /permanentRedirect\('\/our-team\/'\)/);
+  assert.doesNotMatch(agents, /TeamGrid/);
 });
 
 test('website leads keep triage labels and do not assign an agent', () => {

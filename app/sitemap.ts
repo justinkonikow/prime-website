@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { sitemapEntries, sitemapIds } from '../lib/seo-catalog.mjs';
 import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
-import { AGENTS } from '../lib/roster.mjs';
 
 export async function generateSitemaps() {
   return sitemapIds().map(id => ({ id }));
@@ -13,9 +12,6 @@ export default async function sitemap({ id }: { id: string }): Promise<MetadataR
     for (const path of await qualifiedAssetPaths()) {
       if (!paths.includes(path)) paths.push(path);
     }
-  }
-  if (id === 'agents') {
-    for (const agent of AGENTS) paths.push('/agents/' + agent.slug + '/');
   }
   return paths.map(path => ({
     url: 'https://www.primebrokerage.ca' + (path === '/' ? '/' : path),
