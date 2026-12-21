@@ -103,6 +103,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
           <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
+          <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
           <a href="tel:+15194739992">519-473-9992</a>
           <div className="nav-menu-actions">
             <Link className="btn btn--primary" href="/home-valuation/" onClick={() => setOpen(false)}>Home valuation</Link>
@@ -110,7 +111,10 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <a className="btn btn--secondary" href="mailto:info@primebrokerage.ca">Email</a>
           </div>
         </div>
-        <Link className="nav-account" href="/account">{accountLabel}</Link>
+        <Link className="nav-account" href="/account">
+          <span className="nav-account-full">{accountLabel}</span>
+          <span className="nav-account-short">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
+        </Link>
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label="Menu" onClick={() => setOpen(value => !value)}>Menu</button>
       </nav>
       {bare === '/' ? <CredibilityBanner /> : null}

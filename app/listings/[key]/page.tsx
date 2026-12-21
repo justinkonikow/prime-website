@@ -75,23 +75,24 @@ export default async function ListingDetailPage({ params, searchParams }: { para
   return (
     <main className="page listing-detail">
       <p><BackToListings from={from} /></p>
-      <ListingFacts listing={listing} />
-      {listing.transactionType !== 'For Lease' && listing.transactionType !== 'For Sale or Lease' && listing.listPrice != null ? (
-        <MortgageEstimate price={listing.listPrice} />
-      ) : null}
+      <ListingFacts listing={listing} part="header" />
       {photos.length ? (
         <ListingGallery photos={photos} />
       ) : (
         <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
       )}
-      <SoldPrompt area={listing.city || ''} />
-      <ViewGate />
+      <ListingFacts listing={listing} part="details" />
       <ListingActions
         listingId={listing.id}
         city={listing.city || ''}
         address={listing.address || ''}
         specialist={specialist}
       />
+      {listing.transactionType !== 'For Lease' && listing.transactionType !== 'For Sale or Lease' && listing.listPrice != null ? (
+        <MortgageEstimate price={listing.listPrice} />
+      ) : null}
+      <SoldPrompt area={listing.city || ''} />
+      <ViewGate />
       <section>
         <h2>Similar active listings</h2>
         {similar.length ? similar.map((row: { id: string; address: string | null; city: string | null; listPrice: number | null; listOfficeName: string }) => (

@@ -247,8 +247,8 @@ test('photo gallery anchors Previous and Next on the photo frame', async () => {
   assert.match(gallery, /ArrowLeft/);
   assert.match(gallery, /ArrowRight/);
   assert.match(css, /\.listing-hero \{[^}]*aspect-ratio: 4 \/ 3/);
-  assert.match(css, /\.listing-prev \{ left: 8px; \}/);
-  assert.match(css, /\.listing-next \{ right: 8px; \}/);
+  assert.match(css, /\.listing-prev \{ left: 12px; \}/);
+  assert.match(css, /\.listing-next \{ right: 12px; \}/);
   assert.match(css, /\.listing-nav \{[^}]*top: 50%/);
 });
 
