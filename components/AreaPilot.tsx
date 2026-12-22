@@ -14,6 +14,7 @@ import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 import { PhotoCredit } from './PhotoCredit';
 import { AreaTourBlock } from './AreaTourBlock';
+import { submarketByPath } from '../lib/submarkets.mjs';
 
 type Card = {
   id: string;
@@ -147,7 +148,7 @@ export function AreaPilot({
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
       </section>
       <section className="page" id="area-alert">
-        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={alertHeading || 'Ask PRIME to watch this area'} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} submitLabel={assetClass === 'commercial' ? 'Send to a commercial specialist' : undefined} />
+        <SpecialistInquiry sourcePage={sourcePage} assetClass={assetClass} area={area} heading={alertHeading || 'Ask PRIME to watch this area'} showAgreement watchOffer watchLabel={alertHeading || 'Ask PRIME to watch this'} criteria={criteria} submitLabel={assetClass === 'commercial' ? 'Send to a commercial specialist' : submarketByPath(sourcePage) ? 'Connect with a local specialist' : undefined} />
         <p className="pilot-contact"><a href={'mailto:' + specialist.email}>{specialist.email}</a></p>
       </section>
       <section className="area-about" data-area-about="true">

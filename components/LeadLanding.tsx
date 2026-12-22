@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { SpecialistInquiry } from './SpecialistInquiry';
+import { JsonLd } from './JsonLd';
 import { leadPageByPath } from '../lib/lead-pages.mjs';
+import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
+
+const LONG_POINT_GUIDES = new Set(['/long-point/bb-ranch-estates/', '/long-point/living-in-long-point/']);
 
 type LeadSection = { heading: string; body: string };
 type LeadFaq = { q: string; a: string };
@@ -23,8 +27,17 @@ type LeadPage = {
 export function LeadLanding({ path }: { path: string }) {
   const page = leadPageByPath(path) as LeadPage | null;
   if (!page) return null;
+  const longPointGuide = LONG_POINT_GUIDES.has(page.path);
   return (
     <main className="page lead-landing">
+      {longPointGuide ? (
+        <JsonLd data={breadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Communities', path: '/communities/' },
+          { name: 'Long Point', path: '/long-point/' },
+          { name: page.title, path: page.path },
+        ], page.path)} />
+      ) : null}
       <p className="hc-kicker">{page.kicker}</p>
       <h1>{page.title}</h1>
       <p className="lead-landing-lede">{page.lede}</p>
@@ -62,7 +75,7 @@ export function LeadLanding({ path }: { path: string }) {
           area={page.area}
           heading={page.formHeading}
           showAgreement
-          submitLabel={page.path.startsWith('/new-development/') ? 'Request project details' : page.path.startsWith('/commercial/') ? 'Send to a commercial specialist' : undefined}
+          submitLabel={page.path.startsWith('/new-development/') ? 'Request project details' : page.path.startsWith('/commercial/') ? 'Send to a commercial specialist' : longPointGuide ? 'Connect with a local specialist' : undefined}
         />
       </section>
     </main>

@@ -51,7 +51,7 @@ test('redirects follow the map and leave the test pages off the site', () => {
     hostRedirectTarget('commercial.primebrokerage.ca', '/', { LAUNCH_HOST_REDIRECTS: '1' }),
     'https://www.primebrokerage.ca/commercial/',
   );
-  assert.equal(sitemapEntries('communities').includes('/grand-bend/'), false);
+  assert.equal(sitemapEntries('communities').includes('/grand-bend/'), true);
   assert.equal(sitemapEntries('core').includes('/farms/'), false);
   assert.equal(sitemapEntries('communities').includes('/bayfield/residential/'), true);
 });

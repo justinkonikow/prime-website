@@ -86,6 +86,7 @@ export function SubmarketPage({ path }: { path: string }) {
           heading={'Ask a ' + page.name + ' specialist'}
           showAgreement
           watchOffer
+          submitLabel="Connect with a local specialist"
           criteria={'Active listings in ' + page.name}
         />
       </section>
