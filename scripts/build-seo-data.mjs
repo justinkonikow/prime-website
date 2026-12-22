@@ -297,8 +297,8 @@ export function buildSeoData() {
   }
 
   for (const [slug] of hubs) addPath('/communities/' + slug, '/' + slug + '/');
-  addPath('/communities/chatham', '/chatham-kent/');
-  addPath('/communities/woodstock', '/oxford-county/');
+  addPath('/communities/chatham', '/chatham/');
+  addPath('/communities/woodstock', '/woodstock/');
   addPath('/contact', '/contact-us/');
   addPath('/privacy', '/prime-privacy-policy/');
   addPath('/agents', '/our-team/');

@@ -801,12 +801,12 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/communities/chatham/",
-      "destination": "/chatham-kent/"
+      "destination": "/chatham/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/communities/woodstock/",
-      "destination": "/oxford-county/"
+      "destination": "/woodstock/"
     },
     {
       "host": "www.primebrokerage.ca",

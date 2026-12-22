@@ -13,6 +13,7 @@ import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 import { PhotoCredit } from './PhotoCredit';
+import { AreaTourBlock } from './AreaTourBlock';
 
 type Card = {
   id: string;
@@ -176,6 +177,7 @@ export function AreaPilot({
         </details>
         {faqs.length ? <AreaFaq items={faqs} /> : null}
       </section>
+      <AreaTourBlock path={sourcePage} />
       <SoldNearby city={soldCity || area} area={area} noun={soldNoun} />
       <ReviewsBlock quotes={assetClass === 'commercial' ? quotesFor('commercial') : []} />
       <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />

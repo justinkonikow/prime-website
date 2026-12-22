@@ -13,6 +13,7 @@ import {
 } from '../lib/approved-redirects.mjs';
 import { lookupRedirect } from '../lib/seo-catalog.mjs';
 import { allPages } from '../lib/seo-catalog.mjs';
+import { isNewSubmarketPath } from '../lib/submarkets.mjs';
 import posts from '../public/blog.json' with { type: 'json' };
 
 function variants(path) {
@@ -29,7 +30,7 @@ function destinationOf(row) {
 function targetExists(destination) {
   if (destination === '/sitemap.xml') return fs.existsSync('app/sitemap.xml/route.ts');
   const pages = new Set(allPages().map(page => page.path));
-  if (pages.has(destination)) return true;
+  if (pages.has(destination) || isNewSubmarketPath(destination)) return true;
   if (destination === '/blog/' || destination === '/about/' || destination === '/our-team/' || destination === '/home-valuation/' || destination === '/') return true;
   const slug = destination.match(/^\/blog\/([^/]+)\/$/);
   if (slug) return posts.some(post => post.slug === slug[1]);

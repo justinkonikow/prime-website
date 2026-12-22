@@ -33,7 +33,7 @@ export default function CommunitiesPage() {
                 <ul className="market-submarkets">
                   {market.submarkets.map(place => (
                     <li key={place.name}>
-                      {place.href ? <Link href={place.href}>{place.name}</Link> : <span>{place.name}</span>}
+                      <Link href={place.href}>{place.name}</Link>
                     </li>
                   ))}
                 </ul>

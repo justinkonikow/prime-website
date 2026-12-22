@@ -1715,6 +1715,15 @@ body:has(.nav-links.open) .consent-banner { display: none; }
   padding: 0;
   background: transparent;
 }
+.endorsement-logo.is-light {
+  width: fit-content;
+  height: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #fff;
+}
 .endorsement-logo img { max-height: 44px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
 .endorsement-copy p { display: block; overflow: visible; -webkit-line-clamp: unset; }
 .partner-callout { padding: 28px 48px; background: #f7f4ee; }
@@ -1770,8 +1779,50 @@ body:has(.nav-links.open) .consent-banner { display: none; }
   .endorsement-card.is-studio .endorsement-media { aspect-ratio: 4 / 3; }
   .endorsement-logo,
   .endorsement-card.is-studio .endorsement-logo.is-dark { min-height: 44px; height: 48px; }
+  .endorsement-logo.is-light { width: fit-content; height: auto; padding: 6px 12px; border-radius: 6px; }
   .endorsement-logo img { max-height: 44px; }
   .partner-callout { padding: 16px 16px; }
   .partner-callout h2 { font-size: 1.25rem; }
   .referral-page { padding-top: 16px; padding-bottom: 28px; }
 }
+.submarket-page { padding-bottom: 48px; }
+.submarket-breadcrumb { margin: 0 0 12px; color: #3c4560; font-size: 14px; }
+.submarket-breadcrumb a { color: #1b2562; font-weight: 700; }
+.submarket-lede { max-width: 68ch; }
+.submarket-hero { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; margin: 16px 0 8px; }
+.submarket-page section { margin-top: 22px; }
+.submarket-siblings ul,
+.market-subarea-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.submarket-siblings a,
+.market-subarea-nav a { color: #1b2562; font-weight: 700; }
+.market-subarea-nav,
+.tour-section { margin: 28px 0; }
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tour-card { display: grid; gap: 8px; }
+.tour-card h3 { font-size: 1rem; line-height: 1.35; margin: 0; }
+.tour-media { position: relative; aspect-ratio: 16 / 9; background: #10173f; border-radius: 10px; overflow: hidden; }
+.tour-media iframe,
+.tour-play,
+.tour-play img { width: 100%; height: 100%; border: 0; display: block; }
+.tour-play { position: relative; padding: 0; cursor: pointer; background: #10173f; }
+.tour-play img { object-fit: cover; }
+.tour-play span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  color: #1b2562;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.tour-card a { color: #1b2562; font-weight: 700; }
+

@@ -39,7 +39,7 @@ test('redirects follow the map and leave the test pages off the site', () => {
   for (const omitted of OMITTED_PATHS) assert.equal(lookupRedirect(omitted), null);
   assert.equal(lookupRedirect('/all-residential'), '/residential/');
   assert.equal(lookupRedirect('/communities/london'), '/london/');
-  assert.equal(lookupRedirect('/communities/woodstock'), '/oxford-county/');
+  assert.equal(lookupRedirect('/communities/woodstock'), '/woodstock/');
   assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(listingAreaFallback('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');
   assert.equal(hostRedirectTarget('commercial.primebrokerage.ca', '/sell-commercial-property', {}), null);

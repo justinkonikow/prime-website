@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { allPages, lookupRedirect } from '../lib/seo-catalog.mjs';
+import { isNewSubmarketPath } from '../lib/submarkets.mjs';
 import { AGENTS } from '../lib/roster.mjs';
 
 const FILES = [
@@ -36,6 +37,7 @@ function hasPage(value) {
   if (parts[0] === 'blog' && parts.length <= 2) return fs.existsSync(parts.length === 1 ? 'app/blog/page.tsx' : 'app/blog/[slug]/page.tsx');
   if (parts[0] === 'new-development' && parts.length === 2) return fs.existsSync('app/new-development/[slug]/page.tsx');
   const canonical = '/' + parts.join('/') + '/';
+  if (isNewSubmarketPath(canonical)) return true;
   return allPages().some(page => page.path === canonical);
 }
 

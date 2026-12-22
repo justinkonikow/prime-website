@@ -16,10 +16,13 @@ test('major markets use unique local landmark photos and live submarket links', 
     await fs.access('public' + market.image);
     assert.ok(market.submarkets.length >= 4, market.name);
     for (const place of market.submarkets) {
-      if (place.href) assert.match(place.href, /^\/[a-z0-9-/]+\/$/);
+      assert.equal(typeof place.href, 'string', market.name + ' ' + place.name);
+      assert.match(place.href, /^\/[a-z0-9-/]+\/$/);
     }
   }
-  const linked = MAJOR_MARKETS.flatMap(market => market.submarkets.filter(place => place.href).map(place => place.href));
+  const linked = MAJOR_MARKETS.flatMap(market => market.submarkets.map(place => place.href));
+  assert.equal(linked.length, 114);
+  assert.equal(new Set(linked).size, 114);
   for (const href of ['/london/byron/', '/middlesex-county/', '/st-thomas/', '/port-stanley/', '/oxford-county/', '/perth-county/', '/sarnia/', '/exeter/', '/lambton-shores/', '/grand-bend/', '/port-franks/', '/bayfield/', '/goderich/waterfront/', '/norfolk-county/', '/long-point/', '/long-point/living-in-long-point/', '/long-point/bb-ranch-estates/', '/chatham-kent/']) {
     assert.equal(linked.includes(href), true, href);
   }

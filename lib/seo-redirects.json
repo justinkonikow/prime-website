@@ -656,12 +656,12 @@
   },
   {
     "source": "/communities/chatham",
-    "destination": "https://www.primebrokerage.ca/chatham-kent/",
+    "destination": "https://www.primebrokerage.ca/chatham/",
     "statusCode": 301
   },
   {
     "source": "/communities/woodstock",
-    "destination": "https://www.primebrokerage.ca/oxford-county/",
+    "destination": "https://www.primebrokerage.ca/woodstock/",
     "statusCode": 301
   },
   {

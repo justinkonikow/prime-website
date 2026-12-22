@@ -1,0 +1,2179 @@
+{
+  "task": "R52 PW-46 Submarket SEO pages & YouTube tour videos",
+  "repo": "justinkonikow/prime-website",
+  "branch": "cursor/import-compliant-nextjs-282a",
+  "sources": {
+    "submarkets": "lib/community-markets.mjs (MAJOR_MARKETS) on the branch; cross-checked against live prototype https://prototype.primebrokerage.ca/communities/ (identical).",
+    "existingPages": "lib/seo-pages.json (107 pages), lib/approved-redirects.json, lib/seo-redirects.json",
+    "youtube": "Public channel listings pulled with yt-dlp: @PrimeRealEstate (channel UCk9plhJDr-IwN1dycCkwpaA: 886 videos, 263 shorts, 11 streams, 22 playlists) and @JustinKonikow (281 videos). Each matched video re-checked individually with yt-dlp for exact title, upload date, channel and description. The TubeAlfred YouTube connector returned HTTP 402 insufficient_credits (0 credits), so it could not be used.",
+    "regionCoverage": "County municipality lists: middlesex.ca/municipalities, investinelgin.ca communities, sarnialambton.on.ca/communities, Wikipedia Huron County municipalities, 100ck.ca Chatham-Kent communities, Wikipedia Norfolk County; repo lib/geography.mjs for Oxford and Perth."
+  },
+  "repoYouTubeReferences": [
+    "Channel link https://www.youtube.com/@PrimeRealEstate in components/Chrome.tsx, components/TeamGrid.tsx, lib/structured-data.mjs, content/seo/page-plan.md, data-old-pages.json",
+    "Endorsement embeds: youtube-nocookie b38hvuAISrA (McGillivray) and TL704OTqEhM (Serhant) in components/EndorsementsShowcase.tsx",
+    "app/accreditations/page.tsx links https://www.youtube.com/watch?v=2XX97hIEPtc (Over Ask)",
+    "No neighbourhood/community tour video is referenced anywhere in the repo."
+  ],
+  "counts": {
+    "majorMarkets": 10,
+    "listedSubmarkets": 67,
+    "listedLinked": 24,
+    "listedUnlinked": 43,
+    "recommendedAdditions": 47,
+    "totalSubmarketsIncludingRecommended": 114,
+    "matchedYouTubeVideos": 46,
+    "matchedLongForm": 40,
+    "matchedShorts": 6,
+    "matchedTourType": 34
+  },
+  "markets": [
+    {
+      "name": "London & Middlesex",
+      "href": "/london/",
+      "submarkets": [
+        {
+          "name": "London",
+          "status": "existing-linked",
+          "url": "/london/",
+          "proposedSlug": "/london/",
+          "youtubeVideoIds": [
+            "laSa68dKf60",
+            "KcMytsH8tnE",
+            "INJC1PHsFrs",
+            "U1zL5CPK1Po",
+            "r-eicLmsZUQ",
+            "gdyVj6WESOk",
+            "gxD2YcK15cA",
+            "d0AR7qYOOdg",
+            "xD-bkT7VdJI",
+            "wtt196HX6-A",
+            "7gPKK94kR0w"
+          ]
+        },
+        {
+          "name": "Byron",
+          "status": "existing-linked",
+          "url": "/london/byron/",
+          "proposedSlug": "/london/byron/",
+          "youtubeVideoIds": [
+            "INJC1PHsFrs",
+            "U1zL5CPK1Po",
+            "r-eicLmsZUQ"
+          ]
+        },
+        {
+          "name": "Middlesex County",
+          "status": "existing-linked",
+          "url": "/middlesex-county/",
+          "proposedSlug": "/middlesex-county/",
+          "youtubeVideoIds": [
+            "5zFhFLp7KPQ"
+          ]
+        },
+        {
+          "name": "Lucan",
+          "status": "existing-linked",
+          "url": "/lucan/",
+          "proposedSlug": "/lucan/",
+          "youtubeVideoIds": [
+            "1Fat0gaxuqQ"
+          ]
+        },
+        {
+          "name": "Ilderton",
+          "status": "existing-linked",
+          "url": "/ilderton/",
+          "proposedSlug": "/ilderton/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Ailsa Craig",
+          "status": "existing-linked",
+          "url": "/ailsa-craig/",
+          "proposedSlug": "/ailsa-craig/",
+          "youtubeVideoIds": [
+            "5zFhFLp7KPQ"
+          ]
+        },
+        {
+          "name": "Komoka",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/komoka/",
+          "youtubeVideoIds": [
+            "1nQ8DFgYcQ0"
+          ]
+        },
+        {
+          "name": "Strathroy",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/strathroy/",
+          "youtubeVideoIds": [
+            "CfMWL4-yfoU"
+          ]
+        },
+        {
+          "name": "Mt Brydges",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/mt-brydges/",
+          "youtubeVideoIds": [
+            "1nQ8DFgYcQ0"
+          ]
+        },
+        {
+          "name": "Parkhill",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/parkhill/",
+          "youtubeVideoIds": [
+            "8E-KWKfJi68",
+            "xpP3UN1oyK0",
+            "5zFhFLp7KPQ"
+          ]
+        },
+        {
+          "name": "Dorchester",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/dorchester/",
+          "youtubeVideoIds": [
+            "Lf9Ttvd_j7M"
+          ]
+        },
+        {
+          "name": "Thorndale",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/thorndale/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Kilworth",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/kilworth/",
+          "reason": "Has its own PRIME tour video; west-London suburb in Middlesex Centre.",
+          "youtubeVideoIds": [
+            "vI1CDeYewKM",
+            "1nQ8DFgYcQ0"
+          ]
+        },
+        {
+          "name": "Delaware",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/delaware/",
+          "reason": "Has its own PRIME video and a \"Living in Delaware\" playlist.",
+          "youtubeVideoIds": [
+            "nMXbjWVaSXk",
+            "1nQ8DFgYcQ0"
+          ]
+        },
+        {
+          "name": "Lambeth",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/london/lambeth/",
+          "reason": "South-west London community; has its own PRIME neighbourhood tour; named in PRIME top-neighbourhood videos.",
+          "youtubeVideoIds": [
+            "INJC1PHsFrs",
+            "U1zL5CPK1Po",
+            "xD-bkT7VdJI"
+          ]
+        },
+        {
+          "name": "Sunningdale",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/london/sunningdale/",
+          "reason": "North London neighbourhood; has its own PRIME video.",
+          "youtubeVideoIds": [
+            "INJC1PHsFrs",
+            "U1zL5CPK1Po",
+            "gxD2YcK15cA"
+          ]
+        },
+        {
+          "name": "Hunt Club",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/london/hunt-club/",
+          "reason": "London neighbourhood; has its own PRIME full vlog tour.",
+          "youtubeVideoIds": [
+            "gdyVj6WESOk"
+          ]
+        },
+        {
+          "name": "Upper Richmond Village",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/london/upper-richmond-village/",
+          "reason": "North London neighbourhood; has its own PRIME tour.",
+          "youtubeVideoIds": [
+            "d0AR7qYOOdg"
+          ]
+        },
+        {
+          "name": "Glencoe",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/glencoe/",
+          "reason": "Seat of Southwest Middlesex; southwest Middlesex currently has no subarea listed.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Newbury",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/newbury/",
+          "reason": "Village of Newbury is one of Middlesex County's eight lower-tier municipalities.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "laSa68dKf60",
+        "KcMytsH8tnE",
+        "INJC1PHsFrs",
+        "U1zL5CPK1Po",
+        "r-eicLmsZUQ",
+        "gdyVj6WESOk",
+        "gxD2YcK15cA",
+        "d0AR7qYOOdg",
+        "xD-bkT7VdJI",
+        "1Fat0gaxuqQ",
+        "8E-KWKfJi68",
+        "xpP3UN1oyK0",
+        "Lf9Ttvd_j7M",
+        "vI1CDeYewKM",
+        "nMXbjWVaSXk",
+        "1nQ8DFgYcQ0",
+        "CfMWL4-yfoU",
+        "5zFhFLp7KPQ",
+        "wtt196HX6-A",
+        "7gPKK94kR0w"
+      ],
+      "counts": {
+        "listed": 12,
+        "linked": 6,
+        "unlinked": 6,
+        "recommendedAdditions": 8
+      }
+    },
+    {
+      "name": "Elgin County",
+      "href": "/elgin-county/",
+      "submarkets": [
+        {
+          "name": "Elgin County",
+          "status": "existing-linked",
+          "url": "/elgin-county/",
+          "proposedSlug": "/elgin-county/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "St. Thomas",
+          "status": "existing-linked",
+          "url": "/st-thomas/",
+          "proposedSlug": "/st-thomas/",
+          "youtubeVideoIds": [
+            "Aayg4PKyr2M",
+            "N4m4ebMwNxE"
+          ]
+        },
+        {
+          "name": "Port Stanley",
+          "status": "existing-linked",
+          "url": "/port-stanley/",
+          "proposedSlug": "/port-stanley/",
+          "youtubeVideoIds": [
+            "A2A1NSS-17Y"
+          ]
+        },
+        {
+          "name": "Aylmer",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/aylmer/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Belmont",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/belmont/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Sparta",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/sparta/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Dutton",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/dutton/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Rodney",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/rodney/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "West Lorne",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/west-lorne/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Port Burwell",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/port-burwell/",
+          "reason": "Lake Erie harbour village in Bayham; eastern Elgin has no subarea listed.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Union",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/union/",
+          "reason": "Community in Central Elgin.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Talbotville",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/talbotville/",
+          "reason": "Community in Southwold, on the London edge.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Springfield",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/springfield/",
+          "reason": "Community in Malahide.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "Aayg4PKyr2M",
+        "N4m4ebMwNxE",
+        "A2A1NSS-17Y"
+      ],
+      "counts": {
+        "listed": 9,
+        "linked": 3,
+        "unlinked": 6,
+        "recommendedAdditions": 4
+      }
+    },
+    {
+      "name": "Oxford County",
+      "href": "/oxford-county/",
+      "submarkets": [
+        {
+          "name": "Oxford County",
+          "status": "existing-linked",
+          "url": "/oxford-county/",
+          "proposedSlug": "/oxford-county/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Woodstock",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/woodstock/",
+          "youtubeVideoIds": [],
+          "note": "No Woodstock page exists. Legacy /communities/woodstock/ 301s to /oxford-county/."
+        },
+        {
+          "name": "Tillsonburg",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/tillsonburg/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Ingersoll",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/ingersoll/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Norwich",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/norwich/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Tavistock",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/tavistock/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Zorra",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/zorra/",
+          "youtubeVideoIds": [
+            "0hhFbueCgfo"
+          ]
+        },
+        {
+          "name": "Thamesford",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/thamesford/",
+          "reason": "Community in Zorra; has its own PRIME guide video and \"Living in Thamesford\" playlist.",
+          "youtubeVideoIds": [
+            "0hhFbueCgfo"
+          ]
+        },
+        {
+          "name": "Blandford-Blenheim",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/blandford-blenheim/",
+          "reason": "One of Oxford County's eight municipalities (per repo lib/geography.mjs).",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "South-West Oxford",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/south-west-oxford/",
+          "reason": "One of Oxford County's eight municipalities (per repo lib/geography.mjs).",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "East Zorra-Tavistock",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/east-zorra-tavistock/",
+          "reason": "Municipality that contains Tavistock (per repo lib/geography.mjs).",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Drumbo",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/drumbo/",
+          "reason": "Community in Blandford-Blenheim.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Embro",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/embro/",
+          "reason": "Community in Zorra.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "0hhFbueCgfo"
+      ],
+      "counts": {
+        "listed": 7,
+        "linked": 1,
+        "unlinked": 6,
+        "recommendedAdditions": 6
+      }
+    },
+    {
+      "name": "Perth County",
+      "href": "/perth-county/",
+      "submarkets": [
+        {
+          "name": "Perth County",
+          "status": "existing-linked",
+          "url": "/perth-county/",
+          "proposedSlug": "/perth-county/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "North Perth",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/north-perth/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "West Perth",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/west-perth/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Perth East",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/perth-east/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Perth South",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/perth-south/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Stratford",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/stratford/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "St. Marys",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/st-marys/",
+          "youtubeVideoIds": [
+            "Mf_NkpretrQ"
+          ]
+        },
+        {
+          "name": "Listowel",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/listowel/",
+          "reason": "Main town of North Perth.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Mitchell",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/mitchell/",
+          "reason": "Main town of West Perth.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Milverton",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/milverton/",
+          "reason": "Community in Perth East.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "Mf_NkpretrQ"
+      ],
+      "counts": {
+        "listed": 7,
+        "linked": 1,
+        "unlinked": 6,
+        "recommendedAdditions": 3
+      }
+    },
+    {
+      "name": "Sarnia",
+      "href": "/sarnia/",
+      "submarkets": [
+        {
+          "name": "Sarnia",
+          "status": "existing-linked",
+          "url": "/sarnia/",
+          "proposedSlug": "/sarnia/",
+          "youtubeVideoIds": [
+            "B8N832C4FnU",
+            "BP721k9GRZc",
+            "cUOEZKtaERg"
+          ]
+        },
+        {
+          "name": "Point Edward",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/point-edward/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Bright's Grove",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/brights-grove/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Plympton-Wyoming",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/plympton-wyoming/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Petrolia",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/petrolia/",
+          "reason": "Lambton County town named in PRIME's \"Living in Sarnia & Lambton County\" playlist.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Corunna",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/corunna/",
+          "reason": "Community in St. Clair Township named in the same playlist.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Wyoming",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/wyoming/",
+          "reason": "Community in Plympton-Wyoming.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Watford",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/watford/",
+          "reason": "Community in Warwick Township.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Oil Springs",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/oil-springs/",
+          "reason": "Village of Oil Springs, Lambton municipality.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Alvinston",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/alvinston/",
+          "reason": "Community in Brooke-Alvinston.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "B8N832C4FnU",
+        "BP721k9GRZc",
+        "cUOEZKtaERg"
+      ],
+      "counts": {
+        "listed": 4,
+        "linked": 1,
+        "unlinked": 3,
+        "recommendedAdditions": 6
+      }
+    },
+    {
+      "name": "South Huron",
+      "href": "/exeter/",
+      "submarkets": [
+        {
+          "name": "Exeter",
+          "status": "existing-linked",
+          "url": "/exeter/",
+          "proposedSlug": "/exeter/",
+          "youtubeVideoIds": [
+            "5gx16NzjDpA"
+          ]
+        },
+        {
+          "name": "Hensall",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/hensall/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Zurich",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/zurich/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "South Huron",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/south-huron/",
+          "youtubeVideoIds": [
+            "5gx16NzjDpA"
+          ],
+          "note": "No /south-huron/ hub; only /south-huron/farms/ (HOLD). Market card links to /exeter/."
+        },
+        {
+          "name": "Dashwood",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/dashwood/",
+          "reason": "Named in PRIME's \"Living in South Huron\" playlist.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Crediton",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/crediton/",
+          "reason": "Community in South Huron.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Kirkton",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/kirkton/",
+          "reason": "Community in South Huron.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "5gx16NzjDpA"
+      ],
+      "counts": {
+        "listed": 4,
+        "linked": 1,
+        "unlinked": 3,
+        "recommendedAdditions": 3
+      }
+    },
+    {
+      "name": "Lambton Shores",
+      "href": "/lambton-shores/",
+      "submarkets": [
+        {
+          "name": "Lambton Shores",
+          "status": "existing-linked",
+          "url": "/lambton-shores/",
+          "proposedSlug": "/lambton-shores/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Grand Bend",
+          "status": "existing-linked",
+          "url": "/grand-bend/",
+          "proposedSlug": "/grand-bend/",
+          "youtubeVideoIds": [
+            "fl_fM18eeiU",
+            "sgcPoasIz8I",
+            "bjCEjxMjaVI",
+            "6YxpIh6AI34",
+            "NJQfCgyPtzM",
+            "ORf8cNqhfUQ"
+          ]
+        },
+        {
+          "name": "Port Franks",
+          "status": "existing-linked",
+          "url": "/port-franks/",
+          "proposedSlug": "/port-franks/",
+          "youtubeVideoIds": [
+            "iyP8NsPCDvw"
+          ]
+        },
+        {
+          "name": "Forest",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/forest/",
+          "youtubeVideoIds": [
+            "Au7B03PS0lE"
+          ]
+        },
+        {
+          "name": "Thedford",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/thedford/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Arkona",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/arkona/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Pinery",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/pinery/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Ipperwash",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/ipperwash/",
+          "reason": "Lake Huron beach community in Lambton Shores.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "fl_fM18eeiU",
+        "sgcPoasIz8I",
+        "bjCEjxMjaVI",
+        "6YxpIh6AI34",
+        "iyP8NsPCDvw",
+        "Au7B03PS0lE",
+        "NJQfCgyPtzM",
+        "ORf8cNqhfUQ"
+      ],
+      "counts": {
+        "listed": 7,
+        "linked": 3,
+        "unlinked": 4,
+        "recommendedAdditions": 1
+      }
+    },
+    {
+      "name": "Huron County",
+      "href": "/huron-county/",
+      "submarkets": [
+        {
+          "name": "Huron County",
+          "status": "existing-linked",
+          "url": "/huron-county/",
+          "proposedSlug": "/huron-county/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Bayfield",
+          "status": "existing-linked",
+          "url": "/bayfield/",
+          "proposedSlug": "/bayfield/",
+          "youtubeVideoIds": [
+            "DnDF-EDEluQ",
+            "y2BUeLkEeQw",
+            "sInvXrsMLRw",
+            "B7h35TSCKdg",
+            "kiQyfHR4hZc",
+            "2QDKJuQxgbc"
+          ]
+        },
+        {
+          "name": "Goderich Waterfront",
+          "status": "existing-linked",
+          "url": "/goderich/waterfront/",
+          "proposedSlug": "/goderich/waterfront/",
+          "youtubeVideoIds": [
+            "uSJsPf-8hFo"
+          ],
+          "note": "Neighbourhood-type page for Goderich waterfront; no /goderich/ town hub."
+        },
+        {
+          "name": "Clinton",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/clinton/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Seaforth",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/seaforth/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Brussels",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/brussels/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Auburn",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/auburn/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Goderich",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/goderich/",
+          "reason": "Town of Goderich has no town hub; only /goderich/waterfront/ exists. Has its own PRIME vlog tour.",
+          "youtubeVideoIds": [
+            "uSJsPf-8hFo"
+          ]
+        },
+        {
+          "name": "Wingham",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/wingham/",
+          "reason": "Population centre of North Huron.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Blyth",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/blyth/",
+          "reason": "Population centre of North Huron.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "DnDF-EDEluQ",
+        "y2BUeLkEeQw",
+        "sInvXrsMLRw",
+        "B7h35TSCKdg",
+        "kiQyfHR4hZc",
+        "uSJsPf-8hFo",
+        "2QDKJuQxgbc"
+      ],
+      "counts": {
+        "listed": 7,
+        "linked": 3,
+        "unlinked": 4,
+        "recommendedAdditions": 3
+      }
+    },
+    {
+      "name": "Norfolk County & Long Point",
+      "href": "/norfolk-county/",
+      "submarkets": [
+        {
+          "name": "Norfolk County",
+          "status": "existing-linked",
+          "url": "/norfolk-county/",
+          "proposedSlug": "/norfolk-county/",
+          "youtubeVideoIds": [
+            "SmaTqwVYz84"
+          ]
+        },
+        {
+          "name": "Long Point",
+          "status": "existing-linked",
+          "url": "/long-point/",
+          "proposedSlug": "/long-point/",
+          "youtubeVideoIds": [
+            "SmaTqwVYz84"
+          ]
+        },
+        {
+          "name": "Living in Long Point",
+          "status": "existing-linked",
+          "url": "/long-point/living-in-long-point/",
+          "proposedSlug": "/long-point/living-in-long-point/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "BB Ranch Estates",
+          "status": "existing-linked",
+          "url": "/long-point/bb-ranch-estates/",
+          "proposedSlug": "/long-point/bb-ranch-estates/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Simcoe",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/simcoe/",
+          "reason": "County seat and largest Norfolk community; Norfolk lists no towns today.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Port Dover",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/port-dover/",
+          "reason": "Lake Erie town in Norfolk.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Delhi",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/delhi/",
+          "reason": "Norfolk population centre.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Waterford",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/waterford/",
+          "reason": "Norfolk population centre.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Port Rowan",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/port-rowan/",
+          "reason": "Norfolk community near Long Point.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Turkey Point",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/turkey-point/",
+          "reason": "Lake Erie beach community in Norfolk.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "SmaTqwVYz84"
+      ],
+      "counts": {
+        "listed": 4,
+        "linked": 4,
+        "unlinked": 0,
+        "recommendedAdditions": 6
+      }
+    },
+    {
+      "name": "Chatham-Kent",
+      "href": "/chatham-kent/",
+      "submarkets": [
+        {
+          "name": "Chatham-Kent",
+          "status": "existing-linked",
+          "url": "/chatham-kent/",
+          "proposedSlug": "/chatham-kent/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Chatham",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/chatham/",
+          "youtubeVideoIds": [],
+          "note": "No Chatham town page exists. Legacy /communities/chatham/ 301s to /chatham-kent/."
+        },
+        {
+          "name": "Wallaceburg",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/wallaceburg/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Tilbury",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/tilbury/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Blenheim",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/blenheim/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Ridgetown",
+          "status": "existing-unlinked",
+          "url": null,
+          "proposedSlug": "/ridgetown/",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Bothwell",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/bothwell/",
+          "reason": "Has its own PRIME \"Bothwell Neighbourhood Tour\" video.",
+          "youtubeVideoIds": [
+            "GHSM7scD0UI"
+          ]
+        },
+        {
+          "name": "Dresden",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/dresden/",
+          "reason": "Northern Chatham-Kent town.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Erieau",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/erieau/",
+          "reason": "Lake Erie village; pictured on the Chatham-Kent market card.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Thamesville",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/thamesville/",
+          "reason": "Village in eastern Chatham-Kent.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Wheatley",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/wheatley/",
+          "reason": "Lake Erie fishing town.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Merlin",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/merlin/",
+          "reason": "Community in southwest Chatham-Kent.",
+          "youtubeVideoIds": []
+        },
+        {
+          "name": "Pain Court",
+          "status": "recommended-addition",
+          "url": null,
+          "proposedSlug": "/pain-court/",
+          "reason": "Community west of Chatham.",
+          "youtubeVideoIds": []
+        }
+      ],
+      "marketLevelVideoIds": [
+        "GHSM7scD0UI"
+      ],
+      "counts": {
+        "listed": 6,
+        "linked": 1,
+        "unlinked": 5,
+        "recommendedAdditions": 7
+      }
+    }
+  ],
+  "youtubeVideos": [
+    {
+      "videoId": "laSa68dKf60",
+      "title": "Living in London Ontario: The Pros, The Cons, & The Honest TRUTH (2026)",
+      "url": "https://www.youtube.com/watch?v=laSa68dKf60",
+      "publishedDate": "2021-07-16",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:57",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London"
+      ]
+    },
+    {
+      "videoId": "KcMytsH8tnE",
+      "title": "What It's Like Living In London, Ontario (The Reality)",
+      "url": "https://www.youtube.com/watch?v=KcMytsH8tnE",
+      "publishedDate": "2022-04-09",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:48",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London"
+      ]
+    },
+    {
+      "videoId": "INJC1PHsFrs",
+      "title": "London's Real Estate Goldmine: Top 5 Neighbourhoods You Need to Know",
+      "url": "https://www.youtube.com/watch?v=INJC1PHsFrs",
+      "publishedDate": "2025-01-25",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:39",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London",
+        "Sunningdale",
+        "Lambeth",
+        "Byron"
+      ],
+      "note": "Description: top five investment neighbourhoods Sunningdale, Old South, Oakridge, Lambeth, Byron."
+    },
+    {
+      "videoId": "U1zL5CPK1Po",
+      "title": "London Investment Hotspots: The 5 Neighbourhoods You Can't Afford to Ignore",
+      "url": "https://www.youtube.com/watch?v=U1zL5CPK1Po",
+      "publishedDate": "2024-03-14",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "7:20",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London",
+        "Sunningdale",
+        "Lambeth",
+        "Byron"
+      ],
+      "note": "Description: investment neighbourhoods Sunningdale, Old South, Oakridge, Lambeth, Byron."
+    },
+    {
+      "videoId": "r-eicLmsZUQ",
+      "title": "Living in Byron London Ontario 🇨🇦 | Hidden Gem Suburb FULL Tour (What You NEED to Know!)",
+      "url": "https://www.youtube.com/watch?v=r-eicLmsZUQ",
+      "publishedDate": "2021-10-13",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "7:41",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Byron",
+        "London"
+      ]
+    },
+    {
+      "videoId": "gdyVj6WESOk",
+      "title": "Is Hunt Club London Ontario’s BEST Community? | Full Vlog Tour + Insider Look",
+      "url": "https://www.youtube.com/watch?v=gdyVj6WESOk",
+      "publishedDate": "2021-10-27",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "9:22",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Hunt Club",
+        "London"
+      ]
+    },
+    {
+      "videoId": "gxD2YcK15cA",
+      "title": "Inside Sunningdale: London Ontario's Most Exclusive Neighborhood?",
+      "url": "https://www.youtube.com/watch?v=gxD2YcK15cA",
+      "publishedDate": "2025-08-27",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "10:23",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Sunningdale",
+        "London"
+      ]
+    },
+    {
+      "videoId": "d0AR7qYOOdg",
+      "title": "Living in Upper Richmond Village in London Ontario 2023 | Living in London Ontario",
+      "url": "https://www.youtube.com/watch?v=d0AR7qYOOdg",
+      "publishedDate": "2023-06-02",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:32",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Upper Richmond Village",
+        "London"
+      ]
+    },
+    {
+      "videoId": "xD-bkT7VdJI",
+      "title": "Is THIS the Best Place to Live Near London Ontario?",
+      "url": "https://www.youtube.com/watch?v=xD-bkT7VdJI",
+      "publishedDate": "2025-03-22",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "2:33",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Lambeth",
+        "London"
+      ],
+      "note": "Title does not name Lambeth; description says it is a neighbourhood tour of Lambeth."
+    },
+    {
+      "videoId": "1Fat0gaxuqQ",
+      "title": "Lucan Ontario COMPLETE Tour 2025 | Living in Lucan ON | Lucan Ontario Real Estate | London ON",
+      "url": "https://www.youtube.com/watch?v=1Fat0gaxuqQ",
+      "publishedDate": "2023-07-08",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:24",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Lucan"
+      ]
+    },
+    {
+      "videoId": "8E-KWKfJi68",
+      "title": "Living in PARKHILL ONTARIO [WHY THIS Town Close to London Ontario is BECOMING A TOP FAVOURITE]",
+      "url": "https://www.youtube.com/watch?v=8E-KWKfJi68",
+      "publishedDate": "2022-03-02",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:49",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Parkhill"
+      ]
+    },
+    {
+      "videoId": "xpP3UN1oyK0",
+      "title": "Moving to Parkhill Ontario? 5 Pros & Cons You Must Know",
+      "url": "https://www.youtube.com/watch?v=xpP3UN1oyK0",
+      "publishedDate": "2025-07-10",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:53",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Parkhill"
+      ]
+    },
+    {
+      "videoId": "Lf9Ttvd_j7M",
+      "title": "What's it like living in Dorchester Ontario!",
+      "url": "https://www.youtube.com/watch?v=Lf9Ttvd_j7M",
+      "publishedDate": "2022-11-26",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "7:38",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Dorchester"
+      ]
+    },
+    {
+      "videoId": "vI1CDeYewKM",
+      "title": "Living in Kilworth Ontario| London Ontario SUBURB VLOG of Kilworth Ontario| London Ontario Suburb",
+      "url": "https://www.youtube.com/watch?v=vI1CDeYewKM",
+      "publishedDate": "2022-10-19",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "8:41",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Kilworth"
+      ]
+    },
+    {
+      "videoId": "nMXbjWVaSXk",
+      "title": "Why Delaware, Ontario Might Be Your Next Home",
+      "url": "https://www.youtube.com/watch?v=nMXbjWVaSXk",
+      "publishedDate": "2025-07-02",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "5:31",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Delaware"
+      ]
+    },
+    {
+      "videoId": "1nQ8DFgYcQ0",
+      "title": "Why So Many London Buyers Are Moving to Komoka Mount Brydges and Delaware",
+      "url": "https://www.youtube.com/watch?v=1nQ8DFgYcQ0",
+      "publishedDate": "2026-01-24",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "7:10",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Komoka",
+        "Mt Brydges",
+        "Delaware",
+        "Kilworth"
+      ],
+      "note": "Description also covers Kilworth."
+    },
+    {
+      "videoId": "CfMWL4-yfoU",
+      "title": "The Truth About Strathroy Housing in 2026",
+      "url": "https://www.youtube.com/watch?v=CfMWL4-yfoU",
+      "publishedDate": "2026-03-18",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:37",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Strathroy"
+      ],
+      "note": "Housing/market video; only video in the \"Living in Strathroy\" playlist."
+    },
+    {
+      "videoId": "5zFhFLp7KPQ",
+      "title": "Inside the Growth of North Middlesex: A Conversation with Mayor Brian Ropp",
+      "url": "https://www.youtube.com/watch?v=5zFhFLp7KPQ",
+      "publishedDate": "2025-09-25",
+      "channel": "Justin Konikow",
+      "duration": "13:00",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "Middlesex County",
+        "Parkhill",
+        "Ailsa Craig"
+      ],
+      "note": "On Justin Konikow personal channel; mayor interview about North Middlesex (Parkhill, Ailsa Craig)."
+    },
+    {
+      "videoId": "Aayg4PKyr2M",
+      "title": "Living in St Thomas Ontario | FULL VLOG TOUR of St Thomas Ontario",
+      "url": "https://www.youtube.com/watch?v=Aayg4PKyr2M",
+      "publishedDate": "2022-05-27",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "13:55",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Elgin County"
+      ],
+      "submarkets": [
+        "St. Thomas"
+      ]
+    },
+    {
+      "videoId": "N4m4ebMwNxE",
+      "title": "Living in St. Thomas Ontario: What They Don’t Tell You",
+      "url": "https://www.youtube.com/watch?v=N4m4ebMwNxE",
+      "publishedDate": "2022-11-02",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "9:24",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Elgin County"
+      ],
+      "submarkets": [
+        "St. Thomas"
+      ]
+    },
+    {
+      "videoId": "A2A1NSS-17Y",
+      "title": "The Pros and Cons of Moving to Port Stanley Ontario",
+      "url": "https://www.youtube.com/watch?v=A2A1NSS-17Y",
+      "publishedDate": "2021-12-22",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "12:31",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Elgin County"
+      ],
+      "submarkets": [
+        "Port Stanley"
+      ],
+      "note": "Current title differs from the channel-list title \"Touring the Lake Erie Beach Town of Port Stanley Before You Move\"."
+    },
+    {
+      "videoId": "0hhFbueCgfo",
+      "title": "Thamesford Real Estate & Lifestyle Guide | Small Town Near London, ON",
+      "url": "https://www.youtube.com/watch?v=0hhFbueCgfo",
+      "publishedDate": "2025-10-09",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "5:50",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Oxford County"
+      ],
+      "submarkets": [
+        "Thamesford",
+        "Zorra"
+      ],
+      "note": "Description calls it a full Thamesford community tour."
+    },
+    {
+      "videoId": "Mf_NkpretrQ",
+      "title": "I Found the Most Underrated Town in Ontario",
+      "url": "https://www.youtube.com/watch?v=Mf_NkpretrQ",
+      "publishedDate": "2026-01-31",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:12",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Perth County"
+      ],
+      "submarkets": [
+        "St. Marys"
+      ],
+      "note": "Title does not name St. Marys; description opens \"Welcome to St. Marys, Ontario\"; in the \"Living in St. Marys\" playlist."
+    },
+    {
+      "videoId": "B8N832C4FnU",
+      "title": "Living in Sarnia Ontario | FULL VLOG TOUR of Sarnia Ontario",
+      "url": "https://www.youtube.com/watch?v=B8N832C4FnU",
+      "publishedDate": "2022-06-09",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "17:09",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Sarnia"
+      ],
+      "submarkets": [
+        "Sarnia"
+      ]
+    },
+    {
+      "videoId": "5gx16NzjDpA",
+      "title": "Is Exeter, Ontario Right for You? Honest Pros and Cons Revealed",
+      "url": "https://www.youtube.com/watch?v=5gx16NzjDpA",
+      "publishedDate": "2025-01-29",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:50",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "South Huron"
+      ],
+      "submarkets": [
+        "Exeter",
+        "South Huron"
+      ]
+    },
+    {
+      "videoId": "fl_fM18eeiU",
+      "title": "Grand Bend's Best Neighbourhoods: Which One Is Right for You?",
+      "url": "https://www.youtube.com/watch?v=fl_fM18eeiU",
+      "publishedDate": "2026-09-26",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "22:05",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ]
+    },
+    {
+      "videoId": "sgcPoasIz8I",
+      "title": "Living in Grand Bend: A Local’s Walk Through the Main Strip",
+      "url": "https://www.youtube.com/watch?v=sgcPoasIz8I",
+      "publishedDate": "2025-07-17",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "10:10",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ]
+    },
+    {
+      "videoId": "bjCEjxMjaVI",
+      "title": "Pros and Cons of Living in Grand Bend, Ontario - The Upsides and Downsides of Grand Bend, Ontario",
+      "url": "https://www.youtube.com/watch?v=bjCEjxMjaVI",
+      "publishedDate": "2023-04-10",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "8:33",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ]
+    },
+    {
+      "videoId": "6YxpIh6AI34",
+      "title": "Pros & Cons of Living in Grand Bend Ontario",
+      "url": "https://www.youtube.com/watch?v=6YxpIh6AI34",
+      "publishedDate": "2021-08-18",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:02",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ]
+    },
+    {
+      "videoId": "iyP8NsPCDvw",
+      "title": "Living in Port Franks, Ontario | FULL VLOG TOUR",
+      "url": "https://www.youtube.com/watch?v=iyP8NsPCDvw",
+      "publishedDate": "2022-06-13",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "8:31",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Port Franks"
+      ]
+    },
+    {
+      "videoId": "Au7B03PS0lE",
+      "title": "Is Forest THE BEST GROWING Community in South Western Ontario? | Forest Ontario VLOG TOUR",
+      "url": "https://www.youtube.com/watch?v=Au7B03PS0lE",
+      "publishedDate": "2022-11-12",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "5:05",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Forest"
+      ]
+    },
+    {
+      "videoId": "NJQfCgyPtzM",
+      "title": "Grand Bend Winter Carnival Is BACK (And Bigger Than Ever)",
+      "url": "https://www.youtube.com/watch?v=NJQfCgyPtzM",
+      "publishedDate": "2026-02-10",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "12:58",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ],
+      "note": "Community event spotlight (Winter Carnival)."
+    },
+    {
+      "videoId": "DnDF-EDEluQ",
+      "title": "Living in Bayfield Ontario FULL VLOG TOUR l a MUST watch before moving to Bayfield Ontairo",
+      "url": "https://www.youtube.com/watch?v=DnDF-EDEluQ",
+      "publishedDate": "2022-12-04",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:21",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ]
+    },
+    {
+      "videoId": "y2BUeLkEeQw",
+      "title": "Everything You Need to Know About Living in Bayfield, Ontario (2025 Guide)",
+      "url": "https://www.youtube.com/watch?v=y2BUeLkEeQw",
+      "publishedDate": "2025-10-29",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "8:32",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ]
+    },
+    {
+      "videoId": "sInvXrsMLRw",
+      "title": "Thinking About Moving to Bayfield? Here’s What Locals Say!",
+      "url": "https://www.youtube.com/watch?v=sInvXrsMLRw",
+      "publishedDate": "2025-10-15",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:26",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ]
+    },
+    {
+      "videoId": "B7h35TSCKdg",
+      "title": "Living in Bayfield Ontario: What Nobody Tells You Before You Move",
+      "url": "https://www.youtube.com/watch?v=B7h35TSCKdg",
+      "publishedDate": "2026-10-04",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "6:05",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ]
+    },
+    {
+      "videoId": "kiQyfHR4hZc",
+      "title": "The Real Reason Bayfield Is Becoming a Coastal Lifestyle Hub",
+      "url": "https://www.youtube.com/watch?v=kiQyfHR4hZc",
+      "publishedDate": "2026-03-22",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "14:32",
+      "kind": "area spotlight",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ],
+      "note": "Local-business interview about Bayfield."
+    },
+    {
+      "videoId": "uSJsPf-8hFo",
+      "title": "Is Goderich a HIDDEN GEM in South Western Ontario? | Goderich Ontario VLOG TOUR",
+      "url": "https://www.youtube.com/watch?v=uSJsPf-8hFo",
+      "publishedDate": "2022-09-17",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "9:01",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Goderich",
+        "Goderich Waterfront"
+      ]
+    },
+    {
+      "videoId": "SmaTqwVYz84",
+      "title": "Long Point Ontario: Canada's Most Beautiful Real Estate Secret on Lake Erie in 2026",
+      "url": "https://www.youtube.com/watch?v=SmaTqwVYz84",
+      "publishedDate": "2026-08-13",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "5:52",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Norfolk County & Long Point"
+      ],
+      "submarkets": [
+        "Long Point",
+        "Norfolk County"
+      ]
+    },
+    {
+      "videoId": "GHSM7scD0UI",
+      "title": "Bothwell Neighbourhood Tour [FULL VLOG]",
+      "url": "https://www.youtube.com/watch?v=GHSM7scD0UI",
+      "publishedDate": "2022-08-12",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "5:21",
+      "kind": "tour",
+      "format": "video",
+      "markets": [
+        "Chatham-Kent"
+      ],
+      "submarkets": [
+        "Bothwell"
+      ],
+      "note": "Bothwell is in Chatham-Kent."
+    },
+    {
+      "videoId": "wtt196HX6-A",
+      "title": "Discover the Real Pros and Cons of Living in London, Ontario! #shorts",
+      "url": "https://www.youtube.com/watch?v=wtt196HX6-A",
+      "publishedDate": "2024-01-11",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "27",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London"
+      ]
+    },
+    {
+      "videoId": "7gPKK94kR0w",
+      "title": "London, Ontario: Affordable Living, Vibrant City Life, and a Quirky Traffic Surprise #shorts",
+      "url": "https://www.youtube.com/watch?v=7gPKK94kR0w",
+      "publishedDate": "2023-12-28",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "50",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "London & Middlesex"
+      ],
+      "submarkets": [
+        "London"
+      ]
+    },
+    {
+      "videoId": "BP721k9GRZc",
+      "title": "Discover the Best Neighborhoods in Sarnia, Ontario: Your Ultimate Guide! #shorts",
+      "url": "https://www.youtube.com/watch?v=BP721k9GRZc",
+      "publishedDate": "2023-12-19",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "47",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "Sarnia"
+      ],
+      "submarkets": [
+        "Sarnia"
+      ]
+    },
+    {
+      "videoId": "cUOEZKtaERg",
+      "title": "Sarnia Real Estate: Affordable neighborhoods and rising prices revealed! #shorts",
+      "url": "https://www.youtube.com/watch?v=cUOEZKtaERg",
+      "publishedDate": "2024-01-16",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "52",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "Sarnia"
+      ],
+      "submarkets": [
+        "Sarnia"
+      ]
+    },
+    {
+      "videoId": "ORf8cNqhfUQ",
+      "title": "Discover the Pros and Cons of Living in Grand Bend: Unveiling Its Summer Charm and Lifestyle #shorts",
+      "url": "https://www.youtube.com/watch?v=ORf8cNqhfUQ",
+      "publishedDate": "2024-01-24",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "34",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "Lambton Shores"
+      ],
+      "submarkets": [
+        "Grand Bend"
+      ]
+    },
+    {
+      "videoId": "2QDKJuQxgbc",
+      "title": "Discover the Hidden Gem: Exploring Bayfield's Great Location and Fascinating History #shorts",
+      "url": "https://www.youtube.com/watch?v=2QDKJuQxgbc",
+      "publishedDate": "2024-03-20",
+      "channel": "Justin Konikow",
+      "duration": "23",
+      "kind": "area spotlight",
+      "format": "short",
+      "markets": [
+        "Huron County"
+      ],
+      "submarkets": [
+        "Bayfield"
+      ],
+      "note": "On Justin Konikow personal channel; tagged #neighbourhoodtour."
+    }
+  ],
+  "relatedButNotNeighbourhoodTours": [
+    {
+      "videoId": "_1_3rny6EfA",
+      "title": "Why Everyone's Moving to Port Stanley, Ontario",
+      "url": "https://www.youtube.com/watch?v=_1_3rny6EfA",
+      "publishedDate": "2025-05-01",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:01",
+      "reason": "Development/project update (description: \"Prime Project Update\"), Port Stanley."
+    },
+    {
+      "videoId": "6pbr7NA-V6w",
+      "title": "The Hidden Gem Community on Lake Huron",
+      "url": "https://www.youtube.com/watch?v=6pbr7NA-V6w",
+      "publishedDate": "2026-04-17",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "7:32",
+      "reason": "Model-home tour at Bluffs at Huron 55+ community, Goderich."
+    },
+    {
+      "videoId": "VJEuZlfK2pw",
+      "title": "Ontario’s Most Private Lakefront Ranch Community Is Finally Here",
+      "url": "https://www.youtube.com/watch?v=VJEuZlfK2pw",
+      "publishedDate": "2026-05-23",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "31:46",
+      "reason": "BB Ranch Estates development video, Long Point."
+    },
+    {
+      "videoId": "0lK5UWmk2o8",
+      "title": "Inside Canada’s Most Exclusive Lakefront Ranch Community",
+      "url": "https://www.youtube.com/watch?v=0lK5UWmk2o8",
+      "publishedDate": "2026-05-16",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "34:54",
+      "reason": "BB Ranch Estates development video, Long Point."
+    },
+    {
+      "videoId": "en8MXWhZ-AI",
+      "title": "Legacy Living on the Shores of Lake Erie",
+      "url": "https://www.youtube.com/watch?v=en8MXWhZ-AI",
+      "publishedDate": "2026-04-10",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "11:21",
+      "reason": "Single-home tour inside BB Ranch Estates, Long Point."
+    },
+    {
+      "videoId": "Faljb3JwO0g",
+      "title": "Do NOT Buy London, Ontario Real Estate in 2025 Until You Watch This!",
+      "url": "https://www.youtube.com/watch?v=Faljb3JwO0g",
+      "publishedDate": "2025-06-05",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "4:57",
+      "reason": "London buyer/market advice video."
+    },
+    {
+      "videoId": "Qa2nI0Miwhg",
+      "title": "Why London and St. Thomas Just Broke Away From the GTA",
+      "url": "https://www.youtube.com/watch?v=Qa2nI0Miwhg",
+      "publishedDate": "2026-01-28",
+      "channel": "Prime Real Estate Brokerage",
+      "duration": "8:00",
+      "reason": "London and St. Thomas market data video."
+    }
+  ],
+  "listedSubmarketsWithNoMatchedVideo": [
+    {
+      "market": "London & Middlesex",
+      "submarket": "Ilderton"
+    },
+    {
+      "market": "London & Middlesex",
+      "submarket": "Thorndale"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Elgin County"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Aylmer"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Belmont"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Sparta"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Dutton"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "Rodney"
+    },
+    {
+      "market": "Elgin County",
+      "submarket": "West Lorne"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Oxford County"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Woodstock"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Tillsonburg"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Ingersoll"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Norwich"
+    },
+    {
+      "market": "Oxford County",
+      "submarket": "Tavistock"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "Perth County"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "North Perth"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "West Perth"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "Perth East"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "Perth South"
+    },
+    {
+      "market": "Perth County",
+      "submarket": "Stratford"
+    },
+    {
+      "market": "Sarnia",
+      "submarket": "Point Edward"
+    },
+    {
+      "market": "Sarnia",
+      "submarket": "Bright's Grove"
+    },
+    {
+      "market": "Sarnia",
+      "submarket": "Plympton-Wyoming"
+    },
+    {
+      "market": "South Huron",
+      "submarket": "Hensall"
+    },
+    {
+      "market": "South Huron",
+      "submarket": "Zurich"
+    },
+    {
+      "market": "Lambton Shores",
+      "submarket": "Lambton Shores"
+    },
+    {
+      "market": "Lambton Shores",
+      "submarket": "Thedford"
+    },
+    {
+      "market": "Lambton Shores",
+      "submarket": "Arkona"
+    },
+    {
+      "market": "Lambton Shores",
+      "submarket": "Pinery"
+    },
+    {
+      "market": "Huron County",
+      "submarket": "Huron County"
+    },
+    {
+      "market": "Huron County",
+      "submarket": "Clinton"
+    },
+    {
+      "market": "Huron County",
+      "submarket": "Seaforth"
+    },
+    {
+      "market": "Huron County",
+      "submarket": "Brussels"
+    },
+    {
+      "market": "Huron County",
+      "submarket": "Auburn"
+    },
+    {
+      "market": "Norfolk County & Long Point",
+      "submarket": "Living in Long Point"
+    },
+    {
+      "market": "Norfolk County & Long Point",
+      "submarket": "BB Ranch Estates"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Chatham-Kent"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Chatham"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Wallaceburg"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Tilbury"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Blenheim"
+    },
+    {
+      "market": "Chatham-Kent",
+      "submarket": "Ridgetown"
+    }
+  ],
+  "slugNotes": [
+    "London neighbourhood additions use /london/<slug>/ to match the existing /london/byron/ pattern.",
+    "/communities/woodstock/ and /communities/chatham/ already 301 to /oxford-county/ and /chatham-kent/; the proposed /woodstock/ and /chatham/ paths have no existing redirect."
+  ]
+}
