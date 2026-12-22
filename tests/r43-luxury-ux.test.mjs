@@ -98,10 +98,11 @@ test('homepage popular areas use unique verified photos', async () => {
   const assetImages = [...assetBlock.matchAll(/\/images\/[^']+/g)].map(match => match[0]);
   const areaImages = [...areaBlock.matchAll(/\/images\/[^"]+/g)].map(match => match[0]);
   assert.deepEqual(areaImages, [
-    '/images/areas/area-byron.jpg',
-    '/images/areas/area-waterfront.jpg',
+    '/images/areas/area-london.jpg',
+    '/images/areas/area-port-stanley.jpg',
     '/images/areas/area-grand-bend.jpg',
   ]);
+  assert.doesNotMatch(areaBlock, /Waterfront|area-byron|area-waterfront/);
   for (const src of areaImages) {
     assert.equal(assetImages.includes(src), false, src);
     await fs.access('public' + src);

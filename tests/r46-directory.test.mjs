@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import { ASSET_CLASSES, MAJOR_MARKETS } from '../lib/community-markets.mjs';
 
 function imageUrls(source) {
   return [...source.matchAll(/\/images\/[A-Za-z0-9_./-]+\.(?:jpg|jpeg|png|webp)/g)].map(match => match[0]);
@@ -8,28 +9,39 @@ function imageUrls(source) {
 
 test('communities and homepage card photos stay unique', async () => {
   const communities = await fs.readFile('app/communities/page.tsx', 'utf8');
+  const markets = await fs.readFile('lib/community-markets.mjs', 'utf8');
   const home = await fs.readFile('app/page.tsx', 'utf8');
-  const communityImages = imageUrls(communities);
-  assert.equal(communityImages.length, 6);
+  const communityImages = MAJOR_MARKETS.map(market => market.image);
+  assert.equal(MAJOR_MARKETS.length, 10);
+  assert.equal(communityImages.length, 10);
   assert.equal(new Set(communityImages).size, communityImages.length);
   for (const src of [
-    '/images/areas/area-byron.jpg',
-    '/images/areas/area-grand-bend.jpg',
-    '/images/areas/area-waterfront.jpg',
-    '/images/areas/area-port-stanley.jpg',
     '/images/areas/area-london.jpg',
-    '/images/areas/sellers-hero.jpg',
+    '/images/areas/area-port-stanley.jpg',
+    '/images/communities/poi-oxford-county.jpg',
+    '/images/communities/poi-perth-county.jpg',
+    '/images/communities/poi-sarnia.jpg',
+    '/images/communities/poi-south-huron.jpg',
+    '/images/areas/area-grand-bend.jpg',
+    '/images/communities/poi-huron-county.jpg',
+    '/images/communities/poi-norfolk-long-point.jpg',
+    '/images/communities/poi-chatham-kent.jpg',
   ]) {
     assert.equal(communityImages.includes(src), true, src);
     await fs.access('public' + src);
   }
-  assert.doesNotMatch(communities, /asset-residential|asset-recreational|areaPhoto|FALLBACK_AREA_PHOTO/);
-  assert.match(communities, /London & Middlesex/);
-  assert.match(communities, /Lake Huron Coast/);
-  assert.match(communities, /Elgin & Lake Erie/);
-  assert.match(communities, /Huron, Perth & Oxford/);
-  assert.match(communities, /\/huron-county\//);
-  assert.match(communities, /\/chatham-kent\//);
+  assert.equal(communityImages.includes('/images/areas/area-waterfront.jpg'), false);
+  assert.equal(communityImages.includes('/images/areas/area-byron.jpg'), false);
+  assert.equal(communityImages.includes('/images/areas/sellers-hero.jpg'), false);
+  assert.equal(ASSET_CLASSES.find(item => item.name === 'Waterfront')?.image, '/images/areas/area-waterfront.jpg');
+  assert.doesNotMatch(communities + markets, /area-byron|sellers-hero|areaPhoto|FALLBACK_AREA_PHOTO/);
+  assert.match(communities, /Major markets/);
+  assert.match(communities, /Explore by Asset Class/);
+  assert.match(markets, /London & Middlesex/);
+  assert.match(markets, /Norfolk County & Long Point/);
+  assert.match(markets, /\/huron-county\//);
+  assert.match(markets, /\/chatham-kent\//);
+  assert.match(markets, /\/goderich\/waterfront\//);
 
   const assetBlock = home.slice(home.indexOf('const assetClasses'), home.indexOf('export default function HomePage'));
   const areaBlock = home.slice(home.indexOf('Popular areas'), home.indexOf('hc-pulse'));

@@ -70,10 +70,11 @@ test('communities start list includes every published area page', async () => {
     assert.equal(paths.has(path), false, path);
   }
   assert.ok(published.length > 6);
-  assert.match(page, /Signature markets/);
-  assert.match(page, /All Southwestern Ontario communities/);
-  for (const path of ['/london/', '/grand-bend/', '/huron-county/', '/exeter/', '/sarnia/', '/chatham-kent/', '/london/byron/']) {
-    assert.match(page, new RegExp(path.replaceAll('/', '\\/')));
+  const markets = await fs.readFile('lib/community-markets.mjs', 'utf8');
+  assert.match(page, /Major markets/);
+  assert.match(page, /Explore by Asset Class/);
+  for (const path of ['/london/', '/grand-bend/', '/huron-county/', '/exeter/', '/sarnia/', '/chatham-kent/', '/london/byron/', '/goderich/waterfront/', '/waterfront/', '/featured-listings/']) {
+    assert.match(markets, new RegExp(path.replaceAll('/', '\\/')));
   }
 });
 

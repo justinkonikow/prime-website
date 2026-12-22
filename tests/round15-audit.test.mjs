@@ -32,10 +32,15 @@ test('each area page image matches the page type', () => {
   const london = areaHero('london', 'residential');
   assert.equal(london.src, '/images/areas/area-london.jpg');
   assert.equal(heroCategory(london), 'residential');
-  assert.equal(areaHero('byron', 'residential').src, '/images/areas/area-byron.jpg');
+  assert.equal(areaHero('byron', 'residential').src, '/images/communities/poi-byron-springbank.jpg');
   assert.equal(areaHero('grand-bend', 'residential').src, '/images/areas/area-grand-bend.jpg');
   assert.equal(areaHero('port-stanley', 'residential').src, '/images/areas/area-port-stanley.jpg');
-  assert.equal(areaHero('long-point', 'residential').src, '/images/areas/area-port-stanley.jpg');
+  assert.equal(areaHero('long-point', 'residential').src, '/images/communities/poi-norfolk-long-point.jpg');
+  assert.equal(areaHero('oxford-county', 'residential').src, '/images/communities/poi-oxford-county.jpg');
+  assert.equal(areaHero('exeter', 'residential').src, '/images/communities/poi-south-huron.jpg');
+  assert.equal(areaHero('huron-county', 'residential').src, '/images/communities/poi-huron-county.jpg');
+  assert.equal(areaHero('sarnia', 'residential').src, '/images/communities/poi-sarnia.jpg');
+  assert.notEqual(areaHero('byron', 'residential').src, '/images/areas/area-byron.jpg');
   assert.equal(heroCategory(areaHero('london', 'commercial')), 'commercial');
   assert.equal(heroCategory(areaHero('port-stanley', 'commercial')), 'commercial');
   assert.equal(heroCategory(areaHero('goderich', 'waterfront')), 'waterfront');

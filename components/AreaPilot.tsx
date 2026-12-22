@@ -12,6 +12,7 @@ import { ReviewsBlock } from './ReviewsBlock';
 import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
+import { PhotoCredit } from './PhotoCredit';
 
 type Card = {
   id: string;
@@ -153,6 +154,7 @@ export function AreaPilot({
         <details className="area-about-fold">
           <summary>Read about {area}</summary>
           <img src={image} alt={imageAlt} />
+          <PhotoCredit src={image} />
           <p className="area-intro">{intro || areaIntro(area)}</p>
           {copyApproved && guide ? (
             <div className="area-copy">

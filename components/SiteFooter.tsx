@@ -19,12 +19,20 @@ export function SiteFooter() {
           <strong>Popular areas</strong>
           <p>More areas are listed under <Link href="/communities">communities</Link>.</p>
           <p>
-            <Link href="/london/byron/">Byron</Link><br />
-            <Link href="/waterfront/">Waterfront</Link><br />
-            <Link href="/grand-bend/residential/">Grand Bend</Link><br />
-            <Link href="/bayfield/residential/">Bayfield</Link><br />
-            <Link href="/london/commercial/">London commercial</Link><br />
+            <Link href="/london/">London</Link><br />
+            <Link href="/elgin-county/">Elgin County</Link><br />
+            <Link href="/port-stanley/">Port Stanley</Link><br />
+            <Link href="/lambton-shores/">Lambton Shores</Link><br />
+            <Link href="/grand-bend/">Grand Bend</Link><br />
+            <Link href="/huron-county/">Huron County</Link><br />
+            <Link href="/sarnia/">Sarnia</Link><br />
             <Link href="/goderich/waterfront/">Goderich waterfront</Link>
+          </p>
+          <strong>Property types</strong>
+          <p>
+            <Link href="/waterfront/">Waterfront</Link><br />
+            <Link href="/featured-listings/">Luxury & Estates</Link><br />
+            <Link href="/london/commercial/">London commercial</Link>
           </p>
         </div>
         <div>

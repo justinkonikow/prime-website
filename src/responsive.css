@@ -711,7 +711,7 @@ h2 {
 .site-footer .footer-links { display: flex; flex-direction: column; gap: 4px; }
 .site-footer .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (min-width: 1024px) {
-  .site-footer .footer-grid { display: grid !important; grid-template-columns: minmax(220px, 1.4fr) repeat(4, minmax(0, 1fr)) !important; }
+  .site-footer .footer-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 .featured-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 16px; }
 @media (min-width: 768px) {

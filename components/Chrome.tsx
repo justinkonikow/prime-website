@@ -20,9 +20,30 @@ const MENU_BROWSE = [
   ['/listings/', 'Search Homes'],
   ['/featured-listings/', 'Featured Listings'],
   ['/listings/?view=map', 'Map Search'],
-  ['/communities/', 'Popular Areas'],
   ['/buyers/', 'Buyers'],
   ['/sellers/', 'Sellers'],
+];
+
+const MENU_AREAS = [
+  ['/london/', 'London'],
+  ['/elgin-county/', 'Elgin County'],
+  ['/port-stanley/', 'Port Stanley'],
+  ['/lambton-shores/', 'Lambton Shores'],
+  ['/grand-bend/', 'Grand Bend'],
+  ['/huron-county/', 'Huron County'],
+  ['/sarnia/', 'Sarnia'],
+  ['/communities/', 'All communities'],
+];
+
+const MENU_TYPES = [
+  ['/residential/', 'Residential'],
+  ['/waterfront/', 'Waterfront'],
+  ['/featured-listings/', 'Luxury & Estates'],
+  ['/recreational/', 'Recreational'],
+  ['/farms/', 'Farms'],
+  ['/vacant-land/', 'Vacant land'],
+  ['/commercial/', 'Commercial'],
+  ['/new-development/', 'New Development'],
 ];
 
 const MENU_PRIME = [
@@ -34,7 +55,8 @@ const MENU_PRIME = [
 ];
 
 const FOOTER = [
-  ['Popular areas', [['Byron', '/london/byron/'], ['Grand Bend', '/grand-bend/'], ['Bayfield', '/bayfield/'], ['Waterfront', '/waterfront/'], ['More areas', '/communities'], ['Listings', '/listings'], ['Featured Listings', '/featured-listings'], ['Watch a search', '/alerts'], ['New homes & developments', '/new-development']]],
+  ['Popular areas', [['London', '/london/'], ['Elgin County', '/elgin-county/'], ['Port Stanley', '/port-stanley/'], ['Lambton Shores', '/lambton-shores/'], ['Grand Bend', '/grand-bend/'], ['Huron County', '/huron-county/'], ['Sarnia', '/sarnia/'], ['More areas', '/communities']]],
+  ['Property types', [['Residential', '/residential/'], ['Waterfront', '/waterfront/'], ['Luxury & Estates', '/featured-listings/'], ['Featured Listings', '/featured-listings'], ['Recreational', '/recreational/'], ['Farms', '/farms/'], ['Vacant land', '/vacant-land/'], ['Commercial', '/commercial/'], ['New Development', '/new-development/'], ['Listings', '/listings'], ['Watch a search', '/alerts']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Apply', [['Apply to PRIME', '/join'], ['The platform', '/join#platform'], ['Media', '/join#media'], ['Agent sold search', '/sold']]],
   ['Read', [['About PRIME', '/about'], ['Media, awards and recognition', '/accreditations/'], ['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/vow-terms']]],
@@ -147,6 +169,14 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <p className="nav-menu-label">Browse</p>
             {MENU_BROWSE.map(([href, label]) => (
               <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
+            <p className="nav-menu-label">Popular areas</p>
+            {MENU_AREAS.map(([href, label]) => (
+              <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
+            <p className="nav-menu-label">Property types</p>
+            {MENU_TYPES.map(([href, label]) => (
+              <Link className="nav-menu-link" key={href + label} href={href} onClick={() => setOpen(false)}>{label}</Link>
             ))}
             <p className="nav-menu-label">PRIME</p>
             {MENU_PRIME.map(([href, label]) => (

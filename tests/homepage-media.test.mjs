@@ -47,7 +47,8 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.doesNotMatch(slides, /hero-glendon-twilight\.jpg/);
   assert.match(page, /href: '\/listings\/'/);
   assert.match(page, /href: '\/recreational\/'/);
-  assert.match(page, /href="\/waterfront\/"/);
+  assert.match(page, /href: '\/waterfront\/'/);
+  assert.match(page, /Luxury & Estates/);
   assert.match(page, /href: '\/farms\/'/);
   assert.match(page, /href: '\/commercial\/'/);
   assert.match(page, /href: '\/new-development\/'/);

@@ -42,11 +42,18 @@ const assetClasses = [
     alt: 'Modern home at twilight photographed by PRIME Media',
   },
   {
-    title: 'Luxury',
+    title: 'Luxury & Estates',
     body: 'Buy or sell custom estates and premier properties, marketed with editorial reach.',
-    href: '/listings/',
+    href: '/featured-listings/',
     image: '/images/homepage/asset-luxury.jpg',
     alt: 'Estate home at twilight photographed by PRIME Media',
+  },
+  {
+    title: 'Waterfront',
+    body: 'Buy or sell Lake Huron and Lake Erie shoreline homes and cottages.',
+    href: '/waterfront/',
+    image: '/images/areas/area-waterfront.jpg',
+    alt: 'Lake Huron shoreline at sunset photographed by PRIME Media',
   },
   {
     title: 'Recreational',
@@ -137,21 +144,21 @@ export default function HomePage() {
             <p>More areas across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent. <Link className="see-all" href="/communities/">See all communities →</Link></p>
             <ul>
               <li>
-                <Link href="/london/byron/">
-                  <img src="/images/areas/area-byron.jpg" alt="Byron home photographed by PRIME Media" />
-                  <strong>Byron</strong>
+                <Link href="/london/">
+                  <img src="/images/areas/area-london.jpg" alt="Downtown London at night photographed by PRIME Media" />
+                  <strong>London & Middlesex</strong>
                 </Link>
               </li>
               <li>
-                <Link href="/waterfront/">
-                  <img src="/images/areas/area-waterfront.jpg" alt="Lake Huron shoreline at sunset photographed by PRIME Media" />
-                  <strong>Waterfront</strong>
+                <Link href="/elgin-county/">
+                  <img src="/images/areas/area-port-stanley.jpg" alt="Port Stanley Main Beach photographed by PRIME Media" />
+                  <strong>Elgin County</strong>
                 </Link>
               </li>
               <li>
-                <Link href="/grand-bend/">
-                  <img src="/images/areas/area-grand-bend.jpg" alt="Grand Bend beach and pier at sunset photographed by PRIME Media" />
-                  <strong>Grand Bend</strong>
+                <Link href="/lambton-shores/">
+                  <img src="/images/areas/area-grand-bend.jpg" alt="Grand Bend pier at sunset photographed by PRIME Media" />
+                  <strong>Lambton Shores</strong>
                 </Link>
               </li>
             </ul>
