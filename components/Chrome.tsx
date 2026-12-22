@@ -87,6 +87,13 @@ export function contextBar(pathname: string) {
   if (path.startsWith('/waterfront')) {
     return { href: '/waterfront/#area-alert', label: 'Talk to a specialist' };
   }
+  if (path === '/new-development' || path === '/new-development/') {
+    return { href: '/new-development/#vip-access', label: 'Request VIP access' };
+  }
+  if (path.startsWith('/new-development/')) {
+    const base = path.endsWith('/') ? path : path + '/';
+    return { href: base + '#inquiry', label: 'Request VIP access' };
+  }
   if (path.startsWith('/investing')) {
     return { href: '/contact-us/', label: 'Talk with an investment specialist' };
   }

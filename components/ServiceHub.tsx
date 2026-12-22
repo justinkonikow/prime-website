@@ -62,7 +62,7 @@ export function ServiceHub({ page }: { page: HubPage }) {
         </ul>
         <h2>Off-market and private deals</h2>
         <p>Some commercial opportunities never reach a public listing. Share what you are buying, selling, or leasing and a PRIME commercial specialist follows up directly.</p>
-        <SpecialistInquiry sourcePage="/commercial/properties/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement />
+        <SpecialistInquiry sourcePage="/commercial/properties/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement submitLabel="Send to a commercial specialist" />
         <p className="what-next">{NEXT}</p>
         {related.length ? <nav aria-label="Related commercial pages">{cards(related)}</nav> : null}
       </main>
@@ -81,7 +81,7 @@ export function ServiceHub({ page }: { page: HubPage }) {
         </ul>
         <h2>Areas</h2>
         {cards(related)}
-        <SpecialistInquiry sourcePage="/commercial/sell/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement />
+        <SpecialistInquiry sourcePage="/commercial/sell/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement submitLabel="Send to a commercial specialist" />
         <p className="what-next">{NEXT}</p>
       </main>
     );

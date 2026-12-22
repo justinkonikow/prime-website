@@ -12,6 +12,7 @@ import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
 import { ListingCard } from '../components/ListingCard';
 import { CredibilityBanner } from '../components/CredibilityBanner';
+import { PhotoCredit } from '../components/PhotoCredit';
 
 export const dynamic = 'force-dynamic';
 
@@ -100,6 +101,7 @@ export default function HomePage() {
           <HomeSearch status={status} />
         </div>
       </section>
+      <PhotoCredit src="/images/communities/poi-perth-county.jpg" />
       <CredibilityBanner />
       <section className="hero-platform" aria-label="How PRIME works">
         <ul>
@@ -115,7 +117,7 @@ export default function HomePage() {
         <div className="asset-class-inner">
           <div className="eyebrow">The PRIME platform</div>
           <h2 id="asset-class-heading">Every asset class. Dedicated specialists.</h2>
-          <p className="asset-lead">Whether you are buying or selling, you get the full PRIME platform and specialists who know your property class cold.</p>
+          <p className="asset-lead">Whether you are buying or selling, you get the full PRIME platform and specialists dedicated to your property class.</p>
           <div className="asset-grid">
             {assetClasses.map(item => (
               <Link className="asset-card" href={item.href} key={item.title}>

@@ -1593,9 +1593,10 @@ body:has(.nav-links.open) .consent-banner { display: none; }
   .checklist-section { padding: 8px 18px 12px; }
   .checklist-section summary { pointer-events: none; }
   .checklist-section:not([open]) > .checklist-section-body { display: block; }
-  .team-intro { grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr); align-items: center; padding: 28px 48px 8px; }
+  .team-intro { grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 32px; align-items: center; max-width: 1080px; margin: 0 auto; padding: 28px 48px 8px; }
   .team-intro .agent-hero { padding: 24px 0; }
-  .team-intro .founders { padding: 0; max-width: none; justify-items: end; }
+  .team-intro .agent-hero p { max-width: 42ch; }
+  .team-intro .founders { padding: 0; max-width: 380px; justify-items: start; }
   .team-intro .founders img { width: min(100%, 360px); height: auto; }
 }
 @media (max-width: 900px) {

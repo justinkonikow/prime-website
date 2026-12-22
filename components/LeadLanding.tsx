@@ -62,6 +62,7 @@ export function LeadLanding({ path }: { path: string }) {
           area={page.area}
           heading={page.formHeading}
           showAgreement
+          submitLabel={page.path.startsWith('/new-development/') ? 'Request project details' : page.path.startsWith('/commercial/') ? 'Send to a commercial specialist' : undefined}
         />
       </section>
     </main>

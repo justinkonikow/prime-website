@@ -16,6 +16,7 @@ export function BlogLeadCapture({ sourcePage }: { sourcePage: string }) {
         assetClass="residential"
         heading="Request a consultation"
         showAgreement
+        submitLabel="Request a consultation"
       />
     </section>
   );
