@@ -23,7 +23,7 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   await fs.access('public/images/homepage/hero-glendon-twilight.jpg');
   assert.match(page, /<h1>Think real estate\. Think PRIME\.<\/h1>/);
   assert.match(page, /More than an agent\. More than a brokerage\./);
-  assert.match(page, /The real estate platform that puts the power back in the hands of buyers, sellers and investors/);
+  assert.match(page, /The real estate platform for buyers, sellers, and investors across Southwestern Ontario/);
   assert.match(page, /Asset class specialists\./);
   assert.match(page, /Local area experts across Southwestern Ontario\./);
   assert.match(page, /PRIME partners wherever you are going\./);

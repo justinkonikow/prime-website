@@ -7,7 +7,7 @@ const pages = [
   ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
   ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront Homes and Cottages for Sale in Southwestern Ontario'],
   ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
-  ['app/sellers/page.tsx', '/images/homepage/asset-residential.jpg', 'Sell Your Home in Southwestern Ontario'],
+  ['app/sellers/page.tsx', '/images/areas/sellers-hero.jpg', 'Sell Your Home in Southwestern Ontario'],
 ];
 
 test('asset-class landings use PRIME photography and platform voice', async () => {
@@ -36,6 +36,6 @@ test('asset-class landings use PRIME photography and platform voice', async () =
   const sellers = await fs.readFile('app/sellers/page.tsx', 'utf8');
   assert.match(sellers, /ValuationForm/);
   assert.match(sellers, /What you get/);
-  assert.match(sellers, /Call 519-473-9992/);
+  assert.match(sellers, /Call ' \+ WEBSITE_PHONE_DISPLAY/);
   assert.doesNotMatch(sellers, /Talk with a selling specialist/);
 });

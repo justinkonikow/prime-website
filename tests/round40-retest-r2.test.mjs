@@ -86,7 +86,7 @@ test('search filters keep Search after the last field and List Map beside result
   const listings = await fs.readFile('app/listings/page.tsx', 'utf8');
   const featured = await fs.readFile('app/featured-listings/page.tsx', 'utf8');
   assert.match(browser, /initial\.view === 'map'/);
-  assert.match(home, /Explore on Map/);
+  assert.doesNotMatch(home, /Explore on Map/);
   assert.match(home, /Map Search/);
   assert.match(home, /\/listings\/\?view=map/);
   assert.match(buyers, /HomeSearch/);

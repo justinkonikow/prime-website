@@ -2,6 +2,7 @@ import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
 import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
+import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../../lib/site-config';
 
 export const metadata = pageMeta(
   'Sell Your Home in Southwestern Ontario | PRIME Real Estate',
@@ -12,14 +13,14 @@ export const metadata = pageMeta(
 export default function SellersPage() {
   return (
     <PlatformLanding
-      image="/images/homepage/asset-residential.jpg"
-      imageAlt="Neighbourhood street photographed by PRIME Media"
+      image="/images/areas/sellers-hero.jpg"
+      imageAlt="Architectural home photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Sell Your Home in Southwestern Ontario"
-      lede="More than an agent or a traditional brokerage. Sellers across every property class get the PRIME platform: the PRIME team, a wider reach, and a plan for price, presentation, and negotiation."
+      lede="PRIME prices, presents, and negotiates the sale with a specialist who stays with you through closing."
       actions={[
         { href: '#seller-value', label: "What's my home worth?" },
-        { href: 'tel:+15194739992', label: 'Call 519-473-9992', secondary: true },
+        { href: 'tel:' + WEBSITE_PHONE_TEL, label: 'Call ' + WEBSITE_PHONE_DISPLAY, secondary: true },
       ]}
       valueHref="#seller-value"
       path="/sellers/"

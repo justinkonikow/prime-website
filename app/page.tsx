@@ -9,6 +9,7 @@ import { SWO_REGIONS } from '../lib/regions.mjs';
 import { ProofBar } from '../components/ProofBar';
 import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
+import { ListingCard } from '../components/ListingCard';
 
 export const dynamic = 'force-dynamic';
 
@@ -86,7 +87,7 @@ export default function HomePage() {
         <div className="hc-hero-content">
           <div className="hc-kicker">More than an agent. More than a brokerage.</div>
           <h1>Think real estate. Think PRIME.</h1>
-          <p className="hc-lede">The real estate platform that puts the power back in the hands of buyers, sellers and investors, then walks you through every step of the journey.</p>
+          <p className="hc-lede">The real estate platform for buyers, sellers, and investors across Southwestern Ontario.</p>
           <HomeSearch status={status} />
         </div>
       </section>
@@ -135,27 +136,24 @@ export default function HomePage() {
             <ul>
               <li>
                 <Link href="/london/byron/">
-                  <img src="/images/homepage/asset-luxury.jpg" alt="Estate home photographed by PRIME Media" />
+                  <img src="/images/areas/area-byron.jpg" alt="Byron home photographed by PRIME Media" />
                   <strong>Byron</strong>
                 </Link>
               </li>
               <li>
                 <Link href="/waterfront/">
-                  <img src="/images/homepage/asset-recreational.jpg" alt="Waterfront property at dusk photographed by PRIME Media" />
+                  <img src="/images/areas/area-waterfront.jpg" alt="Lake Huron shoreline at sunset photographed by PRIME Media" />
                   <strong>Waterfront</strong>
                 </Link>
               </li>
               <li>
                 <Link href="/grand-bend/">
-                  <img src="/images/homepage/asset-farms.jpg" alt="Aerial view of rural acreage photographed by PRIME Media" />
+                  <img src="/images/areas/area-grand-bend.jpg" alt="Grand Bend beach and pier at sunset photographed by PRIME Media" />
                   <strong>Grand Bend</strong>
                 </Link>
               </li>
             </ul>
           </section>
-          <div className="home-property-preview-footer">
-            <p>Each search displays up to 100 listings. Narrow the location or filters to explore more matches.</p>
-          </div>
         </div>
       </section>
 
@@ -204,7 +202,7 @@ export default function HomePage() {
             <h2>Local experts. Broad reach.</h2>
             <div className="accent-rule" />
           </div>
-          <p>Asset class specialists and local area experts across Middlesex, Huron, Lambton, Oxford, Elgin, Perth and Chatham-Kent, with PRIME partners wherever you are going. Explore residential, luxury, waterfront, farms, commercial and investment, and new development. Ask the PRIME team about a property you cannot find here. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
+          <p>Local specialists across Southwestern Ontario, with PRIME partners wherever you are going. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
         </div>
         <details className="home-fold">
           <summary>Explore areas in Southwestern Ontario</summary>
@@ -234,14 +232,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="hc-trust">
-        <div className="hc-trust-grid">
-          <div><strong>The PRIME platform</strong><b>buyers, sellers and investors</b><span>Southwestern Ontario</span></div>
-          <div><strong>{SWO_REGIONS.length}</strong><b>areas to explore</b><span>Across Southwestern Ontario</span></div>
-          <div><strong>Local</strong><b>expert guidance</b><span>for your next move</span></div>
-        </div>
-      </section>
-
       <section className="hc-cta">
         <div className="hc-cta-inner">
           <div>
@@ -259,7 +249,19 @@ export default function HomePage() {
   );
 }
 
-type FeaturedCard = { id: string; address: string | null; listOfficeName: string; city: string | null; propertyType: string | null; transactionType?: string | null };
+type FeaturedCard = {
+  id: string;
+  address: string | null;
+  listOfficeName: string;
+  city: string | null;
+  propertyType: string | null;
+  propertySubType?: string | null;
+  transactionType?: string | null;
+  listPrice: number | null;
+  beds: number | null;
+  baths: number | null;
+  photo?: string | null;
+};
 
 async function FeaturedHomes() {
   const prime = await searchActiveListings({ primeOnly: true, asset: 'all', transaction: 'all', limit: 6 }, { env: process.env });
@@ -285,15 +287,14 @@ async function FeaturedHomes() {
         <p data-listing-count="true"><strong>{feed.count.toLocaleString('en-CA')}</strong> active homes in this sample.</p>
       ) : null}
       {featured.length ? (
-        <div className="featured-grid">
-          {featured.map(listing => (
-            <article key={listing.id} className="featured-card" data-listing-card="true">
-              <Link href={'/listings/' + listing.id + '/'}>
-                <p>{listing.address || 'Address withheld by the seller'}</p>
-                <p>Listing brokerage: {listing.listOfficeName}</p>
-                <p>{[listing.city, listing.propertyType, listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease' ? 'For Lease' : null].filter(Boolean).join(' · ')}</p>
-              </Link>
-            </article>
+        <div className="featured-grid listing-card-grid">
+          {featured.map((listing, index) => (
+            <ListingCard
+              key={listing.id}
+              listing={listing}
+              href={'/listings/' + listing.id + '/'}
+              eager={index < 6}
+            />
           ))}
         </div>
       ) : featuredError ? (

@@ -117,10 +117,10 @@ test('homepage, valuation, and Byron pages carry the round 4 visitor changes', a
   assert.doesNotMatch(search, /Or call Call/);
   assert.doesNotMatch(search, /tel:\+15194739992/);
   assert.match(valuation, /role="combobox"/);
-  assert.match(valuation, /rural parcel, lot, or concession/);
+  assert.match(valuation, /Rural lot with no street address/);
   assert.match(valuation, /\{VALUE_RANGE_PROMISE\}/);
   assert.match(await fs.readFile('lib/seller-copy.mjs', 'utf8'), /A PRIME specialist will email your value range within one business day/);
-  assert.match(valuation, /Call 519-473-9992/);
+  assert.match(valuation, /WEBSITE_PHONE_DISPLAY/);
   assert.match(valuation, /preview === 'thanks'/);
   assert.match(byron, /DeferredListings/);
   assert.doesNotMatch(byron, /activeAreaSnapshot|force-dynamic/);

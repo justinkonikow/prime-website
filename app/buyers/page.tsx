@@ -14,6 +14,7 @@ export default function BuyersPage() {
       <div className="eyebrow">Buyers</div>
       <h1>Find your next home across Southwestern Ontario.</h1>
       <p>Search active listings from brokerages across Ontario on the list or map. Create a free account anytime to compare sold prices, or ask a PRIME specialist to watch your search for you.</p>
+      <img className="buyers-hero" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
       <HomeSearch status="Search active listings from brokerages across Ontario, or ask our team to look for you." showValue={false} />
       <h2>How a PRIME search works</h2>
       <ul className="what-you-get">

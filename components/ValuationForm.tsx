@@ -1,11 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 import {
   BUYER_CONSENT,
   OFFICE_LINE,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   PROPERTY_TYPES,
   SELLER_CONSENT,
   PICKER_NOTE,
@@ -37,15 +36,6 @@ function assetFor(type: string) {
   if (type === 'commercial') return 'commercial';
   if (type === 'cottage') return 'recreational';
   return 'residential';
-}
-
-function ReplyPromise() {
-  return (
-    <div className="reply-promise">
-      <p>A PRIME specialist prepares your value within one business day.</p>
-      <p>Prefer to talk now? Call 519-473-9992.</p>
-    </div>
-  );
 }
 
 function SessionOffer() {
@@ -205,7 +195,7 @@ export function ValuationForm({
       }),
     });
     const data = await response.json();
-    if (!response.ok || data.ok === false) throw new Error(data.error || 'The request was not saved. Call ' + PHONE_DISPLAY + '.');
+    if (!response.ok || data.ok === false) throw new Error(data.error || 'The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
     if (preferredTime) reportNamedEvent('call_time_selected', { source_page: sourcePage.split('?')[0] });
     else reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area });
   }
@@ -231,7 +221,7 @@ export function ValuationForm({
       await sendLead('');
       setStep(3);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'The request was not saved. Call ' + PHONE_DISPLAY + ' or email info@primebrokerage.ca.');
+      setStatus(error instanceof Error ? error.message : 'The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + ' or email info@primebrokerage.ca.');
     } finally {
       setPending(false);
     }
@@ -248,7 +238,7 @@ export function ValuationForm({
       await sendLead(value);
       setBooked(value);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'The time was not saved. Call ' + PHONE_DISPLAY + '.');
+      setStatus(error instanceof Error ? error.message : 'The time was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
     } finally {
       setPending(false);
     }
@@ -274,7 +264,7 @@ export function ValuationForm({
           <p>
             <a href={areaWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>
             {' or call '}
-            <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.
+            <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a>.
           </p>
         ) : null}
         {session ? <SessionOffer /> : null}
@@ -283,7 +273,7 @@ export function ValuationForm({
         ) : null}
         {session && !booked ? <CallPicker onBook={book} pending={pending} /> : null}
         {session && !booked ? <p>{PICKER_NOTE}</p> : null}
-        {session ? <p>Or call <a href={'tel:' + PHONE_TEL}>{PHONE_DISPLAY}</a>.</p> : null}
+        {session ? <p>Or call <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a>.</p> : null}
         {status ? <p role="alert">{status}</p> : null}
       </div>
     );
@@ -299,34 +289,29 @@ export function ValuationForm({
       ) : null}
       {step === 1 && intro ? (
         <div className="value-block">
-          <h2>What a value request includes</h2>
-          <ul className="what-you-get">
-            <li>A real person reviews your property: house, condo, cottage, farm or commercial.</li>
-            <li>Your range arrives by email from a PRIME specialist.</li>
-            <li>Want the full picture? Request a call with a PRIME specialist.</li>
-          </ul>
+          <p>A PRIME specialist prepares your value within one business day.</p>
+          <p>Free, with no obligation.</p>
         </div>
       ) : null}
-      {step === 1 ? <ReplyPromise /> : null}
       <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
         <span className={step > 1 ? 'is-done' : 'is-current'}>1. About the property</span>
         <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
       </div>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>
-          <label className="check">
-            <input type="checkbox" checked={rural} onChange={event => setRural(event.target.checked)} />
-            <span>This is a rural parcel, lot, or concession</span>
-          </label>
           {rural ? (
             <>
               <label className="field"><span>Lot</span><input name="lot" required maxLength={40} /></label>
               <label className="field"><span>Concession</span><input name="concession" required maxLength={40} /></label>
               <label className="field"><span>Township</span><input name="township" required maxLength={80} /></label>
+              <label className="field"><span>Area</span>
+                <input name="area" defaultValue={draft.area} maxLength={120} />
+              </label>
+              <button type="button" className="rural-toggle" onClick={() => setRural(false)}>Use a street address instead</button>
             </>
           ) : (
             <div className="address-suggest">
-              <label className="field"><span>Property address</span>
+              <label className="field field-address"><span>Property address</span>
                 <input
                   name="address"
                   required
@@ -337,7 +322,7 @@ export function ValuationForm({
                   aria-controls="address-suggestions"
                   value={address}
                   maxLength={240}
-                  placeholder="Start typing a street or community"
+                  placeholder="123 Main Street, London, ON"
                   onChange={event => { setAddress(event.target.value); setSuggestOpen(true); }}
                   onFocus={() => setSuggestOpen(true)}
                 />
@@ -351,11 +336,10 @@ export function ValuationForm({
                   ))}
                 </ul>
               ) : null}
+              <button type="button" className="rural-toggle" onClick={() => setRural(true)}>Rural lot with no street address? Enter lot and concession instead</button>
+              <input type="hidden" name="area" value={draft.area} />
             </div>
           )}
-          <label className="field"><span>Area</span>
-            <input name="area" defaultValue={draft.area} maxLength={120} />
-          </label>
           <label className="field"><span>Property type</span>
             <select name="assetClass" defaultValue={draft.assetClass}>
               {PROPERTY_TYPES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}

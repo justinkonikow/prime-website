@@ -20,7 +20,7 @@ export default function AboutPage() {
         <div>
           <p className="hc-kicker">More than an agent. More than a brokerage.</p>
           <h1>Think real estate. Think PRIME.</h1>
-          <p>More than an agent, more than a brokerage: a real estate platform that puts the power back in the hands of buyers, sellers and investors and walks them through every step.</p>
+          <p>A real estate platform for buyers, sellers, and investors across Southwestern Ontario.</p>
         </div>
         <Founders />
       </div>

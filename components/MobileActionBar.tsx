@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 
-const PHONE = 'tel:+15194739992';
+import { WEBSITE_PHONE_TEL } from '../lib/site-config';
+
+const PHONE = 'tel:' + WEBSITE_PHONE_TEL;
 
 export function MobileActionBar({
   alertsHref = '#specialist',

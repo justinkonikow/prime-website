@@ -41,7 +41,8 @@ test('phone bar uses plain-case Listings and Team', async () => {
   const css = await fs.readFile('app/claude.css', 'utf8');
   assert.match(chrome, /\['\/listings', 'Listings'/);
   assert.match(chrome, /\['\/our-team', 'Team'/);
-  assert.doesNotMatch(chrome, /'MLS'|'Agents'|Browse/);
+  assert.doesNotMatch(chrome, /'MLS'|'Agents'/);
+  assert.match(chrome, /nav-menu-label">Browse</);
   assert.match(css, /\.proto-mobile-bar a \{[^}]*text-transform:\s*none/);
 });
 

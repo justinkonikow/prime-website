@@ -25,7 +25,7 @@ test('brand lines and area routes stay on the final addresses', () => {
     const text = fs.readFileSync(file, 'utf8');
     if (/locally owned|global reach/i.test(text)) hits.push(file);
     if (file.startsWith('lib/seo-catalog')) continue;
-    if (text.includes('/areas/')) hits.push(file + ' areas');
+    if (text.replaceAll('/images/areas/', '').includes('/areas/')) hits.push(file + ' areas');
     if (/href=["']\/agents\/?["']/.test(text)) hits.push(file + ' agents');
   }
   assert.deepEqual(hits, []);

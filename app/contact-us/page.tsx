@@ -1,6 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { LeadForm } from '../../components/LeadForm';
-import { FormProof } from '../../components/FormProof';
+import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../../lib/site-config';
 
 export const metadata = pageMeta(
   'Contact PRIME Real Estate',
@@ -12,11 +12,13 @@ export default function ContactPage() {
   return (
     <main className="page narrow form-page lead-page">
       <h1>Talk to PRIME.</h1>
-      <p>Tell us where you’re looking, what you’re selling, or which property caught your eye.</p>
+      <p>Tell us where you are looking, what you are selling, or which property caught your eye.</p>
+      <div className="contact-summary">
+        <p><a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a></p>
+        <p><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+        <p>302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
+      </div>
       <LeadForm sourcePage="/contact-us/" />
-      <FormProof />
-      <p className="contact-reach"><a href="tel:+15194739992">519-473-9992</a></p>
-      <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
     </main>
   );
 }

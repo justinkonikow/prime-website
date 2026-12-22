@@ -4,16 +4,33 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { CredibilityBanner } from './CredibilityBanner';
+import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
+
 const LINKS = [
-  ['/', 'Home'],
-  ['/listings', 'Listings'],
+  ['/buyers', 'Buy'],
+  ['/sellers', 'Sell'],
+  ['/communities', 'Areas'],
   ['/featured-listings', 'Featured Listings'],
-  ['/communities', 'Communities'],
-  ['/market-insights', 'Market Insights'],
-  ['/sellers', 'Sellers'],
   ['/our-team', 'Our Team'],
   ['/about', 'About'],
-  ['/join', 'Apply to PRIME'],
+  ['/contact-us', 'Contact'],
+];
+
+const MENU_BROWSE = [
+  ['/listings/', 'Search Homes'],
+  ['/featured-listings/', 'Featured Listings'],
+  ['/listings/?view=map', 'Map Search'],
+  ['/communities/', 'Popular Areas'],
+  ['/buyers/', 'Buyers'],
+  ['/sellers/', 'Sellers'],
+];
+
+const MENU_PRIME = [
+  ['/home-valuation/', 'Home Valuation'],
+  ['/our-team/', 'Our Team'],
+  ['/about/', 'About PRIME'],
+  ['/accreditations/', 'Accreditations'],
+  ['/contact-us/', 'Contact'],
 ];
 
 const FOOTER = [
@@ -100,30 +117,35 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
         <div id="primary-navigation-links" className={open ? 'nav-links open' : 'nav-links'}>
           {LINKS.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
+            <Link className="nav-desktop-link" key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
           ))}
-          <Link href="/home-valuation" onClick={() => setOpen(false)}>Home valuation</Link>
+          <p className="nav-menu-label">Browse</p>
+          {MENU_BROWSE.map(([href, label]) => (
+            <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
+          <p className="nav-menu-label">PRIME</p>
+          {MENU_PRIME.map(([href, label]) => (
+            <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+          ))}
           <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
-          <a href="tel:+15194739992">519-473-9992</a>
           <div className="nav-menu-actions">
-            <Link className="btn btn--primary" href="/home-valuation/" onClick={() => setOpen(false)}>Home valuation</Link>
-            <a className="btn btn--secondary" href="tel:+15194739992">Call</a>
+            <a className="btn btn--secondary" href={'tel:' + WEBSITE_PHONE_TEL}>Call {WEBSITE_PHONE_DISPLAY}</a>
             <a className="btn btn--secondary" href="mailto:info@primebrokerage.ca">Email</a>
           </div>
         </div>
         <Link className="nav-account" href="/account">
-          <span className="nav-account-full">{accountLabel}</span>
+          <span className="nav-account-full">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
           <span className="nav-account-short">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
         </Link>
-        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label="Menu" onClick={() => setOpen(value => !value)}>Menu</button>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen(value => !value)}>{open ? 'Close ×' : 'Menu'}</button>
       </nav>
+      </div>
       {bare === '/' ? <CredibilityBanner /> : null}
       <nav className="site-actions" aria-label="Key actions">
         <Link href="/home-valuation/">Home valuation</Link>
-        <a href="tel:+15194739992">Call</a>
+        <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
         <a href="mailto:info@primebrokerage.ca">Email</a>
       </nav>
-      </div>
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">
@@ -149,13 +171,13 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           {notices}
         </div>
         <div className="footer-base">
-          <span>primebrokerage.ca · <a href="tel:+15194739992">519-473-9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
+          <span>primebrokerage.ca · <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
           <span>© {year} PRIME Real Estate Brokerage</span>
         </div>
       </footer>
-      <nav className="context-bar" aria-label="Page actions">
-        <Link href={bar.href}>{bar.label}</Link>
-        <a href="tel:+15194739992">Call</a>
+      <nav className={bare.startsWith('/home-valuation') ? 'context-bar is-compact' : 'context-bar'} aria-label="Page actions">
+        {bare.startsWith('/home-valuation') ? null : <Link href={bar.href}>{bar.label}</Link>}
+        <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
         <a href="mailto:info@primebrokerage.ca">Email</a>
       </nav>
       <nav className="proto-mobile-bar" aria-label="Mobile">

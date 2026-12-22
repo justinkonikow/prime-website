@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { WEBSITE_PHONE_TEL } from '../lib/site-config';
 
 function Chevron({ direction }: { direction: 'left' | 'right' }) {
   return (
@@ -114,7 +115,7 @@ export function ListingMobileBar() {
     <nav className="listing-mobile-bar" aria-label="Listing actions">
       <a href="#ask-about">Book a showing</a>
       <a href="#ask-about">Ask a question</a>
-      <a href="tel:+15194739992">Call</a>
+      <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
     </nav>
   );
 }

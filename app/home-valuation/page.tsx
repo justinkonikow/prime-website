@@ -1,7 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { ValuationForm } from '../../components/ValuationForm';
 import { FormProof } from '../../components/FormProof';
-import { VALUE_BULLETS } from '../../lib/seller-copy.mjs';
 import { JsonLd } from '../../components/JsonLd';
 import { breadcrumbJsonLd } from '../../lib/structured-data.mjs';
 import { valuationPreview } from '../../lib/valuation-preview.mjs';
@@ -19,7 +18,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
   const address = typeof query.address === 'string' ? query.address : '';
   const preview = valuationPreview(query) as '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
   return (
-    <main className="page narrow valuation-page form-page lead-page" data-page-template="home_valuation" data-community="" data-asset-class="seller">
+    <main className="page valuation-page form-page lead-page" data-page-template="home_valuation" data-community="" data-asset-class="seller">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Home valuation', path: '/home-valuation/' }], '/home-valuation/')} />
       <nav aria-label="Breadcrumb">
         <ol>
@@ -28,9 +27,24 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
         </ol>
       </nav>
       <h1>What Is My Home Worth?</h1>
-      <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} bullets={VALUE_BULLETS} leadIn="Not an automated estimate. A PRIME specialist looks at your property, recent comparable sales and what is competing with it today. Free, with no obligation." />
-      <FormProof />
-      <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+      <div className="valuation-columns">
+        <div className="valuation-main">
+          <p className="valuation-lede">Not an automated estimate. A PRIME specialist looks at your property and emails a value range within one business day.</p>
+          <p className="valuation-lede">Free, with no obligation.</p>
+          <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} />
+          <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+        </div>
+        <aside className="valuation-proof">
+          <h2>What happens next</h2>
+          <p>A PRIME specialist reviews the property, recent comparable sales, and what is competing with it today.</p>
+          <ul>
+            <li>Your range arrives by email within one business day.</li>
+            <li>You can ask for a call if you want the full picture.</li>
+            <li>There is no obligation to list.</li>
+          </ul>
+          <FormProof />
+        </aside>
+      </div>
     </main>
   );
 }

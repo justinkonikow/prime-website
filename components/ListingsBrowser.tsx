@@ -6,6 +6,7 @@ import { SaveSearch } from './SaveSearch';
 import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mjs';
 import { MAP_ATTRIBUTION, mapPins, readSavedMapView } from '../lib/map-search.mjs';
 import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
+import { ListingCard } from './ListingCard';
 
 const PAGE_SIZE = 12;
 
@@ -19,6 +20,7 @@ export type ActiveCard = {
   beds: number | null;
   baths: number | null;
   propertyType: string | null;
+  propertySubType?: string | null;
   transactionType?: string | null;
   listOfficeName: string;
   listAgentName: string | null;
@@ -45,28 +47,6 @@ function money(value: number | null, transactionType?: string | null) {
 
 function leaseLabel(transactionType?: string | null) {
   return transactionType === 'For Lease' || transactionType === 'For Sale or Lease' ? 'For Lease' : null;
-}
-
-function RowThumb({ id }: { id: string }) {
-  const [src, setSrc] = useState('');
-  const ref = useRef<HTMLSpanElement | null>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting) return;
-      observer.disconnect();
-      fetch('/api/listing-photo/?key=' + encodeURIComponent(id))
-        .then(response => (response.ok ? response.json() : null))
-        .then(data => {
-          if (data && typeof data.photo === 'string' && data.photo.startsWith('https://')) setSrc(data.photo);
-        })
-        .catch(() => {});
-    }, { rootMargin: '240px' });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [id]);
-  return <span className="result-thumb" ref={ref}>{src ? <img src={src} alt="" loading="lazy" /> : null}</span>;
 }
 
 function PreviewPhoto({ id, photo }: { id: string; photo?: string | null }) {
@@ -279,17 +259,16 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
           </div>
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
             <div className="search-list">
-          {visible.map(listing => (
-            <article key={listing.id} className="result-row" data-listing-card="true">
-              <RowThumb id={listing.id} />
-              <div>
-                <p className="sold-price">{money(listing.listPrice, listing.transactionType)}</p>
-                <p><Link href={'/listings/' + listing.id + '/' + '?from=' + encodeURIComponent(returnPath)}>{listing.address || 'Address withheld by the seller'}</Link></p>
-                <p>Listing brokerage: {listing.listOfficeName}</p>
-                <p>{[listing.city, listing.beds == null ? null : listing.beds + ' bd', listing.baths == null ? null : listing.baths + ' ba', listing.propertyType, leaseLabel(listing.transactionType)].filter(Boolean).join(' · ')}</p>
-              </div>
-            </article>
+          <div className="listing-card-grid">
+          {visible.map((listing, index) => (
+            <ListingCard
+              key={listing.id}
+              listing={listing}
+              href={'/listings/' + listing.id + '/' + '?from=' + encodeURIComponent(returnPath)}
+              eager={index < 9}
+            />
           ))}
+          </div>
           {shown < sorted.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE_SIZE)}>Show more</button> : null}
             </div>
             <aside className="search-map" data-map-panel="true">

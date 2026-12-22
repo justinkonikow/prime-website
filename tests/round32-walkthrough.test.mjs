@@ -145,5 +145,5 @@ test('changed copy has no em dash and keeps the office address', async () => {
   }
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
   assert.match(chrome, /302-200 Villagewalk Boulevard, London, ON N5X 0A6/);
-  assert.match(chrome, /519 473 9992|519-473-9992/);
+  assert.match(chrome, /WEBSITE_PHONE_DISPLAY/);
 });

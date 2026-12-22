@@ -165,7 +165,7 @@ test('listing media urls stay encoded and drop unsafe photo values', () => {
 test('lead capture pages keep the promise, the review copy, and the compliance lines', async () => {
   const valuation = await fs.readFile('components/ValuationForm.tsx', 'utf8');
   assert.match(valuation, /A PRIME specialist prepares your value within one business day/);
-  assert.match(valuation, /rural parcel, lot, or concession/);
+  assert.match(valuation, /Rural lot with no street address/);
   assert.match(valuation, /Step/);
   const pilots = await Promise.all([
     fs.readFile('components/pilots/byron.tsx', 'utf8'),

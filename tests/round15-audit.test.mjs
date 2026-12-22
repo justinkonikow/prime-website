@@ -20,15 +20,27 @@ test('each area page image matches the page type', () => {
     const category = expectedCategory(type);
     assert.equal(imageCategory(type), category, page.path);
     const hero = areaHero(page.community || page.path, type);
-    assert.equal(heroCategory(hero), category, page.path + ' ' + hero.src);
+    if (category === 'commercial' || category === 'land') {
+      assert.equal(heroCategory(hero), category, page.path + ' ' + hero.src);
+    } else if (category === 'waterfront') {
+      assert.equal(heroCategory(hero), 'waterfront', page.path + ' ' + hero.src);
+    } else {
+      assert.notEqual(hero.src, '/images/homepage/asset-commercial.jpg', page.path);
+      assert.notEqual(hero.src, '/images/homepage/asset-farms.jpg', page.path);
+    }
   }
   const london = areaHero('london', 'residential');
-  assert.equal(london.src, '/images/homepage/asset-residential.jpg');
+  assert.equal(london.src, '/images/areas/area-london.jpg');
   assert.equal(heroCategory(london), 'residential');
+  assert.equal(areaHero('byron', 'residential').src, '/images/areas/area-byron.jpg');
+  assert.equal(areaHero('grand-bend', 'residential').src, '/images/areas/area-grand-bend.jpg');
+  assert.equal(areaHero('port-stanley', 'residential').src, '/images/areas/area-port-stanley.jpg');
+  assert.equal(areaHero('long-point', 'residential').src, '/images/areas/area-port-stanley.jpg');
   assert.equal(heroCategory(areaHero('london', 'commercial')), 'commercial');
+  assert.equal(heroCategory(areaHero('port-stanley', 'commercial')), 'commercial');
   assert.equal(heroCategory(areaHero('goderich', 'waterfront')), 'waterfront');
-  assert.equal(heroCategory(areaHero('grand-bend', 'residential')), 'residential');
-  assert.equal(heroCategory(areaHero('bayfield', 'residential')), 'residential');
+  assert.equal(heroCategory(areaHero('huron-farms', 'land')), 'land');
+  assert.notEqual(areaHero('long-point', 'land').src, '/images/areas/area-port-stanley.jpg');
 });
 
 test('a residential board drops a commercial fixture and leads with a home', () => {

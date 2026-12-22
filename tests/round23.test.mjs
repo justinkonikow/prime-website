@@ -234,8 +234,9 @@ test('account, signup, nav and hero copy from the test notes', async () => {
   assert.match(css, /input\[type="checkbox"\]/);
   assert.match(css, /width: 22px !important/);
   assert.match(css, /\.site-actions \{ display: flex/);
-  assert.match(browser, /result-thumb/);
-  assert.match(browser, /loading="lazy"/);
+  assert.match(browser, /ListingCard/);
+  assert.match(await fs.readFile('components/ListingCard.tsx', 'utf8'), /listing-card-photo/);
+  assert.match(await fs.readFile('components/ListingCard.tsx', 'utf8'), /loading=\{eager \? 'eager' : 'lazy'\}/);
   assert.match(browser, /Widen this search/);
   assert.match(browser, /No exact address match/);
   assert.doesNotMatch(browser, /Nothing was widened|filters were not/i);

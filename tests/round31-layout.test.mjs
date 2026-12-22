@@ -41,9 +41,9 @@ test('home featured cards are active listings only and are not sold cards', asyn
   const featured = page.slice(page.indexOf('async function FeaturedHomes'));
   assert.match(featured, /searchActiveListings\(\{ primeOnly: true, asset: 'all', transaction: 'all'/);
   assert.match(featured, /featuredMix\(feed\.listings\)/);
-  assert.match(featured, /className="featured-grid"/);
-  assert.match(featured, /className="featured-card"/);
-  assert.match(featured, /data-listing-card="true"/);
+  assert.match(featured, /className="featured-grid listing-card-grid"/);
+  assert.match(featured, /ListingCard/);
+  assert.match(await fs.readFile('components/ListingCard.tsx', 'utf8'), /data-listing-card="true"/);
   assert.match(featured, /\/listings\/' \+ listing\.id/);
   assert.match(page, /href="\/featured-listings\/"/);
   assert.match(page, /View PRIME featured listings/);
@@ -81,7 +81,7 @@ test('r31 layout rules keep the shared tokens ahead of the older stylesheet', as
   assert.match(css, /body:has\(\.nav-links\.open\) \.context-bar/);
   assert.match(css, /\.agent-social a[\s\S]*min-height: 44px/);
   assert.match(css, /\.agent-social svg \{ width: 22px; height: 22px/);
-  assert.match(css, /main\.lead-page\.form-page\.page \{[\s\S]*padding-top: 0/);
+  assert.match(css, /main\.lead-page\.form-page\.page \{[\s\S]*padding-top: 24px/);
   const team = await fs.readFile('components/TeamGrid.tsx', 'utf8');
   assert.match(team, /className="agent-social"/);
   assert.match(team, /aria-label=\{item\.label\}/);
