@@ -45,7 +45,7 @@ const SIGNATURE = [
   },
   {
     name: 'Luxury & Estates',
-    href: '/sellers/',
+    href: '/featured-listings/',
     image: '/images/areas/sellers-hero.jpg',
     alt: 'Woodland estate home photographed by PRIME Media',
     note: 'Custom homes and premier properties across Southwestern Ontario.',
@@ -126,7 +126,7 @@ export default function CommunitiesPage() {
 
       <section className="community-directory" aria-labelledby="community-directory-heading">
         <h2 id="community-directory-heading">All Southwestern Ontario communities</h2>
-        <p>Every community below opens its own page. No two signature cards share a photograph.</p>
+        <p>Every community below opens its own page, with local notes and a path to a PRIME specialist.</p>
         {REGIONS.map(region => (
           <div className="community-region" key={region.name}>
             <h3>{region.name}</h3>

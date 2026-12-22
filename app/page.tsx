@@ -38,8 +38,8 @@ const assetClasses = [
     title: 'Residential',
     body: 'Buy or sell neighbourhood homes and resale properties across Southwestern Ontario.',
     href: '/listings/',
-    image: '/images/homepage/asset-residential.jpg',
-    alt: 'Neighbourhood home exterior photographed by PRIME Media',
+    image: '/images/homepage/hero-glendon-twilight.jpg',
+    alt: 'Modern home at twilight photographed by PRIME Media',
   },
   {
     title: 'Luxury',

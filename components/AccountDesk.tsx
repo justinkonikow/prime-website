@@ -197,7 +197,7 @@ export function AccountDesk({
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>Choose a password of 8 to 128 characters. We email a link to confirm your address. Your password lasts 90 days, then you renew it before sold information is shown.</p>
+        <p>Choose a password of 8 to 128 characters. We email a link to confirm your address.</p>
         <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>

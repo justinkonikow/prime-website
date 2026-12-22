@@ -1,5 +1,5 @@
-import { notFound } from 'next/navigation';
-import { SeoPage, seoMetadata } from '../../../components/SeoPage';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { seoMetadata } from '../../../components/SeoPage';
 import { lookupRedirect } from '../../../lib/seo-catalog.mjs';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -13,5 +13,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const target = lookupRedirect('/communities/' + slug);
   if (!target) notFound();
-  return <SeoPage path={target} />;
+  permanentRedirect(target);
 }

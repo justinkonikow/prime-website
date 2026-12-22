@@ -26,8 +26,8 @@ export const metadata = pageMeta(
 
 const typeLinks = [
   { href: '/london/', label: 'London' },
-  { href: '/london/residential/', label: 'London homes' },
-  { href: '/london/commercial/', label: 'London commercial' },
+  { href: '/london/residential/', label: 'Byron homes' },
+  { href: '/london/commercial/', label: 'Byron commercial' },
 ];
 
 export default function ByronPage() {

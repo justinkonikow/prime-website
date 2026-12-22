@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { captureVisit, readConsentFromBrowser, restoreFirstDiscovery } from '../lib/inquiry-client.mjs';
 import { marketingCookiesAllowed } from '../lib/tracking-policy.mjs';
 import { reportFormStart, reportPhoneClick } from './report-lead';
@@ -14,6 +14,13 @@ function cookieValue(name: string) {
 
 export function TrackingBridge({ publicSite = false }: { publicSite?: boolean }) {
   const path = usePathname() || '/';
+  const [consentTick, setConsentTick] = useState(0);
+
+  useEffect(() => {
+    const sync = () => setConsentTick(value => value + 1);
+    window.addEventListener('prime-consent-change', sync);
+    return () => window.removeEventListener('prime-consent-change', sync);
+  }, []);
 
   useEffect(() => {
     const win = window as Window & { __primePublic?: boolean; __primeWebsiteTel?: string };
@@ -37,7 +44,7 @@ export function TrackingBridge({ publicSite = false }: { publicSite?: boolean })
           }
         : undefined,
     });
-  }, [path, publicSite]);
+  }, [path, publicSite, consentTick]);
 
   useEffect(() => {
     function onFocus(event: FocusEvent) {

@@ -9,6 +9,7 @@ import { AccountActivity } from '../components/AccountActivity';
 import { Analytics } from '../components/Analytics';
 import { MeasureEvents } from '../components/MeasureEvents';
 import { TrackingBridge } from '../components/TrackingBridge';
+import { ConsentBanner } from '../components/ConsentBanner';
 import { organizationJsonLd, websiteJsonLd } from '../lib/structured-data.mjs';
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <TrackingBridge publicSite={process.env.PRIME_PUBLIC === '1'} />
         <MeasureEvents />
+        <ConsentBanner />
         <Chrome notices={<LegalFinePrint />}>{children}</Chrome>
       </body>
     </html>

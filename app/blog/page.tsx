@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import posts from '../../public/blog.json';
+import { BlogLeadCapture } from '../../components/BlogLeadCapture';
 
 export const metadata = pageMeta('PRIME Blog | PRIME Real Estate', 'Read property and real estate perspectives from PRIME.', '/blog');
 
@@ -16,6 +17,7 @@ export default function BlogPage() {
           <p><Link href={'/blog/' + post.slug}>Read article →</Link></p>
         </article>
       ))}
+      <BlogLeadCapture sourcePage="/blog/" />
     </main>
   );
 }

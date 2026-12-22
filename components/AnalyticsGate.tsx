@@ -7,7 +7,10 @@ import { readConsentFromBrowser } from '../lib/inquiry-client.mjs';
 export function AnalyticsGate({ id, debug = false }: { id: string; debug?: boolean }) {
   const [granted, setGranted] = useState(false);
   useEffect(() => {
-    setGranted(readConsentFromBrowser(window) === 'granted');
+    const sync = () => setGranted(readConsentFromBrowser(window) === 'granted');
+    sync();
+    window.addEventListener('prime-consent-change', sync);
+    return () => window.removeEventListener('prime-consent-change', sync);
   }, []);
   if (!granted) return null;
   const script = analyticsBootstrap({ id, debug });
