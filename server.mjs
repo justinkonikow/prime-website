@@ -194,7 +194,7 @@ const server = http.createServer(async (req, res) => {
       let body = "";
       for await (const chunk of req) {
         body += chunk;
-        if (body.length > 12000)
+        if (body.length > 20000)
           return send(413, { error: "Inquiry too long." });
       }
       let raw;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { reportConfirmedLead } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 type Specialist = { label: string; email: string; contact: string };
 type Purpose = 'question' | 'showing' | 'details' | 'watch';
@@ -78,6 +79,17 @@ export function ListingActions({
   async function send(kind: 'showing' | 'info' | 'alert', form: FormData) {
     if (form.get('consent') !== 'yes') return 'Please agree to be contacted about this inquiry.';
     const preferredTime = kind === 'showing' ? day + ' ' + String(form.get('time') || '') : '';
+    const inquiryPath = kind === 'showing' ? 'tour' : kind === 'alert' ? 'saved_search' : 'listing_info';
+    const formKey = 'listing:' + inquiryPath + ':' + listingId;
+    const tracking = inquiryFields(formKey, {
+      sourcePage: '/listings/',
+      inquiry_path: inquiryPath,
+      listingId,
+      city,
+      assetClass: 'residential',
+      kind,
+      intent: 'buy',
+    });
     const response = await fetch('/api/leads/', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -95,14 +107,19 @@ export function ListingActions({
         assetClass: 'residential',
         replyMethod: form.get('replyMethod'),
         preferredTime,
-        sourcePage: '/listings/',
+        sourcePage: tracking.sourcePage,
         subject: kind === 'showing' ? 'Showing request' : kind === 'alert' ? 'Ask PRIME to watch this' : purpose === 'details' ? 'Request property details' : 'Listing question',
         consent: true,
+        inquiry_id: tracking.inquiry_id,
+        first_discovery: tracking.first_discovery,
+        current_inquiry: tracking.current_inquiry,
+        campaign: tracking.campaign,
       }),
     });
     const data = await response.json();
     if (!response.ok || data.ok === false) return data.error || 'The request was not saved. Call 519-473-9992.';
-    if (kind === 'showing') reportConfirmedLead(data, { lead_type: 'showing', source_page: '/listings/', asset_class: 'residential', area: city });
+    finishInquiry(formKey);
+    reportConfirmedLead(data, { lead_type: kind === 'showing' ? 'showing' : 'listing_info', source_page: '/listings/', asset_class: 'residential', area: city, inquiry_path: inquiryPath, property_ref: listingId });
     return kind === 'showing'
       ? 'Request received. This is a requested time, not a confirmed booking. Reference ' + data.reference
       : 'Question received. Reference ' + data.reference;

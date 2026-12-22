@@ -3,7 +3,7 @@ import { saveAlert } from '../../../lib/alerts.mjs';
 
 export async function POST(request: Request) {
   const length = Number(request.headers.get('content-length') || 0);
-  if (length > 12000) return NextResponse.json({ ok: false, error: 'Alert too long.' }, { status: 413 });
+  if (length > 20000) return NextResponse.json({ ok: false, error: 'Alert too long.' }, { status: 413 });
   let raw: unknown;
   try { raw = await request.json(); }
   catch { return NextResponse.json({ ok: false, error: 'Invalid alert.' }, { status: 400 }); }

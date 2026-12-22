@@ -17,6 +17,7 @@ import {
 import { areaWatchHref } from '../lib/area-watch.mjs';
 import { callWindows } from '../lib/call-times.mjs';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 export { valuationType };
 
@@ -173,6 +174,15 @@ export function ValuationForm({
   }
 
   async function sendLead(preferredTime = '') {
+    const formKey = preferredTime ? 'valuation-call:' + sourcePage : 'valuation:' + sourcePage;
+    const tracking = inquiryFields(formKey, {
+      sourcePage,
+      inquiry_path: 'valuation',
+      city: draft.area,
+      assetClass: 'residential',
+      kind: 'walkthrough',
+      intent: 'sell',
+    });
     const response = await fetch('/api/leads/', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -188,16 +198,21 @@ export function ValuationForm({
         asset: assetFor(draft.assetClass),
         assetClass: 'seller',
         subject: 'Home value',
-        sourcePage,
+        sourcePage: tracking.sourcePage,
         timeline,
         preferredTime,
         consent: true,
+        inquiry_id: tracking.inquiry_id,
+        first_discovery: tracking.first_discovery,
+        current_inquiry: tracking.current_inquiry,
+        campaign: tracking.campaign,
       }),
     });
     const data = await response.json();
     if (!response.ok || data.ok === false) throw new Error(data.error || 'The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
+    finishInquiry(preferredTime ? 'valuation-call:' + sourcePage : 'valuation:' + sourcePage);
     if (preferredTime) reportNamedEvent('call_time_selected', { source_page: sourcePage.split('?')[0] });
-    else reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area });
+    reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area, inquiry_path: 'valuation' });
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {

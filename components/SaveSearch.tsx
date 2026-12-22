@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { reportConfirmedLead } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 const PREFERENCES = [
   ['as_they_come', 'As they come up'],
@@ -68,6 +69,16 @@ export function SaveSearch({
       acreage ? acreage + ' acres' : '',
     ].filter(Boolean);
     const message = [cover, ...extras].filter(Boolean).join('. ');
+    const formKey = 'saved_search:' + sourcePage;
+    const tracking = inquiryFields(formKey, {
+      sourcePage,
+      inquiry_path: 'saved_search',
+      listingId,
+      city: place || readablePlace(area),
+      assetClass,
+      kind: 'alert',
+      intent: 'buy',
+    });
     const response = await fetch('/api/alerts/', {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json' },
@@ -85,15 +96,20 @@ export function SaveSearch({
         alertKind,
         listingId,
         listingAddr,
-        sourcePage,
+        sourcePage: tracking.sourcePage,
         intent: 'buy',
         consent: data.get('consent') === 'yes',
+        inquiry_id: tracking.inquiry_id,
+        first_discovery: tracking.first_discovery,
+        current_inquiry: tracking.current_inquiry,
+        campaign: tracking.campaign,
       }),
     });
     const body = await response.json().catch(() => ({}));
     setPending(false);
     if (response.ok && body.ok) {
-      reportConfirmedLead(body, { lead_type: 'watch', source_page: sourcePage, asset_class: assetClass, area });
+      finishInquiry(formKey);
+      if (body.followUpBoss !== false) reportConfirmedLead(body, { lead_type: 'watch', source_page: sourcePage, asset_class: assetClass, area, inquiry_path: 'saved_search' });
       setDone(true);
       return;
     }

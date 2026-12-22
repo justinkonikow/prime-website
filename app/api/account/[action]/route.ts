@@ -19,7 +19,7 @@ function json(status: number, body: Record<string, unknown>, extra?: HeadersInit
 
 async function readBody(request: Request) {
   const text = await request.text();
-  if (text.length > 8000) throw Object.assign(new Error('That request is too large.'), { status: 413 });
+  if (text.length > 12000) throw Object.assign(new Error('That request is too large.'), { status: 413 });
   const value = JSON.parse(text);
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw Object.assign(new Error('Invalid request.'), { status: 400 });
   return value as Record<string, unknown>;

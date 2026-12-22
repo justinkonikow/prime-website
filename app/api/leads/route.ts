@@ -4,7 +4,7 @@ import { acceptLead, validateLead } from '../../../lib/leads.mjs';
 
 export async function POST(request: Request) {
   const length = Number(request.headers.get('content-length') || 0);
-  if (length > 12000) return NextResponse.json({ ok: false, error: 'Inquiry too long.' }, { status: 413 });
+  if (length > 20000) return NextResponse.json({ ok: false, error: 'Inquiry too long.' }, { status: 413 });
   let raw: unknown;
   try { raw = await request.json(); }
   catch { return NextResponse.json({ ok: false, error: 'Invalid inquiry.' }, { status: 400 }); }

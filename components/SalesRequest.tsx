@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { reportConfirmedLead } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: string }) {
   const [status, setStatus] = useState<string | null>(null);
@@ -17,6 +18,8 @@ export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: s
     }
     setPending(true);
     setStatus(null);
+    const formKey = 'sales:' + sourcePage;
+    const tracking = inquiryFields(formKey, { sourcePage, inquiry_path: 'listing_info', city: area, assetClass: 'residential', kind: 'info' });
     try {
       const response = await fetch('/api/leads/', {
         method: 'POST',
@@ -29,13 +32,20 @@ export function SalesRequest({ area, sourcePage }: { area: string; sourcePage: s
           intent: 'general',
           kind: 'info',
           asset: 'residential',
-          sourcePage,
+          sourcePage: tracking.sourcePage,
           subject: heading,
           consent: true,
+          inquiry_id: tracking.inquiry_id,
+          first_discovery: tracking.first_discovery,
+          current_inquiry: tracking.current_inquiry,
+          campaign: tracking.campaign,
         }),
       });
       const data = await response.json();
-      if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: 'sales', source_page: sourcePage, asset_class: 'residential', area });
+      if (response.ok && data.ok !== false) {
+        finishInquiry(formKey);
+        reportConfirmedLead(data, { lead_type: 'sales', source_page: sourcePage, asset_class: 'residential', area, inquiry_path: 'listing_info' });
+      }
       setStatus(!response.ok || data.ok === false
         ? (data.error || 'The request was not saved. Call 519-473-9992.')
         : 'Thank you. The PRIME team has your request. Reference ' + data.reference);

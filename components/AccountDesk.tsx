@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { reportNamedEvent } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 type Preview = '' | 'signup' | 'terms' | 'welcome';
 
@@ -86,6 +87,8 @@ export function AccountDesk({
     }
     setPending(true);
     setStatus('');
+    const formKey = 'registration:' + sourcePage;
+    const tracking = inquiryFields(formKey, { sourcePage, inquiry_path: 'registration', city: area, assetClass: asset, kind: 'registration' });
     try {
       const response = await fetch('/api/account/register/', {
         method: 'POST',
@@ -103,11 +106,15 @@ export function AccountDesk({
           termsReceipt,
           city: area,
           asset,
-          sourcePage,
+          sourcePage: tracking.sourcePage,
+          inquiry_id: tracking.inquiry_id,
+          first_discovery: tracking.first_discovery,
+          current_inquiry: tracking.current_inquiry,
         }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'The account was not created.');
+      finishInquiry(formKey);
       if (!preview) reportNamedEvent('sign_up', { source_page: '/account/' });
       setStep('check');
     } catch (error) {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { reportConfirmedLead } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 export function SpecialistInquiry({
   sourcePage,
@@ -34,6 +35,14 @@ export function SpecialistInquiry({
     }
     setPending(true);
     setStatus(null);
+    const formKey = 'specialist:' + sourcePage;
+    const tracking = inquiryFields(formKey, {
+      sourcePage,
+      inquiry_path: form.get('watch') === 'yes' ? 'saved_search' : 'listing_info',
+      city: area,
+      assetClass,
+      kind: form.get('watch') === 'yes' ? 'alert' : 'info',
+    });
     try {
       const response = await fetch('/api/leads/', {
         method: 'POST',
@@ -47,13 +56,20 @@ export function SpecialistInquiry({
           kind: form.get('watch') === 'yes' ? 'alert' : 'info',
           asset: assetClass === 'farms_land' ? 'farm' : assetClass === 'waterfront' ? 'recreational' : assetClass === 'commercial' ? 'commercial' : 'residential',
           assetClass,
-          sourcePage,
+          sourcePage: tracking.sourcePage,
           subject: heading,
           consent: true,
+          inquiry_id: tracking.inquiry_id,
+          first_discovery: tracking.first_discovery,
+          current_inquiry: tracking.current_inquiry,
+          campaign: tracking.campaign,
         }),
       });
       const data = await response.json();
-      if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: 'specialist', source_page: sourcePage, asset_class: assetClass, area });
+      if (response.ok && data.ok !== false) {
+        finishInquiry(formKey);
+        reportConfirmedLead(data, { lead_type: 'specialist', source_page: sourcePage, asset_class: assetClass, area, inquiry_path: tracking.current_inquiry?.inquiry_path });
+      }
       setStatus(!response.ok || data.ok === false
         ? (data.error || 'The inquiry was not saved. Call 519-473-9992.')
         : 'Thank you. The PRIME team has your question. Reference ' + data.reference);

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
+import { finishInquiry, inquiryFields } from './inquiry-fields';
 
 type Props = {
   sourcePage: string;
@@ -38,6 +39,15 @@ export function LeadForm({
     }
     setPending(true);
     setStatus(null);
+    const formKey = 'contact:' + sourcePage;
+    const tracking = inquiryFields(formKey, {
+      sourcePage,
+      inquiry_path: String(form.get('intent') || intent) === 'buy' || sourcePage.startsWith('/buyers') ? 'buyer' : 'contact',
+      city: String(form.get('city') || ''),
+      assetClass: asset,
+      kind,
+      intent: String(form.get('intent') || intent),
+    });
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
@@ -52,14 +62,21 @@ export function LeadForm({
           subject,
           kind,
           agentEmail,
-          sourcePage,
+          sourcePage: tracking.sourcePage,
           asset,
           consent: true,
+          inquiry_id: tracking.inquiry_id,
+          first_discovery: tracking.first_discovery,
+          current_inquiry: tracking.current_inquiry,
+          campaign: tracking.campaign,
         }),
       });
       const data = await response.json();
-      if (response.ok && data.ok !== false && kind === 'recruiting') reportNamedEvent('agent_recruiting', { source_page: sourcePage.split('?')[0] });
-      else if (response.ok && data.ok !== false) reportConfirmedLead(data, { lead_type: kind || 'contact', source_page: sourcePage, asset_class: asset, area: String(form.get('city') || '') });
+      if (response.ok && data.ok !== false) {
+        finishInquiry(formKey);
+        if (kind === 'recruiting') reportNamedEvent('agent_recruiting', { source_page: sourcePage.split('?')[0] });
+        reportConfirmedLead(data, { lead_type: kind || 'contact', source_page: sourcePage, asset_class: asset, area: String(form.get('city') || ''), inquiry_path: tracking.current_inquiry?.inquiry_path });
+      }
       if (!response.ok || data.ok === false) {
         setStatus(data.error || 'Your inquiry could not be saved. Please call 519-473-9992.');
       } else if (data.testOnly) {
