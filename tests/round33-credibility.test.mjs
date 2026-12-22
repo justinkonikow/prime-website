@@ -56,6 +56,8 @@ test('the credibility banner uses the 21 verified logos in source order', async 
   assert.match(css, /credibility-loop 100s linear infinite/);
   assert.match(css, /height: 48px/);
   assert.match(css, /height: 40px/);
+  assert.match(css, /min-width: 110px/);
+  assert.match(css, /flex-shrink: 0/);
   assert.match(css, /brightness\(0\) saturate\(0\)/);
   assert.doesNotMatch(banner + home + chrome, /\u2014|\u2013/);
 });

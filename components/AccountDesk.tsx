@@ -26,6 +26,11 @@ export function AccountDesk({
 
   useEffect(() => {
     if (preview) return;
+    void recordTerms();
+  }, [preview]);
+
+  useEffect(() => {
+    if (preview) return;
     const hash = window.location.hash.replace(/^#/, '');
     const verify = hash.startsWith('verify=') ? decodeURIComponent(hash.slice('verify='.length)) : '';
     const magic = hash.startsWith('magic=') ? decodeURIComponent(hash.slice('magic='.length)) : '';
@@ -62,8 +67,21 @@ export function AccountDesk({
       return;
     }
     const form = new FormData(event.currentTarget);
-    if (!receipt) {
-      setStatus('Open the terms before you accept them.');
+    let termsReceipt = receipt;
+    if (!termsReceipt) {
+      try {
+        const viewed = await fetch('/api/account/terms/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+        const data = await viewed.json();
+        if (viewed.ok && data.receipt) {
+          termsReceipt = data.receipt;
+          setReceipt(data.receipt);
+        }
+      } catch {
+        termsReceipt = '';
+      }
+    }
+    if (!termsReceipt) {
+      setStatus('Open the Terms of Use link, then try again.');
       return;
     }
     setPending(true);
@@ -82,7 +100,7 @@ export function AccountDesk({
           bonaFideInterest: form.get('bonaFide') === 'yes',
           relationshipAcknowledged: form.get('relationship') === 'yes',
           marketingConsent: form.get('marketing') === 'yes',
-          termsReceipt: receipt,
+          termsReceipt,
           city: area,
           asset,
           sourcePage,
@@ -132,8 +150,8 @@ export function AccountDesk({
         <p><a href="/alerts/">Watch a search</a></p>
         <form className="inquiry-form" onSubmit={savePassword}>
           <h2>Change your password</h2>
-          <p>You are signed in. You can change the password you chose when you registered. Use 12 to 128 characters. It lasts 90 days.</p>
-          <label className="field"><span>New password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required /></label>
+          <p>You are signed in. You can change the password you chose when you registered. Use 8 to 128 characters. It lasts 90 days.</p>
+          <label className="field"><span>New password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required /></label>
           <button type="submit" disabled={pending}>{pending ? 'Saving…' : 'Save password'}</button>
           {status ? <p role="status">{status}</p> : null}
         </form>
@@ -172,12 +190,12 @@ export function AccountDesk({
         <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
         <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
         <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>Choose a password of 12 to 128 characters. We email a link to confirm your address. Your password lasts 90 days, then you renew it before sold information is shown.</p>
-        <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={12} maxLength={128} required={preview === ''} /></label>
+        <p>Choose a password of 8 to 128 characters. We email a link to confirm your address. Your password lasts 90 days, then you renew it before sold information is shown.</p>
+        <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
         <fieldset className="consent-block">
           <legend>Required agreements</legend>
           <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
-          <label className="check"><input name="terms" type="checkbox" value="yes" required={preview === ''} disabled={!receipt} /><span>I accept the terms of use.</span></label>
+          <label className="check" htmlFor="accept-terms"><input id="accept-terms" name="terms" type="checkbox" value="yes" required={preview === ''} /><span>Accept Terms of Service</span></label>
           <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
           <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
           <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>

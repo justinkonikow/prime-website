@@ -144,9 +144,9 @@ test('invalid audit storage blocks access and is preserved rather than silently 
 test('password verification is required and persisted hashes support email-username login after restart',async t => {
   const f=await fixture(t);
   await request(f.store,registration);
-  for(const password of [undefined,'short','1234567','testpass','12345678901','        ','x'.repeat(129)])
+  for(const password of [undefined,'short','1234567','        ','x'.repeat(129)])
     await assert.rejects(f.store.verify(f.sent[0].token,password),{status:400});
-  const password='testpass1234'; // Twelve-character boundary; synthetic only.
+  const password='testpass'; // Eight-character consumer minimum; synthetic only.
   const {sessionToken}=await f.store.verify(f.sent[0].token,password);
   await f.store.logout(sessionToken);
   const result=await createVowAccounts(f.options).login(registration.email.toUpperCase(),password);

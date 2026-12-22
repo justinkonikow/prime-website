@@ -7,6 +7,7 @@ import { MobileActionBar } from './MobileActionBar';
 import { listingCountPlan } from '../lib/area-count-line.mjs';
 import { listingTypeFor } from '../lib/listing-type.mjs';
 import { AreaFaq } from './AreaFaq';
+import { areaIntro } from '../lib/area-faqs.mjs';
 import { ReviewsBlock } from './ReviewsBlock';
 import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
@@ -149,10 +150,10 @@ export function AreaPilot({
       </section>
       <section className="area-about" data-area-about="true">
         <h2>About {area}</h2>
-        <details>
+        <details className="area-about-fold">
           <summary>Read about {area}</summary>
           <img src={image} alt={imageAlt} />
-          {intro ? <p className="area-intro">{intro}</p> : null}
+          <p className="area-intro">{intro || areaIntro(area)}</p>
           {copyApproved && guide ? (
             <div className="area-copy">
               {guide.split(/\n\n+/).map(paragraph => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}

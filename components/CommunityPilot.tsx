@@ -5,7 +5,7 @@ import { allPages } from '../lib/seo-catalog.mjs';
 import { communityTypeLinks } from '../lib/community-links.mjs';
 import { assetPageCopy } from '../lib/asset-page-copy.mjs';
 import { visibleHeading } from '../lib/page-heading.mjs';
-import { areaFaqs, countKeyFor } from '../lib/area-faqs.mjs';
+import { areaFaqs, areaIntro, countKeyFor } from '../lib/area-faqs.mjs';
 import { areaLede } from '../lib/area-lede.mjs';
 import { listingTypeFor } from '../lib/listing-type.mjs';
 
@@ -57,7 +57,7 @@ export function CommunityPilot({ page, qualified = null }: { page: CommunityPage
       cta={{ href: '#specialist', label: 'Ask a ' + name + ' specialist' }}
       worthHref={'/home-valuation/?type=' + encodeURIComponent(typeQuery(assetClass)) + '&area=' + encodeURIComponent(name)}
       guide=""
-      intro={page.path === '/grand-bend/' ? grandBendIntro : page.path === '/london/' ? londonIntro : (page.pageTemplate === 'community_asset' ? copy.intro : '')}
+      intro={page.path === '/grand-bend/' ? grandBendIntro : page.path === '/london/' ? londonIntro : (page.pageTemplate === 'community_asset' ? copy.intro + ' ' + areaIntro(page.containedIn || name) : areaIntro(name))}
       copyApproved={false}
       specialist={specialist}
       stats={null}

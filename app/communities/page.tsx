@@ -1,71 +1,149 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
-import { allPages } from '../../lib/seo-catalog.mjs';
-import { publishedAreaGroups } from '../../lib/area-directory.mjs';
 
 export const metadata = pageMeta(
   'Southwestern Ontario Communities | PRIME Real Estate',
-  'Browse homes and talk to a PRIME area specialist. Some communities appear under their wider municipality in the listing feed.',
+  'Browse PRIME signature markets and every Southwestern Ontario community, from Byron and Grand Bend to Huron County and Lake Erie.',
   '/communities',
 );
 
-const FALLBACK_AREA_PHOTO = '/images/homepage/asset-residential.jpg';
+const SIGNATURE = [
+  {
+    name: 'Byron',
+    href: '/london/byron/',
+    image: '/images/areas/area-byron.jpg',
+    alt: 'Byron home photographed by PRIME Media',
+    note: 'Southwest London streets, parks, and established family homes.',
+  },
+  {
+    name: 'Grand Bend',
+    href: '/grand-bend/',
+    image: '/images/areas/area-grand-bend.jpg',
+    alt: 'Grand Bend beach and pier at sunset photographed by PRIME Media',
+    note: 'Lake Huron beach town with a main street, marina, and shoreline.',
+  },
+  {
+    name: 'Waterfront',
+    href: '/waterfront/',
+    image: '/images/areas/area-waterfront.jpg',
+    alt: 'Lake Huron shoreline at sunset photographed by PRIME Media',
+    note: 'Lake Huron and Lake Erie shoreline searches across the region.',
+  },
+  {
+    name: 'Port Stanley',
+    href: '/port-stanley/',
+    image: '/images/areas/area-port-stanley.jpg',
+    alt: 'Port Stanley Main Beach photographed by PRIME Media',
+    note: 'Lake Erie beach village with a harbour and a walkable main street.',
+  },
+  {
+    name: 'London',
+    href: '/london/',
+    image: '/images/areas/area-london.jpg',
+    alt: 'Downtown London streetscape photographed by PRIME Media',
+    note: 'PRIME home market, from downtown streets to established neighbourhoods.',
+  },
+  {
+    name: 'Luxury & Estates',
+    href: '/sellers/',
+    image: '/images/areas/sellers-hero.jpg',
+    alt: 'Woodland estate home photographed by PRIME Media',
+    note: 'Custom homes and premier properties across Southwestern Ontario.',
+  },
+];
 
-function areaPhoto(path: string) {
-  const value = path.toLowerCase();
-  if (value.includes('byron')) return '/images/homepage/asset-luxury.jpg';
-  if (value.includes('waterfront') || value.includes('bayfield') || value.includes('grand-bend')) return '/images/homepage/asset-recreational.jpg';
-  if (value.includes('commercial')) return '/images/homepage/asset-commercial.jpg';
-  if (value.includes('farm')) return '/images/homepage/asset-farms.jpg';
-  return FALLBACK_AREA_PHOTO;
-}
+const REGIONS = [
+  {
+    name: 'London & Middlesex',
+    towns: [
+      { name: 'London', href: '/london/', note: 'City neighbourhoods, new builds, and nearby county communities.' },
+      { name: 'Middlesex County', href: '/middlesex-county/', note: 'Rural townships and villages around London.' },
+      { name: 'Lucan', href: '/lucan/', note: 'North Middlesex town on the road between London and Lake Huron.' },
+      { name: 'Ilderton', href: '/ilderton/', note: 'Village community just northwest of London.' },
+      { name: 'Ailsa Craig', href: '/ailsa-craig/', note: 'Small North Middlesex community west of Lucan.' },
+    ],
+  },
+  {
+    name: 'Lake Huron Coast',
+    towns: [
+      { name: 'Grand Bend', href: '/grand-bend/', note: 'Beach town where the Ausable River meets Lake Huron.' },
+      { name: 'Lambton Shores', href: '/lambton-shores/', note: 'Shore municipality that includes Grand Bend and Port Franks.' },
+      { name: 'Bayfield', href: '/bayfield/', note: 'Village at the Bayfield River on the Lake Huron shore.' },
+      { name: 'Port Franks', href: '/port-franks/', note: 'Lakeside community north of Grand Bend in Lambton Shores.' },
+      { name: 'Sarnia', href: '/sarnia/', note: 'Lake Huron city at the mouth of the St. Clair River.' },
+    ],
+  },
+  {
+    name: 'Elgin & Lake Erie',
+    towns: [
+      { name: 'Port Stanley', href: '/port-stanley/', note: 'Harbour village and Main Beach on Lake Erie.' },
+      { name: 'St. Thomas', href: '/st-thomas/', note: 'Elgin County city south of London.' },
+      { name: 'Elgin County', href: '/elgin-county/', note: 'Towns, farmland, and Lake Erie shoreline south of London.' },
+      { name: 'Long Point', href: '/long-point/', note: 'Lake Erie peninsula near Port Rowan in Norfolk County.' },
+      { name: 'Norfolk County', href: '/norfolk-county/', note: 'Lake Erie county of beaches, farms, and small towns.' },
+    ],
+  },
+  {
+    name: 'Huron, Perth & Oxford',
+    towns: [
+      { name: 'Huron County', href: '/huron-county/', note: 'West coast county that includes Bayfield, Goderich, and Exeter.' },
+      { name: 'Exeter', href: '/exeter/', note: 'South Huron town inland from the Lake Huron shore.' },
+      { name: 'Perth County', href: '/perth-county/', note: 'Inland county of towns, farms, and small cities.' },
+      { name: 'Oxford County', href: '/oxford-county/', note: 'County east of London, including Woodstock and nearby towns.' },
+    ],
+  },
+  {
+    name: 'Chatham-Kent',
+    towns: [
+      { name: 'Chatham-Kent', href: '/chatham-kent/', note: 'Municipality stretching from inland towns toward Lake Erie.' },
+    ],
+  },
+];
 
 export default function CommunitiesPage() {
   return (
-    <main className="page">
-      <div className="eyebrow">Local experts, broad reach</div>
-      <h1>Explore Southwestern Ontario.</h1>
-      <p>Browse homes and talk to a PRIME area specialist. Some communities appear under their wider municipality.</p>
-      <nav className="area-types" aria-label="Featured areas">
-        <h2>Start with an area</h2>
+    <main className="page communities-page">
+      <div className="eyebrow">Southwestern Ontario</div>
+      <h1>Communities across the region.</h1>
+      <p className="communities-lead">Start with a signature market, then open any town or county for local notes and a PRIME specialist.</p>
+
+      <section className="signature-markets" aria-labelledby="signature-markets-heading">
+        <h2 id="signature-markets-heading">Signature markets</h2>
         <ul>
-          <li><Link href="/london/byron/">Byron, London</Link></li>
-          <li><Link href="/waterfront/">Waterfront</Link></li>
-          <li><Link href="/grand-bend/residential/">Grand Bend homes</Link></li>
-          <li><Link href="/bayfield/residential/">Bayfield homes</Link></li>
-          <li><Link href="/london/commercial/">London commercial</Link></li>
-          <li><Link href="/goderich/waterfront/">Goderich waterfront</Link></li>
-        </ul>
-        <details>
-          <summary>See all areas</summary>
-          {publishedAreaGroups().map((group: { name: string; pages: { path: string; label: string }[] }) => {
-            const hub = group.pages.find(area => area.label === group.name);
-            const rest = group.pages.filter(area => area !== hub);
-            return (
-            <div key={group.name}>
-              <h3>{hub ? <Link href={hub.path}>{group.name}</Link> : group.name}</h3>
-              <ul>
-                {rest.map(area => (
-                  <li key={area.path}><Link href={area.path}>{area.label}</Link></li>
-                ))}
-              </ul>
-            </div>
-            );
-          })}
-        </details>
-      </nav>
-      <div className="start-areas community-cards">
-        <ul>
-          {allPages().filter(page => page.pageType === 'Community hub').filter((page, index, list) => list.findIndex(item => item.communityName === page.communityName) === index).map(page => (
-            <li key={page.path}>
-              <Link href={page.path}>
-                <img src={areaPhoto(page.path)} alt="" />
-                <strong>{page.communityName}</strong>
+          {SIGNATURE.map(market => (
+            <li key={market.href}>
+              <Link href={market.href}>
+                <img src={market.image} alt={market.alt} />
+                <span className="signature-copy">
+                  <strong>{market.name}</strong>
+                  <span>{market.note}</span>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
+
+      <section className="community-directory" aria-labelledby="community-directory-heading">
+        <h2 id="community-directory-heading">All Southwestern Ontario communities</h2>
+        <p>Every community below opens its own page. No two signature cards share a photograph.</p>
+        {REGIONS.map(region => (
+          <div className="community-region" key={region.name}>
+            <h3>{region.name}</h3>
+            <ul>
+              {region.towns.map(town => (
+                <li key={town.href}>
+                  <Link href={town.href}>
+                    <strong>{town.name}</strong>
+                    <span>{town.note}</span>
+                    <span className="community-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </main>
   );
 }

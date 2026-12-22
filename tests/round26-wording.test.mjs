@@ -70,8 +70,11 @@ test('communities start list includes every published area page', async () => {
     assert.equal(paths.has(path), false, path);
   }
   assert.ok(published.length > 6);
-  assert.match(page, /See all areas/);
-  assert.match(page, /publishedAreaGroups/);
+  assert.match(page, /Signature markets/);
+  assert.match(page, /All Southwestern Ontario communities/);
+  for (const path of ['/london/', '/grand-bend/', '/huron-county/', '/exeter/', '/sarnia/', '/chatham-kent/', '/london/byron/']) {
+    assert.match(page, new RegExp(path.replaceAll('/', '\\/')));
+  }
 });
 
 test('estimate copy says automated, not robot', async () => {
