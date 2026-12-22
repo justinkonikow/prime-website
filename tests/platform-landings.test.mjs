@@ -18,7 +18,9 @@ test('asset-class landings use PRIME photography and platform voice', async () =
   assert.match(notices, /VOW_BONA_FIDE_NOTICE/);
   assert.match(notices, /VOW_NOT_FULL_ACCESS_NOTICE/);
   assert.match(notices, /VOW_COPYRIGHT_NOTICE/);
-  assert.match(landing, /Better pricing · Better marketing · Better negotiation · Better results/);
+  assert.match(landing, /hero-proof/);
+  assert.match(landing, /platform-hero/);
+  assert.doesNotMatch(landing, /listingsFirst\) \{/);
   for (const [file, image, title] of pages) {
     const source = await fs.readFile(file, 'utf8');
     assert.match(source, new RegExp(image.replace(/[.]/g, '\\.')));

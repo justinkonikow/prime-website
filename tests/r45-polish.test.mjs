@@ -16,7 +16,8 @@ test('R45 menu, buyers, hero, and reviews stay clear', async () => {
   assert.match(css, /calc\(\(100cqi - 32px\) \/ 3\)/);
   assert.match(reviews, /min-width: 1100px/);
   assert.equal((buyers.match(/Search active listings from brokerages across Ontario/g) || []).length, 1);
-  assert.match(buyers, /Enter an address, city, or postal code\./);
+  assert.doesNotMatch(buyers, /Enter an address, city, or postal code\./);
+  assert.match(buyers, /HomeSearch status="" showValue=\{false\}/);
   assert.match(config, /position: 'bottom-right'/);
   assert.doesNotMatch(chrome + css + buyers + reviews, /\u2014/);
 });

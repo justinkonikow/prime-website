@@ -30,8 +30,10 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.match(page, /PRIME Real Estate \| More than a brokerage, a real estate platform/);
   assert.match(page, /partners worldwide/);
   assert.equal((page.match(/<h1/g) || []).length, 1);
-  assert.match(page, /in-house media team/);
-  assert.match(page, /Better pricing · Better marketing · Better negotiation · Better results/);
+  assert.match(page, /in-house media studio/);
+  assert.match(page, /long-game relationships/);
+  assert.match(page, /put people first/);
+  assert.doesNotMatch(page, /Better pricing · Better marketing · Better negotiation · Better results/);
   assert.match(page, /The PRIME platform/);
   assert.match(page, /Every asset class\. Dedicated specialists\./);
   assert.match(page, /specialists who know your property class cold/);

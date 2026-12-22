@@ -732,6 +732,9 @@ h2 {
 }
 .agent-card { display: flex; flex-direction: column; }
 .agent-social { position: static !important; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+@media (max-width: 767px) {
+  .agent-social { display: none !important; }
+}
 .agent-social a { width: 44px; height: 44px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .agent-social svg { width: 22px !important; height: 22px !important; }
 button.area-filters-close {

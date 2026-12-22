@@ -46,7 +46,7 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
         </form>
       )}
       <div className="hc-search-meta">
-        <span>{mode === 'value' && showValue ? 'Tell us the property. A PRIME specialist looks at what it could be worth.' : status}</span>
+        {(mode === 'value' && showValue) || status ? <span>{mode === 'value' && showValue ? 'Tell us the property. A PRIME specialist looks at what it could be worth.' : status}</span> : null}
         {mode === 'search' || !showValue ? (
           <span className="map-search-links">
             <Link href="/listings/?view=map">Map Search</Link>

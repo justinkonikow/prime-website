@@ -35,7 +35,8 @@ test('visitor copy does not promise an automatic listing alert', async () => {
   ];
   const combined = (await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n');
   for (const pattern of banned) assert.doesNotMatch(combined, pattern);
-  assert.match(combined, /Thanks\. A PRIME specialist will email you matching properties\. This isn't an automated alert\./);
+  assert.match(combined, /Thanks\. A local PRIME advisor will watch the market and send matches tailored to you\./);
+  assert.doesNotMatch(combined, /This isn't an automated alert/);
   assert.match(combined, /As they come up/);
   assert.match(combined, /Weekly summary/);
   assert.match(combined, /Just call me/);

@@ -20,9 +20,9 @@ export default function JoinPage() {
       <section className="join-hero">
         <div className="copy">
           <div className="hc-kicker">Apply to PRIME</div>
-          <h1>PRIME is selective. You apply to be considered.</h1>
+          <h1>Apply to join PRIME.</h1>
           <div className="accent-rule" />
-          <p>PRIME Real Estate is built for high-performing advisors, top producers, and asset-class specialists. Joining is by application, not open sign-up. The platform is backed by an in-house media engine, specialist support, and a real partner network.</p>
+          <p>PRIME is built for high-performing advisors, top producers, and asset-class specialists. Joining is by application. The platform includes an in-house media engine, specialist support, and a partner network.</p>
         </div>
       </section>
       <section className="join-pillars">
@@ -34,23 +34,23 @@ export default function JoinPage() {
           </article>
         ))}
       </section>
-      <section className="join-cta">
+      <section className="join-cta" id="application">
         <div>
           <div className="hc-kicker">Application</div>
-          <h2>Apply to be considered</h2>
+          <h2>Tell us about your practice</h2>
           <div className="accent-rule" />
-          <p>Tell PRIME about your production, the asset class you focus on, and why this platform fits. Applications are reviewed confidentially by PRIME leadership.</p>
+          <p>Share your production, the asset class you focus on, and why this platform fits. PRIME leadership reviews every application confidentially.</p>
         </div>
         <div className="notice">
-          <h3>Submit an application</h3>
-          <p>Send this form. This is a request to be considered. It is not an offer to join.</p>
+          <h3>Application</h3>
+          <p>This form is a request to be considered. It is not an offer to join.</p>
           <LeadForm
             sourcePage="/join"
             intent="recruiting"
             kind="recruiting"
             subject="Application to PRIME"
             recruitingLabel="Applying to PRIME"
-            submitLabel="Submit application for consideration"
+            submitLabel="Send application"
             nextStep="Applications are reviewed confidentially by PRIME leadership."
           />
           <p><a href="tel:+15194739992">519-473-9992</a></p>

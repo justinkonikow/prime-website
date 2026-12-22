@@ -9,5 +9,18 @@ export const metadata = pageMeta(
 );
 
 export default function BuyerChecklistPage() {
-  return <ChecklistPage file="buyer-checklist.md" kicker="PRIME Real Estate Brokerage" />;
+  return (
+    <ChecklistPage
+      file="buyer-checklist.md"
+      kicker="PRIME Real Estate Brokerage"
+      photo="/images/homepage/asset-residential.jpg"
+      photoAlt="Neighbourhood home exterior photographed by PRIME Media"
+      close={{
+        primaryHref: '/listings/',
+        primaryLabel: 'Search homes',
+        secondaryHref: '/contact-us/',
+        secondaryLabel: 'Talk to a buyer advisor',
+      }}
+    />
+  );
 }

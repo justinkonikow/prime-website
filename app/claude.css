@@ -1182,8 +1182,8 @@ main.form-page.page .account-welcome {
 }
 
 @media (max-width: 767px) {
-  .start-areas ul { grid-template-columns: 1fr; gap: 12px; }
-  .start-areas strong { font-size: 16px; padding: 12px; }
+  .start-areas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .start-areas strong { font-size: 12px; padding: 6px; }
   .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .agent-card .frame { height: 180px; }
   .agent-card strong { font-size: 15px; margin-top: 10px; }
@@ -1559,4 +1559,124 @@ body:has(.nav-links.open) .consent-banner { display: none; }
     min-height: 40px;
     padding-block: 8px;
   }
+}
+
+/* R50 site-wide fixes and luxury polish. */
+.platform-hero.is-commercial .hc-hero-grad {
+  background: linear-gradient(180deg, rgba(16, 23, 63, 0.42) 0%, rgba(16, 23, 63, 0.28) 42%, rgba(16, 23, 63, 0.72) 100%);
+}
+.platform-lead { max-width: 1180px; margin: 0 auto; padding: 28px 48px 8px; }
+.seller-value-lead { max-width: 720px; }
+.asset-card-photo.is-centered { object-fit: cover; object-position: center; }
+.checklist-page { max-width: 1100px; }
+.checklist-hero { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: center; display: block; margin: 8px 0 20px; }
+.checklist-sections { display: grid; gap: 12px; }
+.checklist-section { border: 1px solid #e3dfd6; background: #fff; padding: 0 16px; }
+.checklist-section summary { cursor: pointer; font-weight: 700; min-height: 48px; display: flex; align-items: center; }
+.checklist-close { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.blog-hub { max-width: 1100px; }
+.blog-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.blog-hub .blog-card { margin: 0; padding: 0 0 16px; overflow: hidden; }
+.blog-hub .blog-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center; display: block; }
+.blog-hub .blog-card h2, .blog-hub .blog-card small, .blog-hub .blog-card p { margin-left: 16px; margin-right: 16px; }
+.market-insights-photo, .testimonials-lead { max-width: 72ch; }
+.market-insights-photo { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; margin: 12px 0 24px; }
+.testimonials-next { margin-top: 28px; padding-top: 20px; border-top: 1px solid #e3dfd6; }
+.contact-consult { margin: 0 0 20px; }
+.footer-social { display: inline-flex; gap: 14px; }
+.team-intro { display: grid; gap: 12px; }
+.accr-logo { height: 72px; }
+.accr-logo img { max-height: 64px; max-width: 100%; }
+.accr-card { min-height: 168px; }
+@media (min-width: 900px) {
+  .checklist-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .checklist-section { padding: 8px 18px 12px; }
+  .checklist-section summary { pointer-events: none; }
+  .checklist-section:not([open]) > .checklist-section-body { display: block; }
+  .team-intro { grid-template-columns: minmax(0, 1.2fr) minmax(240px, 0.8fr); align-items: center; padding: 28px 48px 8px; }
+  .team-intro .agent-hero { padding: 24px 0; }
+  .team-intro .founders { padding: 0; max-width: none; justify-items: end; }
+  .team-intro .founders img { width: min(100%, 360px); height: auto; }
+}
+@media (max-width: 900px) {
+  .site-chrome .prime-nav .nav-links.open,
+  .site-chrome .nav-links.open {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    height: auto;
+    padding: 0 !important;
+  }
+  .site-chrome .nav-links.open .nav-menu-scroll {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 16px 20px;
+  }
+  .site-chrome .nav-links.open .nav-menu-actions {
+    position: static;
+    flex-shrink: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 1023px) {
+  .site-chrome .prime-nav .nav-links.open,
+  .site-chrome .nav-links.open {
+    position: fixed !important;
+    top: 64px !important;
+    bottom: 0 !important;
+    height: calc(100dvh - 64px) !important;
+    max-height: calc(100dvh - 64px) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+  }
+  .site-chrome:has(.credibility-banner) .prime-nav .nav-links.open { top: 104px !important; height: calc(100dvh - 104px) !important; max-height: calc(100dvh - 104px) !important; }
+  .site-chrome .nav-links.open .nav-menu-scroll {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    padding: 12px 16px 16px !important;
+  }
+  .site-chrome .nav-links.open .nav-menu-actions {
+    position: static !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .prime-app-shell { padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important; }
+  html { scroll-padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .platform-hero { min-height: 0; }
+  .platform-hero .hc-hero-content { padding: 28px 20px 36px; }
+  .platform-hero.is-sellers .hc-hero-content { padding-top: 16px; padding-bottom: 16px; }
+  .platform-hero.is-sellers .hero-proof { display: none; }
+  .platform-hero.is-sellers .hc-lede { margin-bottom: 10px; }
+  .platform-lead { padding: 16px 20px 4px; }
+  .agent-social { display: none !important; }
+  .join-pillars { padding-top: 28px; padding-bottom: 28px; gap: 20px; }
+  .join-cta { padding-top: 28px; padding-bottom: 36px; gap: 20px; }
+  .endorsement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .endorsement-media { aspect-ratio: 4 / 3; }
+  .endorsement-copy { padding: 10px; gap: 6px; }
+  .endorsement-copy p { font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .proof-bar { padding: 12px 16px; }
+  .proof-bar .g-review-card { max-height: 220px; overflow: hidden; }
+  .hc-hero-content { padding-bottom: 28px; }
+  .join-hero .copy { padding-top: 20px; padding-bottom: 16px; }
+  .join-pillars article { padding-top: 16px; }
+  .hc-tiles { padding-top: 12px; padding-bottom: 12px; }
+  .home-property-preview { padding-top: 12px; padding-bottom: 12px; }
+  .endorsement-logo img { max-height: 36px; }
+  .endorsements-showcase { padding: 20px 12px; }
+  .blog-hub-grid { grid-template-columns: 1fr; }
+  .asset-class, .hc-section, .hc-coverage, .hc-cta, .home-property-preview { padding-top: 14px; padding-bottom: 14px; }
+  h1, h2, .join-pillars article { scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom)); }
 }

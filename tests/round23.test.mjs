@@ -209,8 +209,10 @@ test('join and market insights use the same unassigned intake inbox', async () =
   const join = await fs.readFile('app/join/page.tsx', 'utf8');
   const form = await fs.readFile('components/LeadForm.tsx', 'utf8');
   assert.match(insights, /LeadForm/);
-  assert.match(insights, /Send this form/);
-  assert.match(join, /Send this form/);
+  assert.match(insights, /Request local market brief/);
+  assert.match(join, /Send application/);
+  assert.doesNotMatch(insights, /Send this form/);
+  assert.doesNotMatch(join, /Send this form/);
   assert.match(form, /\/api\/leads/);
   assert.match(form, /The PRIME team has your inquiry/);
 });

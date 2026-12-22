@@ -20,6 +20,7 @@ export default function InvestingPage() {
       actions={[{ href: '#area-alert', label: 'Talk with an investment specialist' }]}
       path="/investing/"
       crumb="Investing"
+      proof="Portfolio, cash flow, and off-market opportunities, reviewed with an investment specialist."
       reviewSlot={quotesFor('commercial').length ? 'commercial' : ''}
       points={[
         { title: 'Multi-family', body: 'Apartments and small multi-family buildings are underwritten for the income, the expenses, and the plan for the hold.' },
@@ -28,7 +29,7 @@ export default function InvestingPage() {
         { title: 'Portfolio strategy', body: 'Buy, hold, refinance, or sell is a portfolio question. PRIME looks at the next move with the rest of what you own.' },
       ]}
     >
-      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement />
+      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement submitLabel="Send to an investment specialist" />
     </PlatformLanding>
   );
 }

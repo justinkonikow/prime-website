@@ -19,13 +19,15 @@ const SOCIAL = [
 export function TeamGrid() {
   return (
     <>
-      <section className="agent-hero">
-        <div className="hc-kicker">OUR FOUNDERS</div>
-        <h1>Find your PRIME connection.</h1>
-        <div className="bar" />
-        <p>Meet the people at PRIME Real Estate, Brokerage. Every inquiry comes through the brokerage at <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a> or <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>.</p>
-      </section>
-      <Founders />
+      <div className="team-intro">
+        <section className="agent-hero">
+          <div className="hc-kicker">OUR FOUNDERS</div>
+          <h1>Find your PRIME connection.</h1>
+          <div className="bar" />
+          <p>Meet the people at PRIME Real Estate, Brokerage. Every inquiry comes through the brokerage at <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a> or <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>.</p>
+        </section>
+        <Founders />
+      </div>
       <section className="page team-heading">
         <h2 id="team-heading">The team</h2>
       </section>

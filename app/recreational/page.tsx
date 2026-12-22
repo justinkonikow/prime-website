@@ -20,18 +20,19 @@ export default function RecreationalPage() {
       lede="Some properties are for living, and some are for getting away."
       actions={[
         { href: '#area-alert', label: 'Talk with a PRIME specialist' },
-        { href: '/home-valuation/?type=recreational&area=Southwestern%20Ontario', label: "What's my home worth?", secondary: true },
+        { href: '#area-alert', label: 'Talk to a waterfront & cottage specialist', secondary: true },
       ]}
       valueHref="/home-valuation/?type=recreational&area=Southwestern%20Ontario"
       path="/recreational/"
       crumb="Recreational"
+      proof="Cottages, bush, and acreage stay with a specialist who knows access, season, and permitted use."
       points={[
         { title: 'Better pricing', body: 'Access, season, and permitted use are part of the price, for the person buying and the person selling.' },
         { title: 'Better marketing', body: 'Cottages, bush, and acreage are shown to buyers who are looking for this kind of property.' },
         { title: 'A specialist', body: 'A PRIME specialist helps with the questions that come with recreational land before you buy or list.' },
       ]}
     >
-      <p className="asset-intro">Some properties are for living, and some are for getting away. Recreational property covers seasonal cottages, bush lots and woodlands, trail and hunting land, and rural acreage for weekends and future plans. Each one comes with its own questions: road access in every season, zoning and permitted uses, conservation authority rules, and what you can build. PRIME helps you answer them before you buy, and helps sellers reach buyers looking for exactly this kind of escape. Tell us what you have in mind, and a PRIME specialist will send properties that fit or a free opinion of what yours is worth.</p>
+      <p className="asset-intro">Recreational property covers seasonal cottages, bush lots and woodlands, trail and hunting land, and rural acreage for weekends and future plans. Each one comes with its own questions: road access in every season, zoning and permitted uses, conservation authority rules, and what you can build. PRIME helps you answer them before you buy, and helps sellers reach buyers looking for exactly this kind of escape. Tell us what you have in mind, and a PRIME specialist will send properties that fit or a free opinion of what yours is worth.</p>
       <p>
         <Link href="/waterfront/">Waterfront</Link>
         {' · '}
@@ -39,7 +40,7 @@ export default function RecreationalPage() {
         {' · '}
         <Link href="/long-point/waterfront/">Long Point</Link>
       </p>
-      <SpecialistInquiry sourcePage="/recreational/" assetClass="waterfront" heading="Talk with a PRIME specialist" showAgreement />
+      <SpecialistInquiry sourcePage="/recreational/" assetClass="waterfront" heading="Talk with a PRIME specialist" showAgreement submitLabel="Send to a waterfront & recreational specialist" />
     </PlatformLanding>
   );
 }

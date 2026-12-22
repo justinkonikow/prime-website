@@ -40,7 +40,6 @@ const CONNECTIONS = [
   ['buzz.png', 'BUZZ', 'Writer', 'https://buzzbuzzmediainc.com/master-the-craft-not-the-algorithm-justin-konikow-prime-real-estate-brokerage/'],
   ['prime-people.jpg', 'PRIME People', 'Host', 'https://podcasts.apple.com/us/podcast/prime-people-the-strategies-behind-extraordinary-success/id1482027030'],
   ['sell-it.svg', 'Sell It', 'Ambassador · Founding community member', 'https://sellit.com/'],
-  ['mcgillivray-trusted.png', 'Trusted Agents · Justin & Shannon', 'Justin and Shannon are McGillivray Trusted Agents.', 'https://scottmcgillivray.com/trusted/agent/justin-konikow-shannon-grogan/'],
 ];
 
 function Cards({ rows }: { rows: string[][] }) {
@@ -71,6 +70,7 @@ export default function AccreditationsPage() {
       <h1>Media, awards and recognition</h1>
       <p className="accr-intro">Where PRIME and its founders have been featured, recognized and connected.</p>
       <EndorsementsShowcase />
+      <p>Justin and Shannon are McGillivray Trusted Agents.</p>
 
       <h2>Lakefront Luxury, TV and streaming</h2>
       <p>Justin Konikow on Lakefront Luxury. 18 filming days. Multiple seasons. Multiple markets.</p>

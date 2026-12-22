@@ -6,6 +6,7 @@ import { HomeSearch } from '../components/HomeSearch';
 import { searchActiveListings, searchActiveResidential } from '../lib/active-listings.mjs';
 import { featuredMix } from '../lib/featured-listings.mjs';
 import { SWO_REGIONS } from '../lib/regions.mjs';
+import { MAJOR_MARKETS } from '../lib/community-markets.mjs';
 import { ProofBar } from '../components/ProofBar';
 import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
@@ -59,8 +60,8 @@ const assetClasses = [
     title: 'Recreational',
     body: 'Buy or sell waterfront retreats, cottages, and four-season escapes.',
     href: '/recreational/',
-    image: '/images/homepage/asset-recreational.jpg',
-    alt: 'Waterfront property at dusk photographed by PRIME Media',
+    image: '/images/areas/sellers-hero.jpg',
+    alt: 'Wooded home photographed by PRIME Media',
   },
   {
     title: 'Farms & Land',
@@ -118,7 +119,7 @@ export default function HomePage() {
           <div className="asset-grid">
             {assetClasses.map(item => (
               <Link className="asset-card" href={item.href} key={item.title}>
-                <img src={item.image} alt={item.alt} />
+                <img className={item.title === 'New Development' ? 'asset-card-photo is-centered' : 'asset-card-photo'} src={item.image} alt={item.alt} />
                 <div className="asset-card-body">
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
@@ -172,7 +173,7 @@ export default function HomePage() {
             {[
               ['Property search', 'MLS®', 'Public active listings'],
               ['PRIME', 'Platform', 'Asset class specialists'],
-              ['Areas to explore', String(SWO_REGIONS.length), 'Across Southwestern Ontario'],
+              ['Areas to explore', String(MAJOR_MARKETS.length), 'Across Southwestern Ontario'],
             ].map(([label, value, detail]) => (
               <div className="hc-pulse-stat" key={label}>
                 <small>{label}</small>
@@ -211,7 +212,7 @@ export default function HomePage() {
             <h2>Local experts. Broad reach.</h2>
             <div className="accent-rule" />
           </div>
-          <p>Local specialists across Southwestern Ontario, with PRIME partners wherever you are going. Better pricing · Better marketing · Better negotiation · Better results, with an in-house media team.</p>
+          <p>PRIME keeps an in-house media studio, builds long-game relationships, and covers Southwestern Ontario with specialists who put people first.</p>
         </div>
         <details className="home-fold">
           <summary>Explore areas in Southwestern Ontario</summary>

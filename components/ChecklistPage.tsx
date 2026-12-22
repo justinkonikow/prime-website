@@ -1,16 +1,61 @@
+import Link from 'next/link';
 import { checklistBlocks, readChecklist } from '../lib/checklist-render.mjs';
+import { ChecklistSections } from './ChecklistSections';
 
-export function ChecklistPage({ file, kicker }: { file: string; kicker: string }) {
-  const blocks = checklistBlocks(readChecklist(file));
+type Block = { type: string; text: string };
+
+function sectionsOf(blocks: Block[]) {
+  const intro: Block[] = [];
+  const sections: { heading: string; blocks: Block[] }[] = [];
+  let current: { heading: string; blocks: Block[] } | null = null;
+  for (const block of blocks) {
+    if (block.type === 'h1') {
+      intro.push(block);
+      continue;
+    }
+    if (block.type === 'h2') {
+      current = { heading: block.text, blocks: [] };
+      sections.push(current);
+      continue;
+    }
+    if (current) current.blocks.push(block);
+    else intro.push(block);
+  }
+  return { intro, sections };
+}
+
+export function ChecklistPage({
+  file,
+  kicker,
+  photo,
+  photoAlt,
+  close,
+}: {
+  file: string;
+  kicker: string;
+  photo?: string;
+  photoAlt?: string;
+  close?: { primaryHref: string; primaryLabel: string; secondaryHref: string; secondaryLabel: string };
+}) {
+  const blocks = checklistBlocks(readChecklist(file)) as Block[];
+  const { intro, sections } = sectionsOf(blocks);
   return (
-    <main className="page narrow checklist-page">
+    <main className="page checklist-page">
       <p className="eyebrow">{kicker}</p>
-      {blocks.map((block, index) => {
+      {intro.map((block, index) => {
         if (block.type === 'h1') return <h1 key={index}>{block.text}</h1>;
-        if (block.type === 'h2') return <h2 key={index}>{block.text}</h2>;
         if (block.type === 'item') return <p className="check-item" key={index}>{block.text}</p>;
         return <p key={index}>{block.text}</p>;
       })}
+      {photo ? <img className="checklist-hero" src={photo} alt={photoAlt || ''} /> : null}
+      <ChecklistSections sections={sections} />
+      {close ? (
+        <p className="checklist-close">
+          <Link className="button" href={close.primaryHref}>{close.primaryLabel}</Link>
+          {' '}
+          <Link className="button secondary" href={close.secondaryHref}>{close.secondaryLabel}</Link>
+        </p>
+      ) : null}
       <p><a href="tel:+15194739992">Call 519-473-9992</a></p>
     </main>
   );

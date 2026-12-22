@@ -27,6 +27,18 @@ export default function SellersPage() {
       crumb="Sellers"
       reviewSlot="sellers"
       heroClassName="is-sellers"
+      proof="In-house media, pricing built from the property, and a specialist who stays with you through closing."
+      lead={(
+        <section id="seller-value" className="seller-value-lead">
+          <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
+          <h2>What you get</h2>
+          <ul className="what-you-get">
+            <li>A pricing conversation based on the property itself.</li>
+            <li>A marketing plan fitted to the class it belongs to.</li>
+            <li>A specialist through showings, offers, and closing.</li>
+          </ul>
+        </section>
+      )}
       points={[
         { title: 'Better pricing', body: 'Your price is built from the property, the class it belongs to, and the market a buyer will actually compare it with.' },
         { title: 'Better marketing', body: 'Photography, positioning, and launch are fitted to the property, whether it is a home, land, a commercial asset, or a new build.' },
@@ -34,15 +46,6 @@ export default function SellersPage() {
       ]}
     >
       <EndorsementsShowcase />
-      <section id="seller-value">
-        <h2>What you get</h2>
-        <ul className="what-you-get">
-          <li>A pricing conversation based on the property itself.</li>
-          <li>A marketing plan fitted to the class it belongs to.</li>
-          <li>A specialist through showings, offers, and closing.</li>
-        </ul>
-        <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
-      </section>
     </PlatformLanding>
   );
 }

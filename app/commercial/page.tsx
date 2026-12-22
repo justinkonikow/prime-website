@@ -29,12 +29,14 @@ export default function CommercialPage() {
       lede="Commercial real estate starts with the business, not the building."
       actions={[
         { href: '#area-alert', label: 'Talk with a commercial specialist' },
-        { href: '/home-valuation/?type=commercial&area=Southwestern%20Ontario', label: "What's my home worth?", secondary: true },
+        { href: '#commercial-listings', label: 'Explore commercial listings', secondary: true },
       ]}
       valueHref="/home-valuation/?type=commercial&area=Southwestern%20Ontario"
       path="/commercial/"
       crumb="Commercial"
       reviewSlot="commercial"
+      heroClassName="is-commercial"
+      proof="Commercial work starts with the business, the use, and the numbers behind the building."
       points={[
         { title: 'Better pricing', body: 'The price follows the income, the use, and the location, for owners and for buyers.' },
         { title: 'Better marketing', body: 'The property is presented to the right buyers, tenants, and investors, not buried in a generic listing.' },
@@ -43,11 +45,11 @@ export default function CommercialPage() {
     >
       <div className="listing-stack">
         <div className="specialist-block">
-          <p className="asset-intro">Commercial real estate starts with the business, not the building. PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multi-family and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>
+          <p className="asset-intro">PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multi-family and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>
           <p><Link href="/london/commercial/">London commercial real estate</Link></p>
-          <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement />
+          <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement submitLabel="Send to a commercial specialist" />
         </div>
-        <div className="listings-block">
+        <div className="listings-block" id="commercial-listings">
           <Suspense fallback={null}><CommercialListings /></Suspense>
           <h2>Where to go next</h2>
           <ul className="platform-links">

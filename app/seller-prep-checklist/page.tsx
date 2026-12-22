@@ -9,5 +9,16 @@ export const metadata = pageMeta(
 );
 
 export default function SellerChecklistPage() {
-  return <ChecklistPage file="seller-prep-checklist.md" kicker="PRIME Real Estate Brokerage" />;
+  return (
+    <ChecklistPage
+      file="seller-prep-checklist.md"
+      kicker="PRIME Real Estate Brokerage"
+      close={{
+        primaryHref: '/home-valuation/',
+        primaryLabel: "What's my home worth?",
+        secondaryHref: '/contact-us/',
+        secondaryLabel: 'Talk to a specialist',
+      }}
+    />
+  );
 }

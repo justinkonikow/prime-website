@@ -13,6 +13,7 @@ export function SpecialistInquiry({
   watchOffer = false,
   watchLabel = 'Ask PRIME to watch this',
   criteria = '',
+  submitLabel = 'Send',
 }: {
   sourcePage: string;
   assetClass: string;
@@ -22,6 +23,7 @@ export function SpecialistInquiry({
   watchOffer?: boolean;
   watchLabel?: string;
   criteria?: string;
+  submitLabel?: string;
 }) {
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -98,7 +100,7 @@ export function SpecialistInquiry({
         </label>
       ) : null}
       {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
-      <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send'}</button>
+      <button type="submit" disabled={pending}>{pending ? 'Sending…' : submitLabel}</button>
       <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
       {status ? <p role="status">{status}</p> : null}
     </form>

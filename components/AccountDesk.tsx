@@ -181,7 +181,6 @@ export function AccountDesk({
       <h1>Create a free account</h1>
       <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
       <p><a href="/alerts/">Watch a search</a></p>
-      <p><a href="/sold/">PRIME agent? Sign in to agent comp search</a></p>
       {step === 'terms' ? (
         <section className="account-terms" data-account-step="terms">
           <h2>VOW terms of use</h2>
@@ -190,7 +189,6 @@ export function AccountDesk({
         </section>
       ) : null}
       <h2>Sign in with a one-time email link</h2>
-      <p>Sign in with a one-time email link.</p>
       <MagicLink preview={preview !== ''} />
       <h2>New account</h2>
       <form className="inquiry-form" onSubmit={register}>

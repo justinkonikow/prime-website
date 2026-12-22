@@ -90,7 +90,7 @@ test('team pages do not publish direct agent emails, direct phones, or the old L
   assert.equal(profile.includes('Reach '), false);
   const roster = await fs.readFile('lib/roster.mjs', 'utf8');
   assert.match(roster, /Justin Konikow and Shannon Grogan are co-founders/);
-  assert.match(roster, /Co-founder, PRIME Real Estate/);
+  assert.match(roster, /Co-founders, PRIME Real Estate/);
 });
 
 test('commercial search stays on the site and sold copy is for agents', async () => {

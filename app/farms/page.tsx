@@ -24,11 +24,12 @@ export default function FarmsPage() {
       lede="Farms are businesses, homes and legacies all at once, and selling or buying one takes more than a real estate licence."
       actions={[
         { href: '#area-alert', label: 'Talk with a farm and land specialist' },
-        { href: '/home-valuation/?type=farms_land', label: "What's my home worth?", secondary: true },
+        { href: '#area-alert', label: 'Talk to a farm specialist', secondary: true },
       ]}
       valueHref="/home-valuation/?type=farms_land"
       path="/farms/"
       crumb="Farms and land"
+      proof="Farms and land are priced from the operation, the ground, and the local market."
       points={[
         { title: 'Better pricing', body: 'Pricing starts from the land, the operation, and the local market, not a generic city average.' },
         { title: 'Better marketing', body: 'Acreage, rural estates, and working farms are presented with photography and a story buyers can actually use.' },
@@ -37,8 +38,8 @@ export default function FarmsPage() {
     >
       <div className="listing-stack">
         <div className="specialist-block">
-          <p className="asset-intro">Farms are businesses, homes and legacies all at once, and selling or buying one takes more than a real estate licence. PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>
-          <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" showAgreement />
+          <p className="asset-intro">PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>
+          <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" showAgreement submitLabel="Send to a farm specialist" />
         </div>
         <div className="listings-block">
           <Suspense fallback={null}><FarmListings /></Suspense>

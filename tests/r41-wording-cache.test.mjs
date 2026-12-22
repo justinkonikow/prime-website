@@ -208,7 +208,7 @@ test('wording audit fixes are present and PRIME copy has no em dash', async () =
   assert.match(sources['app/page.tsx'], /Looking somewhere else\? Ask the PRIME team\./);
   assert.match(sources['app/page.tsx'], /Loading featured PRIME listings\.\.\./);
   assert.doesNotMatch(sources['app/page.tsx'], /Featured homes will appear here when the search returns them/);
-  assert.match(sources['components/EndorsementsShowcase.tsx'], /Justin Konikow and Shannon Grogan, Co-founder, PRIME Real Estate/);
+  assert.match(sources['components/EndorsementsShowcase.tsx'], /Justin Konikow and Shannon Grogan, Co-founders, PRIME Real Estate/);
   assert.doesNotMatch(sources['components/EndorsementsShowcase.tsx'], /Each is Co-founder/);
   assert.match(sources['app/api/listings/route.ts'], /public, s-maxage=60, stale-while-revalidate=300/);
   assert.match(sources['lib/vow-member-routes.mjs'], /no-store/);

@@ -32,6 +32,7 @@ export function SaveSearch({
   heading = 'Ask PRIME to watch this search',
   open = false,
   inline = false,
+  compact = false,
 }: {
   sourcePage: string;
   alertKind?: string;
@@ -44,6 +45,7 @@ export function SaveSearch({
   heading?: string;
   open?: boolean;
   inline?: boolean;
+  compact?: boolean;
 }) {
   const [expanded, setExpanded] = useState(open || inline);
   const [status, setStatus] = useState('');
@@ -68,7 +70,8 @@ export function SaveSearch({
       beds ? beds + ' bedrooms' : '',
       acreage ? acreage + ' acres' : '',
     ].filter(Boolean);
-    const message = [cover, ...extras].filter(Boolean).join('. ');
+    const lookingFor = String(data.get('lookingFor') || '').trim();
+    const message = [cover, lookingFor, ...extras].filter(Boolean).join('. ');
     const formKey = 'saved_search:' + sourcePage;
     const tracking = inquiryFields(formKey, {
       sourcePage,
@@ -119,7 +122,7 @@ export function SaveSearch({
   if (done) {
     return (
       <div className="thank-you" role="status">
-        <p>Thanks. A PRIME specialist will email you matching properties. This isn't an automated alert.</p>
+        <p>Thanks. A local PRIME advisor will watch the market and send matches tailored to you.</p>
         <p>You can expect a reply within one business day.</p>
         <p><a className="button" href="tel:+15194739992">Call 519-473-9992</a></p>
       </div>
@@ -132,25 +135,39 @@ export function SaveSearch({
 
   return (
     <form className="lead-form alert-form" onSubmit={submit}>
-      <h2>{heading}</h2>
-      {cover ? <p>This request covers {cover}.</p> : <p>Name the area and how PRIME should follow up.</p>}
-      <label>Area or neighbourhood
-        <input name="area" value={place} onChange={event => setPlace(event.target.value)} autoComplete="address-level2" maxLength={120} />
-      </label>
+      {heading ? <h2>{heading}</h2> : null}
+      {compact ? null : cover ? <p>This request covers {cover}.</p> : <p>Name the area and how PRIME should follow up.</p>}
       <input className="sr-only" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label>First name<input name="name" required autoComplete="given-name" minLength={2} maxLength={80} /></label>
+      <label>{compact ? 'Name' : 'First name'}<input name="name" required autoComplete={compact ? 'name' : 'given-name'} minLength={2} maxLength={80} /></label>
       <label>Email<input type="email" name="email" required autoComplete="email" /></label>
-      <div className="alert-optional">
-        <label>Minimum price<input name="minPrice" inputMode="numeric" autoComplete="off" /></label>
-        <label>Maximum price<input name="maxPrice" inputMode="numeric" autoComplete="off" /></label>
-        <label>Bedrooms<input name="beds" inputMode="numeric" autoComplete="off" /></label>
-        <label>Acreage<input name="acreage" inputMode="decimal" autoComplete="off" /></label>
-      </div>
-      <label>How should PRIME follow up?
-        <select name="frequency" defaultValue="as_they_come">
-          {PREFERENCES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </label>
+      {compact ? (
+        <label>Target area or budget
+          <input name="area" value={place} onChange={event => setPlace(event.target.value)} autoComplete="address-level2" maxLength={120} placeholder="London, or up to $750,000" />
+        </label>
+      ) : (
+        <label>Area or neighbourhood
+          <input name="area" value={place} onChange={event => setPlace(event.target.value)} autoComplete="address-level2" maxLength={120} />
+        </label>
+      )}
+      {compact ? (
+        <label>What you&apos;re looking for
+          <textarea name="lookingFor" rows={3} maxLength={400} placeholder="Home, cottage, farm, or commercial search" />
+        </label>
+      ) : (
+        <>
+          <div className="alert-optional">
+            <label>Minimum price<input name="minPrice" inputMode="numeric" autoComplete="off" /></label>
+            <label>Maximum price<input name="maxPrice" inputMode="numeric" autoComplete="off" /></label>
+            <label>Bedrooms<input name="beds" inputMode="numeric" autoComplete="off" /></label>
+            <label>Acreage<input name="acreage" inputMode="decimal" autoComplete="off" /></label>
+          </div>
+          <label>How should PRIME follow up?
+            <select name="frequency" defaultValue="as_they_come">
+              {PREFERENCES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </label>
+        </>
+      )}
       <label className="check">
         <input type="checkbox" name="consent" value="yes" required />
         <span>Yes, PRIME Real Estate Brokerage may contact me about this request. I can unsubscribe at any time.</span>

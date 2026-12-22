@@ -70,11 +70,23 @@ const MOBILE = [
   ['/our-team', 'Team', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
-const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing']);
-const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'waterfront', 'farms', 'recreational']);
+const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist']);
+const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'farms']);
 
 export function contextBar(pathname: string) {
   const path = (pathname || '/').split('?')[0];
+  if (path.startsWith('/join')) {
+    return { href: '/join/#application', label: 'Apply to join' };
+  }
+  if (path.startsWith('/seller-prep-checklist')) {
+    return { href: '/home-valuation/', label: "What's my home worth?" };
+  }
+  if (path.startsWith('/recreational')) {
+    return { href: '/recreational/#area-alert', label: 'Talk to a specialist' };
+  }
+  if (path.startsWith('/waterfront')) {
+    return { href: '/waterfront/#area-alert', label: 'Talk to a specialist' };
+  }
   if (path.startsWith('/investing')) {
     return { href: '/contact-us/', label: 'Talk with an investment specialist' };
   }
@@ -224,6 +236,10 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         </div>
         <div className="footer-base">
           <span>primebrokerage.ca · <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></span>
+          <span className="footer-social">
+            <a href="https://www.instagram.com/primebrokerage.ca/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.youtube.com/@PrimeRealEstate" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </span>
           <span>© {year} PRIME Real Estate Brokerage</span>
         </div>
       </footer>

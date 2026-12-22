@@ -43,7 +43,6 @@ export default function AboutPage() {
           ['consumer-choice-award.png', commercialAwardProof()],
           ['best-places-to-work-2021.png', 'PRIME, 2021'],
           ['twenty-under-forty.png', 'Justin, class of 2021'],
-          ['mcgillivray-trusted.png', 'Justin and Shannon'],
           ['a-and-e.svg', 'Lakefront Luxury'],
         ].map(([file, caption]) => {
           const logo = credibilityLogo(file);

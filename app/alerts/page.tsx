@@ -4,7 +4,7 @@ import { readablePlace } from '../../lib/community-search.mjs';
 
 export const metadata = pageMeta(
   'Watch a search | PRIME Real Estate',
-  'Ask the PRIME team to watch a search or a property. A specialist emails matching properties. This is not an automated alert.',
+  'A local PRIME advisor watches the market and sends off-market and new matches tailored to you.',
   '/alerts',
   false,
 );
@@ -15,10 +15,10 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
   const area = readablePlace(rawArea);
   return (
     <main className="page narrow valuation-page form-page">
-      <div className="eyebrow">One request · no automated emails</div>
+      <div className="eyebrow">A local advisor watches with you</div>
       <h1>Ask PRIME to watch a search.</h1>
-      <p>Leave your email and the area you care about. A PRIME specialist follows up, including when you want an area update. This is not an automated alert.</p>
-      <SaveSearch open sourcePage="/alerts/" area={area} criteria={area ? 'Active listings in ' + area : 'Active residential listings'} heading="Ask PRIME to watch this search" buttonLabel="Ask PRIME to watch this" />
+      <p>A local PRIME advisor watches the market and sends off-market and new matches tailored to you.</p>
+      <SaveSearch open compact sourcePage="/alerts/" area={area} criteria={area ? 'Active listings in ' + area : 'Active residential listings'} heading="" buttonLabel="Ask PRIME to watch this" />
     </main>
   );
 }

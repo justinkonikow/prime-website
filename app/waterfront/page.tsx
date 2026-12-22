@@ -28,9 +28,9 @@ export default function WaterfrontPage() {
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my home worth?", secondary: true },
       ]}
       valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
-      listingsFirst
       path="/waterfront/"
       crumb="Waterfront"
+      proof="Shoreline homes and cottages, with a specialist who knows the lakes and the communities along them."
       points={[
         { title: 'Better pricing', body: 'Shoreline, season, and setting are priced for the people buying and the people selling, not treated like an ordinary house.' },
         { title: 'Better marketing', body: 'Retreats and cottages are shown the way a buyer actually experiences them, including the light at the end of the day.' },
@@ -42,8 +42,8 @@ export default function WaterfrontPage() {
         <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my home worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
       </section>
-      <section className="page" id="area-alert">
-        <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Ask PRIME to watch this area" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" />
+      <section className="page">
+        <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" submitLabel="Send to a waterfront specialist" />
       </section>
       <section className="area-about" data-area-about="true">
         <h2>About this shore</h2>

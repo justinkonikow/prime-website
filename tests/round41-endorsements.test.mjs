@@ -40,7 +40,7 @@ test('endorsement showcase renders both cards, local media, and click-to-play em
   assert.match(html, /https:\/\/www\.youtube-nocookie\.com\/embed\/TL704OTqEhM\?autoplay=1&amp;rel=0/);
   assert.match(html, /View official Trusted Agent profile/);
   assert.match(html, /https:\/\/scottmcgillivray\.com\/trusted\/agent\/justin-konikow-shannon-grogan\//);
-  assert.match(html, /Co-founder, PRIME Real Estate/);
+  assert.match(html, /Co-founders, PRIME Real Estate/);
   assert.doesNotMatch(html, /<iframe/);
   assert.doesNotMatch(html, /\u2014|\u2013/);
   assert.match(html, /McGillivray Trusted Agent is an exclusive endorsement from HGTV star and real estate expert Scott McGillivray/);

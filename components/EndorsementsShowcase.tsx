@@ -87,7 +87,7 @@ export function EndorsementsShowcase() {
       <div className="endorsements-inner">
         <p className="endorsement-kicker">National endorsements</p>
         <h2 id="endorsements-heading">Recognized by Scott McGillivray and Ryan Serhant</h2>
-        <p className="endorsements-lede">Justin Konikow and Shannon Grogan, Co-founder, PRIME Real Estate</p>
+        <p className="endorsements-lede">Justin Konikow and Shannon Grogan, Co-founders, PRIME Real Estate</p>
         <div className="endorsement-grid">
           <EndorsementCard
             kicker="McGillivray Trusted Agent"

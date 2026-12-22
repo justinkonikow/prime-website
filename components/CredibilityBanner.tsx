@@ -7,7 +7,7 @@ import { CREDIBILITY_LOGOS } from '../lib/credibility.mjs';
 function Row({ hidden }: { hidden?: boolean }) {
   return (
     <ul className={hidden ? 'credibility-row credibility-clone' : 'credibility-row'} aria-hidden={hidden ? 'true' : undefined}>
-      {CREDIBILITY_LOGOS.map(logo => (
+      {CREDIBILITY_LOGOS.filter(logo => logo.file !== 'mcgillivray-trusted.png').map(logo => (
         <li key={logo.file} className={logo.badge ? 'credibility-logo is-badge' : 'credibility-logo'}>
           <img
             src={'/shared/assets/credibility/' + logo.file}

@@ -25,6 +25,8 @@ export function PlatformLanding({
   listingsFirst = false,
   reviewSlot = '',
   heroClassName = '',
+  proof = '',
+  lead,
 }: {
   image: string;
   imageAlt: string;
@@ -41,34 +43,11 @@ export function PlatformLanding({
   listingsFirst?: boolean;
   reviewSlot?: '' | 'sellers' | 'commercial';
   heroClassName?: string;
+  proof?: string;
+  lead?: ReactNode;
 }) {
   const reviewQuotes = reviewSlot ? quotesFor(reviewSlot) : [];
-  if (listingsFirst) {
-    return (
-      <>
-        {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}
-        <section className="area-fold">
-          <p className="hc-kicker">{eyebrow}</p>
-          <h1>{title}</h1>
-          <p className="hc-lede">{lede}</p>
-        </section>
-        {children}
-        <section className="area-about">
-          <img className="hc-hero-photo" src={image} alt={imageAlt} />
-          <div className="platform-points">
-            {points.map(point => (
-              <article key={point.title}>
-                <h2>{point.title}</h2>
-                <p>{point.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <ReviewsBlock quotes={reviewQuotes} />
-        <MobileActionBar alertsHref="#area-alert" primaryLabel="Watch this area" />
-      </>
-    );
-  }
+  const primary = actions.find(action => !action.secondary) || actions[0];
   return (
     <>
       {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}
@@ -81,12 +60,13 @@ export function PlatformLanding({
           <p className="hc-lede">{lede}</p>
           <div className="platform-cta" data-cta-group="hero">
             {actions.slice(0, 2).map(action => (
-              <Link data-cta={action.secondary ? 'secondary' : 'primary'} data-hero-primary={action.secondary ? undefined : ''} className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href}>{action.label}</Link>
+              <Link data-cta={action.secondary ? 'secondary' : 'primary'} data-hero-primary={action.secondary ? undefined : ''} className={action.secondary ? 'button secondary' : 'button'} href={action.href} key={action.href + action.label}>{action.label}</Link>
             ))}
           </div>
-          <p className="hero-proof">Better pricing · Better marketing · Better negotiation · Better results</p>
+          {proof ? <p className="hero-proof">{proof}</p> : null}
         </div>
       </section>
+      {lead ? <div className="platform-lead">{lead}</div> : null}
       <section className="asset-class">
         <div className="asset-class-inner">
           <div className="platform-points">
@@ -101,7 +81,7 @@ export function PlatformLanding({
           <ReviewsBlock quotes={reviewQuotes} />
         </div>
       </section>
-      <MobileActionBar alertsHref={(actions.find(action => !action.secondary) || actions[0])?.href || alertsHref} primaryLabel={(actions.find(action => !action.secondary) || actions[0])?.label || 'Ask'} />
+      <MobileActionBar alertsHref={primary?.href || alertsHref} primaryLabel={primary?.label || 'Ask'} />
     </>
   );
 }
