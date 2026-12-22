@@ -77,6 +77,8 @@ test('R50 polish keeps specialist labels, checklist layout, and contact options'
   assert.match(blog, /blog-hub-grid/);
   assert.match(insights, /Request local market brief/);
   assert.match(landings, /Register below for current floor plans, pricing, and availability directly from our team/);
+  const responsive = await fs.readFile('src/responsive.css', 'utf8');
+  assert.match(responsive, /\.hc-section \.featured-grid \{[\s\S]*overflow-x: auto/);
   assert.doesNotMatch(about, /mcgillivray-trusted\.png/);
   assert.doesNotMatch(accr, /mcgillivray-trusted\.png/);
   assert.doesNotMatch([commercial, farms, recreational, investing, contact, blog, insights].join('\n'), /\u2014|\u2013/);

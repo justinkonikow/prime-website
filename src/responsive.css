@@ -714,6 +714,24 @@ h2 {
   .site-footer .footer-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 .featured-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 16px; }
+@media (max-width: 767px) {
+  .hc-section .featured-grid {
+    display: flex !important;
+    grid-template-columns: none !important;
+    gap: 12px !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hc-section .featured-grid .listing-card {
+    flex: 0 0 min(78vw, 292px);
+    scroll-snap-align: start;
+  }
+  .hc-section .listing-card-photo { aspect-ratio: 16 / 9; }
+  .hc-section .listing-card-body { gap: 3px; padding: 10px 12px 12px; }
+  .hc-section .listing-card-city { display: none; }
+}
 @media (min-width: 768px) {
   .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
