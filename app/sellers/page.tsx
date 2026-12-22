@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
@@ -46,6 +47,7 @@ export default function SellersPage() {
       ]}
     >
       <EndorsementsShowcase />
+      <p className="relocation-link"><Link href="/find-an-agent/">Moving outside our region? Tap into the PRIME Partner Referral Network -&gt;</Link></p>
     </PlatformLanding>
   );
 }

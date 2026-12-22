@@ -220,11 +220,6 @@
     "statusCode": 301
   },
   {
-    "source": "/find-an-agent",
-    "destination": "https://www.primebrokerage.ca/our-team/",
-    "statusCode": 301
-  },
-  {
     "source": "/find-my-dream-home",
     "destination": "https://www.primebrokerage.ca/listings/",
     "statusCode": 301

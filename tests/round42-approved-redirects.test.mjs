@@ -37,8 +37,8 @@ function targetExists(destination) {
   return false;
 }
 
-test('the approved map has 182 redirects, 3 gone paths, and 11 keep paths', () => {
-  assert.equal(APPROVED_REDIRECTS.length, 182);
+test('the approved map has 181 redirects, 3 gone paths, and 11 keep paths', () => {
+  assert.equal(APPROVED_REDIRECTS.length, 181);
   assert.equal(GONE_PATHS.length, 3);
   assert.equal(KEEP_PATHS.length, 11);
   const keys = APPROVED_REDIRECTS.map(row => row.host + ' ' + (barePath(row.source) || row.source));

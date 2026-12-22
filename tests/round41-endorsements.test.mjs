@@ -30,7 +30,8 @@ test('endorsement showcase renders both cards, local media, and click-to-play em
   const html = renderToStaticMarkup(createElement(views.EndorsementsShowcase));
   assert.match(html, /McGillivray Trusted Agent/);
   assert.match(html, /Ryan Serhant Ambassador/);
-  assert.match(html, /Sell It Like Serhant Ambassador/);
+  assert.doesNotMatch(html, /Sell It Like Serhant Ambassador/);
+  assert.doesNotMatch(html, /endorsement-label/);
   assert.match(html, /\/shared\/assets\/credibility\/justin-scott-mcgillivray\.jpg/);
   assert.match(html, /\/shared\/assets\/credibility\/justin-ryan-serhant\.jpg/);
   assert.match(html, /\/shared\/assets\/credibility\/mcgillivray-trusted\.png/);
@@ -40,11 +41,12 @@ test('endorsement showcase renders both cards, local media, and click-to-play em
   assert.match(html, /https:\/\/www\.youtube-nocookie\.com\/embed\/TL704OTqEhM\?autoplay=1&amp;rel=0/);
   assert.match(html, /View official Trusted Agent profile/);
   assert.match(html, /https:\/\/scottmcgillivray\.com\/trusted\/agent\/justin-konikow-shannon-grogan\//);
-  assert.match(html, /Co-founders, PRIME Real Estate/);
+  assert.match(html, /National industry vetting matters for buyers and sellers in Ontario/);
   assert.doesNotMatch(html, /<iframe/);
   assert.doesNotMatch(html, /\u2014|\u2013/);
-  assert.match(html, /McGillivray Trusted Agent is an exclusive endorsement from HGTV star and real estate expert Scott McGillivray/);
-  assert.match(html, /Mentored by Ryan Serhant since 2018/);
+  assert.match(html, /For buyers and sellers, McGillivray Trusted status means working with a vetted Ontario brokerage/);
+  assert.match(html, /Backed by Ryan Serhant/);
+  assert.doesNotMatch(html, /Mentored by Ryan Serhant since 2018/);
 
   for (const file of [
     'justin-scott-mcgillivray.jpg',

@@ -40,8 +40,8 @@ const assetClasses = [
     title: 'Residential',
     body: 'Buy or sell neighbourhood homes and resale properties across Southwestern Ontario.',
     href: '/listings/',
-    image: '/images/homepage/hero-glendon-twilight.jpg',
-    alt: 'Modern home at twilight photographed by PRIME Media',
+    image: '/images/homepage/asset-residential-resale.jpg',
+    alt: 'Brick resale home photographed by PRIME Media',
   },
   {
     title: 'Luxury & Estates',
@@ -129,6 +129,17 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="partner-callout" aria-labelledby="partner-callout-heading">
+        <div className="partner-callout-inner">
+          <div>
+            <div className="hc-kicker">Global Partner Network</div>
+            <h2 id="partner-callout-heading">Looking for an agent anywhere on the planet?</h2>
+            <p>Contact our PRIME Partner Referral Network to be matched with vetted, top-performing agents across Canada, the US, and worldwide at no extra cost to you.</p>
+          </div>
+          <Link className="button" href="/find-an-agent/">Find an Agent</Link>
         </div>
       </section>
 

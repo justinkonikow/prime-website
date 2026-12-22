@@ -112,7 +112,8 @@ test('community aliases, menu density, and polish copy stay in place', async () 
   assert.doesNotMatch(communities, /No two signature cards share a photograph/);
   assert.match(marketData, /href: '\/featured-listings\/'/);
   assert.doesNotMatch(communities + marketData, /name: 'Luxury & Estates',\s*href: '\/sellers\/'/);
-  assert.match(home, /hero-glendon-twilight\.jpg/);
+  assert.match(home, /asset-residential-resale\.jpg/);
+  assert.doesNotMatch(home, /hero-glendon-twilight\.jpg/);
   assert.doesNotMatch(home.slice(home.indexOf('const assetClasses'), home.indexOf('export default function HomePage')), /asset-residential\.jpg/);
   assert.match(byron, /Byron homes/);
   assert.match(byron, /Byron commercial/);

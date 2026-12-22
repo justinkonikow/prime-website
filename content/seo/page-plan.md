@@ -562,7 +562,7 @@ Summary (141 PRIME URLs): 108 are 301s, 30 keep the same URL (no redirect), 3 re
 | `/finance/know-the-numbers/` | `/buyers/` | 301 |
 | `/finance/shop-for-a-loan/` | `/buyers/` | 301 |
 | `/financing/` | `/buyers/` | 301 |
-| `/find-an-agent/` | `/our-team/` | 301 |
+| `/find-an-agent/` | `/find-an-agent/` | 200 |
 | `/find-my-dream-home/` | `/listings/` | 301 |
 | `/help-me-relocate/` | `/communities/` | 301 |
 | `/idx-map-search/` | `/listings/` | 301 |

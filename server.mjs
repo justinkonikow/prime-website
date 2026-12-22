@@ -146,6 +146,7 @@ const server = http.createServer(async (req, res) => {
         "home-valuation",
         "prime-life",
         "contact-us",
+        "find-an-agent",
         "blog",
         "prime-privacy-policy",
         ...[...knownContentRoutes].map(p => p.slice(1)),

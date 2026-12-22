@@ -14,6 +14,7 @@ const LINKS = [
   ['/our-team', 'Our Team'],
   ['/about', 'About'],
   ['/contact-us', 'Contact'],
+  ['/find-an-agent/', 'Find an Agent'],
 ];
 
 const MENU_BROWSE = [
@@ -52,6 +53,7 @@ const MENU_PRIME = [
   ['/about/', 'About PRIME'],
   ['/accreditations/', 'Accreditations'],
   ['/contact-us/', 'Contact'],
+  ['/find-an-agent/', 'Find an Agent'],
 ];
 
 const FOOTER = [
@@ -59,7 +61,7 @@ const FOOTER = [
   ['Property types', [['Residential', '/residential/'], ['Waterfront', '/waterfront/'], ['Luxury & Estates', '/featured-listings/'], ['Featured Listings', '/featured-listings'], ['Recreational', '/recreational/'], ['Farms', '/farms/'], ['Vacant land', '/vacant-land/'], ['Commercial', '/commercial/'], ['New Development', '/new-development/'], ['Listings', '/listings'], ['Watch a search', '/alerts']]],
   ['Sell', [['Home valuation', '/home-valuation'], ["Seller's playbook", '/sellers']]],
   ['Apply', [['Apply to PRIME', '/join'], ['The platform', '/join#platform'], ['Media', '/join#media'], ['Agent sold search', '/sold']]],
-  ['Read', [['About PRIME', '/about'], ['Media, awards and recognition', '/accreditations/'], ['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/vow-terms']]],
+  ['Read', [['About PRIME', '/about'], ['Media, awards and recognition', '/accreditations/'], ['Market Insights', '/market-insights'], ['PRIME blog', '/blog'], ['Contact PRIME', '/contact-us'], ['Find an Agent', '/find-an-agent/'], ['Privacy policy', '/privacy-policy/'], ['Terms of use', '/vow-terms']]],
 ];
 
 const MOBILE = [
@@ -70,7 +72,7 @@ const MOBILE = [
   ['/our-team', 'Team', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
-const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist']);
+const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist', 'find-an-agent']);
 const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'farms']);
 
 export function contextBar(pathname: string) {

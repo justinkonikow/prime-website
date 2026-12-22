@@ -240,11 +240,6 @@
     },
     {
       "host": "www.primebrokerage.ca",
-      "source": "/find-an-agent/",
-      "destination": "/our-team/"
-    },
-    {
-      "host": "www.primebrokerage.ca",
       "source": "/find-my-dream-home/",
       "destination": "/listings/"
     },

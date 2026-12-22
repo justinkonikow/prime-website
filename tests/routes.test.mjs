@@ -76,6 +76,7 @@ test('production content routes, missing pages, legacy article redirects and sit
     assert.equal((await fetch(base+'/api/member/sold?city=Synthetic')).status,503);
     for (const route of Object.values(manifest).flat()) assert(paths.includes(route), route + ' in sitemap');
     assert(paths.includes('/new-development'), 'New-home destination is discoverable');
+    assert(paths.includes('/find-an-agent'), 'Find an Agent is discoverable');
     for (const route of paths) {
       const response = await fetch(base + route);
       assert.equal(response.status, 200, route);

@@ -87,7 +87,7 @@ export function EndorsementsShowcase() {
       <div className="endorsements-inner">
         <p className="endorsement-kicker">National endorsements</p>
         <h2 id="endorsements-heading">Recognized by Scott McGillivray and Ryan Serhant</h2>
-        <p className="endorsements-lede">Justin Konikow and Shannon Grogan, Co-founders, PRIME Real Estate</p>
+        <p className="endorsements-lede">National industry vetting matters for buyers and sellers in Ontario. It shows the brokerage is held to outside standards for pricing, preparation, and advice, so you can judge the team before you hire them.</p>
         <div className="endorsement-grid">
           <EndorsementCard
             kicker="McGillivray Trusted Agent"
@@ -97,7 +97,7 @@ export function EndorsementsShowcase() {
             logo="/shared/assets/credibility/mcgillivray-trusted.png"
             logoAlt="McGillivray Trusted"
             logoTone="dark"
-            copy="McGillivray Trusted Agent is an exclusive endorsement from HGTV star and real estate expert Scott McGillivray, awarded to a select group of top-performing agents across Canada. Scott shoots with Justin every year, and Justin and Shannon are recognized together as McGillivray Trusted Agents for London and Southwestern Ontario."
+            copy="For buyers and sellers, McGillivray Trusted status means working with a vetted Ontario brokerage held to national standards for pricing accuracy, smart preparation, and investment-minded advice. That helps you protect your equity and avoid costly mistakes."
             playLabel="Play the Scott McGillivray endorsement video"
             embed={MCGILLIVRAY_EMBED}
             profileHref="https://scottmcgillivray.com/trusted/agent/justin-konikow-shannon-grogan/"
@@ -111,8 +111,7 @@ export function EndorsementsShowcase() {
             logo="/shared/assets/credibility/sell-it.svg"
             logoAlt="Sell It"
             logoTone="light"
-            label="Sell It Like Serhant Ambassador"
-            copy="Mentored by Ryan Serhant since 2018, Justin is a founding community member and Global Ambassador for Sell It Like Serhant. Watch Ryan's endorsement of PRIME Real Estate Brokerage."
+            copy="Backed by Ryan Serhant's national marketing and negotiation playbook, our team brings modern media exposure, sharper positioning, and high-level deal negotiation to every listing and purchase. Sellers can attract stronger offers, and buyers can compete in tight markets."
             playLabel="Hear why Ryan Serhant endorses PRIME"
             embed={SERHANT_EMBED}
           />

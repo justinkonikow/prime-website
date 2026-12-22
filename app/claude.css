@@ -862,7 +862,7 @@ summary { display: list-item; cursor: pointer; }
 .endorsements-showcase h2 { color: #fff; margin: 8px 0; }
 .endorsements-lede { color: rgba(255, 255, 255, 0.82); margin: 0 0 24px; }
 .endorsement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.endorsement-card { display: grid; background: #0c1233; border: 1px solid rgba(255, 255, 255, 0.12); }
+.endorsement-card { display: flex; flex-direction: column; background: #0c1233; border: 1px solid rgba(255, 255, 255, 0.12); }
 .endorsement-media { position: relative; aspect-ratio: 4 / 5; background: #0c1233; overflow: hidden; }
 .endorsement-media img, .endorsement-media iframe { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; border: 0; }
 .endorsement-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); min-height: 48px; padding: 0 18px; border: 0; background: #fff; color: #10173f; font-weight: 700; }
@@ -1285,12 +1285,13 @@ main.form-page.page .account-welcome {
 .endorsement-card.is-studio .endorsement-media,
 .endorsement-media.is-studio {
   background: #fbf8f2;
-  padding: 8px 8px 0;
+  padding: 0;
   box-sizing: border-box;
+  aspect-ratio: 4 / 5;
 }
 .endorsement-media.is-studio img {
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: top center;
   background: transparent;
   mix-blend-mode: multiply;
   filter: brightness(1.14);
@@ -1680,4 +1681,97 @@ body:has(.nav-links.open) .consent-banner { display: none; }
   .blog-hub-grid { grid-template-columns: 1fr; }
   .asset-class, .hc-section, .hc-coverage, .hc-cta, .home-property-preview { padding-top: 14px; padding-bottom: 14px; }
   h1, h2, .join-pillars article { scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* R52a: endorsement rhythm, referral callout, and the Find an Agent header tab. */
+.endorsement-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+  flex: 1 1 auto;
+}
+.endorsement-copy h3 { min-height: 1.25em; }
+.endorsement-media,
+.endorsement-card .endorsement-media {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+.endorsement-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.endorsement-logo,
+.endorsement-card.is-studio .endorsement-logo.is-dark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  height: 52px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+}
+.endorsement-logo img { max-height: 44px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+.endorsement-copy p { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.partner-callout { padding: 28px 48px; background: #f7f4ee; }
+.partner-callout-inner {
+  max-width: var(--container, 1120px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.partner-callout h2 { margin: 6px 0 8px; }
+.partner-callout p { margin: 0; max-width: 68ch; }
+.partner-callout .button { flex: 0 0 auto; white-space: nowrap; }
+.relocation-link { margin: 16px 0 0; }
+.referral-page { max-width: 760px; padding-top: 28px; padding-bottom: 48px; }
+.referral-page h1 { margin: 8px 0 12px; }
+.referral-lede { margin: 0 0 28px; }
+.referral-steps, .referral-trust, .referral-form { margin: 0 0 28px; }
+.referral-steps ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.referral-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
+.referral-steps span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #10173f;
+  color: #fff;
+  font-weight: 700;
+}
+.referral-steps h3, .referral-trust h2, .referral-form h2, .referral-steps h2 { margin: 0 0 6px; }
+.referral-steps p { margin: 0; }
+.referral-trust ul { margin: 8px 0 0; padding-left: 1.2em; }
+.referral-trust li { margin: 0 0 8px; }
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .site-chrome .prime-nav { padding: 0 20px; }
+  .site-chrome .prime-nav .nav-links { gap: 8px 12px; }
+  .site-chrome .nav-desktop-link { font-size: 13px; }
+}
+@media (max-width: 900px) {
+  .partner-callout { padding: 20px 16px; }
+  .partner-callout-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 767px) {
+  .endorsement-grid { grid-template-columns: 1fr; gap: 12px; }
+  .endorsement-copy { padding: 12px; gap: 8px; }
+  .endorsement-copy p { font-size: 14px; line-height: 1.4; display: block; overflow: visible; -webkit-line-clamp: unset; }
+  .endorsement-media,
+  .endorsement-card .endorsement-media,
+  .endorsement-media.is-studio,
+  .endorsement-card.is-studio .endorsement-media { aspect-ratio: 4 / 3; }
+  .endorsement-logo,
+  .endorsement-card.is-studio .endorsement-logo.is-dark { min-height: 44px; height: 48px; }
+  .endorsement-logo img { max-height: 44px; }
+  .partner-callout { padding: 16px 16px; }
+  .partner-callout h2 { font-size: 1.25rem; }
+  .referral-page { padding-top: 16px; padding-bottom: 28px; }
 }
