@@ -10,6 +10,7 @@ import { ProofBar } from '../components/ProofBar';
 import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
 import { ListingCard } from '../components/ListingCard';
+import { CredibilityBanner } from '../components/CredibilityBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,7 @@ export const metadata = pageMeta(
 
 const tiles = [
   ['01. Search homes', 'Search homes.', 'Open the home search and choose a city, a price, and a property type.', 'Search homes', '/listings/', ''],
-  ['02. Get new listings sent to you', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. This is not an automated listing email.', 'Ask PRIME to watch a search', '/buyers/', ''],
+  ['02. Get new listings sent to you', 'Ask PRIME to watch a search.', 'Tell the PRIME team what you want. They look with you. Prepared personally by a local PRIME advisor.', 'Ask PRIME to watch a search', '/buyers/', ''],
   ['03. Selling? Find out what your home is worth', 'Find out what your home is worth.', 'Request a home valuation and a PRIME specialist will walk you through recent comparable sales.', "What's my home worth?", '/home-valuation/', 'deep'],
 ];
 
@@ -91,6 +92,7 @@ export default function HomePage() {
           <HomeSearch status={status} />
         </div>
       </section>
+      <CredibilityBanner />
       <section className="hero-platform" aria-label="How PRIME works">
         <ul>
           <li>Asset class specialists.</li>
@@ -126,7 +128,7 @@ export default function HomePage() {
             <div>
               <div className="eyebrow">Start exploring</div>
               <h2 id="home-property-heading">Find a property that fits.</h2>
-              <p>Browse recent listings below, or search by location, price and property type.</p>
+              <p>Search by location, price and property type, or explore popular areas below.</p>
             </div>
             <Link className="home-property-primary" href="/listings" data-cta="primary">Search properties →</Link>
           </div>

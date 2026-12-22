@@ -336,7 +336,7 @@ export function ValuationForm({
                   ))}
                 </ul>
               ) : null}
-              <button type="button" className="rural-toggle" onClick={() => setRural(true)}>Rural lot with no street address? Enter lot and concession instead</button>
+              <button type="button" className="rural-toggle" onClick={() => setRural(true)}>Rural lot without a street address?</button>
               <input type="hidden" name="area" value={draft.area} />
             </div>
           )}

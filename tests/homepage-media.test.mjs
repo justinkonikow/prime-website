@@ -60,7 +60,7 @@ test('homepage hero and asset cards use the approved PRIME Media photos', async 
   assert.match(notices, /VOW_COPYRIGHT_NOTICE/);
   assert.doesNotMatch(page, /fetched live/);
   assert.doesNotMatch(page, /Real MLS/);
-  assert.match(css, /brightness\(0\.63\)/);
+  assert.match(css, /brightness\(1\)/);
   assert.match(css, /hero-crossfade 24s/);
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /animation: none/);

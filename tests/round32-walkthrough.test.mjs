@@ -118,8 +118,8 @@ test('commercial search stays on the site and sold copy is for agents', async ()
   assert.match(css, /grid-template-columns: 1fr !important/);
   assert.match(css, /footer-grid \{ display: grid !important/);
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
-  assert.equal(chrome.includes('<details className="footer-fold"'), false);
-  assert.match(chrome, /className="footer-col"/);
+  assert.equal(chrome.includes('<details className="footer-fold footer-col"'), true);
+  assert.match(chrome, /footer-col/);
   assert.match(chrome, /About/);
   const claude = await fs.readFile('app/claude.css', 'utf8');
   assert.match(claude, /\.footer-heading \{[^}]*color: #fff/);

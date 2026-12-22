@@ -76,7 +76,8 @@ test('communities start list includes every published area page', async () => {
 
 test('estimate copy says automated, not robot', async () => {
   const valuation = await fs.readFile('app/home-valuation/page.tsx', 'utf8');
-  assert.match(valuation, /Not an automated estimate\. A PRIME specialist looks at your property/);
+  assert.match(valuation, /Every valuation is reviewed by a local PRIME specialist/);
+  assert.doesNotMatch(valuation, /Not an automated estimate/);
   const files = ['lib/visitor-mail.mjs', 'lib/leads.mjs', 'lib/seller-copy.mjs', 'lib/portal-intake.mjs'];
   async function walk(dir) {
     for (const entry of await fs.readdir(dir, { withFileTypes: true })) {

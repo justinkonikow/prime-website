@@ -10,16 +10,16 @@ export const metadata = pageMeta(
 
 export default function BuyersPage() {
   return (
-    <main className="page narrow form-page">
+    <main className="page narrow form-page buyers-page">
       <div className="eyebrow">Buyers</div>
       <h1>Find your next home across Southwestern Ontario.</h1>
       <p>Search active listings from brokerages across Ontario on the list or map. Create a free account anytime to compare sold prices, or ask a PRIME specialist to watch your search for you.</p>
-      <img className="buyers-hero" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
       <HomeSearch status="Search active listings from brokerages across Ontario, or ask our team to look for you." showValue={false} />
+      <img className="buyers-hero" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
       <h2>How a PRIME search works</h2>
       <ul className="what-you-get">
         <li>Search active homes by community, then open a listing for photos, price, and the listing brokerage.</li>
-        <li>Ask PRIME to watch a search. A specialist emails you. It is not an automated alert.</li>
+        <li>Ask PRIME to watch a search. A specialist emails you personally.</li>
         <li>Create a free account when you want recently sold prices for a home you are comparing.</li>
       </ul>
       <p>

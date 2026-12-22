@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { CredibilityBanner } from './CredibilityBanner';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 
 const LINKS = [
@@ -84,6 +83,17 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
     return () => { live = false; };
   }, []);
   useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const syncFooter = () => {
+      document.querySelectorAll('details.footer-fold').forEach(node => {
+        (node as HTMLDetailsElement).open = media.matches;
+      });
+    };
+    syncFooter();
+    media.addEventListener('change', syncFooter);
+    return () => media.removeEventListener('change', syncFooter);
+  }, []);
+  useEffect(() => {
     if (/^\/listings\/[^/]+/.test(path)) return;
     const head = path.split('/').filter(Boolean)[0] || '';
     const listish = head === 'listings' || (head && !CONTENT_ROUTES.has(head));
@@ -92,13 +102,6 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   }, [path]);
   const year = new Date().getFullYear();
   const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
-  const top = bare.startsWith('/agents') || bare.startsWith('/our-team')
-    ? ['MEET THE PRIME TEAM', 'PRIME REAL ESTATE BROKERAGE']
-    : path.startsWith('/join')
-      ? ['SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE', `APPLY TO PRIME · ${year}`]
-      : path.startsWith('/about')
-        ? ['MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM', 'ABOUT PRIME']
-        : null;
   const bar = contextBar(path);
   const current = (href: string) => {
     const target = href.length > 1 ? href.replace(/\/$/, '') : href;
@@ -108,10 +111,6 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   return (
     <div className="prime-app-shell">
       <a className="prime-skip-link" href="#main">Skip to content</a>
-      <div className="topbar">
-        <span className="topbar-lead">{top ? top[0] : 'MORE THAN A BROKERAGE · A REAL ESTATE PLATFORM'}</span>
-        {bare === '/' ? null : <Link href="/contact-us/">Can&apos;t find it? Ask PRIME</Link>}
-      </div>
       <div className="site-chrome">
       <nav className="prime-nav" aria-label="Main navigation">
         <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
@@ -129,6 +128,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           ))}
           <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
           <div className="nav-menu-actions">
+            <Link className="btn btn--primary nav-menu-cta" href="/home-valuation/" onClick={() => setOpen(false)}>Book a Home Valuation</Link>
             <a className="btn btn--secondary" href={'tel:' + WEBSITE_PHONE_TEL}>Call {WEBSITE_PHONE_DISPLAY}</a>
             <a className="btn btn--secondary" href="mailto:info@primebrokerage.ca">Email</a>
           </div>
@@ -140,12 +140,6 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen(value => !value)}>{open ? 'Close ×' : 'Menu'}</button>
       </nav>
       </div>
-      {bare === '/' ? <CredibilityBanner /> : null}
-      <nav className="site-actions" aria-label="Key actions">
-        <Link href="/home-valuation/">Home valuation</Link>
-        <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
-        <a href="mailto:info@primebrokerage.ca">Email</a>
-      </nav>
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">
@@ -155,12 +149,12 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <p className="footer-blurb">More than a brokerage, a real estate platform.<br />PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
-            <div className="footer-col" key={String(heading)}>
-              <div className="footer-heading">{heading}</div>
+            <details className="footer-fold footer-col" key={String(heading)}>
+              <summary className="footer-heading">{heading}</summary>
               <div className="footer-links">
                 {(links as [string, string][]).map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
               </div>
-            </div>
+            </details>
           ))}
         </div>
         <p className="footer-reco"><a href="https://infoguide.reco.on.ca/" target="_blank" rel="noopener noreferrer">Read the RECO Information Guide</a> to understand working with a real estate agent.</p>

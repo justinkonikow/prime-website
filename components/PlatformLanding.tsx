@@ -24,6 +24,7 @@ export function PlatformLanding({
   crumb = '',
   listingsFirst = false,
   reviewSlot = '',
+  heroClassName = '',
 }: {
   image: string;
   imageAlt: string;
@@ -39,6 +40,7 @@ export function PlatformLanding({
   crumb?: string;
   listingsFirst?: boolean;
   reviewSlot?: '' | 'sellers' | 'commercial';
+  heroClassName?: string;
 }) {
   const reviewQuotes = reviewSlot ? quotesFor(reviewSlot) : [];
   if (listingsFirst) {
@@ -70,7 +72,7 @@ export function PlatformLanding({
   return (
     <>
       {path ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: crumb || title, path }], path)} /> : null}
-      <section className="hc-hero platform-hero">
+      <section className={heroClassName ? 'hc-hero platform-hero ' + heroClassName : 'hc-hero platform-hero'}>
         <img className="hc-hero-photo" src={image} alt={imageAlt} />
         <div className="hc-hero-grad" />
         <div className="hc-hero-content">

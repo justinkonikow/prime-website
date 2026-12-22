@@ -84,7 +84,7 @@ test('valuation form leads with the street address and hides rural fields', () =
   assert.equal(lotAt, -1);
   assert.equal(concessionAt, -1);
   assert.match(html, /placeholder="123 Main Street, London, ON"/);
-  assert.match(html, /Rural lot with no street address\? Enter lot and concession instead/);
+  assert.match(html, /Rural lot without a street address\?/);
   const firstInput = html.indexOf('<input');
   assert.ok(firstInput > addressAt - 80);
   assert.match(html.slice(firstInput, firstInput + 240), /name="address"/);

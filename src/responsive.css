@@ -805,7 +805,7 @@ button.area-filters-close {
   .listing-mobile-bar a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; font-weight: 700; text-decoration: none; color: #1b2562; }
   .listing-mobile-bar a:last-child { background: #1b2562; color: #fff; padding-inline: 16px; }
   body:has(main.lead-page) .site-actions,
-  body:has(.agent-comp) .site-actions { display: none; }
+  body:has(.agent-comp) .site-actions { display: none !important; }
   main.lead-page .representation-note { margin: 0; line-height: 1.2; }
   main.lead-page.form-page.page { padding-bottom: calc(var(--mobile-bar-h, 66px) + 40px); }
   main.lead-page input, main.lead-page select, main.lead-page textarea, main.lead-page button[type="submit"] {
@@ -860,7 +860,16 @@ button.credibility-pause {
   padding: 0 12px !important;
   flex: 0 0 auto;
 }
-.credibility-viewport { display: block; min-width: 0; flex: 1 1 auto; overflow: hidden; color: inherit; text-decoration: none; }
+.credibility-viewport {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+}
 .credibility-track { display: flex; width: max-content; animation: credibility-loop 100s linear infinite; }
 .credibility-banner:hover .credibility-track,
 .credibility-banner:focus-within .credibility-track,
@@ -924,8 +933,8 @@ button.credibility-pause {
   .credibility-viewport {
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent);
   }
   .credibility-track { animation: none; }
   .credibility-clone { display: none; }

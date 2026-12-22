@@ -1,6 +1,7 @@
 import { AGENTS } from '../lib/roster.mjs';
 import { Founders } from './Founders';
 import { LeadForm } from './LeadForm';
+import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 
 const SOCIAL = [
   {
@@ -22,19 +23,18 @@ export function TeamGrid() {
         <div className="hc-kicker">OUR FOUNDERS</div>
         <h1>Find your PRIME connection.</h1>
         <div className="bar" />
-        <p>Meet the people at PRIME Real Estate, Brokerage. Every inquiry comes through the brokerage at <a href="tel:+15194739992">519-473-9992</a> or <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>.</p>
+        <p>Meet the people at PRIME Real Estate, Brokerage. Every inquiry comes through the brokerage at <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a> or <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>.</p>
       </section>
       <Founders />
       <section className="page team-heading">
         <h2 id="team-heading">The team</h2>
       </section>
       <section className="agent-grid" aria-labelledby="team-heading">
-        {AGENTS.map((agent, index) => (
+        {AGENTS.filter(agent => agent.slug !== 'justin-konikow').map(agent => (
           <article className="agent-card" key={agent.slug}>
             <div className="agent-card-link">
               <div className="frame">
                 <img src={agent.photo} alt={agent.name} />
-                <span className="num">{String(index + 1).padStart(2, '0')}</span>
               </div>
               <strong>{agent.name}</strong>
               <div className="title">{agent.title}</div>

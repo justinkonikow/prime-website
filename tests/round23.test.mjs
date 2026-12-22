@@ -225,7 +225,7 @@ test('account, signup, nav and hero copy from the test notes', async () => {
   assert.match(account, /Open the verification link to see sold home prices\. The link expires in 30 minutes\./);
   assert.match(account, /Terms of Use/);
   assert.doesNotMatch(account, /Read the terms/);
-  assert.match(chrome, /site-actions/);
+  assert.doesNotMatch(chrome, /site-actions/);
   assert.match(chrome, />Call</);
   assert.match(chrome, />Email</);
   assert.match(chrome, /Log in \/ Create account/);
@@ -233,7 +233,7 @@ test('account, signup, nav and hero copy from the test notes', async () => {
   assert.match(css, /\.hero-dot \{[^}]*width: 44px/);
   assert.match(css, /input\[type="checkbox"\]/);
   assert.match(css, /width: 22px !important/);
-  assert.match(css, /\.site-actions \{ display: flex/);
+  assert.match(css, /\.site-chrome \.prime-nav/);
   assert.match(browser, /ListingCard/);
   assert.match(await fs.readFile('components/ListingCard.tsx', 'utf8'), /listing-card-photo/);
   assert.match(await fs.readFile('components/ListingCard.tsx', 'utf8'), /loading=\{eager \? 'eager' : 'lazy'\}/);

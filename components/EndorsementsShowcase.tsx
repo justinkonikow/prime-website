@@ -36,8 +36,8 @@ function EndorsementCard({
 }) {
   const [playing, setPlaying] = useState(false);
   return (
-    <article className="endorsement-card">
-      <div className={photo.includes('justin-scott-mcgillivray') ? 'endorsement-media is-cutout' : 'endorsement-media'}>
+    <article className={photo.includes('justin-scott-mcgillivray') ? 'endorsement-card is-studio' : 'endorsement-card'}>
+      <div className={photo.includes('justin-scott-mcgillivray') ? 'endorsement-media is-studio' : 'endorsement-media'}>
         {playing ? (
           <>
             <iframe

@@ -49,10 +49,10 @@ test('the credibility banner uses the 21 verified logos in source order', async 
   assert.match(banner, /href="\/accreditations\/"/);
   assert.doesNotMatch(banner, /https?:\/\//);
   assert.match(banner, /credibility-dark-ink/);
-  assert.equal(home.includes('CredibilityBanner'), false);
-  assert.ok(chrome.indexOf('prime-logo-navy') < chrome.indexOf('<CredibilityBanner />'));
-  assert.ok(chrome.indexOf('<CredibilityBanner />') < chrome.indexOf('site-actions'));
-  assert.match(chrome, /bare === '\/' \? <CredibilityBanner \/> : null/);
+  assert.equal(home.includes('CredibilityBanner'), true);
+  assert.ok(home.indexOf('hc-hero') < home.indexOf('<CredibilityBanner />'));
+  assert.equal(chrome.includes('CredibilityBanner'), false);
+  assert.doesNotMatch(chrome, /site-actions/);
   assert.match(css, /credibility-loop 100s linear infinite/);
   assert.match(css, /height: 48px/);
   assert.match(css, /height: 40px/);
