@@ -79,7 +79,9 @@ test('blog pages and consent banner keep the lead and tracking rules', async () 
   assert.match(inquiry, /first_discovery/);
   assert.match(inquiry, /current_inquiry/);
   assert.match(inquiry, /reportConfirmedLead/);
-  assert.match(layout, /ConsentBanner/);
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
+  assert.match(chrome, /ConsentBanner/);
+  assert.match(layout, /Chrome/);
   assert.match(banner, /prime_consent=/);
   assert.match(banner, /Accept/);
   assert.match(banner, /Decline/);

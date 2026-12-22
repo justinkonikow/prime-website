@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
+import { ConsentBanner } from './ConsentBanner';
 
 const LINKS = [
   ['/buyers', 'Buy'],
@@ -166,6 +167,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen(value => !value)}>{open ? 'Close ×' : 'Menu'}</button>
       </nav>
       </div>
+      <ConsentBanner />
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">
