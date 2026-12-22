@@ -29,7 +29,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
       <h1>What Is My Home Worth?</h1>
       <div className="valuation-columns">
         <div className="valuation-main">
-          <p className="valuation-lede">Every valuation is reviewed by a local PRIME specialist. You receive a value range by email within one business day.</p>
+          <p className="valuation-lede">Every valuation is reviewed by a local PRIME specialist.</p>
           <p className="valuation-lede">Free, with no obligation.</p>
           <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} />
           <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
@@ -38,7 +38,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
           <h2>What happens next</h2>
           <p>A PRIME specialist reviews the property, recent comparable sales, and what is competing with it today.</p>
           <ul>
-            <li>Your range arrives by email within one business day.</li>
+            <li>{preview ? 'Your range arrives by email from a PRIME specialist.' : 'Your range arrives by email within one business day.'}</li>
             <li>You can ask for a call if you want the full picture.</li>
             <li>There is no obligation to list.</li>
           </ul>

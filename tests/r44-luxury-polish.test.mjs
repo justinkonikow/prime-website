@@ -28,6 +28,7 @@ test('R44 team, valuation, homepage, and sellers copy stay polished', async () =
   assert.doesNotMatch(team, /className="num"/);
   assert.match(team, /agent\.slug !== 'justin-konikow'/);
   assert.match(valuation, /Every valuation is reviewed by a local PRIME specialist/);
+  assert.doesNotMatch(valuation, /You receive a value range by email within one business day/);
   assert.match(form, /Rural lot without a street address\?/);
   assert.match(css, /\.crumb-sep \{ color: #1b2562; padding: 0 0\.55em/);
   assert.match(home, /Prepared personally by a local PRIME advisor/);
