@@ -5,6 +5,7 @@ import { APPROVED_REDIRECTS, approvedPathRedirect } from './lib/approved-redirec
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  devIndicators: { position: 'bottom-right' },
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   async redirects() {

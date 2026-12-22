@@ -154,7 +154,9 @@ test('round 8 visitor copy stays on the decided words', async () => {
   const css = await fs.readFile('app/claude.css', 'utf8');
   const buyers = await fs.readFile('app/buyers/page.tsx', 'utf8');
   assert.match(home, /Search active listings from brokerages across Ontario, or ask our team to look for you\./);
-  assert.match(buyers, /Search active listings from brokerages across Ontario, or ask our team to look for you\./);
+  assert.match(buyers, /Search active listings from brokerages across Ontario on the list or map\./);
+  assert.match(buyers, /Enter an address, city, or postal code\./);
+  assert.doesNotMatch(buyers, /Search active listings from brokerages across Ontario, or ask our team to look for you\./);
   assert.doesNotMatch(home, /Search PRIME's/);
   assert.doesNotMatch(buyers, /Search PRIME's/);
   assert.doesNotMatch(home, /This is not full MLS/);

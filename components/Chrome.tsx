@@ -94,6 +94,30 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
     return () => media.removeEventListener('change', syncFooter);
   }, []);
   useEffect(() => {
+    const placeIndicator = () => {
+      const portal = document.querySelector('nextjs-portal');
+      const toast = portal?.shadowRoot?.querySelector('.nextjs-toast');
+      if (!(toast instanceof HTMLElement)) return;
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      toast.style.left = mobile ? 'auto' : '';
+      toast.style.right = mobile ? '10px' : '';
+      toast.style.bottom = mobile ? 'calc(var(--mobile-bar-h, 66px) + 16px)' : '';
+      toast.style.transform = mobile ? 'scale(0.82)' : '';
+      toast.style.transformOrigin = mobile ? 'bottom right' : '';
+      toast.style.visibility = mobile ? 'hidden' : '';
+    };
+    placeIndicator();
+    const observer = new MutationObserver(placeIndicator);
+    observer.observe(document.body, { childList: true });
+    const timer = window.setInterval(placeIndicator, 300);
+    window.addEventListener('resize', placeIndicator);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      window.removeEventListener('resize', placeIndicator);
+    };
+  }, []);
+  useEffect(() => {
     if (/^\/listings\/[^/]+/.test(path)) return;
     const head = path.split('/').filter(Boolean)[0] || '';
     const listish = head === 'listings' || (head && !CONTENT_ROUTES.has(head));
@@ -115,18 +139,20 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       <nav className="prime-nav" aria-label="Main navigation">
         <Link href="/" aria-label="PRIME Real Estate home"><img src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate" /></Link>
         <div id="primary-navigation-links" className={open ? 'nav-links open' : 'nav-links'}>
-          {LINKS.map(([href, label]) => (
-            <Link className="nav-desktop-link" key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
-          ))}
-          <p className="nav-menu-label">Browse</p>
-          {MENU_BROWSE.map(([href, label]) => (
-            <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
-          ))}
-          <p className="nav-menu-label">PRIME</p>
-          {MENU_PRIME.map(([href, label]) => (
-            <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
-          ))}
-          <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
+          <div className="nav-menu-scroll">
+            {LINKS.map(([href, label]) => (
+              <Link className="nav-desktop-link" key={href} href={href} aria-current={current(href) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
+            <p className="nav-menu-label">Browse</p>
+            {MENU_BROWSE.map(([href, label]) => (
+              <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
+            <p className="nav-menu-label">PRIME</p>
+            {MENU_PRIME.map(([href, label]) => (
+              <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
+            ))}
+            <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
+          </div>
           <div className="nav-menu-actions">
             <Link className="btn btn--primary nav-menu-cta" href="/home-valuation/" onClick={() => setOpen(false)}>Book a Home Valuation</Link>
             <a className="btn btn--secondary" href={'tel:' + WEBSITE_PHONE_TEL}>Call {WEBSITE_PHONE_DISPLAY}</a>

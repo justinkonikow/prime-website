@@ -64,13 +64,26 @@ export function ReviewFeed({ cards, summary }: { cards: ReviewCard[]; summary?: 
   const [touching, setTouching] = useState(false);
   const [focused, setFocused] = useState(false);
   const [openId, setOpenId] = useState('');
+  const [wide, setWide] = useState(false);
+  const [layoutReady, setLayoutReady] = useState(false);
   const loop = cards.length > 1;
   const paused = userPaused || hover || touching || focused || Boolean(openId);
 
   useEffect(() => {
+    const media = window.matchMedia('(min-width: 1100px)');
+    const sync = () => {
+      setWide(media.matches);
+      setLayoutReady(true);
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const phone = window.matchMedia('(max-width: 767px)').matches;
-    if (!loop || paused || reduce || phone) return undefined;
+    if (!layoutReady || !loop || paused || reduce || phone || wide) return undefined;
     let frame = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -87,7 +100,7 @@ export function ReviewFeed({ cards, summary }: { cards: ReviewCard[]; summary?: 
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [loop, paused]);
+  }, [loop, paused, wide, layoutReady]);
 
   if (!cards.length) return null;
 
@@ -96,7 +109,9 @@ export function ReviewFeed({ cards, summary }: { cards: ReviewCard[]; summary?: 
     if (!el) return;
     setUserPaused(true);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: direction * 356, behavior: reduce ? 'auto' : 'smooth' });
+    const card = el.querySelector('.g-review-card');
+    const step = card ? card.getBoundingClientRect().width + 16 : 356;
+    el.scrollBy({ left: direction * step, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   return (
