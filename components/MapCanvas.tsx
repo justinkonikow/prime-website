@@ -51,6 +51,7 @@ export function MapCanvas({
       const maplibregl = await import('maplibre-gl');
       const { Protocol } = await import('pmtiles');
       if (cancelled || !ref.current) return;
+      maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
       installPmtiles(maplibregl, Protocol);
       const saved = initialViewRef.current;
       const first = pinsRef.current[0];

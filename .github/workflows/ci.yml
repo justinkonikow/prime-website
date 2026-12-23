@@ -14,6 +14,15 @@ jobs:
       - run: npm run build
       - run: npm test
       - run: npm run build:next
+      - name: chrome
+        run: |
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null; then
+            wget -qO- https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+            sudo apt-get update
+            sudo apt-get install -y google-chrome-stable
+          fi
+      - run: npm run preflight
       - name: smoke
         run: |
           # The prototype disk turns off zero-downtime deploys, so the site can
