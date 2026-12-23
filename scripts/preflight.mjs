@@ -42,8 +42,8 @@ async function waitForHealth() {
   throw new Error('preflight server did not become healthy');
 }
 
-async function withPage(browser, width, fn) {
-  const page = await browser.newPage({ viewport: { width, height: width <= 390 ? 844 : 1100 } });
+async function withPage(browser, width, fn, height) {
+  const page = await browser.newPage({ viewport: { width, height: height || (width <= 390 ? 844 : 1100) } });
   const errors = [];
   page.on('pageerror', error => errors.push(String(error && error.message || error)));
   page.on('console', message => {
@@ -180,6 +180,104 @@ async function assertSearchFlows(page) {
   if (resetCity !== 'London') throw new Error('clear filters did not restore London');
 }
 
+function boxesIntersect(a, b) {
+  return Boolean(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+}
+
+async function assertConsentGeometry(browser) {
+  const routes = ['/sellers/', '/buyers/', '/find-an-agent/', '/contact-us/'];
+  const primary = {
+    '/sellers/': 'button[type="submit"]',
+    '/buyers/': 'button[type="submit"]',
+    '/find-an-agent/': 'button[type="submit"]',
+    '/contact-us/': 'button[type="submit"]',
+  };
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    for (const route of routes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const geometry = await page.evaluate(() => {
+          const visible = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return null;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 1 || rect.height < 1) return null;
+            return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+          };
+          const banner = visible(document.querySelector('.consent-banner'));
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar', '.page-mobile-actions']
+            .map(sel => ({ sel, box: visible(document.querySelector(sel)) }))
+            .filter(item => item.box);
+          return { banner, bars, width: window.innerWidth, height: window.innerHeight };
+        });
+        if (!geometry.banner) throw new Error(route + ' cookie banner missing at ' + viewport.width + 'x' + viewport.height);
+        if (viewport.width <= 768) {
+          for (const bar of geometry.bars) {
+            if (boxesIntersect(geometry.banner, bar.box)) {
+              throw new Error(route + ' cookie banner overlaps ' + bar.sel + ' at ' + viewport.width + 'x' + viewport.height);
+            }
+          }
+        }
+        if (viewport.width >= 769) {
+          if (geometry.banner.width > 360) throw new Error(route + ' desktop cookie banner is wider than 360px');
+          if (geometry.width - geometry.banner.right > 24) throw new Error(route + ' desktop cookie banner is not anchored to the right');
+        }
+        const button = page.locator(primary[route]).first();
+        if (!(await button.count())) throw new Error(route + ' primary form button missing');
+        await button.scrollIntoViewIfNeeded();
+        const hit = await button.evaluate(node => {
+          const rect = node.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const top = document.elementFromPoint(x, y);
+          const banner = document.querySelector('.consent-banner');
+          const bannerRect = banner ? banner.getBoundingClientRect() : null;
+          const covered = bannerRect && rect.left < bannerRect.right && rect.right > bannerRect.left && rect.top < bannerRect.bottom && rect.bottom > bannerRect.top;
+          return {
+            clear: Boolean(top && (top === node || node.contains(top))),
+            covered: Boolean(covered),
+            tag: top ? top.tagName : '',
+          };
+        });
+        if (hit.covered || !hit.clear) throw new Error(route + ' primary button is blocked by the cookie banner at ' + viewport.width + 'x' + viewport.height);
+        if (errors.length) throw new Error(route + ' consent geometry console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const step = await page.evaluate(() => {
+        const box = node => {
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+        };
+        const bannerNode = document.querySelector('.consent-banner');
+        const next = [...document.querySelectorAll('button')].find(node => /Next: where should we send it/.test(node.textContent || ''));
+        return {
+          height: window.innerHeight,
+          banner: box(bannerNode),
+          heading: box(document.querySelector('.step-progress')),
+          address: box(document.querySelector('input[name="address"]')),
+          type: box(document.querySelector('select[name="assetClass"]')),
+          next: box(next),
+        };
+      });
+      const label = viewport.width + 'x' + viewport.height;
+      for (const [name, rect] of [['heading', step.heading], ['address', step.address], ['property type', step.type], ['Next button', step.next]]) {
+        if (!rect) throw new Error('sellers Step 1 ' + name + ' missing at ' + label);
+        if (rect.top < 0 || rect.bottom > step.height) throw new Error('sellers Step 1 ' + name + ' is not fully visible at ' + label);
+        if (boxesIntersect(rect, step.banner)) throw new Error('sellers Step 1 ' + name + ' intersects the cookie banner at ' + label);
+      }
+      if (errors.length) throw new Error('sellers consent fold console error: ' + errors[0]);
+    }, viewport.height);
+  }
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -289,11 +387,13 @@ async function main() {
           if (!banner.present) throw new Error('cookie banner missing at ' + width + 'px');
           if (banner.position !== 'fixed') throw new Error('cookie banner is not pinned at the bottom');
           if (banner.top == null || banner.top < banner.viewport * 0.55) throw new Error('cookie banner is still pushing the top of the page down');
-          if (banner.height != null && banner.height > 96) throw new Error('cookie banner is taller than a compact bar');
+          if (width >= 769 && banner.height != null && banner.height > 180) throw new Error('cookie banner is taller than a compact card');
+          if (width < 769 && banner.height != null && banner.height > 96) throw new Error('cookie banner is taller than a compact bar');
           if (banner.heroTop != null && banner.heroTop > 180) throw new Error('cookie banner is pushing the hero down');
           if (errors.length) throw new Error('cookie banner console error: ' + errors[0]);
         });
       }
+      await assertConsentGeometry(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/find-an-agent/', { waitUntil: 'domcontentloaded' });
         await settle(page);
