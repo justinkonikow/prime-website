@@ -4,7 +4,7 @@ This is an isolated replacement candidate recovered from the Claude Design previ
 
 ## Run
 
-Requires Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Build regenerates src/main.jsx from the selected source modules. Tests: `npm test`. Prototype checks: `npm run smoke` (set `SMOKE_BASE` to point it at another origin).
+Requires Node.js 22 or newer. Run `npm ci`, `npm run build`, then `npm start`. Build regenerates src/main.jsx from the selected source modules. Tests: `npm test`. Prototype checks: `npm run smoke` (set `SMOKE_BASE_URL` to point it at another origin; `SMOKE_BASE` is still accepted).
 
 ## Valuation preview flags
 

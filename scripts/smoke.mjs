@@ -104,8 +104,12 @@ export async function writeSmokeLog(findings, file) {
   return findings.length ? 'FAIL' : 'PASS';
 }
 
+export function smokeBase(env = process.env) {
+  return String(env.SMOKE_BASE_URL || env.SMOKE_BASE || 'https://prototype.primebrokerage.ca').replace(/\/$/, '');
+}
+
 async function main() {
-  const base = String(process.env.SMOKE_BASE || 'https://prototype.primebrokerage.ca').replace(/\/$/, '');
+  const base = smokeBase();
   let verdict = 'FAIL';
   try {
     const samples = {

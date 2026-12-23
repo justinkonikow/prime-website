@@ -8,7 +8,7 @@ import {
   BOARD_CATALOG, acceptBoardTerms, combineBoards, createBoardState, ingest, noteAccess, publicIdxBlocks,
   runSync, separateQueries, vowAccessOpen,
 } from '../lib/board-layer.mjs';
-import { writeSmokeLog } from '../scripts/smoke.mjs';
+import { smokeBase, writeSmokeLog } from '../scripts/smoke.mjs';
 
 const NOW = Date.parse('2026-12-15T12:00:00Z');
 const DAY = 24 * 60 * 60 * 1000;
@@ -151,6 +151,12 @@ test('the scatter map stays off and the smoke command prints only pass or fail',
   assert.match(smoke, /console\.log\(verdict\)/);
   assert.doesNotMatch(smoke, /console\.log\('smoke ok/);
   assert.match(ci, /npm run smoke/);
+  assert.match(ci, /SMOKE_BASE_URL=http:\/\/localhost:3065/);
+  assert.match(ci, /PRIME_PREFLIGHT_FIXTURES/);
+  assert.doesNotMatch(ci, /prototype\.primebrokerage\.ca/);
+  assert.match(smoke, /SMOKE_BASE_URL/);
+  assert.equal(smokeBase({ SMOKE_BASE_URL: 'http://localhost:3065/' }), 'http://localhost:3065');
+  assert.equal(smokeBase({ SMOKE_BASE: 'https://prototype.primebrokerage.ca/' }), 'https://prototype.primebrokerage.ca');
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'prime-smoke-'));
   const file = path.join(directory, 'smoke.log');
   const verdict = await writeSmokeLog([], file);
