@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SaveSearch } from './SaveSearch';
 import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mjs';
@@ -10,7 +10,7 @@ import { ListingCard } from './ListingCard';
 
 const PAGE_SIZE = 12;
 
-const CITIES = ['All', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Marys', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
+const CITIES = ['All', 'All Ontario', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Marys', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
 
 export type ActiveCard = {
   id: string;
@@ -114,7 +114,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   viewRef.current = view;
   useEffect(() => { setFeedState(feed); }, [feed]);
   const savedView = readSavedMapView(initial);
-  const placeFilter = Boolean((initial.city && initial.city !== 'All') || initial.q);
+  const placeFilter = Boolean((initial.city && initial.city !== 'All' && initial.city !== 'All Ontario') || initial.q);
   const backQuery = new URLSearchParams();
   for (const [key, value] of Object.entries(initial)) {
     if (value) backQuery.set(key, value);
@@ -128,7 +128,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   const visible = sorted.slice(0, shown);
   const pins = mapPins(sorted.map(row => ({ id: row.id, lat: row.lat ?? null, lng: row.lng ?? null, address: row.address, listOfficeName: row.listOfficeName })));
   const preview = previewId ? sorted.find(row => row.id === previewId) || null : null;
-  const watchArea = initial.city && initial.city !== 'All' ? initial.city : (initial.q || '');
+  const watchArea = initial.city && initial.city !== 'All' && initial.city !== 'All Ontario' ? initial.city : (initial.q || '');
   const watchHref = '/alerts/' + (watchArea ? '?area=' + encodeURIComponent(watchArea) : '');
   const criteria = [
     initial.q ? 'Search: ' + initial.q : '',
@@ -146,6 +146,25 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   if (initial.q) widen.set('q', initial.q);
   widen.set('asset', 'residential');
   widen.set('transaction', 'sale');
+  const clearHref = action;
+  const activeFilters = [
+    initial.q ? { key: 'q', label: 'Search: "' + initial.q + '"' } : null,
+    initial.city && initial.city !== 'All' ? { key: 'city', label: 'City: ' + initial.city } : null,
+    initial.minPrice ? { key: 'minPrice', label: 'Min price: ' + initial.minPrice } : null,
+    initial.maxPrice ? { key: 'maxPrice', label: 'Max price: ' + initial.maxPrice } : null,
+    initial.beds ? { key: 'beds', label: 'Beds: ' + initial.beds } : null,
+    initial.baths ? { key: 'baths', label: 'Baths: ' + initial.baths } : null,
+  ].filter(Boolean) as { key: string; label: string }[];
+  function withoutFilter(key: string) {
+    const params = new URLSearchParams();
+    for (const [name, value] of Object.entries(initial)) {
+      if (!value || name === key || name === 'w' || name === 'was') continue;
+      if (name === 'city' && value === 'All') continue;
+      params.set(name, value);
+    }
+    const query = params.toString();
+    return action + (query ? '?' + query : '');
+  }
 
   function chooseView(next: 'list' | 'map') {
     setView(next);
@@ -155,6 +174,19 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
 
   function closePreview() {
     setPreviewId(null);
+  }
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const params = new URLSearchParams();
+    for (const [key, value] of data.entries()) {
+      const text = String(value).trim();
+      if (!text) continue;
+      if (key === 'city' && text === 'All') continue;
+      params.set(key, text);
+    }
+    window.location.assign(action + (params.toString() ? '?' + params.toString() : ''));
   }
 
   async function searchThisArea() {
@@ -192,7 +224,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   return (
     <>
       <div className="filter-tools">
-      <form className="search-line listings-filters" action={action} method="get">
+      <form className="search-line listings-filters" action={action} method="get" onSubmit={submitSearch}>
         <label className="grow">Search properties
           <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
         </label>
@@ -227,9 +259,18 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <input type="hidden" name="view" value={view} />
         <button className="btn btn--primary" type="submit">Search</button>
       </form>
-      <Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link>
       </div>
-      <p>{asset === 'all' || transaction === 'all' ? 'This search can include residential, commercial, farm, land, and lease listings.' : 'This page shows active listings for the asset type and sale or lease choice you selected.'}</p>
+      {activeFilters.length ? (
+        <ul className="active-filter-pills" aria-label="Active filters">
+          {activeFilters.map(filter => (
+            <li key={filter.key}>
+              <Link href={withoutFilter(filter.key)}>{filter.label} ×</Link>
+            </li>
+          ))}
+          <li><Link href={clearHref}>Clear filters</Link></li>
+        </ul>
+      ) : null}
+      {asset === 'all' || transaction === 'all' ? <p>This search can include residential, commercial, farm, land, and lease listings.</p> : null}
       {arrived ? <p role="status">{arrived}</p> : null}
       {offFeed ? (
         <div role="status" className="notice">
@@ -255,6 +296,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                 <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
                 <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
               </div>
+              <Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link>
             </div>
           </div>
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
@@ -301,13 +343,15 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         </div>
       ) : (
         <div role="alert" className="notice">
-          <h2>{!feedState.available ? 'Active listings are unavailable.' : recovery.addressMiss ? 'No exact address match' : 'No active listings in this search.'}</h2>
-          <p>{feedState.available ? (recovery.note || 'Choose a wider search below.') : (feedState.error || 'This page is not showing sample listings.')}</p>
+          <h2>{!feedState.available ? 'Active listings are unavailable.' : initial.q ? "No active listings matched '" + initial.q + "'" : recovery.addressMiss ? 'No exact address match' : 'No active listings in this search.'}</h2>
+          <p>{feedState.available ? (initial.q ? 'Try a different city, street, or postal code, or clear the filters and browse again.' : (recovery.note || 'Choose a wider search below.')) : (feedState.error || 'This page is not showing sample listings.')}</p>
           {feedState.available && recovery.suggestion ? <p>Did you mean {recovery.suggestion}?</p> : null}
           {feedState.available ? (
             <>
+              {initial.q ? <p><Link href={clearHref}>Clear filters</Link></p> : null}
               <p>{recovery.contact ? <Link href={recovery.href}>Ask the PRIME team to search with you</Link> : <Link href={recovery.href}>Widen this search</Link>}</p>
-              <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Ask PRIME to watch this" />
+              <p><Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link></p>
+              <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' && initial.city !== 'All Ontario' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Ask PRIME to watch this" />
             </>
           ) : null}
         </div>

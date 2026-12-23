@@ -33,7 +33,7 @@ function row(id, extra = {}) {
     InternetAddressDisplayYN: true,
     ListOfficeName: 'Synthetic Brokerage',
     UnparsedAddress: 'Synthetic 1 Example Street',
-    City: 'Synthetic City',
+    City: 'London',
     ...extra,
   };
 }
