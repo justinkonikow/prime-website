@@ -20,9 +20,11 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
   const initial = Object.fromEntries(Object.entries(query).map(([key, value]) => [key, Array.isArray(value) ? value[0] || '' : value || '']));
   delete initial.primeOnly;
   const q = chosen(initial.q);
+  const city = chosen(initial.city);
+  const browseCity = !q && (!city || city === 'All') ? 'London' : city;
   const asset = chosen(initial.asset) || (q ? 'all' : 'residential');
   const transaction = chosen(initial.transaction) || (q ? 'all' : 'sale');
-  const search = { ...initial, asset, transaction };
+  const search = { ...initial, city: browseCity, asset, transaction };
   const offFeed = asset === 'recreational';
   const feed = offFeed
     ? { available: true, live: false, count: 0, listings: [], error: null, capped: false, reason: 'kept' }

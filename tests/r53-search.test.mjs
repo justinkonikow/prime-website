@@ -89,16 +89,15 @@ test('postal codes and street addresses stay filtered searches', () => {
   assert.doesNotMatch(street, /tolower\(/);
 });
 
-test('default browse scopes to Southwestern Ontario and an explicit Toronto search does not', () => {
+test('default browse uses the proven London city filter and an explicit Toronto search stays Toronto', () => {
   const browse = filterFor({});
-  assert.match(browse, /City eq 'London'/);
-  assert.match(browse, /City eq 'Sarnia'/);
-  assert.match(browse, /City eq 'Woodstock'/);
-  assert.doesNotMatch(browse, /City eq 'Toronto'/);
-  assert.doesNotMatch(browse, /City eq 'Kincardine'/);
+  assert.match(browse, /\(City eq 'London' or startswith\(City,'London '\)\)/);
+  assert.doesNotMatch(browse, /City eq 'Sarnia'|City eq 'Woodstock'|City eq 'Toronto'|CityRegion eq/);
+  assert.ok(browse.length < 800, 'default filter stays a single city clause');
   const toronto = filterFor({ q: 'Toronto' });
-  assert.match(toronto, /City eq 'Toronto'/);
-  assert.doesNotMatch(toronto, /City eq 'Sarnia'/);
+  assert.match(toronto, /\(City eq 'Toronto' or startswith\(City,'Toronto '\)\)/);
+  assert.doesNotMatch(toronto, /City eq 'London'/);
+  assert.doesNotMatch(toronto, /CityRegion eq/);
   const wider = filterFor({ city: 'All Ontario' });
   assert.doesNotMatch(wider, /City eq 'London'/);
   assert.doesNotMatch(wider, /City eq 'Toronto'/);
@@ -191,6 +190,10 @@ test('listings search UI keeps the query visible and drops the filler sentence',
   assert.doesNotMatch(browser, /This page shows active listings for the asset type and sale or lease choice you selected\./);
   assert.match(browser, /Create a free account to see recently sold prices\./);
   assert.match(css, /grid-template-columns: minmax\(0, 1fr\) auto/);
+  assert.match(css, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.results-tools label \{ display: inline-flex; flex-direction: row; align-items: center; gap: 8px;/);
   assert.match(css, /\.listings-filters \.btn--primary \{ grid-column: 2; grid-row: 1;/);
+  assert.match(await fs.readFile('app/listings/page.tsx', 'utf8'), /browseCity/);
   assert.doesNotMatch(browser, /\u2014|\u2013/);
 });

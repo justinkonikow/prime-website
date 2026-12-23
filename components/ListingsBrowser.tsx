@@ -10,7 +10,7 @@ import { ListingCard } from './ListingCard';
 
 const PAGE_SIZE = 12;
 
-const CITIES = ['All', 'All Ontario', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Marys', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
+const CITIES = ['All Ontario', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Ilderton', 'Lucan', 'Ailsa Craig', 'Sarnia', 'St. Marys', 'St. Thomas', 'Chatham-Kent', 'Woodstock', 'Tillsonburg', 'Norfolk County', 'Oxford County', 'Perth County'];
 
 export type ActiveCard = {
   id: string;
@@ -231,7 +231,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}>Filters</button>
         <div className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
         <label>City
-          <select aria-label="City / municipality / county" name="city" defaultValue={initial.city || 'All'}>
+          <select aria-label="City / municipality / county" name="city" defaultValue={initial.city && initial.city !== 'All' ? initial.city : (primeOnly ? 'All Ontario' : 'London')}>
             {CITIES.map(city => <option key={city}>{city}</option>)}
           </select>
         </label>

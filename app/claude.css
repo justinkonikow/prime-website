@@ -572,21 +572,33 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .area-search label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; }
 .area-search input, .area-search select, .area-filters-close { min-height: 44px; padding: 8px 10px; border: 1px solid #d7d3c8; background: #fff; }
 .search-view { display: none; }
-form.listings-filters { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: flex-end; width: 100%; }
-form.listings-filters .grow { grid-column: 1; grid-row: 1; width: 100%; }
-form.listings-filters .grow input { width: 100%; }
-.listings-filters .listings-filter-panel { display: grid; grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+form.listings-filters { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: flex-end; width: 100%; max-width: 100%; box-sizing: border-box; }
+form.listings-filters > *,
+form.listings-filters label,
+form.listings-filters .listings-filter-panel,
+form.listings-filters .btn { min-width: 0; max-width: 100%; box-sizing: border-box; }
+form.listings-filters .grow { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
+form.listings-filters .grow input,
+form.listings-filters input,
+form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.listings-filters .listings-filter-panel { display: grid; grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 100%; box-sizing: border-box; }
 .listings-filters button.listings-filters-toggle { display: none !important; grid-column: 1 / -1; grid-row: 2; }
 .listings-filters input[type="hidden"] { display: none; min-height: 0; }
-.listings-filters .btn--primary { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; }
+.listings-filters .btn--primary { grid-column: 2; grid-row: 1; justify-self: stretch; align-self: end; min-width: max-content; white-space: nowrap; }
 .active-filter-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
 .active-filter-pills a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; text-decoration: none; font-weight: 650; }
 @media (max-width: 1023px) {
   .listings-filters .listings-filter-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 767px) {
+  .listings-filters .listings-filter-panel,
+  .listings-filters .listings-filter-panel.is-open { grid-template-columns: 1fr; }
+}
 .results-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; }
 .results-head p { margin: 0; flex: 1 1 280px; }
-.results-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.results-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; min-width: 0; }
+.results-tools label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
+.results-tools select { width: auto; min-width: 0; }
 .view-toggle { display: inline-flex; border: 1px solid #d7d3c8; background: #fff; }
 .view-toggle button { min-height: 44px; padding: 0 16px; border: 0; background: #fff; color: #10173f; font-weight: 700; }
 .view-toggle button[aria-pressed="true"] { background: #10173f; color: #fff; }
@@ -765,6 +777,7 @@ p, .hc-lede, .page > p { font-size: var(--fs-body); line-height: 1.55; }
 .see-all { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 input, select, textarea { min-height: 48px; }
 .inquiry-form, .valuation-steps form, .contact-dialog form, form.search-line { gap: var(--space-4); }
+form.search-line.listings-filters { gap: 12px; }
 .team-heading.page { min-height: 0; padding-top: var(--space-6); padding-bottom: var(--space-6); }
 .agent-card { position: relative; }
 .agent-card .meta { position: static; }
@@ -810,7 +823,7 @@ summary { display: list-item; cursor: pointer; }
 .listings-filters-toggle { display: none; }
 .nav-menu-actions { display: none; }
 .nav-links.open .nav-menu-actions { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
-.filter-tools { display: block; width: 100%; }
+.filter-tools { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .watch-search { text-decoration: none; white-space: nowrap; }
 .about-intro { display: grid; gap: var(--space-6); align-items: start; }
 .about-intro .founders { padding: 0; max-width: none; }
