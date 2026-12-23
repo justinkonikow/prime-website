@@ -140,7 +140,8 @@ test('listings search broadens only when the query has no explicit asset or tran
   assert.match(browser, /name="transaction"/);
   assert.match(browser, /\/mo/);
   assert.match(browser, /For Lease/);
-  assert.match(browser, /Listing brokerage:/);
+  assert.match(browser, /listingCardAttribution/);
+  assert.doesNotMatch(browser, /Listing brokerage:/);
   assert.match(home, /asset: 'all', transaction: 'all'/);
   assert.doesNotMatch(page + api + browser, /tolower\(/);
   assert.doesNotMatch(page + browser, /\u2014|\u2013/);

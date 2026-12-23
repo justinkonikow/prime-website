@@ -209,7 +209,8 @@ test('bounding box queries use AMPRE coordinates and never tolower', async () =>
   const canvas = await fs.readFile('components/MapCanvas.tsx', 'utf8');
   assert.match(browser, /Search this area/);
   assert.match(browser, /View full listing/);
-  assert.match(browser, /Listing brokerage:/);
+  assert.match(browser, /listingCardAttribution/);
+  assert.doesNotMatch(browser, /Listing brokerage:/);
   assert.match(canvas, /LONDON_HOME_VIEW/);
   assert.match(canvas, /pmtiles/);
   assert.doesNotMatch(source, /tolower\(/);

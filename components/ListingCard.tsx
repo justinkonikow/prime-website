@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 
 export type ListingCardData = {
   id: string;
+  listingId?: string | null;
   address: string | null;
   city: string | null;
   listPrice: number | null;
@@ -99,7 +101,7 @@ export function ListingCard({
           {specs ? <span className="listing-card-specs">{specs}</span> : null}
           <span className="listing-card-address">{listing.address || 'Address withheld by the seller'}</span>
           {listing.city ? <span className="listing-card-city">{listing.city}</span> : null}
-          <span className="listing-card-broker">Listing brokerage: {listing.listOfficeName}</span>
+          <span className="listing-card-broker">{listingCardAttribution(listing)}</span>
         </span>
       </Link>
     </article>

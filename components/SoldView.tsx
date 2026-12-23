@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MEMBER_CITIES } from '../lib/member-session.mjs';
 import { MEMBER_RESIDENTIAL_TYPES } from '../lib/vow-client.mjs';
 import { formatCad } from '../lib/sold-search.mjs';
+import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 
 type Point = { lat: number; lng: number };
 type Listing = {
@@ -127,7 +128,7 @@ export function SoldView({ result, query, mode, focus }: { result: Result; query
               <div>
                 <p className="sold-price">{formatCad(row.soldPrice)} {row.listPrice != null && <span className="sold-list-price">list {formatCad(row.listPrice)}{row.soldToListPercent != null ? ` · ${row.soldToListPercent}% of list` : ''}</span>}</p>
                 <p>{row.address || 'Address withheld by the seller'}</p>
-                <p className="broker">Listing brokerage: {row.listOfficeName}</p>
+                <p className="broker listing-card-broker">{listingCardAttribution(row)}</p>
                 <p>{[row.city, row.beds == null ? null : row.beds + ' bd', row.baths == null ? null : row.baths + ' ba', row.soldDate ? 'Sold ' + row.soldDate : null, row.propertyType].filter(Boolean).join(' · ')}{row.daysOnMarket != null && <> · <span className="sold-dom">{row.daysOnMarket} days on market</span></>}</p>
               </div>
             </article>

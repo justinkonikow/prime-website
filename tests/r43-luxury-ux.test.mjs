@@ -45,6 +45,7 @@ const views = await import(pathToFileURL(outfile).href + '?t=' + Date.now());
 
 const CARD = {
   id: 'SYNTH-CARD-1',
+  listingId: 'X13769148',
   address: '18 Synthetic Crescent',
   city: 'Synthetic City',
   listPrice: 500000,
@@ -69,7 +70,8 @@ test('listing card renders a photo, price, specs, address, and brokerage', () =>
   assert.match(html, /3 Beds · 2 Baths · Detached/);
   assert.match(html, /18 Synthetic Crescent/);
   assert.match(html, /Synthetic City/);
-  assert.match(html, /Listing brokerage: Synthetic Brokerage/);
+  assert.match(html, /X13769148, Synthetic Brokerage/);
+  assert.doesNotMatch(html, /Listing brokerage:/);
   assert.match(html, /loading="eager"/);
   assert.equal(views.listingSpecs({ beds: 1, baths: null, propertyType: 'Residential', propertySubType: '', transactionType: 'For Sale' }), '1 Bed · Residential');
   assert.doesNotMatch(html, /\u2014/);

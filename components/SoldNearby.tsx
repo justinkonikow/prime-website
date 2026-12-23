@@ -3,6 +3,7 @@ import { SoldGatePlaceholder } from '../lib/sold-gate.mjs';
 import { createVowClient } from '../lib/vow-client.mjs';
 import { consumerAccounts, consumerSoldEnabled } from '../lib/consumer-portal.mjs';
 import { appendVowAudit, auditDirectory } from '../lib/vow-audit.mjs';
+import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 import { assertVowRateLimit } from '../lib/vow-rate-limit.mjs';
 
 function money(value: number | null) {
@@ -55,7 +56,7 @@ export async function SoldNearby({ city, area, noun = 'homes' }: { city: string;
             <p className="sold-price">{money(row.soldPrice)}</p>
             <p>{row.address || 'Address withheld by the seller'}</p>
             <p>{[row.city, row.soldDate].filter(Boolean).join(' · ')}</p>
-            <p className="broker">Listing brokerage: {row.listOfficeName}</p>
+            <p className="broker listing-card-broker">{listingCardAttribution(row)}</p>
           </article>
         ) : null) : <p>No residential sales in this search right now.</p>}
       </aside>

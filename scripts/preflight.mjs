@@ -122,6 +122,12 @@ async function assertListingsControls(page, width) {
   const first = await page.locator('select[aria-label="City / municipality / county"] option').first().textContent();
   if (city !== 'London') throw new Error('default city is not London');
   if ((first || '').trim() !== 'All Ontario') throw new Error('All Ontario is not the first city option');
+  const cards = await page.locator('[data-listing-card="true"] .listing-card-broker').allTextContents();
+  if (!cards.length) throw new Error('listing cards are missing the attribution footer');
+  if (cards.some(text => /Listing brokerage:/i.test(text))) throw new Error('listing cards still use the brokerage prefix');
+  if (!cards.some(text => text.includes('SYNTHLONDON1, Synthetic Brokerage'))) {
+    throw new Error('listing card footer is missing the MLS number and brokerage');
+  }
 }
 
 async function assertSearchFlows(page) {
@@ -146,7 +152,7 @@ async function assertSearchFlows(page) {
 }
 
 async function main() {
-  await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs']);
+  await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
     throw new Error('npm run build:next must finish before npm run preflight');
   }

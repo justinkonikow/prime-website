@@ -7,6 +7,7 @@ import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mj
 import { MAP_ATTRIBUTION, mapPins, readSavedMapView } from '../lib/map-search.mjs';
 import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
 import { ListingCard } from './ListingCard';
+import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 
 const PAGE_SIZE = 12;
 
@@ -14,6 +15,7 @@ const CITIES = ['All Ontario', 'London', 'Grand Bend', 'Bayfield', 'Exeter', 'Il
 
 export type ActiveCard = {
   id: string;
+  listingId?: string | null;
   address: string | null;
   city: string | null;
   listPrice: number | null;
@@ -333,7 +335,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                   <p className="sold-price">{money(preview.listPrice, preview.transactionType)}</p>
                   <p>{preview.address || 'Address withheld by the seller'}</p>
                   <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba', preview.propertyType, leaseLabel(preview.transactionType)].filter(Boolean).join(' · ')}</p>
-                  <p>Listing brokerage: {preview.listOfficeName}</p>
+                  <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
                   <p><Link href={'/listings/' + preview.id + '/' + '?from=' + encodeURIComponent(returnPath)}>View full listing</Link></p>
                 </article>
               ) : null}
