@@ -19,6 +19,7 @@ export default function FindAnAgentPage() {
       <div className="eyebrow">PRIME Partner Referral Network</div>
       <h1>Looking for a trusted agent anywhere on the planet?</h1>
       <p className="referral-lede">Tap into the PRIME Partner Referral Network. Moving across Ontario, across Canada, or internationally? We personally vet and match you with a top-producing local agent at zero extra cost to you.</p>
+      <p className="referral-jump"><a className="button" href="#referral-form">Request a partner match</a></p>
 
       <section className="referral-steps" aria-labelledby="referral-steps-heading">
         <h2 id="referral-steps-heading">How it works</h2>
@@ -44,7 +45,7 @@ export default function FindAnAgentPage() {
         </ul>
       </section>
 
-      <section className="referral-form" id="referral-request" aria-labelledby="referral-form-heading">
+      <section className="referral-form" id="referral-form" aria-labelledby="referral-form-heading">
         <h2 id="referral-form-heading">Request a vetted agent</h2>
         <LeadForm
           sourcePage="/find-an-agent/"

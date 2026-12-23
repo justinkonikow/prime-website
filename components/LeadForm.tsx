@@ -133,7 +133,7 @@ export function LeadForm({
               {intent === 'recruiting' ? null : <option value="general">A general question</option>}
             </select>
           </label>
-          <label className="field"><span>Area</span><input name="city" placeholder="e.g. London or Huron County" maxLength={120} /></label>
+          <label className="field"><span>Area</span><input name="city" placeholder="Town, city or area" maxLength={120} /></label>
           <label className="field"><span>Message</span><textarea name="message" rows={5} maxLength={4000} /></label>
         </>
       )}

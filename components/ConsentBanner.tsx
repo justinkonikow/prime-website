@@ -28,7 +28,7 @@ export function ConsentBanner() {
     <div className="consent-banner" role="dialog" aria-labelledby="consent-banner-title" aria-describedby="consent-banner-copy">
       <div className="consent-banner-copy">
         <p id="consent-banner-title">Analytics cookies</p>
-        <p id="consent-banner-copy">PRIME uses optional analytics cookies only if you accept. Inquiry forms still work if you decline.</p>
+        <p id="consent-banner-copy">Optional analytics cookies. Inquiry forms still work if you decline.</p>
       </div>
       <div className="consent-banner-actions">
         <button type="button" className="btn btn--primary" onClick={() => { writeConsent('granted'); setVisible(false); }}>Accept</button>

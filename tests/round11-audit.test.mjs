@@ -22,8 +22,8 @@ function backToBack(text) {
 }
 
 test('soon and plan thank-yous use one follow-up sentence', async () => {
-  assert.equal(SESSION_FOLLOW_UP, 'A PRIME specialist will call you and email your value range within one business day.');
-  assert.equal((SESSION_FOLLOW_UP.match(DAY) || []).length, 1);
+  assert.equal(SESSION_FOLLOW_UP, 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.');
+  assert.equal((SESSION_FOLLOW_UP.match(DAY) || []).length, 0);
   const form = await fs.readFile('components/ValuationForm.tsx', 'utf8');
   const thanks = form.slice(form.indexOf('if (step === 3)'), form.indexOf('valuation-steps'));
   const sessionBranch = thanks.slice(thanks.indexOf('session ?'), thanks.indexOf(': ('));
@@ -39,7 +39,7 @@ test('soon and plan thank-yous use one follow-up sentence', async () => {
   }
 });
 
-test('seller emails say within one business day once', () => {
+test('seller emails use the short reach-out promise once', () => {
   const base = {
     name: 'Preview Person',
     email: 'preview@example.invalid',
@@ -52,12 +52,12 @@ test('seller emails say within one business day once', () => {
   const env = { SITE_ORIGIN: 'https://prototype.primebrokerage.ca' };
   for (const timeline of ['0-3', '3-12']) {
     const message = visitorMessage({ ...base, timeline }, env);
-    assert.equal((message.text.match(DAY) || []).length, 1, timeline);
-    assert.match(message.text, /A PRIME specialist will call you and email your value range within one business day\./);
-    assert.doesNotMatch(message.text, /A PRIME specialist will call you within one business day\./);
+    assert.equal((message.text.match(DAY) || []).length, 0, timeline);
+    assert.match(message.text, /A PRIME local specialist is reviewing your home now and will reach out shortly with your value range\./);
+    assert.equal((message.text.match(/will reach out shortly with your value range/g) || []).length, 1, timeline);
   }
   const curious = visitorMessage({ ...base, timeline: 'curious' }, env);
-  assert.equal((curious.text.match(DAY) || []).length, 1);
+  assert.equal((curious.text.match(DAY) || []).length, 0);
   assert.match(curious.text, new RegExp(VALUE_RANGE_PROMISE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.doesNotMatch(curious.text, /call you and email/);
 });

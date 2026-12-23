@@ -127,6 +127,14 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
     return () => { live = false; };
   }, []);
   useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+  useEffect(() => {
     const media = window.matchMedia('(min-width: 768px)');
     const syncFooter = () => {
       document.querySelectorAll('details.footer-fold').forEach(node => {

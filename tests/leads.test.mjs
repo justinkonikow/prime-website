@@ -8,7 +8,7 @@ const lead={name:'Synthetic QA',email:'qa@example.invalid',consent:true,message:
 const env={FUB_API_KEY:'synthetic',SMTP_HOST:'test.invalid',SMTP_USER:'synthetic',SMTP_PASS:'synthetic',MAIL_FROM:'website@primebrokerage.ca'};
 const team=[{id:1,name:'Alex Bejenaru',email:'alex@primebrokerage.ca',status:'Active',pauseLeadDistribution:false},{id:2,name:'Justin Konikow',email:'justin@primebrokerage.ca',status:'Active',pauseLeadDistribution:false},{id:3,name:'Ryan McLean',email:'ryan@primebrokerage.ca',status:'Active',pauseLeadDistribution:false}];
 async function scenario(fn){const directory=await fs.mkdtemp(path.join(os.tmpdir(),'prime-leads-'));const sent=[],mail=[];
- const opts={env,directory,now:1000000,fetcher:async(u,o)=>{
+ const opts={env,directory,now:1000000,pause:async()=>{},fetcher:async(u,o)=>{
   if(u.includes('/tasks?'))return Response.json({tasks:[]});
   if(u.endsWith('/tasks'))return Response.json({id:707});
   if(u.includes('/people?'))return Response.json({people:[]});
@@ -52,9 +52,10 @@ test('existing contact keeps owner; CRM event attaches to matching person ID',as
 test('phone match preserves owner even when email is new',async()=>scenario(async({opts,sent})=>{
  await acceptLead({...lead,phone:'5195550100'},{...opts,fetcher:async(u,o)=>u.includes('phone=')?Response.json({people:[{id:77}]}):opts.fetcher(u,o)});assert.equal(sent[0].person.id,77);
 }));
-test('ambiguous CRM matches require review, but inbox copy is retained',async()=>scenario(async({opts,sent,mail,read})=>{
+test('ambiguous CRM matches still deliver, tagged for routing review',async()=>scenario(async({opts,sent,mail,read})=>{
  await acceptLead(lead,{...opts,fetcher:async(u,o)=>u.includes('/people?')?Response.json({people:[{id:4},{id:5}]}):opts.fetcher(u,o)});
- assert.equal(sent.length,0);assert.equal(mail.length,1);assert.equal((await read()).channels.crm.manual,true);
+ assert.equal(sent.length,1);assert.equal(sent[0].person.id,undefined);assert.ok(sent[0].person.tags.includes('PRIME-Web:Routing-Review'));
+ assert.match(sent[0].message,/matched Follow Up Boss contacts 4, 5/);assert.equal(mail.length,1);assert.equal((await read()).channels.crm.done,true);
 }));
 test('a requested agent is a label for intake and is not assigned',async()=>scenario(async({opts,sent})=>{
  await acceptLead({...lead,agentEmail:'ryan@primebrokerage.ca'},opts);
@@ -81,12 +82,12 @@ test('task retry finds receipt-matched task and does not recreate it or resend l
  let posts=0;await acceptLead(lead,{...opts,fetcher:async(u,o)=>{if(u.endsWith('/tasks')){posts++;return new Response('',{status:503});}return opts.fetcher(u,o);}});
  const record=await read();assert.equal(record.delivered,false);
  await retryPending({...opts,now:1030001,fetcher:async(u,o)=>u.includes('/tasks?')?Response.json({tasks:[{id:808,name:`PRIME website: follow up ${record.id}`}]}):opts.fetcher(u,o)});
- assert.equal(posts,1);assert.equal(sent.length,1);assert.equal(mail.length,1);assert.equal((await read()).channels.followup.taskId,808);assert.equal((await read()).delivered,true);
+ assert.equal(posts,3);assert.equal(sent.length,1);assert.equal(mail.length,1);assert.equal((await read()).channels.followup.taskId,808);assert.equal((await read()).delivered,true);
 }));
 
-test('email and phone matching different contacts require review rather than changing ownership',async()=>scenario(async({opts,sent,read})=>{
- await acceptLead({...lead,phone:'5195550100'},{...opts,fetcher:async(u,o)=>u.includes('/people?')?Response.json({people:[{id:u.includes('phone=')?88:55}]}):opts.fetcher(u,o)});
- assert.equal(sent.length,0);assert.equal((await read()).channels.crm.manual,true);
+test('a unique email match wins when the phone matches a different contact',async()=>scenario(async({opts,sent,read})=>{
+ await acceptLead({...lead,phone:'5195550100'},{...opts,fetcher:async(u,o)=>u.includes('/people?')?Response.json({people:[{id:u.includes('phone=')?88:55,assignedTo:'Email owner'}]}):opts.fetcher(u,o)});
+ assert.equal(sent[0].person.id,55);assert.equal(sent[0].person.assignedUserId,undefined);assert.equal((await read()).channels.crm.personId,101);assert.equal((await read()).preservedOwner.assignedTo,'Email owner');
 }));
 
 

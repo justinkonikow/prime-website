@@ -163,5 +163,5 @@ test('email templates have no em dash or en dash, and the home value subject sta
     assertClean(mail.subject, mail.subject + '\n' + mail.text + '\n' + mail.html);
   }
   assert.match(mails[3].text, /Verified PRIME portal account: account service only/);
-  assert.equal(mails[2].subject, '[PRIME website] buy: Fixture Person, fixture-');
+  assert.equal(mails[2].subject, '[ACTION REQUIRED - CRM SYNC FAILED] [PRIME website] buy: Fixture Person, fixture-');
 });

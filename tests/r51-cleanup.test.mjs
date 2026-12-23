@@ -29,7 +29,8 @@ test('R51 form labels, join placeholder, team layout, and new-development bar', 
   assert.match(blog, /submitLabel="Request a consultation"/);
   assert.match(hub, /submitLabel="Send to a commercial specialist"/);
   assert.match(pilot, /Send to a commercial specialist/);
-  assert.match(form, /e\.g\. London or Huron County/);
+  assert.match(form, /Town, city or area/);
+  assert.doesNotMatch(form, /e\.g\. London or Huron County/);
   assert.doesNotMatch(form, /Grand Bend, Huron County/);
   assert.match(chrome, /Request VIP access/);
   assert.match(chrome, /#vip-access/);

@@ -36,8 +36,10 @@ test('home value subjects, tags, and the award flag stay exact', () => {
   assert.equal(commercialAwardProof({}), 'Consumer Choice Award: Commercial Brokerage of the Year');
   assert.equal(commercialAwardProof({ COMMERCIAL_AWARD_YEAR: '2024' }), 'Consumer Choice Award: Commercial Brokerage of the Year 2024');
   assert.match(commercialAwardSentence({ COMMERCIAL_AWARD_YEAR: '2024' }), /Commercial Brokerage of the Year by the Consumer Choice Award 2024/);
-  const mail = notification({ id: 'synthetic-value', lead: hot, channels: { crm: { done: false } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
+  const mail = notification({ id: 'synthetic-value', lead: hot, channels: { crm: { done: true } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
   assert.equal(mail.subject, '[HOT 0-3mo] Home value, Byron');
+  const failed = notification({ id: 'synthetic-value', lead: hot, channels: { crm: { done: false } }, newsletterRequest: false }, { MAIL_FROM: 'website@primebrokerage.ca' });
+  assert.equal(failed.subject, '[ACTION REQUIRED - CRM SYNC FAILED] [HOT 0-3mo] Home value, Byron');
   assert.equal(mail.to, 'info@primebrokerage.ca');
   assert.match(mail.text, /Timeline: Within 3 months/);
   assert.doesNotMatch(mail.text, /assignedTo|assignedUserId/);
@@ -80,7 +82,10 @@ test('visitor confirmation emails use the seller and buyer copy once per submit'
   assert.equal(message.from.name, 'PRIME Real Estate Brokerage');
   assert.match(message.subject, /Got it, Preview\. Your value range is on its way/);
   assert.match(message.text, /1 Sample Street/);
-  assert.match(message.text, /A PRIME specialist will email your value range within one business day/);
+  assert.match(message.text, /A PRIME local specialist is reviewing your home now and will reach out shortly with your value range/);
+  assert.match(message.text, /Have recent renovations, upgrades, or a target timeline in mind\? Just hit reply/);
+  assert.match(message.text, /The PRIME Team\nPRIME Real Estate Brokerage/);
+  assert.doesNotMatch(message.text, /The PRIME platform/);
   assert.doesNotMatch(message.text, /Every month you'll get a short home value update/);
   assert.doesNotMatch(message.text, /Seller Prep Checklist/);
   assert.doesNotMatch(message.text, /market snapshot/);

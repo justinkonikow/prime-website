@@ -2,8 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PROMISE = 'A PRIME specialist will email your value range within one business day.';
-const FOLLOW = 'A PRIME specialist will call you and email your value range within one business day.';
+const PROMISE = 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.';
+const FOLLOW = 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.';
 const PICKER_NOTE = "No time works? We'll email your value range either way.";
 const WATCH = 'Ask PRIME to watch this area';
 
@@ -61,16 +61,14 @@ export function smokeFindings(samples) {
     const dayCount = (visible.match(/within one business day/g) || []).length;
     if (path === 'soon' || path === 'plan') {
       need(visible.includes(FOLLOW), flag + ' renders the one follow-up sentence');
-      need(!visible.includes(PROMISE), flag + ' does not repeat the email sentence');
-      need(dayCount === 1, flag + ' says within one business day once');
+      need(dayCount === 0, flag + ' does not use the slow one-business-day promise');
       need(visible.includes(PICKER_NOTE), flag + ' renders the picker note');
       need(visible.includes('Request this time'), flag + ' renders the session button');
       need(!/call you today|business morning/i.test(visible), flag + ' does not promise a same-day call');
     }
     if (path === 'curious') {
       need(visible.includes(PROMISE), flag + ' renders the email promise');
-      need(!visible.includes(FOLLOW), flag + ' does not offer a call');
-      need(dayCount === 1, flag + ' says within one business day once');
+      need(dayCount === 0, flag + ' does not use the slow one-business-day promise');
       need(visible.includes(WATCH), flag + ' renders the area watch link');
       need(visible.includes('tel:+15194739992'), flag + ' renders the office phone link');
       need(!visible.includes('Pick a time for your call'), flag + ' does not open the picker');

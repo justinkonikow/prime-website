@@ -129,6 +129,8 @@ export function ValuationForm({
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [booked, setBooked] = useState('');
+  const [inquiryId, setInquiryId] = useState('');
+  const [fubPersonId, setFubPersonId] = useState<number | null>(null);
   const [draft, setDraft] = useState({
     address: preview ? 'Sample property, Southwestern Ontario' : carried,
     assetClass: starting,
@@ -172,8 +174,8 @@ export function ValuationForm({
     setStep(2);
   }
 
-  async function sendLead(preferredTime = '') {
-    const formKey = preferredTime ? 'valuation-call:' + sourcePage : 'valuation:' + sourcePage;
+  async function sendLead() {
+    const formKey = 'valuation:' + sourcePage;
     const tracking = inquiryFields(formKey, {
       sourcePage,
       inquiry_path: 'valuation',
@@ -199,7 +201,7 @@ export function ValuationForm({
         subject: 'Home value',
         sourcePage: tracking.sourcePage,
         timeline,
-        preferredTime,
+        preferredTime: '',
         consent: true,
         inquiry_id: tracking.inquiry_id,
         first_discovery: tracking.first_discovery,
@@ -209,9 +211,34 @@ export function ValuationForm({
     });
     const data = await response.json();
     if (!response.ok || data.ok === false) throw new Error(data.error || 'The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
-    finishInquiry(preferredTime ? 'valuation-call:' + sourcePage : 'valuation:' + sourcePage);
-    if (preferredTime) reportNamedEvent('call_time_selected', { source_page: sourcePage.split('?')[0] });
+    if (typeof data.inquiry_id === 'string' && data.inquiry_id) setInquiryId(data.inquiry_id);
+    else if (typeof data.reference === 'string' && data.reference) setInquiryId(data.reference);
+    if (Number.isInteger(data.crm_receipt_id)) setFubPersonId(data.crm_receipt_id);
+    finishInquiry('valuation:' + sourcePage);
     reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area, inquiry_path: 'valuation' });
+    return data;
+  }
+
+  async function saveCallTime(preferredTime: string) {
+    if (!inquiryId) throw new Error('The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
+    const response = await fetch('/api/leads/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        action: 'update_call_time',
+        inquiry_id: inquiryId,
+        fubPersonId,
+        preferredTime,
+        name: firstName,
+        email,
+        phone,
+        consent: true,
+        sourcePage,
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok || data.ok === false) throw new Error(data.error || 'The time was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
+    reportNamedEvent('call_time_selected', { source_page: sourcePage.split('?')[0] });
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -232,7 +259,7 @@ export function ValuationForm({
     setPending(true);
     setStatus(null);
     try {
-      await sendLead('');
+      await sendLead();
       setStep(3);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The request was not saved. Call ' + WEBSITE_PHONE_DISPLAY + ' or email info@primebrokerage.ca.');
@@ -249,7 +276,7 @@ export function ValuationForm({
     setPending(true);
     setStatus(null);
     try {
-      await sendLead(value);
+      await saveCallTime(value);
       setBooked(value);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The time was not saved. Call ' + WEBSITE_PHONE_DISPLAY + '.');
@@ -303,7 +330,7 @@ export function ValuationForm({
       ) : null}
       {step === 1 && intro ? (
         <div className="value-block">
-          <p>A PRIME specialist prepares your value within one business day.</p>
+          <p>{VALUE_RANGE_PROMISE}</p>
           <p>Free, with no obligation.</p>
         </div>
       ) : null}
@@ -336,7 +363,7 @@ export function ValuationForm({
                   aria-controls="address-suggestions"
                   value={address}
                   maxLength={240}
-                  placeholder="123 Main Street, London, ON"
+                  placeholder="Street address, town or city"
                   onChange={event => { setAddress(event.target.value); setSuggestOpen(true); }}
                   onFocus={() => setSuggestOpen(true)}
                 />
@@ -394,7 +421,7 @@ export function ValuationForm({
           <p className="form-note">We never sell your information. Serving sellers across London, Middlesex, Elgin, Oxford, Perth, Huron, Lambton Shores, and Southwestern Ontario.</p>
           {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send me my value range'}</button>
-          <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
+          <p className="what-next">{VALUE_RANGE_PROMISE}</p>
         </form>
         </>
       )}

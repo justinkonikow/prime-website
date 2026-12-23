@@ -18,6 +18,7 @@ export default function ContactPage() {
         <p><a href={'sms:' + WEBSITE_PHONE_TEL}>Text PRIME</a></p>
         <p><a href="mailto:info@primebrokerage.ca">Email info@primebrokerage.ca</a></p>
         <p>302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
+        <p>Serving Southwestern Ontario</p>
       </div>
       <p className="contact-consult" id="consult">
         <a className="button" href={'tel:' + WEBSITE_PHONE_TEL}>Book a 15-minute call</a>

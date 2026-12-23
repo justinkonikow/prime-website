@@ -97,7 +97,7 @@ test('thank-you copy drops the automatic products and the curious session link',
   assert.match(thanks, /path === 'soon' \|\| path === 'plan'/);
   assert.match(form, /Request this time/);
   assert.match(form, /Thanks, we&apos;ve got your request\./);
-  assert.equal(VALUE_RANGE_PROMISE, 'A PRIME specialist will email your value range within one business day.');
+  assert.equal(VALUE_RANGE_PROMISE, 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.');
 });
 
 test('the review line is mounted once on the home page', async () => {

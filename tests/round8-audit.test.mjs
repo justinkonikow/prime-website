@@ -174,10 +174,10 @@ test('round 8 visitor copy stays on the decided words', async () => {
   assert.match(form, /Request this time/);
   assert.match(form, /call_time_selected/);
   assert.doesNotMatch(form, /session-step/);
-  assert.match(form, /A PRIME specialist prepares your value within one business day/);
+  assert.match(form, /VALUE_RANGE_PROMISE/);
   assert.match(form, /\{VALUE_RANGE_PROMISE\}/);
   const offer = await fs.readFile('lib/seller-copy.mjs', 'utf8');
-  assert.match(offer, /A PRIME specialist will email your value range within one business day/);
+  assert.match(offer, /A PRIME local specialist is reviewing your home now and will reach out shortly with your value range/);
   assert.match(offer, /A proper opinion of value/);
   assert.match(offer, /Your pricing strategy/);
   assert.match(offer, /Your timeline and net proceeds estimate/);

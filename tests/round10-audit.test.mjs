@@ -106,7 +106,7 @@ test('curious thank-you offers the area watch and the office phone, and soon doe
   assert.match(thanks, /\{SESSION_FOLLOW_UP\}/);
   assert.match(thanks, /\{PICKER_NOTE\}/);
   assert.doesNotMatch(thanks, /call you today|business morning|first thing the next/);
-  assert.equal(SESSION_FOLLOW_UP, 'A PRIME specialist will call you and email your value range within one business day.');
+  assert.equal(SESSION_FOLLOW_UP, 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.');
   assert.equal(PICKER_NOTE, "No time works? We'll email your value range either way.");
   assert.equal(areaWatchHref('London'), '/london/#area-alert');
   assert.equal(areaWatchHref('Exeter'), '/exeter/#area-alert');
@@ -136,7 +136,8 @@ test('curious thank-you offers the area watch and the office phone, and soon doe
     sourcePage: '/home-valuation/',
   }, { SITE_ORIGIN: 'https://prototype.primebrokerage.ca' });
   assert.match(soon.text, new RegExp(SESSION_FOLLOW_UP.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.equal((soon.text.match(/within one business day/g) || []).length, 1);
+  assert.equal((soon.text.match(/within one business day/g) || []).length, 0);
+  assert.match(soon.text, /will reach out shortly with your value range/);
   assert.doesNotMatch(soon.text, /call you today|business morning|first thing the next/);
 });
 

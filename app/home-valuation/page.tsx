@@ -38,7 +38,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
           <h2>What happens next</h2>
           <p>A PRIME specialist reviews the property, recent comparable sales, and what is competing with it today.</p>
           <ul>
-            <li>{preview ? 'Your range arrives by email from a PRIME specialist.' : 'Your range arrives by email within one business day.'}</li>
+            <li>{preview ? 'Your range arrives by email from a PRIME specialist.' : 'A PRIME local specialist is reviewing your home now and will reach out shortly with your value range.'}</li>
             <li>You can ask for a call if you want the full picture.</li>
             <li>There is no obligation to list.</li>
           </ul>
