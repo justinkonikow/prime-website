@@ -101,7 +101,7 @@ test('curious thank-you offers the area watch and the office phone, and soon doe
   const form = await fs.readFile('components/ValuationForm.tsx', 'utf8');
   const thanks = form.slice(form.indexOf('if (step === 3)'), form.indexOf('valuation-steps'));
   assert.match(thanks, /Ask PRIME to watch this area/);
-  assert.match(thanks, /areaWatchHref\(draft\.area \|\| initialArea\)/);
+  assert.match(thanks, /curiousWatchHref\(draft\.area \|\| initialArea\)/);
   assert.match(thanks, /tel:' \+ WEBSITE_PHONE_TEL/);
   assert.match(thanks, /\{SESSION_FOLLOW_UP\}/);
   assert.match(thanks, /\{PICKER_NOTE\}/);

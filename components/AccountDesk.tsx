@@ -3,8 +3,10 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { reportNamedEvent } from './report-lead';
 import { finishInquiry, inquiryFields } from './inquiry-fields';
+import { competingBrokerageEmail, VOW_BROKERAGE_BLOCK_MESSAGE } from '../lib/vow-access.mjs';
 
 type Preview = '' | 'signup' | 'terms' | 'welcome';
+type AccountTab = 'create' | 'signin';
 
 const TERMS_PREVIEW = 'PRIME terms of use. You are a consumer who is genuinely interested in buying, selling or leasing property. Listing information is for your personal use. This is not a representation agreement.';
 
@@ -13,17 +15,21 @@ export function AccountDesk({
   area = '',
   asset = '',
   sourcePage = '/account/',
+  initialTab = 'create',
 }: {
   preview?: Preview;
   area?: string;
   asset?: string;
   sourcePage?: string;
+  initialTab?: AccountTab;
 }) {
+  const [tab, setTab] = useState<AccountTab>(preview ? 'create' : initialTab);
   const [step, setStep] = useState<'signup' | 'terms' | 'welcome' | 'check'>(preview === 'welcome' ? 'welcome' : preview === 'terms' ? 'terms' : 'signup');
   const [terms] = useState(preview === 'terms' ? TERMS_PREVIEW : '');
   const [receipt, setReceipt] = useState(preview ? 'preview' : '');
   const [status, setStatus] = useState('');
   const [pending, setPending] = useState(false);
+  const [emailHint, setEmailHint] = useState('');
 
   useEffect(() => {
     if (preview) return;
@@ -47,6 +53,21 @@ export function AccountDesk({
     window.history.replaceState(null, '', window.location.pathname);
   }, [preview]);
 
+  function chooseTab(next: AccountTab) {
+    setTab(next);
+    setStatus('');
+    if (preview || typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (next === 'signin') url.searchParams.set('mode', 'signin');
+    else url.searchParams.delete('mode');
+    url.searchParams.delete('tab');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+
+  function warnBrokerageEmail(value: string) {
+    setEmailHint(competingBrokerageEmail(value) ? VOW_BROKERAGE_BLOCK_MESSAGE : '');
+  }
+
   async function recordTerms() {
     if (preview) {
       setReceipt('preview');
@@ -68,6 +89,12 @@ export function AccountDesk({
       return;
     }
     const form = new FormData(event.currentTarget);
+    const email = String(form.get('email') || '');
+    if (competingBrokerageEmail(email)) {
+      setEmailHint(VOW_BROKERAGE_BLOCK_MESSAGE);
+      setStatus(VOW_BROKERAGE_BLOCK_MESSAGE);
+      return;
+    }
     let termsReceipt = receipt;
     if (!termsReceipt) {
       try {
@@ -120,8 +147,8 @@ export function AccountDesk({
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'The account was not created.');
       finishInquiry(formKey);
-      const email = String(form.get('email') || '').trim().toLowerCase();
-      const teamAccount = email.endsWith('@primebrokerage.ca');
+      const created = String(form.get('email') || '').trim().toLowerCase();
+      const teamAccount = created.endsWith('@primebrokerage.ca');
       if (!preview && !teamAccount) reportNamedEvent('sign_up', { source_page: '/account/' });
       setStep('check');
     } catch (error) {
@@ -184,40 +211,65 @@ export function AccountDesk({
   }
 
   return (
-    <div className="account-desk" data-account-preview={preview || undefined}>
-      <h1>Create a free account</h1>
-      <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
-      <p><a href="/alerts/">Watch a search</a></p>
-      {step === 'terms' ? (
-        <section className="account-terms" data-account-step="terms">
-          <h2>VOW terms of use</h2>
-          <pre>{terms}</pre>
-          <button type="button" onClick={() => setStep('signup')}>Back to sign up</button>
-        </section>
-      ) : null}
-      <h2>Sign in with a one-time email link</h2>
-      <MagicLink preview={preview !== ''} />
-      <h2>New account</h2>
-      <form className="inquiry-form" onSubmit={register}>
-        <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
-        <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} defaultValue={preview ? 'preview@example.invalid' : ''} /></label>
-        <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
-        <p>Choose a password of 8 to 128 characters. We email a link to confirm your address.</p>
-        <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
-        <fieldset className="consent-block">
-          <legend>Required agreements</legend>
-          <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
-          <label className="check" htmlFor="accept-terms"><input id="accept-terms" name="terms" type="checkbox" value="yes" required={preview === ''} /><span>Accept Terms of Service</span></label>
-          <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
-          <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
-          <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>
-          <label className="check"><input name="consumerAttestation" type="checkbox" value="yes" required={preview === ''} /><span>I confirm I am a consumer looking to buy or sell real estate for personal use, not a competing real estate licensee scraping data, and I agree to the VOW Terms of Use.</span></label>
-        </fieldset>
-        <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
-        <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create free account'}</button>
-        <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
-        {status ? <p role="status">{status}</p> : null}
-      </form>
+    <div className="account-desk" data-account-preview={preview || undefined} data-account-tab={tab}>
+      <div className="account-tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="account-tab-create" aria-controls="account-panel-create" aria-selected={tab === 'create'} className={tab === 'create' ? 'is-current' : ''} onClick={() => chooseTab('create')}>Create free account</button>
+        <button type="button" role="tab" id="account-tab-signin" aria-controls="account-panel-signin" aria-selected={tab === 'signin'} className={tab === 'signin' ? 'is-current' : ''} onClick={() => chooseTab('signin')}>Sign in</button>
+      </div>
+      {tab === 'signin' ? (
+        <div id="account-panel-signin" role="tabpanel" aria-labelledby="account-tab-signin">
+          <h1>Sign in to your account</h1>
+          <p>Returning home buyers and sellers, and PRIME team members with a @primebrokerage.ca email, both sign in here with their email. There is no separate portal.</p>
+          <h2>Sign in with a one-time email link</h2>
+          <MagicLink preview={preview !== ''} />
+        </div>
+      ) : (
+        <div id="account-panel-create" role="tabpanel" aria-labelledby="account-tab-create">
+          <h1>Create a free account</h1>
+          <p>See sold prices nearby and save homes. Active listings stay open without an account.</p>
+          <p><a href="/alerts/">Watch a search</a></p>
+          {step === 'terms' ? (
+            <section className="account-terms" data-account-step="terms">
+              <h2>VOW terms of use</h2>
+              <pre>{terms}</pre>
+              <button type="button" onClick={() => setStep('signup')}>Back to sign up</button>
+            </section>
+          ) : null}
+          <h2>New account</h2>
+          <form className="inquiry-form" onSubmit={register}>
+            <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} defaultValue={preview ? 'Preview' : ''} /></label>
+            <label className="field"><span>Email</span>
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                maxLength={254}
+                defaultValue={preview ? 'preview@example.invalid' : ''}
+                onInput={event => warnBrokerageEmail(event.currentTarget.value)}
+                onBlur={event => warnBrokerageEmail(event.currentTarget.value)}
+              />
+            </label>
+            {emailHint ? <p className="account-email-hint" role="status">{emailHint}</p> : null}
+            <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
+            <p>Choose a password of 8 to 128 characters. We email a link to confirm your address.</p>
+            <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
+            <fieldset className="consent-block">
+              <legend>Required agreements</legend>
+              <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
+              <label className="check" htmlFor="accept-terms"><input id="accept-terms" name="terms" type="checkbox" value="yes" required={preview === ''} /><span>Accept Terms of Service</span></label>
+              <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
+              <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
+              <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>
+              <label className="check"><input name="consumerAttestation" type="checkbox" value="yes" required={preview === ''} /><span>I confirm I am a consumer looking to buy or sell real estate for personal use, not a competing real estate licensee scraping data, and I agree to the VOW Terms of Use.</span></label>
+            </fieldset>
+            <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
+            <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create free account'}</button>
+            <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>
+            {status ? <p role="status">{status}</p> : null}
+          </form>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 import {
   BUYER_CONSENT,
@@ -13,8 +13,10 @@ import {
   VALUE_RANGE_PROMISE,
   valuationType,
 } from '../lib/seller-copy.mjs';
-import { areaWatchHref } from '../lib/area-watch.mjs';
 import { callWindows } from '../lib/call-times.mjs';
+import { phoneError } from '../lib/phone.mjs';
+import { sellerAsset, sellerAssetClass } from '../lib/seller-asset.mjs';
+import { curiousWatchHref, sellerCity } from '../lib/seller-town.mjs';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 import { finishInquiry, inquiryFields } from './inquiry-fields';
 
@@ -31,12 +33,6 @@ const PLATFORM_CLASS: Record<string, string> = {
   other: 'residential',
 };
 
-function assetFor(type: string) {
-  if (type === 'farm') return 'farm';
-  if (type === 'commercial') return 'commercial';
-  if (type === 'cottage') return 'recreational';
-  return 'residential';
-}
 
 function SessionOffer() {
   return (
@@ -120,6 +116,10 @@ export function ValuationForm({
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [rural, setRural] = useState(false);
+  const [lot, setLot] = useState('');
+  const [concession, setConcession] = useState('');
+  const [township, setTownship] = useState('');
+  const [propertyType, setPropertyType] = useState(starting);
   const carried = initialAddress.trim().slice(0, 160);
   const [address, setAddress] = useState(preview ? 'Sample property, Southwestern Ontario' : carried);
   const [suggestOpen, setSuggestOpen] = useState(false);
@@ -134,7 +134,8 @@ export function ValuationForm({
   const [draft, setDraft] = useState({
     address: preview ? 'Sample property, Southwestern Ontario' : carried,
     assetClass: starting,
-    area: initialArea,
+    area: sellerCity(preview ? 'Sample property, Southwestern Ontario' : carried, initialArea),
+      platformClass: PLATFORM_CLASS[starting] || sellerAssetClass(starting),
   });
   const query = address.trim().toLowerCase();
   const suggestions = query.length >= 2
@@ -142,21 +143,41 @@ export function ValuationForm({
     : [];
   const phoneRequired = timeline === '0-3' || timeline === '3-12';
 
+  function goBack() {
+    setStatus(null);
+    setStep(1);
+  }
+
+  useEffect(() => {
+    if (step !== 2 || typeof window === 'undefined') return;
+    const form = document.querySelector('[data-step="2"]');
+    form?.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }, [step]);
+
   function remember(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const lot = String(form.get('lot') || '').trim();
-    const concession = String(form.get('concession') || '').trim();
-    const township = String(form.get('township') || '').trim();
+    const nextLot = String(form.get('lot') || lot).trim();
+    const nextConcession = String(form.get('concession') || concession).trim();
+    const nextTownship = String(form.get('township') || township).trim();
     const street = String(form.get('address') || address).trim();
     const nextAddress = rural
-      ? ['Lot ' + lot, concession ? 'Concession ' + concession : '', township].filter(Boolean).join(', ')
+      ? ['Lot ' + nextLot, nextConcession ? 'Concession ' + nextConcession : '', nextTownship].filter(Boolean).join(', ')
       : street;
+    const nextType = String(form.get('assetClass') || propertyType || starting);
+    const nextArea = rural
+      ? sellerCity(nextTownship || nextAddress, String(form.get('area') || initialArea))
+      : sellerCity(nextAddress, initialArea);
     const next = {
       address: nextAddress,
-      assetClass: String(form.get('assetClass') || starting),
-      area: String(form.get('area') || initialArea),
+      assetClass: nextType,
+      area: nextArea,
+      platformClass: PLATFORM_CLASS[nextType] || sellerAssetClass(nextType),
     };
+    setLot(nextLot);
+    setConcession(nextConcession);
+    setTownship(nextTownship);
+    setPropertyType(nextType);
     setDraft(next);
     setAddress(nextAddress);
     if (!preview) {
@@ -167,7 +188,7 @@ export function ValuationForm({
           type: 'valuation_start',
           sourcePage,
           area: next.area,
-          assetClass: PLATFORM_CLASS[next.assetClass] || 'residential',
+          assetClass: next.platformClass,
         }),
       }).catch(() => {});
     }
@@ -180,7 +201,7 @@ export function ValuationForm({
       sourcePage,
       inquiry_path: 'valuation',
       city: draft.area,
-      assetClass: 'residential',
+      assetClass: draft.platformClass,
       kind: 'walkthrough',
       intent: 'sell',
     });
@@ -196,8 +217,8 @@ export function ValuationForm({
         message: notes,
         intent: 'sell',
         kind: 'walkthrough',
-        asset: assetFor(draft.assetClass),
-        assetClass: 'seller',
+        asset: sellerAsset(draft.assetClass),
+        assetClass: draft.platformClass,
         subject: 'Home value',
         sourcePage: tracking.sourcePage,
         timeline,
@@ -215,7 +236,7 @@ export function ValuationForm({
     else if (typeof data.reference === 'string' && data.reference) setInquiryId(data.reference);
     if (Number.isInteger(data.crm_receipt_id)) setFubPersonId(data.crm_receipt_id);
     finishInquiry('valuation:' + sourcePage);
-    reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: 'seller', area: draft.area, inquiry_path: 'valuation' });
+    reportConfirmedLead(data, { lead_type: 'valuation', source_page: sourcePage, asset_class: draft.platformClass, area: draft.area, inquiry_path: 'valuation' });
     return data;
   }
 
@@ -245,6 +266,11 @@ export function ValuationForm({
     event.preventDefault();
     if (!timeline) {
       setStatus('Please choose when you are thinking of moving.');
+      return;
+    }
+    const phoneIssue = phoneError(phone, { required: phoneRequired });
+    if (phoneIssue) {
+      setStatus(phoneIssue);
       return;
     }
     if (preview) {
@@ -303,7 +329,7 @@ export function ValuationForm({
         {path === 'plan' ? <p>Choose a time that works for your call. A PRIME specialist will confirm by email.</p> : null}
         {path === 'curious' ? (
           <p>
-            <a href={areaWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>
+            <a href={curiousWatchHref(draft.area || initialArea)}>Ask PRIME to watch this area</a>
             {' or call '}
             <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a>.
           </p>
@@ -335,16 +361,20 @@ export function ValuationForm({
         </div>
       ) : null}
       <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
-        <span className={step > 1 ? 'is-done' : 'is-current'}>1. About the property</span>
+        {step === 2 ? (
+          <button type="button" className="is-done" onClick={goBack}>1. About the property</button>
+        ) : (
+          <span className="is-current">1. About the property</span>
+        )}
         <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
       </div>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>
           {rural ? (
             <>
-              <label className="field"><span>Lot</span><input name="lot" required maxLength={40} /></label>
-              <label className="field"><span>Concession</span><input name="concession" required maxLength={40} /></label>
-              <label className="field"><span>Township</span><input name="township" required maxLength={80} /></label>
+              <label className="field"><span>Lot</span><input name="lot" required maxLength={40} value={lot} onChange={event => setLot(event.target.value)} /></label>
+              <label className="field"><span>Concession</span><input name="concession" required maxLength={40} value={concession} onChange={event => setConcession(event.target.value)} /></label>
+              <label className="field"><span>Township</span><input name="township" required maxLength={80} value={township} onChange={event => setTownship(event.target.value)} /></label>
               <label className="field"><span>Area</span>
                 <input name="area" defaultValue={draft.area} maxLength={120} />
               </label>
@@ -378,11 +408,11 @@ export function ValuationForm({
                 </ul>
               ) : null}
               <button type="button" className="rural-toggle" onClick={() => setRural(true)}>Rural lot without a street address?</button>
-              <input type="hidden" name="area" value={draft.area} />
+              <input type="hidden" name="area" value={sellerCity(address, initialArea)} />
             </div>
           )}
           <label className="field"><span>Property type</span>
-            <select name="assetClass" defaultValue={draft.assetClass}>
+            <select name="assetClass" value={propertyType} onChange={event => setPropertyType(event.target.value)}>
               {PROPERTY_TYPES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
             </select>
           </label>
@@ -392,6 +422,10 @@ export function ValuationForm({
       ) : (
         <>
         <form className="inquiry-form" onSubmit={submit}>
+          <p className="valuation-back-row">
+            <button type="button" className="valuation-back" onClick={goBack}>Back</button>
+            <button type="button" className="valuation-edit-address" onClick={goBack}>Edit address</button>
+          </p>
           <p>{draft.address}</p>
           <fieldset>
             <legend>When are you thinking of moving?</legend>
@@ -409,7 +443,7 @@ export function ValuationForm({
             <input name="email" type="email" required autoComplete="email" maxLength={254} value={email} onChange={event => setEmail(event.target.value)} />
           </label>
           <label className="field"><span>Mobile phone{phoneRequired ? '' : ' (optional)'}</span>
-            <input name="phone" type="tel" required={phoneRequired} autoComplete="tel" maxLength={40} value={phone} onChange={event => setPhone(event.target.value)} />
+            <input name="phone" type="tel" required={phoneRequired} autoComplete="tel" maxLength={40} inputMode="tel" value={phone} onChange={event => setPhone(event.target.value)} onBlur={event => { const issue = phoneError(event.currentTarget.value); if (issue) setStatus(issue); }} />
           </label>
           <label className="field"><span>Anything we should know?</span>
             <textarea name="notes" rows={3} maxLength={2000} placeholder="Recent updates, acreage, lake frontage, rental income…" value={notes} onChange={event => setNotes(event.target.value)} />

@@ -478,7 +478,8 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .team-strip strong, .team-strip span { display: block; }
 .team-strip span { font-size: 12px; color: #3c4560; }
 .step-progress { display: flex; gap: 8px; margin: 0 0 12px; }
-.step-progress span { flex: 1; border-top: 3px solid #d7d3c8; padding-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7a99; }
+.step-progress span, .step-progress button { flex: 1; border: 0; border-top: 3px solid #d7d3c8; padding: 8px 0 0; background: none; text-align: left; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7a99; }
+.step-progress button { cursor: pointer; }
 .step-progress .is-current, .step-progress .is-done { border-top-color: #10173f; color: #10173f; }
 .thank-you { background: #fff; border: 1px solid #e3dfd6; padding: 20px; }
 .platform-notices.page, .valuation-page.page { min-height: 0; padding-top: 16px; padding-bottom: 32px; }
@@ -1110,7 +1111,8 @@ main.form-page.page .account-welcome {
   }
   main.lead-page.page .valuation-steps,
   main.lead-page.page .step-progress { margin-top: 8px; margin-bottom: 16px; }
-  main.lead-page.page .step-progress span { padding-top: 4px; font-size: 13px; line-height: 1.4; }
+  main.lead-page.page .step-progress span,
+  main.lead-page.page .step-progress button { padding-top: 4px; font-size: 13px; line-height: 1.4; }
   main.lead-page.page nav[aria-label="Breadcrumb"] ol { margin: 0 0 12px; align-items: center; }
   main.lead-page.page .account-desk,
   main.lead-page.page .account-welcome { padding: 0; }
@@ -1761,7 +1763,8 @@ body:has(.nav-links.open) .consent-banner { display: none; }
   .platform-hero.is-sellers + .platform-lead .seller-coverage { margin-bottom: 6px; font-size: 14px; line-height: 1.35; }
   .platform-hero.is-sellers + .platform-lead .valuation-steps { margin-top: 4px; }
   .platform-hero.is-sellers + .platform-lead .step-progress { margin-bottom: 8px; }
-  .platform-hero.is-sellers + .platform-lead .step-progress span { font-size: 11px; letter-spacing: 0.02em; }
+  .platform-hero.is-sellers + .platform-lead .step-progress span,
+  .platform-hero.is-sellers + .platform-lead .step-progress button { font-size: 11px; letter-spacing: 0.02em; }
   .platform-hero.is-sellers + .platform-lead .inquiry-form { gap: 10px; }
   .platform-lead { padding: 16px 20px 4px; }
   .agent-social { display: none !important; }
@@ -1980,5 +1983,70 @@ body:has(.nav-links.open) .consent-banner { display: none; }
     padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
     background: #fff;
   }
+}
+
+/* R59: full-width agent inquiry, account tabs, seller step 2 clearance. */
+.agent-card:has(.agent-ask[open]) {
+  grid-column: 1 / -1;
+}
+.agent-card:has(.agent-ask[open]) .inquiry-form,
+.agent-ask[open] .inquiry-form,
+.agent-ask[open] .inquiry-form .field,
+.agent-ask[open] .inquiry-form input,
+.agent-ask[open] .inquiry-form select,
+.agent-ask[open] .inquiry-form textarea,
+.agent-ask[open] .inquiry-form button {
+  width: 100%;
+  max-width: none;
+}
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.account-tabs button {
+  min-height: 44px;
+  border: 1px solid #d7d3c8;
+  background: #fff;
+  color: #10173f;
+  font-weight: 700;
+  cursor: pointer;
+}
+.account-tabs button.is-current,
+.account-tabs button[aria-selected="true"] {
+  background: #10173f;
+  color: #fff;
+  border-color: #10173f;
+}
+.account-email-hint {
+  margin: 0;
+  color: #8a3b12;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.valuation-back-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0;
+}
+.valuation-back,
+.valuation-edit-address {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #10173f;
+  background: #fff;
+  color: #10173f;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.has-consent-banner .valuation-steps[data-step="2"] {
+  padding-bottom: 180px;
+}
+body.has-consent-banner .valuation-steps[data-step="2"] input,
+body.has-consent-banner .valuation-steps[data-step="2"] textarea,
+body.has-consent-banner .valuation-steps[data-step="2"] button {
+  scroll-margin-bottom: 180px;
 }
 

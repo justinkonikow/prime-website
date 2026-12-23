@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { reportConfirmedLead, reportNamedEvent } from './report-lead';
 import { finishInquiry, inquiryFields } from './inquiry-fields';
+import { phoneError } from '../lib/phone.mjs';
 
 type Props = {
   sourcePage: string;
@@ -36,6 +37,11 @@ export function LeadForm({
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const phoneIssue = phoneError(form.get('phone'), { required: referral });
+    if (phoneIssue) {
+      setStatus(phoneIssue);
+      return;
+    }
     if (form.get('consent') !== 'yes') {
       setStatus('Please agree to be contacted about this inquiry.');
       return;
@@ -101,7 +107,7 @@ export function LeadForm({
     <form className="inquiry-form" onSubmit={onSubmit}>
       <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
       <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
-      <label className="field"><span>{referral ? 'Phone' : 'Phone (optional)'}</span><input name="phone" autoComplete="tel" maxLength={40} /></label>
+      <label className="field"><span>{referral ? 'Phone' : 'Phone (optional)'}</span><input name="phone" type="tel" required={referral} autoComplete="tel" maxLength={40} inputMode="tel" /></label>
       {referral ? (
         <>
           <label className="field"><span>Destination City/Province/Country</span><input name="city" required placeholder="e.g. Calgary, Alberta, Canada" maxLength={120} /></label>

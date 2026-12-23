@@ -211,7 +211,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             {MENU_PRIME.map(([href, label]) => (
               <Link className="nav-menu-link" key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>
             ))}
-            <Link className="nav-menu-account" href="/account" onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
+            <Link className="nav-menu-account" href={accountLabel === 'My account' ? '/account' : '/account/?mode=signin'} onClick={() => setOpen(false)}>{accountLabel === 'My account' ? 'My account' : 'Log in / Create account'}</Link>
           </div>
           <div className="nav-menu-actions">
             <Link className="btn btn--primary nav-menu-cta" href="/home-valuation/" onClick={() => setOpen(false)}>Book a Home Valuation</Link>
@@ -219,7 +219,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
             <a className="btn btn--secondary" href="mailto:info@primebrokerage.ca">Email</a>
           </div>
         </div>
-        <Link className="nav-account" href="/account">
+        <Link className="nav-account" href={accountLabel === 'My account' ? '/account' : '/account/?mode=signin'}>
           <span className="nav-account-full">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
           <span className="nav-account-short">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
         </Link>

@@ -454,6 +454,120 @@ async function main() {
         if (errors.length) throw new Error('account signup console error: ' + errors[0]);
       });
       await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const summary = page.locator('.agent-card .agent-ask summary').first();
+        if (!(await summary.count())) throw new Error('our-team agent inquiry summary missing at 390px');
+        await summary.click();
+        const width = await page.evaluate(() => {
+          const form = document.querySelector('.agent-card .agent-ask[open] form, .agent-card .agent-ask[open] .inquiry-form');
+          const field = form ? form.querySelector('input[name="name"], input, textarea') : null;
+          const card = document.querySelector('.agent-card:has(.agent-ask[open])');
+          return {
+            form: form ? form.getBoundingClientRect().width : 0,
+            field: field ? field.getBoundingClientRect().width : 0,
+            card: card ? card.getBoundingClientRect().width : 0,
+            open: Boolean(document.querySelector('.agent-ask[open]')),
+          };
+        });
+        if (!width.open) throw new Error('our-team agent inquiry did not open at 390px');
+        if (width.form < 320) throw new Error('our-team expanded inquiry form is narrower than 320px at 390px');
+        if (width.field < 320) throw new Error('our-team expanded inquiry field is narrower than 320px at 390px');
+        if (errors.length) throw new Error('our-team form width console error: ' + errors[0]);
+      }, 844);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/account/?mode=signin', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const signin = await page.evaluate(() => {
+          const heading = document.querySelector('.account-desk h1')?.textContent || '';
+          const tab = document.querySelector('#account-tab-signin');
+          const magic = [...document.querySelectorAll('button')].some(node => /Email me a sign-in link/.test(node.textContent || ''));
+          const helper = document.body.innerText;
+          return {
+            heading,
+            selected: tab ? tab.getAttribute('aria-selected') : '',
+            magic,
+            helper,
+            createHeading: /Create a free account/.test(heading),
+          };
+        });
+        if (signin.heading !== 'Sign in to your account') throw new Error('account sign-in tab heading missing for ?mode=signin');
+        if (signin.selected !== 'true') throw new Error('account Sign in tab is not selected for ?mode=signin');
+        if (!signin.magic) throw new Error('account sign-in tab is missing the one-time email link form');
+        if (!/primebrokerage\.ca/.test(signin.helper) || !/no separate portal/i.test(signin.helper)) {
+          throw new Error('account sign-in tab is missing the shared buyer, seller, and team sign-in note');
+        }
+        if (errors.length) throw new Error('account sign-in console error: ' + errors[0]);
+      }, 844);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.locator('input[name="address"]').fill('42 Main St, Bayfield, ON');
+        await page.locator('select[name="assetClass"]').selectOption('cottage');
+        await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+        await page.locator('.valuation-steps[data-step="2"]').waitFor();
+        const back = page.getByRole('button', { name: 'Back', exact: true });
+        if (!(await back.count())) throw new Error('sellers Step 2 is missing the Back button');
+        if (!(await page.getByRole('button', { name: 'Edit address' }).count())) throw new Error('sellers Step 2 is missing the Edit address button');
+        await back.click();
+        await page.locator('.valuation-steps[data-step="1"]').waitFor();
+        const restored = await page.evaluate(() => ({
+          address: document.querySelector('input[name="address"]')?.value || '',
+          type: document.querySelector('select[name="assetClass"]')?.value || '',
+        }));
+        if (restored.address !== '42 Main St, Bayfield, ON') throw new Error('sellers Back did not preserve the typed address');
+        if (restored.type !== 'cottage') throw new Error('sellers Back did not preserve the selected property type');
+        await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+        await page.locator('.valuation-steps[data-step="2"]').waitFor();
+        await page.locator('input[name="timeline"][value="curious"]').check();
+        await page.locator('input[name="firstName"]').fill('Preview');
+        await page.locator('input[name="email"]').fill('preview@example.invalid');
+        await page.locator('input[name="phone"]').fill('abc');
+        await page.locator('input[name="consent"]').check();
+        await page.getByRole('button', { name: 'Send me my value range' }).click();
+        const phoneAlert = await page.locator('[role="alert"]').allTextContents();
+        if (!phoneAlert.some(text => /10-digit phone number/.test(text))) {
+          throw new Error('sellers phone validation did not reject abc');
+        }
+        if (await page.locator('.thank-you').count()) throw new Error('sellers accepted an invalid phone number');
+        if (errors.length) throw new Error('sellers back and phone console error: ' + errors[0]);
+      }, 844);
+      for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 1024 }]) {
+        for (const route of ['/sellers/', '/home-valuation/']) {
+          await withPage(browser, viewport.width, async (page, errors) => {
+            await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+            await settle(page);
+            await page.locator('input[name="address"]').fill('42 Main St, Bayfield, ON');
+            await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+            await page.locator('.valuation-steps[data-step="2"]').waitFor();
+            const phone = page.locator('input[name="phone"]');
+            const notes = page.locator('textarea[name="notes"]');
+            await phone.scrollIntoViewIfNeeded();
+            await notes.scrollIntoViewIfNeeded();
+            const clearance = await page.evaluate(() => {
+              const box = node => {
+                if (!node) return null;
+                const rect = node.getBoundingClientRect();
+                return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+              };
+              const banner = document.querySelector('.consent-banner');
+              return {
+                banner: box(banner),
+                phone: box(document.querySelector('input[name="phone"]')),
+                notes: box(document.querySelector('textarea[name="notes"]')),
+                padding: getComputedStyle(document.querySelector('.valuation-steps[data-step="2"]')).paddingBottom,
+              };
+            });
+            const label = route + ' Step 2 at ' + viewport.width + 'x' + viewport.height;
+            if (!clearance.banner) throw new Error(label + ' cookie banner missing');
+            if (!clearance.phone || !clearance.notes) throw new Error(label + ' phone or notes field missing');
+            if (boxesIntersect(clearance.phone, clearance.banner)) throw new Error(label + ' phone field is covered by the cookie banner');
+            if (boxesIntersect(clearance.notes, clearance.banner)) throw new Error(label + ' notes field is covered by the cookie banner');
+            if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+          }, viewport.height);
+        }
+      }
+      await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);
         await page.locator('button.menu-toggle').click();

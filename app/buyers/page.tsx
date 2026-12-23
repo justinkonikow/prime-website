@@ -25,7 +25,7 @@ export default function BuyersPage() {
       <p>
         <Link className="button" href="/account/?intent=sold">Create free account</Link>
         {' '}
-        <Link className="button secondary" href="/account/">Log in</Link>
+        <Link className="button secondary" href="/account/?mode=signin">Log in</Link>
       </p>
       <p><Link href="/communities/">Browse communities</Link> · <Link href="/home-valuation/">What&apos;s my home worth?</Link></p>
       <p className="relocation-link"><Link href="/find-an-agent/">Moving outside our region? Tap into the PRIME Partner Referral Network -&gt;</Link></p>
