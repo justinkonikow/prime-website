@@ -634,7 +634,10 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
 .mortgage-down { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .mortgage-payment { font-size: 1.25rem; font-weight: 700; margin: 0; }
 .search-map-pins { position: absolute; width: 1px; height: 1px; overflow: hidden; }
-.search-map button { min-height: 44px; margin: 0 12px 12px; }
+.search-map > button,
+.search-map .search-this-area,
+.search-map .map-preview-close { min-height: 44px; margin: 0 12px 12px; }
+.maplibregl-ctrl button { min-height: 29px; width: 29px; height: 29px; margin: 0; padding: 0; }
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .area-card { display: grid; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e3dfd6; }
 .area-card img, .area-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #d7d3c8; display: block; }
@@ -675,8 +678,8 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
   .search-split { grid-template-columns: 1fr; }
   .search-split.is-list .search-map { display: none; }
   .search-split.is-map .search-list { display: none; }
-  .search-map { min-height: 70vh; }
-  .search-map-canvas { height: 70vh; }
+  .search-map { min-height: max(380px, 55dvh); }
+  .search-map-canvas { height: max(380px, 55dvh); min-height: 380px; }
   .area-filters-open, .area-type-chip { min-height: 44px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
   .area-type-chip { display: inline-flex; align-items: center; }
   .area-search { display: none; margin: 0; }
@@ -717,6 +720,30 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
   body.has-consent-banner main.lead-page textarea,
   body.has-consent-banner main.lead-page button[type="submit"] {
     scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+  .listings-browser.is-map .results-head { display: none; }
+  .listings-browser.is-map .search-map,
+  .listings-browser.is-map .search-map-canvas {
+    height: min(max(380px, 55dvh), calc(100dvh - 300px));
+    min-height: 380px;
+  }
+  body.has-consent-banner .listings-browser.is-map .search-map,
+  body.has-consent-banner .listings-browser.is-map .search-map-canvas {
+    height: min(max(380px, 48dvh), calc(100dvh - 430px));
+    min-height: 380px;
+  }
+  .listings-browser.is-map .map-preview {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+    max-height: none;
+    overflow: auto;
+    padding: 8px 10px;
+  }
+  .listings-browser.is-map .map-preview img,
+  .listings-browser.is-map .map-preview .map-preview-photo {
+    display: none;
   }
 }
 .site-chrome { position: sticky; top: 0; z-index: 120; background: #fff; }
@@ -790,7 +817,7 @@ p, .hc-lede, .page > p { font-size: var(--fs-body); line-height: 1.55; }
 .page { padding-block: var(--space-7); max-width: var(--container); }
 .page.narrow, .valuation-page.page { max-width: var(--container); margin-inline: auto; }
 .page.narrow .valuation-steps, .page.narrow .inquiry-form, .page.narrow form, .valuation-page .valuation-steps, .account-desk, .account-welcome { max-width: 640px; margin-left: 0; margin-right: auto; }
-.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle) {
+.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass) {
   min-height: 48px;
   padding: 0 24px;
   border-radius: 3px;
@@ -2048,5 +2075,25 @@ body.has-consent-banner .valuation-steps[data-step="2"] input,
 body.has-consent-banner .valuation-steps[data-step="2"] textarea,
 body.has-consent-banner .valuation-steps[data-step="2"] button {
   scroll-margin-bottom: 180px;
+}
+.listings-map-tools { display: none; }
+.map-view-toggle { display: none; }
+.search-map-canvas, .search-map { min-width: 0; max-width: 100%; }
+@media (max-width: 1023px) {
+  main.listings-page:has(.listings-browser.is-map),
+  main.page:has(.listings-browser.is-map) { padding-top: 8px; padding-bottom: 16px; }
+  main.page:has(.listings-browser.is-map) .eyebrow { margin-bottom: 0; }
+  main.page:has(.listings-browser.is-map) h1 { font-size: 1.35rem; line-height: 1.15; margin: 2px 0 8px; }
+  .listings-browser.is-map .listings-map-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
+  .listings-browser.is-map .listings-filters button.listings-filters-toggle { display: inline-flex !important; }
+  .listings-browser.is-map .map-view-toggle { display: inline-flex; }
+  .listings-browser.is-map .listings-filter-panel { display: none !important; }
+  .listings-browser.is-map .listings-filter-panel.is-open { display: grid !important; }
+  .listings-browser.is-map .results-head { margin: 8px 0; }
+  .listings-browser.is-map .results-head > p { display: none; }
+  .listings-browser.is-map .results-head .view-toggle { display: none; }
+  .listings-browser.is-map .watch-search { display: none; }
+  .listings-browser.is-map .search-map { min-height: max(380px, 55dvh); }
+  .listings-browser.is-map .search-map-canvas { height: max(380px, 55dvh); min-height: 380px; }
 }
 

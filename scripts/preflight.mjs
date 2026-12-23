@@ -49,6 +49,12 @@ async function withPage(browser, width, fn, height) {
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
   });
+  await page.addInitScript(() => {
+    window.__primeCsp = [];
+    document.addEventListener('securitypolicyviolation', event => {
+      window.__primeCsp.push(String(event.violatedDirective || '') + ' ' + String(event.blockedURI || ''));
+    });
+  });
   try {
     await fn(page, errors);
   } finally {
@@ -182,6 +188,101 @@ async function assertSearchFlows(page) {
 
 function boxesIntersect(a, b) {
   return Boolean(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+}
+
+async function assertMapSearchEntryLinks(page) {
+  await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  const homeHrefs = await page.locator('a', { hasText: 'Map Search' }).evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || ''));
+  if (!homeHrefs.length || homeHrefs.some(href => !href.includes('/listings/') || !href.includes('view=map'))) {
+    throw new Error('homepage Map Search does not open the listings map');
+  }
+  await page.goto(BASE + '/buyers/', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  const buyerHrefs = await page.locator('a', { hasText: 'Map Search' }).evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || ''));
+  if (!buyerHrefs.length || buyerHrefs.some(href => !href.includes('/listings/') || !href.includes('view=map'))) {
+    throw new Error('buyers Map Search does not open the listings map');
+  }
+}
+
+async function assertMapSearch(page, errors, viewport, entry) {
+  const label = entry + ' at ' + viewport.width + 'x' + viewport.height;
+  const response = await page.goto(BASE + entry, { waitUntil: 'domcontentloaded' });
+  if (!response || response.status() >= 400) throw new Error(label + ' returned ' + (response && response.status()));
+  await page.waitForURL(/\/listings\/?\?.*view=map/);
+  await settle(page);
+  await page.waitForSelector('[data-map-canvas][data-map-ready="true"]', { timeout: 20000 });
+  await page.waitForFunction(() => {
+    const host = document.querySelector('[data-map-canvas]');
+    const map = host && host.__primeMap;
+    if (!map || !map.loaded()) return false;
+    const tiles = map.getSource('protomaps') || map.getSource('fallback');
+    const pins = map.queryRenderedFeatures({ layers: ['pins', 'clusters', 'pin-hit'] });
+    return Boolean(tiles && pins.length);
+  }, null, { timeout: 20000 });
+  const metrics = await page.evaluate(() => {
+    const box = node => {
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return { width: rect.width, height: rect.height, top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+    };
+    const host = document.querySelector('[data-map-canvas]');
+    const canvas = document.querySelector('.maplibregl-canvas, canvas');
+    const map = host && host.__primeMap;
+    const features = map ? map.queryRenderedFeatures({ layers: ['pins', 'clusters', 'pin-hit'] }) : [];
+    const marker = features[0] && map ? map.project(features[0].geometry.coordinates) : null;
+    const hostBox = box(host);
+    return {
+      host: hostBox,
+      canvas: box(canvas),
+      panel: box(document.querySelector('[data-map-panel]')),
+      toggle: box([...document.querySelectorAll('.view-toggle')].find(node => node.getBoundingClientRect().width > 0) || null),
+      search: box(document.querySelector('input[aria-label="Search listings"]')),
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 0.5,
+      markerCount: features.length,
+      marker: marker && hostBox ? { x: hostBox.left + marker.x, y: hostBox.top + marker.y } : null,
+      style: host && host.getAttribute('data-map-style'),
+      csp: window.__primeCsp || [],
+      canvasInView: Boolean(hostBox && hostBox.bottom > 0 && hostBox.top < window.innerHeight && hostBox.height > 0),
+    };
+  });
+  const minHeight = viewport.width <= 390 ? 300 : 300;
+  if (!metrics.host || metrics.host.height < minHeight) throw new Error(label + ' map container height is ' + (metrics.host && metrics.host.height));
+  if (!metrics.host || metrics.host.width < 320) throw new Error(label + ' map container width is ' + (metrics.host && metrics.host.width));
+  if (!metrics.canvas || metrics.canvas.height < minHeight || metrics.canvas.width < 320) {
+    throw new Error(label + ' map canvas is missing a visible box');
+  }
+  if (!metrics.markerCount) throw new Error(label + ' rendered no synthetic listing pins');
+  if (!metrics.style) throw new Error(label + ' map style did not mount');
+  if (viewport.width <= 390 && !metrics.canvasInView) throw new Error(label + ' map is not visible in the phone viewport');
+  if (metrics.overflow) throw new Error(label + ' has horizontal overflow');
+  if (!metrics.search || metrics.search.width < 120) throw new Error(label + ' search control is missing');
+  if (!metrics.toggle || metrics.toggle.width < 80) throw new Error(label + ' Map/List toggle is missing');
+  if (metrics.csp.length) throw new Error(label + ' CSP violation: ' + metrics.csp[0]);
+  if (viewport.width <= 390) {
+    if (!metrics.marker) throw new Error(label + ' pin coordinates are missing');
+    await page.mouse.click(metrics.marker.x, metrics.marker.y);
+    await page.waitForSelector('.map-preview', { timeout: 5000 });
+    const preview = await page.locator('.map-preview').innerText();
+    if (!/Synthetic|Fixture Avenue|Synthetic Street/.test(preview)) {
+      throw new Error(label + ' pin tap did not open a synthetic listing preview');
+    }
+    const previewBox = await page.locator('.map-preview').boundingBox();
+    if (!previewBox || previewBox.height < 80 || previewBox.width < 200) {
+      throw new Error(label + ' listing preview card is not visible');
+    }
+    if (previewBox.y < 0 || previewBox.y + previewBox.height > viewport.height + 1) {
+      throw new Error(label + ' listing preview card is outside the phone viewport');
+    }
+    const bannerBox = await page.locator('.consent-banner').boundingBox();
+    if (bannerBox && boxesIntersect(
+      { left: previewBox.x, right: previewBox.x + previewBox.width, top: previewBox.y, bottom: previewBox.y + previewBox.height },
+      { left: bannerBox.x, right: bannerBox.x + bannerBox.width, top: bannerBox.y, bottom: bannerBox.y + bannerBox.height },
+    )) {
+      throw new Error(label + ' listing preview card is covered by the cookie banner');
+    }
+  }
+  if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
 }
 
 async function assertConsentGeometry(browser) {
@@ -319,6 +420,27 @@ async function main() {
         await assertSearchFlows(page);
         if (errors.length) throw new Error('listings search flow console error: ' + errors[0]);
       });
+      await withPage(browser, 390, async (page, errors) => {
+        await assertMapSearchEntryLinks(page);
+        if (errors.length) throw new Error('map search entry links console error: ' + errors[0]);
+      }, 844);
+      for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 1024 }, { width: 1280, height: 800 }]) {
+        for (const entry of ['/listings/?view=map', '/map-search/']) {
+          await withPage(browser, viewport.width, async (page, errors) => {
+            await assertMapSearch(page, errors, viewport, entry);
+          }, viewport.height);
+        }
+      }
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.locator('button.menu-toggle').click();
+        const menuHref = await page.locator('.nav-links.open a', { hasText: 'Map Search' }).getAttribute('href');
+        if (!menuHref || !menuHref.includes('view=map')) throw new Error('mobile menu Map Search does not open the listings map');
+        await page.locator('.nav-links.open a', { hasText: 'Map Search' }).click();
+        await page.waitForURL(/view=map/);
+        await assertMapSearch(page, errors, { width: 390, height: 844 }, '/listings/?view=map');
+      }, 844);
       await withPage(browser, 1280, async (page, errors) => {
         await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
         await settle(page);

@@ -65,6 +65,7 @@ function PreviewPhoto({ id, photo }: { id: string; photo?: string | null }) {
       .catch(() => {});
     return () => { cancelled = true; };
   }, [id, src]);
+  if (!src && photo && photo.startsWith('/')) return <img src={photo} alt="" />;
   return src ? <img src={src} alt="" /> : <span className="map-preview-photo" aria-hidden="true" />;
 }
 
@@ -172,6 +173,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   function chooseView(next: 'list' | 'map') {
     setView(next);
     if (next === 'list') setPreviewId(null);
+    if (next === 'map') setFiltersOpen(false);
     writeUrl(action, filterParams(initial, next, viewportRef.current, areaBoundsFrom(initial)));
   }
 
@@ -228,7 +230,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   }
 
   return (
-    <>
+    <div className={view === 'map' ? 'listings-browser is-map' : 'listings-browser'} data-listings-view={view}>
       <div className="filter-tools">
       <form className="search-line listings-filters" action={action} method="get" onSubmit={submitSearch}>
         <div className="listings-search-row">
@@ -237,8 +239,14 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         </label>
         <button className="btn btn--primary" type="submit">Search</button>
         </div>
-        <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}>Filters</button>
-        <div className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
+        <div className="listings-map-tools">
+          <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>Filters</button>
+          <div className="view-toggle map-view-toggle" role="group" aria-label="Results view">
+            <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
+            <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
+          </div>
+        </div>
+        <div id="listings-filter-panel" className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
         <label>City
           <select aria-label="City / municipality / county" name="city" defaultValue={initial.city && initial.city !== 'All' ? initial.city : (primeOnly ? 'All Ontario' : 'London')}>
             {CITIES.map(city => <option key={city}>{city}</option>)}
@@ -364,7 +372,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
           ) : null}
         </div>
       )}
-    </>
+    </div>
   );
 }
 

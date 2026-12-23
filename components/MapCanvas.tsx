@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle } from '../lib/map-search.mjs';
+import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle, rasterFallbackStyle } from '../lib/map-search.mjs';
 
 export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string };
 export type MapBounds = { west: number; south: number; east: number; north: number };
@@ -47,6 +47,10 @@ export function MapCanvas({
   useEffect(() => {
     let map: any = null;
     let cancelled = false;
+    let observer: ResizeObserver | null = null;
+    const resize = () => {
+      if (mapRef.current) mapRef.current.resize();
+    };
     (async () => {
       const maplibregl = await import('maplibre-gl');
       const { Protocol } = await import('pmtiles');
@@ -56,75 +60,73 @@ export function MapCanvas({
       const saved = initialViewRef.current;
       const first = pinsRef.current[0];
       const start = saved || (fitPinsOnLoadRef.current && first ? { lng: first.lng, lat: first.lat, zoom: 10 } : LONDON_HOME_VIEW);
+      const style = await resolveMapStyle();
+      if (cancelled || !ref.current) return;
       map = new maplibregl.Map({
         container: ref.current,
-        style: activeMapStyle({ MAP_ORIGIN: window.location.origin }) as any,
+        style: style as any,
         center: [start.lng, start.lat],
         zoom: start.zoom,
         maxZoom: MAP_MAX_ZOOM,
         maxBounds: [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]],
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
-      map.on('load', () => {
+      let usedFallback = Boolean((style as { name?: string }).name === 'PRIME fallback map');
+      let listingsMounted = false;
+      const mountListings = () => {
         if (cancelled || !map) return;
-        map.addSource('listings', {
-          type: 'geojson',
-          data: featureCollection(pinsRef.current),
-          cluster: true,
-          clusterRadius: 48,
-          clusterMaxZoom: 14,
-        });
-        map.addLayer({
-          id: 'clusters',
-          type: 'circle',
-          source: 'listings',
-          filter: ['has', 'point_count'],
-          paint: { 'circle-color': '#10173f', 'circle-radius': 16, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
-        });
-        map.addLayer({
-          id: 'cluster-count',
-          type: 'symbol',
-          source: 'listings',
-          filter: ['has', 'point_count'],
-          layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-size': 12 },
-          paint: { 'text-color': '#ffffff' },
-        });
-        map.addLayer({
-          id: 'pins',
-          type: 'circle',
-          source: 'listings',
-          filter: ['!', ['has', 'point_count']],
-          paint: { 'circle-color': '#10173f', 'circle-radius': 7, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
-        });
-        map.on('click', 'pins', (event: any) => {
-          const id = event.features && event.features[0] && event.features[0].properties && event.features[0].properties.id;
-          if (id) onSelectRef.current(String(id));
-        });
-        map.on('click', 'clusters', (event: any) => {
-          const feature = event.features && event.features[0];
-          const source = map && map.getSource('listings');
-          const clusterId = feature && feature.properties && feature.properties.cluster_id;
-          if (!feature || clusterId == null || !source || !source.getClusterExpansionZoom) return;
-          source.getClusterExpansionZoom(clusterId, (error: unknown, zoom: number) => {
-            if (error || !feature.geometry || !feature.geometry.coordinates) return;
-            map && map.easeTo({ center: feature.geometry.coordinates, zoom });
-          });
-        });
-        map.on('moveend', () => {
-          if (!map) return;
-          reportMap(map, onBoundsRef.current, onViewportRef.current);
-          if (readyRef.current) onUserMoveRef.current?.();
-        });
+        if (listingsMounted && map.getSource('listings')) {
+          map.getSource('listings').setData(featureCollection(pinsRef.current));
+          map.resize();
+          return;
+        }
+        listingsMounted = true;
+        addListingLayers(map, pinsRef.current, onSelectRef.current);
         if (!saved && fitPinsOnLoadRef.current) fitPins(map, pinsRef.current);
         else if (saved) map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom });
+        map.resize();
         mapRef.current = map;
+        if (ref.current) {
+          (ref.current as any).__primeMap = map;
+          ref.current.setAttribute('data-map-ready', 'true');
+          ref.current.setAttribute('data-map-style', usedFallback ? 'fallback' : 'pmtiles');
+        }
         reportMap(map, onBoundsRef.current, onViewportRef.current);
         readyRef.current = true;
+      };
+      map.on('load', mountListings);
+      map.on('error', (event: any) => {
+        if (cancelled || usedFallback || !map) return;
+        const message = String(event && event.error && event.error.message || event && event.message || '');
+        if (map.isStyleLoaded() && map.getSource('protomaps') && !/pmtiles|failed to fetch|404|tile/i.test(message)) return;
+        usedFallback = true;
+        listingsMounted = false;
+        readyRef.current = false;
+        map.setStyle(rasterFallbackStyle() as any);
+        map.once('styledata', () => {
+          if (!cancelled && map && map.isStyleLoaded()) mountListings();
+        });
       });
+      map.on('moveend', () => {
+        if (!map || !readyRef.current) return;
+        reportMap(map, onBoundsRef.current, onViewportRef.current);
+        onUserMoveRef.current?.();
+      });
+      if (typeof ResizeObserver !== 'undefined' && ref.current) {
+        observer = new ResizeObserver(() => resize());
+        observer.observe(ref.current);
+      }
+      window.addEventListener('resize', resize);
     })();
     return () => {
       cancelled = true;
       readyRef.current = false;
+      window.removeEventListener('resize', resize);
+      if (observer) observer.disconnect();
+      if (ref.current) {
+        ref.current.removeAttribute('data-map-ready');
+        delete (ref.current as any).__primeMap;
+      }
       if (map) map.remove();
       mapRef.current = null;
     };
@@ -146,6 +148,76 @@ export function MapCanvas({
   }, [visible]);
 
   return <div ref={ref} className="search-map-canvas" data-map-canvas="true" />;
+}
+
+async function resolveMapStyle() {
+  const primary = activeMapStyle({ MAP_ORIGIN: window.location.origin });
+  try {
+    const response = await fetch('/api/map/tiles/', { headers: { Range: 'bytes=0-6' } });
+    if (response.ok || response.status === 206) return primary;
+  } catch {
+    /* token-free raster tiles keep the map visible */
+  }
+  return rasterFallbackStyle();
+}
+
+function addListingLayers(map: any, pins: MapPin[], onSelect: (id: string) => void) {
+  if (map.getSource('listings')) {
+    map.getSource('listings').setData(featureCollection(pins));
+    return;
+  }
+  map.addSource('listings', {
+    type: 'geojson',
+    data: featureCollection(pins),
+    cluster: true,
+    clusterRadius: 48,
+    clusterMaxZoom: 14,
+  });
+  map.addLayer({
+    id: 'clusters',
+    type: 'circle',
+    source: 'listings',
+    filter: ['has', 'point_count'],
+    paint: { 'circle-color': '#10173f', 'circle-radius': 18, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+  });
+  map.addLayer({
+    id: 'cluster-count',
+    type: 'symbol',
+    source: 'listings',
+    filter: ['has', 'point_count'],
+    layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['Noto Sans Regular'], 'text-size': 12 },
+    paint: { 'text-color': '#ffffff' },
+  });
+  map.addLayer({
+    id: 'pin-hit',
+    type: 'circle',
+    source: 'listings',
+    filter: ['!', ['has', 'point_count']],
+    paint: { 'circle-radius': 18, 'circle-opacity': 0 },
+  });
+  map.addLayer({
+    id: 'pins',
+    type: 'circle',
+    source: 'listings',
+    filter: ['!', ['has', 'point_count']],
+    paint: { 'circle-color': '#10173f', 'circle-radius': 8, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+  });
+  const openPin = (event: any) => {
+    const id = event.features && event.features[0] && event.features[0].properties && event.features[0].properties.id;
+    if (id) onSelect(String(id));
+  };
+  map.on('click', 'pins', openPin);
+  map.on('click', 'pin-hit', openPin);
+  map.on('click', 'clusters', (event: any) => {
+    const feature = event.features && event.features[0];
+    const source = map && map.getSource('listings');
+    const clusterId = feature && feature.properties && feature.properties.cluster_id;
+    if (!feature || clusterId == null || !source || !source.getClusterExpansionZoom) return;
+    source.getClusterExpansionZoom(clusterId, (error: unknown, zoom: number) => {
+      if (error || !feature.geometry || !feature.geometry.coordinates) return;
+      map && map.easeTo({ center: feature.geometry.coordinates, zoom });
+    });
+  });
 }
 
 function reportMap(map: any, onBounds: (bounds: MapBounds) => void, onViewport?: (view: MapView) => void) {

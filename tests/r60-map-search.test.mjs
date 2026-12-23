@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import test from 'node:test';
+import { activeListingQuery } from '../lib/active-listings.mjs';
+import { activeMapStyle, mapPins, rasterFallbackStyle } from '../lib/map-search.mjs';
+import { preflightSearch } from '../lib/preflight-fixtures.mjs';
+
+test('Map Search entry points open the listings map and keep a token-free basemap', async () => {
+  const home = await fs.readFile('components/HomeSearch.tsx', 'utf8');
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
+  const buyers = await fs.readFile('app/buyers/page.tsx', 'utf8');
+  const mapPage = await fs.readFile('app/map-search/page.tsx', 'utf8');
+  const nextConfig = await fs.readFile('next.config.mjs', 'utf8');
+  const canvas = await fs.readFile('components/MapCanvas.tsx', 'utf8');
+  const browser = await fs.readFile('components/ListingsBrowser.tsx', 'utf8');
+  const css = await fs.readFile('app/claude.css', 'utf8');
+  const preflight = await fs.readFile('scripts/preflight.mjs', 'utf8');
+  assert.match(home, /\/listings\/\?view=map/);
+  assert.match(chrome, /\/listings\/\?view=map/);
+  assert.match(buyers, /HomeSearch/);
+  assert.match(mapPage, /redirect\('\/listings\/\?view=map'\)/);
+  assert.match(nextConfig, /\/map-search/);
+  assert.match(nextConfig, /\/listings\/\?view=map/);
+  assert.match(canvas, /rasterFallbackStyle/);
+  assert.match(canvas, /ResizeObserver/);
+  assert.match(canvas, /map\.resize\(\)/);
+  assert.match(canvas, /data-map-ready/);
+  assert.match(browser, /listings-browser is-map/);
+  assert.match(css, /max\(380px, 55dvh\)/);
+  assert.match(css, /\.listings-browser\.is-map/);
+  assert.match(preflight, /\/listings\/\?view=map/);
+  assert.match(preflight, /\/map-search\//);
+  assert.match(preflight, /390/);
+  assert.match(preflight, /900/);
+  assert.match(preflight, /1280/);
+  const style = activeMapStyle({ MAP_ORIGIN: 'https://example.test' });
+  assert.equal(style.sources.protomaps.url, 'pmtiles://https://example.test/api/map/tiles/');
+  const fallback = rasterFallbackStyle();
+  assert.equal(fallback.sources.fallback.type, 'raster');
+  assert.match(fallback.sources.fallback.tiles[0], /basemaps\.cartocdn\.com/);
+  assert.doesNotMatch(JSON.stringify(fallback), /mapbox|access_token|pk\./i);
+});
+
+test('synthetic map pins keep coordinates and AMPRE select asks for Latitude and Longitude', async () => {
+  const query = activeListingQuery({});
+  assert.match(query.get('$select') || '', /Latitude/);
+  assert.match(query.get('$select') || '', /Longitude/);
+  const feed = preflightSearch({ city: 'London', asset: 'residential', transaction: 'sale' });
+  const pins = mapPins(feed.listings);
+  assert.ok(pins.length >= 2);
+  assert.ok(pins.every(pin => Number.isFinite(pin.lat) && Number.isFinite(pin.lng)));
+  const source = await fs.readFile('lib/active-listings.mjs', 'utf8');
+  assert.match(source, /'Latitude', 'Longitude'/);
+});
