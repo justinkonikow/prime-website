@@ -8,7 +8,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const PORT = Number(process.env.PREFLIGHT_PORT || 3064);
 const BASE = 'http://localhost:' + PORT;
 const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/areas/', '/find-an-agent/', '/contact/'];
-const WIDTHS = [390, 900, 1024, 1280, 1440];
+const WIDTHS = [390, 900, 1024, 1100, 1280, 1440];
 
 function chromePath() {
   const candidates = [
@@ -89,6 +89,22 @@ async function assertLayout(page, route, width) {
     throw new Error(route + ' at ' + width + 'px overflowed: ' + metrics.scrollWidth + ' > ' + metrics.innerWidth);
   }
   if (metrics.broken.length) throw new Error(route + ' at ' + width + 'px has broken images');
+  const header = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('.prime-nav a, .prime-nav button')];
+    return nodes.filter(node => {
+      const style = window.getComputedStyle(node);
+      const rect = node.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    }).map(node => ({
+      name: (node.textContent || node.getAttribute('aria-label') || '').trim(),
+      right: node.getBoundingClientRect().right,
+    }));
+  });
+  for (const item of header) {
+    if (item.right > width + 0.5) throw new Error(route + ' header clipped at ' + width + 'px: ' + item.name);
+  }
+  const signIn = header.find(item => /Sign in|My account/.test(item.name));
+  if (!signIn) throw new Error(route + ' at ' + width + 'px is missing the Sign in control');
 }
 
 async function assertListingsControls(page, width) {
@@ -96,7 +112,7 @@ async function assertListingsControls(page, width) {
   await settle(page);
   if (width <= 767) {
     const toggle = page.locator('button.listings-filters-toggle');
-    if (await toggle.count()) await toggle.click();
+    if (await toggle.count() && await toggle.isVisible()) await toggle.click();
   }
   const box = await page.evaluate(() => {
     const nodes = [...document.querySelectorAll('form.listings-filters input, form.listings-filters select, form.listings-filters button')];
@@ -139,6 +155,19 @@ async function assertSearchFlows(page) {
   if (/Toronto|Brampton/i.test(londonText)) throw new Error('london ontario widened outside London');
   if (!/Synthetic Street|Fixture Avenue/i.test(londonText)) {
     throw new Error('london ontario search did not stay on the synthetic London fixtures');
+  }
+
+  for (const term of ['st thomas', 'St. Thomas', 'Bayfield', 'Grand Bend', 'Port Stanley', 'Strathroy', 'Woodstock', 'Sarnia', 'Stratford', 'St. Marys', 'london ontario']) {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await page.locator('input[aria-label="Search listings"]').fill(term);
+    await page.locator('button[type="submit"]').click();
+    await page.waitForURL(/[?&]q=/);
+    const url = new URL(page.url());
+    const city = url.searchParams.get('city') || '';
+    if (term !== 'london ontario' && city === 'London') throw new Error(term + ' kept the default London city');
+    if (term === 'london ontario' && city && city !== 'London') throw new Error('london ontario left London');
+    const text = await page.locator('main').innerText();
+    if (/No active listings matched/.test(text)) throw new Error(term + ' returned no synthetic listings');
   }
 
   await page.goto(BASE + '/listings/?q=zzzz-no-match', { waitUntil: 'domcontentloaded' });
@@ -191,6 +220,22 @@ async function main() {
       await withPage(browser, 1280, async (page, errors) => {
         await assertSearchFlows(page);
         if (errors.length) throw new Error('listings search flow console error: ' + errors[0]);
+      });
+      await withPage(browser, 1280, async (page, errors) => {
+        await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const seller = await page.evaluate(() => {
+          const form = document.querySelector('#seller-value, .seller-value-lead, .valuation-steps');
+          const footer = document.querySelector('.site-footer, footer');
+          return {
+            form: form ? form.textContent || '' : '',
+            footer: footer ? footer.textContent || '' : '',
+          };
+        });
+        if (!seller.form) throw new Error('sellers valuation form section missing');
+        if (/Villagewalk/.test(seller.form)) throw new Error('sellers valuation form still shows the London office address');
+        if (!/Villagewalk/.test(seller.footer)) throw new Error('footer is missing the brokerage office address');
+        if (errors.length) throw new Error('sellers page console error: ' + errors[0]);
       });
     } finally {
       await browser.close();

@@ -31,6 +31,7 @@ export default function SellersPage() {
       proof="In-house media, pricing built from the property, and a specialist who stays with you through closing."
       lead={(
         <section id="seller-value" className="seller-value-lead">
+          <p className="seller-coverage">Serving sellers across London, Middlesex, Elgin, Oxford, Perth, Huron, Lambton Shores, and Southwestern Ontario.</p>
           <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
           <h2>What you get</h2>
           <ul className="what-you-get">

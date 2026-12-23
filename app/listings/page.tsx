@@ -1,6 +1,7 @@
 import { pageMeta } from '../../components/seo';
 import { ListingsBrowser } from '../../components/ListingsBrowser';
 import { searchActiveListings } from '../../lib/active-listings.mjs';
+import { resolveListingsCity } from '../../lib/listing-search.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
   delete initial.primeOnly;
   const q = chosen(initial.q);
   const city = chosen(initial.city);
-  const browseCity = !q && (!city || city === 'All') ? 'London' : city;
+  const browseCity = resolveListingsCity({ q, city });
   const asset = chosen(initial.asset) || (q ? 'all' : 'residential');
   const transaction = chosen(initial.transaction) || (q ? 'all' : 'sale');
   const search = { ...initial, city: browseCity, asset, transaction };
@@ -30,10 +31,9 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
     ? { available: true, live: false, count: 0, listings: [], error: null, capped: false, reason: 'kept' }
     : await searchActiveListings(search, { env: process.env });
   return (
-    <main className="page">
+    <main className="page listings-page">
       <div className="eyebrow">Property search</div>
-      <h1>Find your place in Southwestern Ontario.</h1>
-      <p>Search active listings across Southwestern Ontario and beyond. Popular areas are a start, and more areas are on the communities page.</p>
+      <h1>Search homes in Southwestern Ontario</h1>
       <ListingsBrowser initial={search} feed={feed} />
       <div className="fine-print">
         <p>{VOW_RELIABLE_NOTICE}</p>

@@ -8,6 +8,7 @@ import { MAP_ATTRIBUTION, mapPins, readSavedMapView } from '../lib/map-search.mj
 import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
 import { ListingCard } from './ListingCard';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { resolveListingsCity } from '../lib/listing-search.mjs';
 
 const PAGE_SIZE = 12;
 
@@ -188,6 +189,9 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
       if (key === 'city' && text === 'All') continue;
       params.set(key, text);
     }
+    const nextCity = resolveListingsCity({ q: params.get('q') || '', city: params.get('city') || '' });
+    if (nextCity && nextCity !== 'All') params.set('city', nextCity);
+    else params.delete('city');
     window.location.assign(action + (params.toString() ? '?' + params.toString() : ''));
   }
 
@@ -227,9 +231,12 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
     <>
       <div className="filter-tools">
       <form className="search-line listings-filters" action={action} method="get" onSubmit={submitSearch}>
-        <label className="grow">Search properties
-          <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city or postal code" />
+        <div className="listings-search-row">
+        <label className="grow">Search
+          <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city, neighbourhood, or postal code" />
         </label>
+        <button className="btn btn--primary" type="submit">Search</button>
+        </div>
         <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(value => !value)}>Filters</button>
         <div className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
         <label>City
@@ -259,19 +266,8 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
         </div>
         <input type="hidden" name="view" value={view} />
-        <button className="btn btn--primary" type="submit">Search</button>
       </form>
       </div>
-      {activeFilters.length ? (
-        <ul className="active-filter-pills" aria-label="Active filters">
-          {activeFilters.map(filter => (
-            <li key={filter.key}>
-              <Link href={withoutFilter(filter.key)}>{filter.label} ×</Link>
-            </li>
-          ))}
-          <li><Link href={clearHref}>Clear filters</Link></li>
-        </ul>
-      ) : null}
       {asset === 'all' || transaction === 'all' ? <p>This search can include residential, commercial, farm, land, and lease listings.</p> : null}
       {arrived ? <p role="status">{arrived}</p> : null}
       {offFeed ? (
@@ -286,7 +282,17 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <div>
           <div className="results-head">
             <p data-listing-count="true">{!feedState.live ? 'No active listings in this map area. Move the map and search this area again.' : feedState.capped ? (primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.') + ' Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>{primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.'} <strong>{feedState.count.toLocaleString('en-CA')}</strong> {asset === 'residential' && transaction === 'sale' ? 'active residential listing' : 'active listing'}{feedState.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
-            <div className="results-tools">
+            <div className="results-tools listings-toolbar">
+              {activeFilters.length ? (
+                <ul className="active-filter-pills" aria-label="Active filters">
+                  {activeFilters.map(filter => (
+                    <li key={filter.key}>
+                      <Link href={withoutFilter(filter.key)}>{filter.label} ×</Link>
+                    </li>
+                  ))}
+                  <li><Link href={clearHref}>Clear filters</Link></li>
+                </ul>
+              ) : <Link href={clearHref}>Clear filters</Link>}
               <label>Sort
                 <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
                   <option value="newest">Newest</option>

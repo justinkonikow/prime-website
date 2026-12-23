@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 import {
   BUYER_CONSENT,
-  OFFICE_LINE,
   PROPERTY_TYPES,
   SELLER_CONSENT,
   PICKER_NOTE,
@@ -392,7 +391,7 @@ export function ValuationForm({
             <input name="consent" type="checkbox" value="yes" required={preview === ''} />
             <span>{SELLER_CONSENT}</span>
           </label>
-          <p className="form-note">We never sell your information. {OFFICE_LINE}.</p>
+          <p className="form-note">We never sell your information. Serving sellers across London, Middlesex, Elgin, Oxford, Perth, Huron, Lambton Shores, and Southwestern Ontario.</p>
           {showAgreement ? <p className="representation-note">An inquiry does not create a representation agreement.</p> : null}
           <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send me my value range'}</button>
           <p className="what-next">A PRIME specialist reviews your request and follows up within one business day.</p>

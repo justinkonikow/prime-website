@@ -42,12 +42,15 @@ function feed(rows) {
 test('a town name search returns the matching active fixture', async () => {
   assert.equal(readablePlace('grand-bend'), 'Grand Bend');
   const area = activeListingQuery({ city: 'Lambton Shores', community: 'Grand Bend' }).get('$filter');
-  assert.equal(activeListingQuery({ q: 'Grand Bend' }).get('$filter'), area);
   assert.equal(activeListingQuery({ city: 'Grand Bend' }).get('$filter'), area);
   const filter = decodeURIComponent(area);
+  const named = activeListingQuery({ q: 'Grand Bend' }).get('$filter');
   assert.match(filter, /CityRegion eq 'Grand Bend'/);
   assert.match(filter, /City eq 'Lambton Shores'/);
   assert.doesNotMatch(filter, /City eq 'Grand Bend'/);
+  assert.match(named, /City eq 'Lambton Shores'/);
+  assert.match(named, /contains\(UnparsedAddress,'Grand Bend'\)/);
+  assert.doesNotMatch(named, /City eq 'London'/);
   const result = await searchActiveResidential({ q: 'Grand Bend' }, {
     env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([

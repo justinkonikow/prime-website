@@ -13,7 +13,7 @@ import {
   publicPhotoUrls,
   searchActiveListings,
 } from '../lib/active-listings.mjs';
-import { coverPhoto, isListingPhoto, isTallPortraitPhoto, normalizeListingSearch, sortListingMedia } from '../lib/listing-search.mjs';
+import { coverPhoto, isListingPhoto, isTallPortraitPhoto, normalizeListingSearch, resolveListingsCity, sortListingMedia } from '../lib/listing-search.mjs';
 import { lookupRedirect } from '../lib/seo-catalog.mjs';
 
 const NOW = Date.parse('2026-12-23T12:00:00Z');
@@ -253,4 +253,33 @@ test('media lookup keeps the Property filter unchanged and falls back only after
   assert.deepEqual(photos, ['https://cdn.example/house.jpg']);
   assert.ok(calls.some(url => decodeURIComponent(url).includes('ImageWidth')));
   assert.ok(calls.some(url => decodeURIComponent(url).includes(MEDIA_SELECT_PROVEN)));
+});
+
+test('place searches clear the default London city and stay under the AMPRE ceiling', () => {
+  const cases = [
+    ['st thomas', /City eq 'St\. Thomas'/],
+    ['St. Thomas', /City eq 'St\. Thomas'/],
+    ['Saint Thomas', /City eq 'St\. Thomas'/],
+    ['st thomas ontario', /City eq 'St\. Thomas'/],
+    ['Bayfield', /City eq 'Bluewater'|contains\(UnparsedAddress,'Bayfield'\)/],
+    ['Grand Bend', /CityRegion eq 'Grand Bend'|City eq 'Lambton Shores'/],
+    ['Port Stanley', /City eq 'Central Elgin'|contains\(UnparsedAddress,'Port Stanley'\)/],
+    ['Strathroy', /City eq 'Strathroy'/],
+    ['Woodstock', /City eq 'Woodstock'/],
+    ['Sarnia', /City eq 'Sarnia'/],
+    ['Stratford', /City eq 'Stratford'/],
+    ['St. Marys', /City eq 'St\. Marys'/],
+    ['st. mary\'s', /City eq 'St\. Marys'/],
+    ['st catharines', /City eq 'St\. Catharines'/],
+    ['london ontario', /City eq 'London'/],
+  ];
+  for (const [term, pattern] of cases) {
+    const city = resolveListingsCity({ q: term, city: 'London' });
+    if (term !== 'london ontario') assert.notEqual(city, 'London', term);
+    else assert.equal(city, 'London');
+    const filter = filterFor({ q: term, city: 'London', asset: 'residential', transaction: 'sale', minPrice: '400000', beds: '2' });
+    assert.match(filter, pattern, term);
+    assertSafeFilter(filter, term);
+    if (term !== 'london ontario') assert.doesNotMatch(filter, /City eq 'London'/);
+  }
 });
