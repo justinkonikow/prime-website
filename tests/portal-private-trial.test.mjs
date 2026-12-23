@@ -4,7 +4,7 @@ import {configuredPortal} from '../lib/vow-http.mjs';
 import http from 'node:http';
 const text='SYNTHETIC NONBINDING PRIVATE TRIAL ONLY';
 async function setup(t){const directory=await fs.mkdtemp(path.join(os.tmpdir(),'prime-trial-'));t.after(()=>fs.rm(directory,{recursive:true,force:true}));let token;let deliveries=0;const options={directory,termsVersion:'qa',privacyVersion:'qa',termsDigest:createHash('sha256').update(text).digest('hex'),sendVerification:async m=>token=m.token,deliverVerifiedAccount:async()=>{deliveries++;throw Error('Mock pending');}};return {options,get token(){return token;},get deliveries(){return deliveries;}};}
-const input=email=>({name:'Synthetic Trial',email,password:'SYNTHETIC-private-trial-password',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});
+const input=email=>({name:'Synthetic Trial',email,password:'SYNTHETIC-private-trial-password',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});
 test('private trial admits only explicit participants and removed participants lose old verification/session/login/delivery access',async t=>{
  const f=await setup(t),open=createVowAccounts({...f.options,allowedEmails:[' Participant@Example.Invalid ']});
  const register=async(store,email)=>store.requestVerification({...input(email),termsReceipt:(await store.recordTermsView(text)).receipt});

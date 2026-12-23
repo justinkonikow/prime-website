@@ -15,7 +15,7 @@ async function fixture(t){
  const terms='SYNTHETIC NONBINDING ACCOUNT RECORDS TEST NOTICE.';let token;let now=1000;
  const options={directory,termsVersion:'synthetic-1',privacyVersion:'synthetic-1',termsDigest:hash(terms),now:()=>now,sendVerification:async m=>token=m.token,deliverVerifiedAccount:async()=>{throw Error('synthetic pending intake');}};
  const store=createVowAccounts(options);
- const register=async()=>{const view=await store.recordTermsView(terms);await store.requestVerification({name:'Synthetic Private Name',email:'private@example.invalid',password:'SYNTHETIC-private-password-2026',termsReceipt:view.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});return store.verify(token,'SYNTHETIC-private-password-2026');};
+ const register=async()=>{const view=await store.recordTermsView(terms);await store.requestVerification({name:'Synthetic Private Name',email:'private@example.invalid',password:'SYNTHETIC-private-password-2026',termsReceipt:view.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});return store.verify(token,'SYNTHETIC-private-password-2026');};
  await register();now+=60001;const session=await register();await store.resolveSession(session.sessionToken,'sold.search.requested');await createKeyPair({privateKeyFile,publicKeyFile});
  return {root,directory,privateKeyFile,publicKeyFile,output,terms,session,options,now,get token(){return token;}};
 }
@@ -76,7 +76,7 @@ test('symlinked source records and mismatched archived document bytes cannot ent
 });
 test('recovery staging preserves evidence while old sessions, passwords, challenges and pending sends stay held',async t=>{
  const f=await fixture(t);const live=createVowAccounts(f.options);const receipt=await live.recordTermsView(f.terms);
- await live.requestVerification({name:'Synthetic Recovery',email:'recovery@example.invalid',password:'SYNTHETIC-private-password-2026',termsReceipt:receipt.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});
+ await live.requestVerification({name:'Synthetic Recovery',email:'recovery@example.invalid',password:'SYNTHETIC-private-password-2026',termsReceipt:receipt.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true});
  assert((await live.login('private@example.invalid','SYNTHETIC-private-password-2026')).sessionToken);
  const unusedReview=await live.recordTermsView(f.terms);
  const before=await fs.readFile(path.join(f.directory,'accounts.json'));const source=JSON.parse(before);await snapshotAccounts(f);
@@ -87,9 +87,9 @@ test('recovery staging preserves evidence while old sessions, passwords, challen
  assert.deepEqual(held.audit,source.audit);assert.deepEqual(held.accounts[0].password,source.accounts[0].password);assert.deepEqual(held.accounts[0].consentHistory,source.accounts[0].consentHistory);
  let sends=0;const store=createVowAccounts({...f.options,directory:path.join(target,'held'),deliverVerifiedAccount:async()=>{sends++;}});
  assert.equal(await store.resolveSession(f.session.sessionToken),null);
- await assert.rejects(store.login('private@example.invalid','SYNTHETIC-private-password-2026'),{status:401});
+ await assert.rejects(store.login('private@example.invalid','SYNTHETIC-private-password-2026'),{status:403});
  await assert.rejects(store.verify(f.token,'SYNTHETIC-private-password-2026'));
- await assert.rejects(store.requestVerification({name:'Synthetic Recovery',email:'recovery@example.invalid',termsReceipt:unusedReview.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true}));
+ await assert.rejects(store.requestVerification({name:'Synthetic Recovery',email:'recovery@example.invalid',termsReceipt:unusedReview.receipt,termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true}));
  assert.deepEqual(await store.deliverVerifiedIntakes(),{processed:0});assert.equal(sends,0);
  const report=JSON.parse(await fs.readFile(path.join(target,'recovery-hold.json')));assert.equal(report.sessionsWithheld,source.sessions.length);assert.equal(report.challengesWithheld,1);assert.equal(report.evidenceAccountSha256,hash(before));
 });

@@ -85,6 +85,10 @@ export function AccountDesk({
       setStatus('Open the Terms of Use link, then try again.');
       return;
     }
+    if (form.get('consumerAttestation') !== 'yes') {
+      setStatus('Confirm that you are a consumer looking to buy or sell real estate for personal use, and that you agree to the VOW Terms of Use.');
+      return;
+    }
     setPending(true);
     setStatus('');
     const formKey = 'registration:' + sourcePage;
@@ -101,6 +105,7 @@ export function AccountDesk({
           termsAccepted: form.get('terms') === 'yes',
           privacyAccepted: form.get('privacy') === 'yes',
           bonaFideInterest: form.get('bonaFide') === 'yes',
+          consumerAttestation: form.get('consumerAttestation') === 'yes',
           relationshipAcknowledged: form.get('relationship') === 'yes',
           marketingConsent: form.get('marketing') === 'yes',
           termsReceipt,
@@ -115,7 +120,9 @@ export function AccountDesk({
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'The account was not created.');
       finishInquiry(formKey);
-      if (!preview) reportNamedEvent('sign_up', { source_page: '/account/' });
+      const email = String(form.get('email') || '').trim().toLowerCase();
+      const teamAccount = email.endsWith('@primebrokerage.ca');
+      if (!preview && !teamAccount) reportNamedEvent('sign_up', { source_page: '/account/' });
       setStep('check');
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'The account was not created.');
@@ -204,6 +211,7 @@ export function AccountDesk({
           <label className="check"><input name="privacy" type="checkbox" value="yes" required={preview === ''} /><span>I have read the <a href="/prime-privacy-policy/">privacy policy</a> and consent to that use, including sharing with PropTx for an audit.</span></label>
           <label className="check"><input name="bonaFide" type="checkbox" value="yes" required={preview === ''} /><span>I&apos;m genuinely interested in buying, selling or leasing property, and I will not use this information for another purpose.</span></label>
           <label className="check"><input name="relationship" type="checkbox" value="yes" required={preview === ''} /><span>I acknowledge that a lawful broker-consumer relationship with PRIME exists for this search. It is not a representation agreement and it creates no financial obligation.</span></label>
+          <label className="check"><input name="consumerAttestation" type="checkbox" value="yes" required={preview === ''} /><span>I confirm I am a consumer looking to buy or sell real estate for personal use, not a competing real estate licensee scraping data, and I agree to the VOW Terms of Use.</span></label>
         </fieldset>
         <label className="check"><input name="marketing" type="checkbox" value="yes" /><span>Email me occasional market updates. This is separate from the terms, and I can unsubscribe at any time.</span></label>
         <button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Create free account'}</button>

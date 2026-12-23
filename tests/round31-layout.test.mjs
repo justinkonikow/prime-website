@@ -83,10 +83,11 @@ test('r31 layout rules keep the shared tokens ahead of the older stylesheet', as
   assert.match(css, /\.agent-social svg \{ width: 22px; height: 22px/);
   assert.match(css, /main\.lead-page\.form-page\.page \{[\s\S]*padding-top: 24px/);
   const team = await fs.readFile('components/TeamGrid.tsx', 'utf8');
-  assert.match(team, /className="agent-social"/);
-  assert.match(team, /aria-label=\{item\.label\}/);
-  assert.match(team, /label: 'Instagram'/);
-  assert.match(team, /label: 'YouTube'/);
+  assert.equal(team.includes('agent-social'), false);
+  assert.equal(team.includes('instagram.com/primebrokerage'), false);
+  assert.equal(team.includes('youtube.com/@PrimeRealEstate'), false);
+  assert.match(team, /WEBSITE_PHONE_TEL/);
+  assert.match(team, /agentEmail=\{agent\.email\}/);
   assert.equal(team.includes('the-closers-real-estate-professionals'), false);
   assert.equal(team.includes('position: absolute'), false);
   for (const file of ['app/home-valuation/page.tsx', 'app/contact-us/page.tsx', 'app/account/page.tsx']) {

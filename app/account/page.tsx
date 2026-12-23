@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { AccountDesk } from '../../components/AccountDesk';
+import { VowAccountBar } from '../../components/VowAccountBar';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <main className="page narrow form-page lead-page account-page">
       <p className="eyebrow">Consumer account</p>
+      <VowAccountBar />
       <AccountDesk preview={preview} area={area} asset={asset} sourcePage={sourcePage} />
     </main>
   );

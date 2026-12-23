@@ -43,7 +43,7 @@ test('consumer, password, allowlist and agent log records reload after a restart
     password: PASSWORD,
     termsAccepted: true,
     privacyAccepted: true,
-    bonaFideInterest: true,
+    bonaFideInterest: true, consumerAttestation: true,
     relationshipAcknowledged: true,
     portalServiceAcknowledged: true,
     termsReceipt: viewed.receipt,

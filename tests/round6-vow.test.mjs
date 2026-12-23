@@ -17,8 +17,9 @@ const PASSWORD = 'Local-preview-1';
 
 test('terms acceptance, timeout and audit', async () => {
   assert.equal(policyFlag(), true);
-  assert.equal(consumerEmailAllowed('alex@primebrokerage.ca'), false);
+  assert.equal(consumerEmailAllowed('alex@primebrokerage.ca'), true);
   assert.equal(consumerEmailAllowed('synthetic@example.invalid'), true);
+  assert.equal(consumerEmailAllowed('agent@remax.ca'), false);
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'vow-consumer-'));
   let now = 1_700_000_000_000;
   let token = '';
@@ -32,7 +33,7 @@ test('terms acceptance, timeout and audit', async () => {
     sendVerification: async message => { token = message.token; },
   });
   await assert.rejects(
-    () => store.requestVerification({ name: 'Synthetic Consumer', email: 'synthetic@example.invalid', termsAccepted: true, privacyAccepted: true, bonaFideInterest: true, relationshipAcknowledged: true, portalServiceAcknowledged: true }),
+    () => store.requestVerification({ name: 'Synthetic Consumer', email: 'synthetic@example.invalid', termsAccepted: true, privacyAccepted: true, bonaFideInterest: true, consumerAttestation: true, relationshipAcknowledged: true, portalServiceAcknowledged: true }),
     error => error.status === 400,
   );
   const viewed = await store.recordTermsView(VOW_TERMS_TEXT);
@@ -43,7 +44,7 @@ test('terms acceptance, timeout and audit', async () => {
     password: PASSWORD,
     termsAccepted: true,
     privacyAccepted: true,
-    bonaFideInterest: true,
+    bonaFideInterest: true, consumerAttestation: true,
     relationshipAcknowledged: true,
     portalServiceAcknowledged: true,
     termsReceipt: viewed.receipt,

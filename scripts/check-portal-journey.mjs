@@ -38,7 +38,7 @@ const post=(route,body,cookie)=>fetch(origin+'/api/portal/'+route,{method:'POST'
 const get=(route,cookie)=>fetch(origin+'/api/portal/'+route,{headers:cookie?{Cookie:cookie}:{}});
 try{
  assert.equal((await get('sold?city=Synthetic')).status,401);assert.equal(counts.feed,0);
- const registration={name:'Synthetic Hosted Journey',email:'journey@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
+ const registration={name:'Synthetic Hosted Journey',email:'journey@example.invalid',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
  assert.equal((await post('register',{...registration,email:'outsider@example.invalid'})).status,403);assert.equal(counts.verification,0);
  assert.equal((await post('register',registration)).status,400);assert.equal(counts.verification,0);
  registration.termsReceipt=(await(await post('terms',{})).json()).receipt;

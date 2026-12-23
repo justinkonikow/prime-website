@@ -5,7 +5,7 @@ import { assertVowRateLimit } from '../../../../lib/vow-rate-limit.mjs';
 import { clientAddress } from '../../../../lib/client-address.mjs';
 import { requestIsSecure } from '../../../../lib/request-origin.mjs';
 import {
-  accountOriginAllowed, consumerAccounts, consumerCookie, consumerCookieHeader, consumerEmailAllowed, recordConsumerAudit, sendMagicLink, sendReverifyNotice,
+  accountOriginAllowed, consumerAccounts, consumerCookie, consumerCookieHeader, consumerSignupBlock, recordConsumerAudit, sendMagicLink, sendReverifyNotice,
   VOW_PRIVACY_VERSION, VOW_TERMS_TEXT, VOW_TERMS_VERSION,
 } from '../../../../lib/consumer-portal.mjs';
 
@@ -33,8 +33,18 @@ export async function GET(request: Request, context: { params: Promise<{ action:
   const { action } = await context.params;
   if (action !== 'session') return json(404, { error: 'Not found.' });
   try {
-    const session = await consumerAccounts().resolveSession(consumerCookie(request));
-    return json(200, { signedIn: Boolean(session), soldAccess: session?.permissions?.includes('vow:consumer:sold') === true });
+    const token = consumerCookie(request);
+    const session = await consumerAccounts().resolveSession(token);
+    if (session) {
+      return json(200, {
+        signedIn: true,
+        soldAccess: session.permissions?.includes('vow:consumer:sold') === true,
+        role: session.role,
+        internal: session.role === 'prime_agent',
+      });
+    }
+    const access = token ? await consumerAccounts().readAccess(token) : { revoked: false };
+    return json(200, { signedIn: false, soldAccess: false, revoked: access.revoked === true });
   } catch {
     return json(200, { signedIn: false, soldAccess: false });
   }
@@ -59,9 +69,10 @@ export async function POST(request: Request, context: { params: Promise<{ action
     if (action === 'register') {
       assertVowRateLimit({ key: 'register:' + ip, limit: 5, windowMs: 10 * 60 * 1000 });
       const input = await readBody(request);
-      if (!consumerEmailAllowed(input.email)) return json(403, { error: 'Realtors use the member sign-in. This account is for consumers.' });
+      const signup = consumerSignupBlock(input.email);
+      if (!signup.allowed) return json(signup.status || 403, { error: signup.error || 'This account cannot be created.' });
       await accounts.requestVerification({ ...input, portalServiceAcknowledged: true });
-      return json(202, { accepted: true });
+      return json(202, { accepted: true, role: signup.role });
     }
     if (action === 'verify') {
       const input = await readBody(request);
@@ -77,7 +88,8 @@ export async function POST(request: Request, context: { params: Promise<{ action
       const input = await readBody(request);
       const result = await accounts.login(input.email, input.password);
       await recordConsumerAudit('vow.login', 'consumer', { ip }).catch(() => {});
-      return json(200, { signedIn: true }, { 'Set-Cookie': consumerCookieHeader(result.sessionToken, result.expiresAt, requestIsSecure(request)) });
+      const session = await accounts.resolveSession(result.sessionToken);
+      return json(200, { signedIn: true, role: session?.role || 'client', internal: session?.role === 'prime_agent' }, { 'Set-Cookie': consumerCookieHeader(result.sessionToken, result.expiresAt, requestIsSecure(request)) });
     }
     if (action === 'magic') {
       assertVowRateLimit({ key: 'magic:' + ip, limit: 5, windowMs: 10 * 60 * 1000 });

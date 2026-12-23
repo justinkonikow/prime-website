@@ -31,7 +31,7 @@ let emailedToken;
 const store=createVowAccounts({directory:path.join(root,'accounts'),termsVersion:'SYNTHETIC-ONLY',privacyVersion:'SYNTHETIC-ONLY',termsDigest:createHash('sha256').update(text).digest('hex'),now:()=>now,sendVerification:async m=>{emailedToken=m.token;},deliverVerifiedAccount:async job=>{const r=await adapter(job);if(mode==='seed')throw Error('Synthetic loss after accepted mocked delivery');return r;}});
 if(mode==='seed'){
  const {receipt}=await store.recordTermsView(text);
- await store.requestVerification({name:'Synthetic Hosted Portal Intake',email:'synthetic@example.invalid',password:'Synthetic-hosted-1',termsAccepted:true,privacyAccepted:true,relationshipAcknowledged:true,bonaFideInterest:true,portalServiceAcknowledged:true,termsReceipt:receipt});
+ await store.requestVerification({name:'Synthetic Hosted Portal Intake',email:'synthetic@example.invalid',password:'Synthetic-hosted-1',termsAccepted:true,privacyAccepted:true,relationshipAcknowledged:true,bonaFideInterest:true,consumerAttestation:true,portalServiceAcknowledged:true,termsReceipt:receipt});
  await store.verify(emailedToken,randomBytes(24).toString('base64url'));
  await store.deliverVerifiedIntakes();
 }else await store.deliverVerifiedIntakes();

@@ -43,7 +43,7 @@ test('the blurred sold strip is static placeholder markup on every page that sho
   assert.deepEqual(blurFiles, ['lib/sold-gate.mjs']);
   assert.deepEqual(nearbyFiles.sort(), ['app/waterfront/page.tsx', 'components/AreaPilot.tsx', 'components/SoldNearby.tsx']);
   const nearby = await fs.readFile('components/SoldNearby.tsx', 'utf8');
-  const signedOut = nearby.indexOf('if (!session) return <SoldPlaceholder');
+  const signedOut = nearby.indexOf('if (!session) return <SoldGatePlaceholder');
   const fetched = nearby.indexOf('searchSold');
   assert.ok(signedOut > -1 && signedOut < fetched);
   const beforeFetch = nearby.slice(nearby.indexOf('export async function SoldNearby'), signedOut);

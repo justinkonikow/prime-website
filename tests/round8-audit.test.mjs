@@ -122,7 +122,7 @@ test('a verification link signs in with the password chosen at registration', as
     password: 'Later-preview-1',
     termsAccepted: true,
     privacyAccepted: true,
-    bonaFideInterest: true,
+    bonaFideInterest: true, consumerAttestation: true,
     relationshipAcknowledged: true,
     portalServiceAcknowledged: true,
     termsReceipt: viewed.receipt,

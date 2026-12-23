@@ -16,8 +16,9 @@ async function publicAt(file){const bytes=await regular(absolute(file));if(!byte
 async function privateAt(file){const key=createPrivateKey(await regular(absolute(file)));if(key.asymmetricKeyType!=='rsa'||key.asymmetricKeyDetails.modulusLength<3072)throw Error('RSA3072 or stronger required');return key;}
 function stateAt(bytes){
  const state=JSON.parse(bytes.toString('utf8'));
- if(state.version!==1||Object.keys(state).some(k=>!['version','accounts','challenges','sessions','audit','reviews','intakes'].includes(k))||
-    !['accounts','challenges','sessions'].every(k=>Array.isArray(state[k]))||['audit','reviews','intakes'].some(k=>state[k]!==undefined&&!Array.isArray(state[k])))throw Error('Account schema requires review');
+ if(state.version!==1||Object.keys(state).some(k=>!['version','accounts','challenges','sessions','audit','reviews','intakes','revokedEmails'].includes(k))||
+    !['accounts','challenges','sessions'].every(k=>Array.isArray(state[k]))||['audit','reviews','intakes','revokedEmails'].some(k=>state[k]!==undefined&&!Array.isArray(state[k])))throw Error('Account schema requires review');
+ if((state.revokedEmails||[]).some(email=>typeof email!=='string'||!email))throw Error('Invalid account record');
  for(const k of ['accounts','challenges','sessions','audit','reviews','intakes'])if((state[k]||[]).some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Invalid account record');
  return state;
 }
@@ -273,7 +274,7 @@ export async function stageRecovery({input,privateKeyFile,directory,now=Date.now
  await fs.writeFile(path.join(directory,'recovery-hold.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});
  return {staged:true,activationApproved:false,sourcePreserved:true,accountsHeld:report.accountsHeld,pendingIntakesWithheld:report.pendingIntakesWithheld,oldAccessWithheld:true};
 }
-const knownActions=new Set(['account.closed','account.verified','password.renewed','session.started','session.expired','session.ended','session.access','sold.search.requested','login.denied','account.intake.delivered']);
+const knownActions=new Set(['account.closed','account.verified','password.renewed','session.started','session.expired','session.ended','session.access','sold.search.requested','login.denied','account.intake.delivered','account.revoked','account.unrevoked','sold.detail.lookup']);
 const time=v=>Number.isSafeInteger(v)&&v>=0?v:null;
 const version=v=>typeof v==='string'&&/^[A-Za-z0-9._-]{1,100}$/.test(v)?v:null;
 const id=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v)?v:null;
@@ -284,7 +285,7 @@ export async function exportAccountAudit({directory,output,now=Date.now()}){
   const credentials=[...(a.passwordHistory||[]),...(a.password?[a.password]:[])];
   const validity=credentials.map(p=>({createdAt:time(p.createdAt),expiresAt:time(p.expiresAt)}));
   const complete=validity.length>0&&validity.every(p=>p.expiresAt!==null);
-  return {accountId:a.accountId,role:['client','agent'].includes(a.role)?a.role:'unknown',createdAt:time(a.createdAt),verified:a.verified===true,revoked:a.revoked===true,
+  return {accountId:a.accountId,role:['client','agent','prime_agent'].includes(a.role)?a.role:'unknown',createdAt:time(a.createdAt),verified:a.verified===true,revoked:a.revoked===true,
    credentialValidity:validity,minimumRetentionThrough:complete?Math.max(...validity.map(p=>p.expiresAt))+180*86400000:null,retentionHold:complete?'minimum only; other obligations may extend':'missing credential-validity history; retain for review',
    consentHistory:(a.consentHistory||[]).map(c=>({termsVersion:version(c.termsVersion),privacyVersion:version(c.privacyVersion),termsDigest:/^[a-f0-9]{64}$/.test(c.termsDigest||'')?c.termsDigest:null,viewedAt:time(c.viewedAt),acceptedAt:time(c.acceptedAt),termsAccepted:c.termsAccepted===true,privacyAcknowledged:c.privacyAcknowledged===true,relationshipAcknowledged:c.relationshipAcknowledged===true,bonaFideInterest:c.bonaFideInterest===true,portalServiceAcknowledged:c.portalServiceAcknowledged===true}))};
  });

@@ -404,6 +404,55 @@ async function main() {
         if (formTop > 240) throw new Error('partner match button did not bring the referral form into view');
         if (errors.length) throw new Error('find-an-agent console error: ' + errors[0]);
       });
+      await withPage(browser, 1280, async (page, errors) => {
+        await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const team = await page.evaluate(() => {
+          const cards = [...document.querySelectorAll('.agent-card')];
+          const social = document.querySelectorAll('.agent-card .agent-social, .agent-card a[href*="instagram.com"], .agent-card a[href*="youtube.com"]');
+          const phones = cards.map(card => card.querySelector('a[href^="tel:"]')?.getAttribute('href') || '');
+          const forms = cards.map(card => Boolean(card.querySelector('form')));
+          const footerSocial = document.querySelectorAll('.footer-social a[href*="instagram.com"], .footer-social a[href*="youtube.com"]');
+          return {
+            cards: cards.length,
+            social: social.length,
+            phones,
+            forms,
+            footerSocial: footerSocial.length,
+            phoneText: document.body.innerText,
+          };
+        });
+        if (team.cards < 1) throw new Error('our-team is missing agent cards');
+        if (team.social) throw new Error('our-team agent cards still repeat corporate social links');
+        if (team.phones.some(href => !href.includes('5194739992') && !href.includes('519-473-9992'))) {
+          throw new Error('our-team agent cards are missing the tracked brokerage phone');
+        }
+        if (team.forms.some(present => !present)) throw new Error('our-team agent cards are missing an agent lead form');
+        if (team.footerSocial < 2) throw new Error('footer is missing PRIME corporate social links');
+        if (!team.phoneText.includes('519-473-9992')) throw new Error('our-team is missing the brokerage phone');
+        if (errors.length) throw new Error('our-team console error: ' + errors[0]);
+      });
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const signup = await page.evaluate(() => {
+          const box = document.querySelector('input[name="consumerAttestation"]');
+          return {
+            present: Boolean(box),
+            checked: box instanceof HTMLInputElement ? box.checked : true,
+            required: box instanceof HTMLInputElement ? box.required : false,
+            label: box ? (box.closest('label')?.textContent || '') : '',
+          };
+        });
+        if (!signup.present) throw new Error('VOW signup is missing the consumer attestation checkbox');
+        if (signup.checked) throw new Error('VOW consumer attestation is checked by default');
+        if (!signup.required) throw new Error('VOW consumer attestation is not required');
+        if (!/consumer looking to buy or sell real estate for personal use/i.test(signup.label)) {
+          throw new Error('VOW consumer attestation copy is missing');
+        }
+        if (!/VOW Terms of Use/i.test(signup.label)) throw new Error('VOW attestation does not mention the Terms of Use');
+        if (errors.length) throw new Error('account signup console error: ' + errors[0]);
+      });
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

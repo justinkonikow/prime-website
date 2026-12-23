@@ -60,7 +60,7 @@ if (mode === 'seed') {
   const store = storeAt(directory);
   const { receipt } = await store.recordTermsView(text);
   await store.requestVerification({ name: 'Synthetic Hosting Acceptance', email: 'synthetic-hosting@example.invalid', password: 'Synthetic-hosting-1', termsReceipt: receipt,
-    termsAccepted: true, privacyAccepted: true, relationshipAcknowledged: true, bonaFideInterest: true, role: 'agent' });
+    termsAccepted: true, privacyAccepted: true, relationshipAcknowledged: true, bonaFideInterest: true, consumerAttestation: true, role: 'agent' });
   const password = randomBytes(32).toString('base64url');
   const { sessionToken } = await store.verify(mail.token, password);
   const raw = await fs.readFile(path.join(directory, 'accounts.json'), 'utf8');

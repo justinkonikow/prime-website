@@ -8,7 +8,7 @@ import {createVowAccounts} from '../lib/vow-accounts.mjs';
 import {createPortalIntake} from '../lib/portal-intake.mjs';
 import {acceptLead,leadEvent,routeLead,notification,validateLead,retryPending} from '../lib/leads.mjs';
 const text='SYNTHETIC nonbinding terms for intake tests only.';
-const registration={name:'Synthetic Portal Intake',email:'synthetic@example.invalid',password:'SYNTHETIC-isolated-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
+const registration={name:'Synthetic Portal Intake',email:'synthetic@example.invalid',password:'SYNTHETIC-isolated-password-2026',termsAccepted:true,privacyAccepted:true,bonaFideInterest:true,consumerAttestation:true,relationshipAcknowledged:true,portalServiceAcknowledged:true};
 const password='SYNTHETIC-isolated-password-2026';
 async function fixture(t,deliverVerifiedAccount){
  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'prime-portal-intake-'));t.after(()=>fs.rm(directory,{recursive:true,force:true}));
@@ -82,7 +82,7 @@ test('verified privacy closure blocks sessions, recovery links and pending accou
  let calls=0;const f=await fixture(t,async()=>{calls++;return {delivered:true,reference:'must-not-send'};});await f.request();const auth=await f.store.verify(f.sent[0].token,password);const current=await f.store.resolveSession(auth.sessionToken);f.advance(60001);await f.request();const recovery=f.sent[1].token;
  const before=JSON.parse(await fs.readFile(path.join(f.directory,'accounts.json'),'utf8'));
  assert.deepEqual(await f.store.closeAccount(current.accountId),{closed:true,alreadyClosed:false});
- const reload=createVowAccounts(f.options);assert.equal(await reload.resolveSession(auth.sessionToken),null);await assert.rejects(reload.login(registration.email,password),{status:401});await assert.rejects(reload.verify(recovery,password),{status:401});await assert.rejects(f.request(),{status:403});await reload.deliverVerifiedIntakes();assert.equal(calls,0);
+ const reload=createVowAccounts(f.options);assert.equal(await reload.resolveSession(auth.sessionToken),null);await assert.rejects(reload.login(registration.email,password),{status:403});await assert.rejects(reload.verify(recovery,password),{status:401});await assert.rejects(f.request(),{status:403});await reload.deliverVerifiedIntakes();assert.equal(calls,0);
  const after=JSON.parse(await fs.readFile(path.join(f.directory,'accounts.json'),'utf8'));assert.deepEqual(after.accounts[0].consentHistory,before.accounts[0].consentHistory);assert.deepEqual(after.accounts[0].password,before.accounts[0].password);assert(after.intakes[0].heldAt);assert.equal(after.intakes[0].done,false);assert(after.audit.some(e=>e.action==='account.closed'));assert.deepEqual(await reload.closeAccount(current.accountId),{closed:true,alreadyClosed:true});await assert.rejects(reload.closeAccount('not-an-account'),{status:404});
 });
 test('privacy closure preserves previously delivered account-service receipt without replay or CRM deletion',async t=>{
