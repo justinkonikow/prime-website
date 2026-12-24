@@ -122,7 +122,7 @@ test('map viewport and filters survive preview close and view switches', () => {
   assert.deepEqual(mapped.filters, closed.filters);
 });
 
-test('bounding box queries use AMPRE coordinates and never tolower', async () => {
+test('bounding box queries filter resolved coordinates and never send AMPRE Latitude bounds', async () => {
   const filter = activeListingQuery({
     asset: 'residential',
     transaction: 'sale',
@@ -131,7 +131,7 @@ test('bounding box queries use AMPRE coordinates and never tolower', async () =>
     east: '-81.0',
     west: '-81.4',
   }).get('$filter');
-  assert.match(filter, /Latitude ge 42\.8 and Latitude le 43\.1 and Longitude ge -81\.4 and Longitude le -81/);
+  assert.doesNotMatch(filter, /Latitude ge /);
   assert.equal(filter.includes('tolower('), false);
   const alias = activeListingQuery({
     minLat: '42.9',
@@ -139,7 +139,7 @@ test('bounding box queries use AMPRE coordinates and never tolower', async () =>
     minLng: '-81.4',
     maxLng: '-81.1',
   }).get('$filter');
-  assert.match(alias, /Latitude ge 42\.9 and Latitude le 43\.05/);
+  assert.doesNotMatch(alias, /Latitude ge /);
   assert.equal(alias.includes('tolower('), false);
   const place = activeListingQuery({
     city: 'Grand Bend',
@@ -148,7 +148,7 @@ test('bounding box queries use AMPRE coordinates and never tolower', async () =>
     east: '-81.6',
     west: '-81.9',
   }).get('$filter');
-  assert.match(place, /Latitude ge 43\.2/);
+  assert.doesNotMatch(place, /Latitude ge /);
   assert.equal(place.includes('tolower('), false);
   const rows = [
     {

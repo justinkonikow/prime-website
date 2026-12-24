@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle, rasterFallbackStyle } from '../lib/map-search.mjs';
 
-export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string };
+export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string; listPrice?: number | null; priceLabel?: string };
 export type MapBounds = { west: number; south: number; east: number; north: number };
 export type MapView = { lng: number; lat: number; zoom: number };
 
@@ -17,6 +17,7 @@ export function MapCanvas({
   initialView = null,
   fitPinsOnLoad = false,
   visible = true,
+  selectedId = null,
 }: {
   pins: MapPin[];
   onBounds: (bounds: MapBounds) => void;
@@ -27,10 +28,14 @@ export function MapCanvas({
   initialView?: MapView | null;
   fitPinsOnLoad?: boolean;
   visible?: boolean;
+  selectedId?: string | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
+  const maplibreRef = useRef<any>(null);
+  const markersRef = useRef<Map<string, any>>(new Map());
   const pinsRef = useRef(pins);
+  const selectedRef = useRef(selectedId);
   const onBoundsRef = useRef(onBounds);
   const onSelectRef = useRef(onSelect);
   const onViewportRef = useRef(onViewport);
@@ -39,6 +44,7 @@ export function MapCanvas({
   const fitPinsOnLoadRef = useRef(fitPinsOnLoad);
   const readyRef = useRef(false);
   pinsRef.current = pins;
+  selectedRef.current = selectedId;
   onBoundsRef.current = onBounds;
   onSelectRef.current = onSelect;
   onViewportRef.current = onViewport;
@@ -55,6 +61,7 @@ export function MapCanvas({
       const maplibregl = await import('maplibre-gl');
       const { Protocol } = await import('pmtiles');
       if (cancelled || !ref.current) return;
+      maplibreRef.current = maplibregl;
       maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
       installPmtiles(maplibregl, Protocol);
       const saved = initialViewRef.current;
@@ -69,14 +76,17 @@ export function MapCanvas({
         zoom: start.zoom,
         maxZoom: MAP_MAX_ZOOM,
         maxBounds: [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]],
+        attributionControl: false,
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+      map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
       let usedFallback = Boolean((style as { name?: string }).name === 'PRIME fallback map');
       let listingsMounted = false;
       const mountListings = () => {
         if (cancelled || !map) return;
         if (listingsMounted && map.getSource('listings')) {
           map.getSource('listings').setData(featureCollection(pinsRef.current));
+          syncPriceMarkers(map, maplibregl, markersRef.current, pinsRef.current, selectedRef.current, onSelectRef.current);
           map.resize();
           return;
         }
@@ -93,6 +103,12 @@ export function MapCanvas({
         }
         reportMap(map, onBoundsRef.current, onViewportRef.current);
         readyRef.current = true;
+        const refresh = () => {
+          if (!cancelled && map) syncPriceMarkers(map, maplibregl, markersRef.current, pinsRef.current, selectedRef.current, onSelectRef.current);
+        };
+        map.on('idle', refresh);
+        map.on('moveend', refresh);
+        refresh();
       };
       map.on('load', mountListings);
       map.on('error', (event: any) => {
@@ -123,6 +139,7 @@ export function MapCanvas({
       readyRef.current = false;
       window.removeEventListener('resize', resize);
       if (observer) observer.disconnect();
+      clearMarkers(markersRef.current);
       if (ref.current) {
         ref.current.removeAttribute('data-map-ready');
         delete (ref.current as any).__primeMap;
@@ -135,7 +152,10 @@ export function MapCanvas({
   useEffect(() => {
     const source = mapRef.current && mapRef.current.getSource('listings');
     if (source) source.setData(featureCollection(pins));
-  }, [pins]);
+    if (mapRef.current && maplibreRef.current) {
+      syncPriceMarkers(mapRef.current, maplibreRef.current, markersRef.current, pins, selectedId, onSelectRef.current);
+    }
+  }, [pins, selectedId]);
 
   useEffect(() => {
     if (!fitToken || !mapRef.current) return;
@@ -170,8 +190,8 @@ function addListingLayers(map: any, pins: MapPin[], onSelect: (id: string) => vo
     type: 'geojson',
     data: featureCollection(pins),
     cluster: true,
-    clusterRadius: 48,
-    clusterMaxZoom: 14,
+    clusterRadius: 46,
+    clusterMaxZoom: 12,
   });
   map.addLayer({
     id: 'clusters',
@@ -200,7 +220,7 @@ function addListingLayers(map: any, pins: MapPin[], onSelect: (id: string) => vo
     type: 'circle',
     source: 'listings',
     filter: ['!', ['has', 'point_count']],
-    paint: { 'circle-color': '#10173f', 'circle-radius': 8, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+    paint: { 'circle-color': '#10173f', 'circle-radius': 4, 'circle-opacity': 0, 'circle-stroke-width': 0 },
   });
   const openPin = (event: any) => {
     const id = event.features && event.features[0] && event.features[0].properties && event.features[0].properties.id;
@@ -255,7 +275,7 @@ function fitPins(map: any, pins: MapPin[]) {
     south -= 0.02;
     north += 0.02;
   }
-  map.fitBounds([[west, south], [east, north]], { padding: 40, maxZoom: 13, animate: false });
+  map.fitBounds([[west, south], [east, north]], { padding: 48, maxZoom: 13, animate: false });
 }
 
 function featureCollection(pins: MapPin[]) {
@@ -264,7 +284,67 @@ function featureCollection(pins: MapPin[]) {
     features: pins.map(pin => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [pin.lng, pin.lat] },
-      properties: { id: pin.id, listOfficeName: pin.listOfficeName },
+      properties: { id: pin.id, listOfficeName: pin.listOfficeName, priceLabel: pin.priceLabel || '' },
     })),
   };
+}
+
+function visiblePinIds(map: any, pins: MapPin[]) {
+  if (!map.getLayer || !map.getLayer('pin-hit')) return new Set(pins.map(pin => pin.id));
+  const features = map.queryRenderedFeatures({ layers: ['pin-hit'] }) || [];
+  if (!features.length) {
+    const clustered = map.queryRenderedFeatures({ layers: ['clusters'] }) || [];
+    if (clustered.length) return new Set<string>();
+    return new Set(pins.map(pin => pin.id));
+  }
+  return new Set(features.map((feature: any) => String(feature.properties && feature.properties.id || '')).filter(Boolean));
+}
+
+function clearMarkers(markers: Map<string, any>) {
+  for (const marker of markers.values()) marker.remove();
+  markers.clear();
+}
+
+function syncPriceMarkers(
+  map: any,
+  maplibregl: any,
+  markers: Map<string, any>,
+  pins: MapPin[],
+  selectedId: string | null,
+  onSelect: (id: string) => void,
+) {
+  if (!map || !maplibregl) return;
+  const visible = visiblePinIds(map, pins);
+  const keep = new Set<string>();
+  for (const pin of pins) {
+    if (!visible.has(pin.id)) continue;
+    keep.add(pin.id);
+    const existing = markers.get(pin.id);
+    if (existing) {
+      existing.setLngLat([pin.lng, pin.lat]);
+      const node = existing.getElement();
+      if (node) {
+        node.textContent = pin.priceLabel || 'Price';
+        node.classList.toggle('is-selected', selectedId === pin.id);
+      }
+      continue;
+    }
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.className = 'map-price-pill' + (selectedId === pin.id ? ' is-selected' : '');
+    node.textContent = pin.priceLabel || 'Price';
+    node.setAttribute('data-price-pill', pin.id);
+    node.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      onSelect(pin.id);
+    });
+    const marker = new maplibregl.Marker({ element: node, anchor: 'bottom' }).setLngLat([pin.lng, pin.lat]).addTo(map);
+    markers.set(pin.id, marker);
+  }
+  for (const [id, marker] of markers) {
+    if (keep.has(id)) continue;
+    marker.remove();
+    markers.delete(id);
+  }
 }

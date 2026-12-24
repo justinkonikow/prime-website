@@ -217,8 +217,11 @@ async function assertMapSearch(page, errors, viewport, entry) {
     const map = host && host.__primeMap;
     if (!map || !map.loaded()) return false;
     const tiles = map.getSource('protomaps') || map.getSource('fallback');
-    const pins = map.queryRenderedFeatures({ layers: ['pins', 'clusters', 'pin-hit'] });
-    return Boolean(tiles && pins.length);
+    const pills = [...document.querySelectorAll('.map-price-pill')].filter(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    });
+    return Boolean(tiles && pills.length);
   }, null, { timeout: 20000 });
   const metrics = await page.evaluate(() => {
     const box = node => {
@@ -226,12 +229,18 @@ async function assertMapSearch(page, errors, viewport, entry) {
       const rect = node.getBoundingClientRect();
       return { width: rect.width, height: rect.height, top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
     };
+    const inside = (inner, outer) => Boolean(inner && outer
+      && inner.left >= outer.left - 0.5
+      && inner.right <= outer.right + 0.5
+      && inner.top >= outer.top - 0.5
+      && inner.bottom <= outer.bottom + 0.5);
     const host = document.querySelector('[data-map-canvas]');
     const canvas = document.querySelector('.maplibregl-canvas, canvas');
-    const map = host && host.__primeMap;
-    const features = map ? map.queryRenderedFeatures({ layers: ['pins', 'clusters', 'pin-hit'] }) : [];
-    const marker = features[0] && map ? map.project(features[0].geometry.coordinates) : null;
     const hostBox = box(host);
+    const pills = [...document.querySelectorAll('.map-price-pill')].map(node => box(node)).filter(item => item && item.width > 0 && item.height > 0);
+    const attrib = box(document.querySelector('.maplibregl-ctrl-attrib') || document.querySelector('.maplibregl-ctrl-bottom-right'));
+    const attribButton = box(document.querySelector('.maplibregl-ctrl-attrib-button'));
+    const disclaimer = [...document.querySelectorAll('.fine-print p, .legal-fine-print p, p')].find(node => /deemed reliable/i.test(node.textContent || ''));
     return {
       host: hostBox,
       canvas: box(canvas),
@@ -239,33 +248,46 @@ async function assertMapSearch(page, errors, viewport, entry) {
       toggle: box([...document.querySelectorAll('.view-toggle')].find(node => node.getBoundingClientRect().width > 0) || null),
       search: box(document.querySelector('input[aria-label="Search listings"]')),
       overflow: document.documentElement.scrollWidth > window.innerWidth + 0.5,
-      markerCount: features.length,
-      marker: marker && hostBox ? { x: hostBox.left + marker.x, y: hostBox.top + marker.y } : null,
+      pills,
+      pillsInside: pills.every(pill => inside(pill, hostBox)),
+      attrib,
+      attribButton,
+      attribInside: inside(attrib, hostBox) && (!attribButton || inside(attribButton, hostBox)),
+      disclaimer: box(disclaimer),
+      list: box(document.querySelector('.search-split.is-map .search-list')),
       style: host && host.getAttribute('data-map-style'),
       csp: window.__primeCsp || [],
       canvasInView: Boolean(hostBox && hostBox.bottom > 0 && hostBox.top < window.innerHeight && hostBox.height > 0),
     };
   });
-  const minHeight = viewport.width <= 390 ? 300 : 300;
+  const minHeight = viewport.width <= 390 ? 480 : 300;
   if (!metrics.host || metrics.host.height < minHeight) throw new Error(label + ' map container height is ' + (metrics.host && metrics.host.height));
   if (!metrics.host || metrics.host.width < 320) throw new Error(label + ' map container width is ' + (metrics.host && metrics.host.width));
   if (!metrics.canvas || metrics.canvas.height < minHeight || metrics.canvas.width < 320) {
     throw new Error(label + ' map canvas is missing a visible box');
   }
-  if (!metrics.markerCount) throw new Error(label + ' rendered no synthetic listing pins');
+  if (!metrics.pills.length) throw new Error(label + ' rendered no price-pill markers');
+  if (!metrics.pillsInside) throw new Error(label + ' price-pill markers left the map container');
+  if (!metrics.attribInside) throw new Error(label + ' MapLibre attribution is not fully inside the map container');
+  if (metrics.attrib && metrics.disclaimer && boxesIntersect(metrics.attrib, metrics.disclaimer)) {
+    throw new Error(label + ' MapLibre attribution overlaps the PropTx disclaimer');
+  }
   if (!metrics.style) throw new Error(label + ' map style did not mount');
   if (viewport.width <= 390 && !metrics.canvasInView) throw new Error(label + ' map is not visible in the phone viewport');
   if (metrics.overflow) throw new Error(label + ' has horizontal overflow');
   if (!metrics.search || metrics.search.width < 120) throw new Error(label + ' search control is missing');
   if (!metrics.toggle || metrics.toggle.width < 80) throw new Error(label + ' Map/List toggle is missing');
   if (metrics.csp.length) throw new Error(label + ' CSP violation: ' + metrics.csp[0]);
+  if (viewport.width >= 1280) {
+    if (!metrics.list || metrics.list.width < 280) throw new Error(label + ' desktop split list is missing');
+    if (!metrics.host || metrics.host.width < metrics.list.width) throw new Error(label + ' desktop map is not the wider split pane');
+  }
   if (viewport.width <= 390) {
-    if (!metrics.marker) throw new Error(label + ' pin coordinates are missing');
-    await page.mouse.click(metrics.marker.x, metrics.marker.y);
+    await page.locator('.map-price-pill').first().click();
     await page.waitForSelector('.map-preview', { timeout: 5000 });
     const preview = await page.locator('.map-preview').innerText();
-    if (!/Synthetic|Fixture Avenue|Synthetic Street/.test(preview)) {
-      throw new Error(label + ' pin tap did not open a synthetic listing preview');
+    if (!/Synthetic|Fixture Avenue|Synthetic Street|Fixture Byron/.test(preview)) {
+      throw new Error(label + ' price pill tap did not open a synthetic listing preview');
     }
     const previewBox = await page.locator('.map-preview').boundingBox();
     if (!previewBox || previewBox.height < 80 || previewBox.width < 200) {
@@ -280,6 +302,13 @@ async function assertMapSearch(page, errors, viewport, entry) {
       { left: bannerBox.x, right: bannerBox.x + bannerBox.width, top: bannerBox.y, bottom: bannerBox.y + bannerBox.height },
     )) {
       throw new Error(label + ' listing preview card is covered by the cookie banner');
+    }
+    const bar = await page.locator('.context-bar, .proto-mobile-bar').first().boundingBox();
+    if (bar && boxesIntersect(
+      { left: previewBox.x, right: previewBox.x + previewBox.width, top: previewBox.y, bottom: previewBox.y + previewBox.height },
+      { left: bar.x, right: bar.x + bar.width, top: bar.y, bottom: bar.y + bar.height },
+    )) {
+      throw new Error(label + ' listing preview card overlaps the mobile bottom bar');
     }
   }
   if (errors.length) throw new Error(label + ' console error: ' + errors[0]);

@@ -130,7 +130,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
     return 0;
   });
   const visible = sorted.slice(0, shown);
-  const pins = mapPins(sorted.map(row => ({ id: row.id, lat: row.lat ?? null, lng: row.lng ?? null, address: row.address, listOfficeName: row.listOfficeName })));
+  const pins = mapPins(sorted.map(row => ({ id: row.id, lat: row.lat ?? null, lng: row.lng ?? null, address: row.address, listOfficeName: row.listOfficeName, listPrice: row.listPrice })));
   const preview = previewId ? sorted.find(row => row.id === previewId) || null : null;
   const watchArea = initial.city && initial.city !== 'All' && initial.city !== 'All Ontario' ? initial.city : (initial.q || '');
   const watchHref = '/alerts/' + (watchArea ? '?area=' + encodeURIComponent(watchArea) : '');
@@ -201,6 +201,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
     if (!bounds) return;
     setAreaPending(true);
     const params = filterParams(initial, 'map', viewportRef.current, bounds);
+    params.set('city', 'All Ontario');
     if (action !== '/listings/') {
       window.location.assign(action + '?' + params.toString());
       return;
@@ -319,12 +320,17 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             <div className="search-list">
           <div className="listing-card-grid">
           {visible.map((listing, index) => (
-            <ListingCard
+            <div
               key={listing.id}
+              className={previewId === listing.id ? 'map-list-card is-active' : 'map-list-card'}
+              onMouseEnter={() => { if (view === 'map') setPreviewId(listing.id); }}
+            >
+            <ListingCard
               listing={listing}
               href={'/listings/' + listing.id + '/' + '?from=' + encodeURIComponent(returnPath)}
               eager={index < 9}
             />
+            </div>
           ))}
           </div>
           {shown < sorted.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE_SIZE)}>Show more</button> : null}
@@ -341,19 +347,24 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                 initialView={savedView}
                 fitPinsOnLoad={placeFilter && !savedView}
                 visible={view === 'map'}
+                selectedId={previewId}
               />
               {preview ? (
                 <article className="map-preview" data-listing-card="true">
-                  <button type="button" className="map-preview-close" onClick={closePreview}>Close</button>
-                  <PreviewPhoto id={preview.id} photo={preview.photo} />
-                  <p className="sold-price">{money(preview.listPrice, preview.transactionType)}</p>
-                  <p>{preview.address || 'Address withheld by the seller'}</p>
-                  <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba', preview.propertyType, leaseLabel(preview.transactionType)].filter(Boolean).join(' · ')}</p>
-                  <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
-                  <p><Link href={'/listings/' + preview.id + '/' + '?from=' + encodeURIComponent(returnPath)}>View full listing</Link></p>
+                  <button type="button" className="map-preview-close" aria-label="Close" onClick={closePreview}>×</button>
+                  <Link className="map-preview-link" href={'/listings/' + preview.id + '/' + '?from=' + encodeURIComponent(returnPath)}>
+                    <PreviewPhoto id={preview.id} photo={preview.photo} />
+                    <span className="map-preview-copy">
+                      <p className="sold-price">{money(preview.listPrice, preview.transactionType)}</p>
+                      <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba', preview.propertyType, leaseLabel(preview.transactionType)].filter(Boolean).join(' · ')}</p>
+                      <p>{preview.address || 'Address withheld by the seller'}</p>
+                      <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
+                    </span>
+                    <span className="map-preview-open">View full listing</span>
+                  </Link>
                 </article>
               ) : null}
-              <p className="search-map-note">{MAP_ATTRIBUTION}</p>
+              <p className="search-map-note" hidden>{MAP_ATTRIBUTION}</p>
             </aside>
           </div>
         </div>

@@ -26,7 +26,7 @@ test('Map Search entry points open the listings map and keep a token-free basema
   assert.match(canvas, /map\.resize\(\)/);
   assert.match(canvas, /data-map-ready/);
   assert.match(browser, /listings-browser is-map/);
-  assert.match(css, /max\(380px, 55dvh\)/);
+  assert.match(css, /max\(480px, 62dvh\)/);
   assert.match(css, /\.listings-browser\.is-map/);
   assert.match(preflight, /\/listings\/\?view=map/);
   assert.match(preflight, /\/map-search\//);

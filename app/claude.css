@@ -619,12 +619,26 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
 .search-split { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
 .search-split.is-list .search-map { display: none; }
 .search-split.is-map .search-list { display: none; }
-.search-map { position: relative; min-height: 560px; background: #e7efe8; border: 1px solid #d7d3c8; }
-.search-map-canvas { height: 520px; }
-.search-this-area { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; min-height: 44px; padding: 0 16px; border: 1px solid #10173f; background: #fff; color: #10173f; font-weight: 700; }
-.map-preview { position: absolute; left: 12px; right: 12px; bottom: 36px; z-index: 3; display: grid; gap: 4px; max-width: 360px; padding: 12px; background: #fff; border: 1px solid #d7d3c8; box-shadow: 0 8px 24px rgba(16, 23, 63, 0.16); }
-.map-preview img, .map-preview-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e8edf5; display: block; }
-.map-preview-close { justify-self: end; min-height: 44px; }
+.search-map { position: relative; overflow: hidden; min-height: 560px; background: #e7efe8; border: 1px solid #d7d3c8; }
+.search-map-canvas { position: relative; overflow: hidden; height: 520px; }
+.search-this-area { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; min-height: 44px; padding: 0 16px; border: 1px solid #10173f; border-radius: 999px; background: #fff; color: #10173f; font-weight: 700; box-shadow: 0 4px 16px rgba(16, 23, 63, 0.16); }
+.map-preview { position: absolute; left: 12px; right: 12px; bottom: 36px; z-index: 4; display: grid; gap: 4px; max-width: 380px; padding: 10px; background: #fff; border: 1px solid #d7d3c8; border-radius: 14px; box-shadow: 0 8px 24px rgba(16, 23, 63, 0.16); }
+.map-preview-link { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; color: inherit; text-decoration: none; padding-right: 28px; }
+.map-preview-copy { display: grid; gap: 2px; min-width: 0; }
+.map-preview-copy p { margin: 0; }
+.map-preview img, .map-preview-photo { width: 96px; height: 80px; aspect-ratio: auto; object-fit: cover; background: #e8edf5; display: block; border-radius: 10px; }
+.search-map-note[hidden] { display: none; }
+.map-preview { position: absolute; }
+.map-preview-close { position: absolute; top: 6px; right: 6px; z-index: 2; min-height: 32px; min-width: 32px; padding: 0; border: 1px solid #d7d3c8; border-radius: 999px; background: #fff; color: #10173f; font-size: 20px; line-height: 1; }
+.map-preview .listing-card-broker { margin: 0; color: #5c6578; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-preview-open { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.map-price-pill { min-height: 28px; padding: 0 8px; border: 1px solid #10173f; border-radius: 999px; background: #fff; color: #10173f; font-size: 12px; font-weight: 800; line-height: 26px; box-shadow: 0 2px 8px rgba(16, 23, 63, 0.18); cursor: pointer; }
+.map-price-pill.is-selected { background: #10173f; color: #fff; }
+.map-list-card.is-active .listing-card { outline: 2px solid #10173f; }
+.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-top-right { z-index: 2; }
+.maplibregl-ctrl-bottom-right { right: 8px; bottom: 8px; }
+.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { max-width: calc(100% - 16px); }
+.maplibregl-ctrl-attrib-button, .maplibregl-ctrl button.maplibregl-ctrl-attrib-button { width: 24px; height: 24px; min-height: 24px; padding: 0; }
 .search-map-note, .search-map article { margin: 8px 12px; }
 .ask-intent { border: 1px solid #d7d3c8; margin: 0 0 12px; display: grid; gap: 8px; }
 .ask-intent legend { font-weight: 700; padding: 0 6px; }
@@ -635,8 +649,8 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
 .mortgage-payment { font-size: 1.25rem; font-weight: 700; margin: 0; }
 .search-map-pins { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .search-map > button,
-.search-map .search-this-area,
-.search-map .map-preview-close { min-height: 44px; margin: 0 12px 12px; }
+.search-map .search-this-area { min-height: 44px; margin: 0; }
+.search-map .map-preview-close { min-height: 32px; margin: 0; color: #10173f; background: #fff; }
 .maplibregl-ctrl button { min-height: 29px; width: 29px; height: 29px; margin: 0; padding: 0; }
 .area-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .area-card { display: grid; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e3dfd6; }
@@ -678,8 +692,8 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
   .search-split { grid-template-columns: 1fr; }
   .search-split.is-list .search-map { display: none; }
   .search-split.is-map .search-list { display: none; }
-  .search-map { min-height: max(380px, 55dvh); }
-  .search-map-canvas { height: max(380px, 55dvh); min-height: 380px; }
+  .search-map { min-height: max(480px, 62dvh); }
+  .search-map-canvas { height: max(480px, 62dvh); min-height: 480px; }
   .area-filters-open, .area-type-chip { min-height: 44px; padding: 0 14px; border: 1px solid #d7d3c8; background: #fff; color: #10173f; font-weight: 700; }
   .area-type-chip { display: inline-flex; align-items: center; }
   .area-search { display: none; margin: 0; }
@@ -722,28 +736,46 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
     scroll-margin-bottom: calc(108px + env(safe-area-inset-bottom));
   }
   .listings-browser.is-map .results-head { display: none; }
+  main.listings-page:has(.listings-browser.is-map) .eyebrow,
+  main.listings-page:has(.listings-browser.is-map) h1 { display: none; }
+  .listings-browser.is-map .listings-filters { position: sticky; top: 0; z-index: 5; background: #fff; padding-bottom: 8px; }
   .listings-browser.is-map .search-map,
   .listings-browser.is-map .search-map-canvas {
-    height: min(max(380px, 55dvh), calc(100dvh - 300px));
-    min-height: 380px;
+    height: max(480px, 62dvh);
+    min-height: 480px;
+  }
+  .listings-browser.is-map .search-map {
+    width: calc(100% + 32px);
+    max-width: none;
+    margin-left: -16px;
+    margin-right: -16px;
+    border-left: 0;
+    border-right: 0;
   }
   body.has-consent-banner .listings-browser.is-map .search-map,
   body.has-consent-banner .listings-browser.is-map .search-map-canvas {
-    height: min(max(380px, 48dvh), calc(100dvh - 430px));
-    min-height: 380px;
+    height: max(480px, 62dvh);
+    min-height: 480px;
   }
   .listings-browser.is-map .map-preview {
+    position: fixed;
     left: 8px;
     right: 8px;
-    bottom: 8px;
+    bottom: calc(var(--mobile-bar-h, 66px) + 10px);
     max-width: none;
     max-height: none;
     overflow: auto;
-    padding: 8px 10px;
+    padding: 10px 12px 12px;
+    z-index: 130;
+  }
+  body.has-consent-banner .listings-browser.is-map .map-preview {
+    bottom: calc(118px + env(safe-area-inset-bottom));
   }
   .listings-browser.is-map .map-preview img,
   .listings-browser.is-map .map-preview .map-preview-photo {
-    display: none;
+    display: block;
+    width: 96px;
+    height: 80px;
   }
 }
 .site-chrome { position: sticky; top: 0; z-index: 120; background: #fff; }
@@ -817,7 +849,7 @@ p, .hc-lede, .page > p { font-size: var(--fs-body); line-height: 1.55; }
 .page { padding-block: var(--space-7); max-width: var(--container); }
 .page.narrow, .valuation-page.page { max-width: var(--container); margin-inline: auto; }
 .page.narrow .valuation-steps, .page.narrow .inquiry-form, .page.narrow form, .valuation-page .valuation-steps, .account-desk, .account-welcome { max-width: 640px; margin-left: 0; margin-right: auto; }
-.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass) {
+.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass):not(.maplibregl-ctrl-attrib-button):not(.map-price-pill):not(.map-preview-close) {
   min-height: 48px;
   padding: 0 24px;
   border-radius: 3px;
@@ -2078,6 +2110,12 @@ body.has-consent-banner .valuation-steps[data-step="2"] button {
 }
 .listings-map-tools { display: none; }
 .map-view-toggle { display: none; }
+.listings-browser.is-map .listings-map-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.listings-browser.is-map .listings-filters button.listings-filters-toggle { display: inline-flex !important; }
+.listings-browser.is-map .map-view-toggle { display: inline-flex; }
+.listings-browser.is-map .listings-filter-panel { display: none !important; }
+.listings-browser.is-map .listings-filter-panel.is-open { display: grid !important; }
+.listings-browser.is-map .results-head { display: none; }
 .search-map-canvas, .search-map { min-width: 0; max-width: 100%; }
 @media (max-width: 1023px) {
   main.listings-page:has(.listings-browser.is-map),
@@ -2093,7 +2131,27 @@ body.has-consent-banner .valuation-steps[data-step="2"] button {
   .listings-browser.is-map .results-head > p { display: none; }
   .listings-browser.is-map .results-head .view-toggle { display: none; }
   .listings-browser.is-map .watch-search { display: none; }
-  .listings-browser.is-map .search-map { min-height: max(380px, 55dvh); }
-  .listings-browser.is-map .search-map-canvas { height: max(380px, 55dvh); min-height: 380px; }
+  .listings-browser.is-map .search-map { min-height: max(480px, 62dvh); }
+  .listings-browser.is-map .search-map-canvas { height: max(480px, 62dvh); min-height: 480px; }
+}
+@media (min-width: 1100px) {
+  .search-split.is-map {
+    grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+    gap: 0;
+    align-items: stretch;
+    min-height: calc(100dvh - 180px);
+  }
+  .search-split.is-map .search-map { order: 1; min-height: calc(100dvh - 220px); border-right: 0; }
+  .search-split.is-map .search-map-canvas { height: calc(100dvh - 220px); min-height: 520px; }
+  .search-split.is-map .search-list {
+    display: block;
+    order: 2;
+    overflow: auto;
+    max-height: calc(100dvh - 220px);
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #d7d3c8;
+  }
+  .search-split.is-map .listing-card-grid { grid-template-columns: 1fr; }
 }
 
