@@ -2,13 +2,30 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useMemo, useState } from 'react';
+
+const PLACE_CHIPS = [
+  { label: 'London', href: '/listings/?city=London' },
+  { label: 'Byron', href: '/listings/?q=Byron' },
+  { label: 'Grand Bend', href: '/listings/?city=Grand%20Bend' },
+  { label: 'Port Stanley', href: '/listings/?q=Port%20Stanley' },
+  { label: 'St. Thomas', href: '/listings/?city=St.%20Thomas' },
+  { label: 'Stratford', href: '/listings/?q=Stratford' },
+  { label: 'Sarnia', href: '/listings/?city=Sarnia' },
+  { label: 'Waterfront', href: '/waterfront/' },
+  { label: 'Luxury', href: '/featured-listings/?collection=luxury' },
+];
 
 export function HomeSearch({ status, showValue = true }: { status: string; showValue?: boolean }) {
   const router = useRouter();
   const [mode, setMode] = useState<'search' | 'value'>('search');
   const [query, setQuery] = useState('');
   const [address, setAddress] = useState('');
+  const suggestions = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return PLACE_CHIPS;
+    return PLACE_CHIPS.filter(chip => chip.label.toLowerCase().includes(needle));
+  }, [query]);
   const go = (params: Record<string, string>) => {
     const search = new URLSearchParams(params);
     router.push('/listings?' + search.toString());
@@ -45,6 +62,13 @@ export function HomeSearch({ status, showValue = true }: { status: string; showV
           <button className="hc-search-btn btn btn--lg" type="submit">Search →</button>
         </form>
       )}
+      {mode === 'search' || !showValue ? (
+        <div className="hc-search-chips" aria-label="Suggested places">
+          {(suggestions.length ? suggestions : PLACE_CHIPS).map(chip => (
+            <Link key={chip.label} href={chip.href}>{chip.label}</Link>
+          ))}
+        </div>
+      ) : null}
       <div className="hc-search-meta">
         {(mode === 'value' && showValue) || status ? <span>{mode === 'value' && showValue ? 'Tell us the property. A PRIME specialist looks at what it could be worth.' : status}</span> : null}
         {mode === 'search' || !showValue ? (

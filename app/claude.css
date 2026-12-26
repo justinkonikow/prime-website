@@ -609,7 +609,8 @@ form.listings-filters select { width: 100%; min-width: 0; max-width: 100%; box-s
 .listings-status-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .listings-status-toggle span, .listings-status-toggle a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid #d7d3c8; text-decoration: none; color: #10173f; font-weight: 700; }
 .listings-status-toggle span { background: #10173f; color: #fff; }
-.listings-open-house { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.listings-open-house { display: flex; flex-direction: row; align-items: center; gap: 8px; min-height: 44px; }
+.listings-open-house input { width: 20px; height: 20px; flex: 0 0 auto; margin: 0; }
 .featured-hero { background: #10173f; color: #fff; padding: 48px 32px; margin: 0 0 24px; }
 .featured-hero .eyebrow { color: #d4b46a; }
 .featured-hero h1, .featured-hero p { color: #fff; }
@@ -2323,5 +2324,196 @@ body.has-consent-banner .valuation-steps[data-step="2"] button {
   .area-board .area-search.is-open button.area-filters-close { display: inline-flex !important; position: sticky; bottom: 0; }
   .area-board .search-map { min-height: max(480px, 62dvh); }
   .area-board .search-map-canvas { height: max(480px, 62dvh); min-height: 480px; }
+}
+
+/* R65: Wave 3 luxury brokerage templates and filter polish. */
+.hc-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.hc-search-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d7d3c8;
+  border-radius: 999px;
+  color: #10173f;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  background: #f6f4ef;
+}
+main.buyers-hub .buyers-hero-band .hc-search,
+main.buyers-hub .buyers-hero-band .hc-search form {
+  max-width: none;
+  width: 100%;
+}
+.market-insights-page .market-insights-photo { max-width: none; }
+.seller-proof-strip,
+.seller-media-grid,
+.seller-process-grid,
+.buyer-roadmap ol,
+.buyer-link-grid,
+.insights-region-grid,
+.asset-preset-bar,
+.team-filters,
+.partner-destinations {
+  display: grid;
+  gap: 16px;
+}
+.seller-proof-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 28px 0; }
+.seller-proof-strip article,
+.seller-media-showcase,
+.buyer-power,
+.contact-hq,
+.insights-hero,
+.market-widget-slot,
+.insights-quarterly,
+.partner-network-band,
+.team-desk {
+  background: #f6f4ef;
+  border: 1px solid #e4dfd4;
+  padding: 22px;
+}
+.seller-media-showcase { background: #10173f; color: #fff; margin: 28px 0; }
+.seller-media-showcase .eyebrow { color: #d4b46a; }
+.seller-media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.seller-media-grid img,
+.insights-region-grid img,
+.buyers-hero { width: 100%; height: auto; display: block; object-fit: cover; }
+.seller-media-grid img { aspect-ratio: 16 / 10; }
+.seller-process-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 22px 0 0; }
+.seller-process-grid span,
+.buyer-roadmap span {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d4b46a;
+  color: #10173f;
+  font-weight: 700;
+}
+.buyers-hub { max-width: 1120px; }
+.buyers-hero-band { background: #10173f; color: #fff; padding: 36px 28px; margin: 0 0 24px; }
+.buyers-hero-band .eyebrow { color: #d4b46a; }
+.buyer-roadmap ol { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; }
+.buyer-link-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.buyer-link-grid a {
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e4dfd4;
+  color: #10173f;
+  text-decoration: none;
+}
+.buyer-power { display: flex; justify-content: space-between; gap: 24px; align-items: center; margin: 28px 0; }
+.asset-preset-bar { grid-template-columns: repeat(auto-fit, minmax(140px, max-content)); margin: 0 0 22px; }
+.asset-preset-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d7d3c8;
+  color: #10173f;
+  text-decoration: none;
+  background: #fff;
+  font-weight: 650;
+}
+.platform-hero .hc-kicker { color: #d4b46a; }
+.platform-hero.is-asset-hub .hc-hero-grad {
+  background: linear-gradient(100deg, rgba(16, 23, 63, 0.92) 0%, rgba(16, 23, 63, 0.68) 48%, rgba(16, 23, 63, 0.28) 100%);
+}
+#area-alert .inquiry-form {
+  background: #fff;
+  border: 1px solid #e4dfd4;
+  padding: 24px;
+  box-shadow: 0 16px 40px rgba(16, 23, 63, 0.08);
+}
+.team-filters { grid-template-columns: repeat(auto-fit, minmax(140px, max-content)); margin-top: 16px; }
+.team-filters button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d7d3c8;
+  background: #fff;
+  color: #10173f;
+  font-weight: 650;
+}
+.team-filters button.is-current { background: #10173f; color: #fff; border-color: #10173f; }
+.agent-bio { margin-top: 8px; }
+.agent-bio summary { cursor: pointer; font-weight: 700; }
+.insights-hero { background: #10173f; color: #fff; margin-bottom: 24px; }
+.insights-hero .eyebrow { color: #d4b46a; }
+.insights-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.insights-region-grid article { background: #fff; border: 1px solid #e4dfd4; }
+.insights-region-grid img { aspect-ratio: 16 / 9; }
+.insights-region-grid h3,
+.insights-region-grid p,
+.insights-region-grid a { margin-left: 16px; margin-right: 16px; }
+.insights-region-grid a { display: inline-block; margin-bottom: 16px; }
+.market-widget-slot { margin: 28px 0; border-style: dashed; }
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr); gap: 28px; align-items: start; }
+.contact-office-map { width: 100%; height: 280px; border: 0; margin-top: 12px; background: #e7efe8; }
+.account-consent { display: grid; gap: 8px; padding: 14px; background: #f6f4ef; }
+.saved-homes,
+.saved-searches { margin: 18px 0; padding: 16px; border: 1px solid #e4dfd4; background: #fff; }
+.partner-network-band { margin: 24px 0; background: #10173f; color: #fff; }
+.partner-network-band .eyebrow { color: #d4b46a; }
+.partner-destinations { grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; }
+.partner-destinations a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  text-decoration: none;
+}
+@media (min-width: 1024px) {
+  .hc-section,
+  .asset-class,
+  .hc-coverage,
+  .hc-trust,
+  .hc-cta,
+  .home-property-preview,
+  .partner-callout,
+  .endorsements-showcase,
+  .hero-platform {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+@media (max-width: 900px) {
+  .seller-proof-strip,
+  .seller-media-grid,
+  .seller-process-grid,
+  .buyer-roadmap ol,
+  .buyer-link-grid,
+  .insights-region-grid,
+  .contact-layout,
+  .partner-destinations { grid-template-columns: 1fr; }
+  .buyer-power { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 430px) {
+  .hc-section,
+  .asset-class,
+  .hc-coverage,
+  .hc-trust,
+  .hc-cta,
+  .home-property-preview,
+  .partner-callout,
+  .endorsements-showcase { padding-top: 36px; padding-bottom: 36px; }
+  .buyers-hero-band { padding: 24px 16px; }
+  #ask-prime,
+  .team-inquiry { max-width: none; width: 100%; }
+  .team-inquiry .inquiry-form,
+  .team-inquiry .inquiry-form input,
+  .team-inquiry .inquiry-form textarea,
+  .team-inquiry .inquiry-form button { width: 100%; max-width: none; }
 }
 

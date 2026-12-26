@@ -390,10 +390,6 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                   <li><Link href={clearHref}>Reset all</Link></li>
                 </ul>
               ) : <Link href={clearHref}>Reset all</Link>}
-              <div className="view-toggle" role="group" aria-label="Results view">
-                <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
-                <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
-              </div>
               <Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link>
             </div>
           </div>

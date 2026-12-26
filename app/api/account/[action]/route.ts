@@ -39,6 +39,14 @@ export async function GET(request: Request, context: { params: Promise<{ action:
       return json(401, { signedIn: false, homes: [] });
     }
   }
+  if (action === 'searches') {
+    try {
+      const saved = await consumerAccounts().savedSearches(consumerCookie(request));
+      return json(200, { signedIn: true, searches: saved.searches });
+    } catch {
+      return json(401, { signedIn: false, searches: [] });
+    }
+  }
   if (action !== 'session') return json(404, { error: 'Not found.' });
   try {
     const token = consumerCookie(request);

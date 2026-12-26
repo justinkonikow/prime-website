@@ -4,6 +4,7 @@ import { FormProof } from '../../components/FormProof';
 import { JsonLd } from '../../components/JsonLd';
 import { breadcrumbJsonLd } from '../../lib/structured-data.mjs';
 import { valuationPreview } from '../../lib/valuation-preview.mjs';
+import { SellerMediaShowcase } from '../../components/SellerMediaShowcase';
 
 export const metadata = pageMeta(
   'What Is My Home Worth? Home Valuation | PRIME Real Estate',
@@ -45,6 +46,7 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
           <FormProof />
         </aside>
       </div>
+      <SellerMediaShowcase />
     </main>
   );
 }

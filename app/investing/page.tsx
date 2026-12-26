@@ -2,6 +2,7 @@ import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { quotesFor } from '../../lib/review-quotes.mjs';
+import { AssetPresetBar } from '../../components/AssetPresetBar';
 
 export const metadata = pageMeta(
   'Real Estate Investing | PRIME Real Estate',
@@ -20,6 +21,7 @@ export default function InvestingPage() {
       actions={[{ href: '#area-alert', label: 'Talk with an investment specialist' }]}
       path="/investing/"
       crumb="Investing"
+      heroClassName="is-asset-hub"
       proof="Portfolio, cash flow, and off-market opportunities, reviewed with an investment specialist."
       reviewSlot={quotesFor('commercial').length ? 'commercial' : ''}
       points={[
@@ -29,6 +31,14 @@ export default function InvestingPage() {
         { title: 'Portfolio strategy', body: 'Buy, hold, refinance, or sell is a portfolio question. PRIME looks at the next move with the rest of what you own.' },
       ]}
     >
+      <AssetPresetBar
+        label="Investment searches"
+        links={[
+          { href: '/commercial/', label: 'Commercial property' },
+          { href: '/listings/?asset=commercial', label: 'Income property search' },
+          { href: '/featured-listings/?asset=commercial', label: 'Featured commercial' },
+        ]}
+      />
       <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement submitLabel="Send to an investment specialist" />
     </PlatformLanding>
   );

@@ -5,6 +5,7 @@ import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { ActiveClassList } from '../../components/ActiveClassList';
 import { activeClassSnapshot } from '../../lib/area-stats.mjs';
+import { AssetPresetBar } from '../../components/AssetPresetBar';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,6 +30,7 @@ export default function FarmsPage() {
       valueHref="/home-valuation/?type=farms_land"
       path="/farms/"
       crumb="Farms and land"
+      heroClassName="is-asset-hub"
       proof="Farms and land are priced from the operation, the ground, and the local market."
       points={[
         { title: 'Better pricing', body: 'Pricing starts from the land, the operation, and the local market, not a generic city average.' },
@@ -36,6 +38,14 @@ export default function FarmsPage() {
         { title: 'Dedicated specialists', body: 'You work with people who handle farms and land, whether you are buying the next property or selling one.' },
       ]}
     >
+      <AssetPresetBar
+        label="Farm and land searches"
+        links={[
+          { href: '/listings/?asset=farm', label: 'Farm and land search' },
+          { href: '/featured-listings/?asset=farm', label: 'Featured farms' },
+          { href: '/home-valuation/?type=farms_land', label: 'Farm valuation' },
+        ]}
+      />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>

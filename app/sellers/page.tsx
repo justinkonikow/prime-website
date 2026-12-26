@@ -3,6 +3,7 @@ import { pageMeta } from '../../components/seo';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { ValuationForm } from '../../components/ValuationForm';
 import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
+import { SellerMediaShowcase } from '../../components/SellerMediaShowcase';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../../lib/site-config';
 
 export const metadata = pageMeta(
@@ -47,6 +48,7 @@ export default function SellersPage() {
         { title: 'Better negotiation', body: 'Showings, offers, and closing stay with a specialist who is accountable for the result, not a handoff.' },
       ]}
     >
+      <SellerMediaShowcase />
       <EndorsementsShowcase />
       <p className="relocation-link"><Link href="/find-an-agent/">Moving outside our region? Tap into the PRIME Partner Referral Network -&gt;</Link></p>
     </PlatformLanding>

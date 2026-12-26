@@ -2,6 +2,7 @@ import { pageMeta } from '../../components/seo';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
+import { AssetPresetBar } from '../../components/AssetPresetBar';
 
 export const metadata = pageMeta(
   TITLES.newDevelopment,
@@ -24,6 +25,7 @@ export default function NewHomesPage() {
       valueHref="/home-valuation/?type=residential&area=London"
       path="/new-development/"
       crumb="New development"
+      heroClassName="is-asset-hub"
       proof="VIP access to current floor plans, pricing, and availability, directly from our team."
       points={[
         { title: 'Custom new builds', body: 'Start with how you want to live. Compare design, setting, and timing with a specialist before you commit to a home.' },
@@ -31,6 +33,14 @@ export default function NewHomesPage() {
         { title: 'Condo developments', body: 'Townhomes and condos are compared on layout, storage, and everyday use, for buyers and for owners preparing to sell.' },
       ]}
     >
+      <AssetPresetBar
+        label="New development searches"
+        links={[
+          { href: '#vip-access', label: 'VIP project access' },
+          { href: '#crown-sunningdale', label: 'Sunningdale Court' },
+          { href: '#landings-port-stanley', label: 'Landings Port Stanley' },
+        ]}
+      />
       <section className="platform-project" id="vip-access">
         <div className="eyebrow">VIP project access</div>
         <h2>Request VIP project access.</h2>

@@ -9,6 +9,7 @@ import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { humanPathLabel } from '../../lib/path-label.mjs';
 import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
+import { AssetPresetBar } from '../../components/AssetPresetBar';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,7 @@ export default function CommercialPage() {
       path="/commercial/"
       crumb="Commercial"
       reviewSlot="commercial"
-      heroClassName="is-commercial"
+      heroClassName="is-commercial is-asset-hub"
       proof="Commercial work starts with the business, the use, and the numbers behind the building."
       points={[
         { title: 'Better pricing', body: 'The price follows the income, the use, and the location, for owners and for buyers.' },
@@ -43,6 +44,15 @@ export default function CommercialPage() {
         { title: 'Dedicated specialists', body: 'Commercial work stays with people who know retail, industrial, multi-family, and income property.' },
       ]}
     >
+      <AssetPresetBar
+        label="Commercial searches"
+        links={[
+          { href: '/listings/?asset=commercial', label: 'Commercial search' },
+          { href: '/london/commercial/', label: 'London commercial' },
+          { href: '/featured-listings/?asset=commercial', label: 'Featured commercial' },
+          { href: '/investing/', label: 'Investing' },
+        ]}
+      />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multi-family and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>

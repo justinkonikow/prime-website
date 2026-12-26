@@ -5,6 +5,7 @@ import { reportNamedEvent } from './report-lead';
 import { finishInquiry, inquiryFields } from './inquiry-fields';
 import { competingBrokerageEmail, VOW_BROKERAGE_BLOCK_MESSAGE } from '../lib/vow-access.mjs';
 import { SavedHomes } from './SavedHomes';
+import { SavedSearches } from './SavedSearches';
 
 type Preview = '' | 'signup' | 'terms' | 'welcome';
 type AccountTab = 'create' | 'signin';
@@ -191,6 +192,7 @@ export function AccountDesk({
         <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
         <p><a href="/alerts/">Watch a search</a></p>
         <SavedHomes />
+        <SavedSearches />
         <form className="inquiry-form" onSubmit={savePassword}>
           <h2>Change your password</h2>
           <p>You are signed in. You can change the password you chose when you registered. Use 8 to 128 characters. It lasts 90 days.</p>
@@ -256,7 +258,7 @@ export function AccountDesk({
             <label className="field"><span>Phone (optional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={20} /></label>
             <p>Choose a password of 8 to 128 characters. We email a link to confirm your address.</p>
             <label className="field"><span>Password</span><input name="password" type="password" autoComplete="new-password" minLength={8} maxLength={128} required={preview === ''} /></label>
-            <fieldset className="consent-block">
+            <fieldset className="consent-block account-consent">
               <legend>Required agreements</legend>
               <p><a href="/vow-terms/" target="_blank" rel="noopener noreferrer" onClick={() => { void recordTerms(); }}>Terms of Use</a></p>
               <label className="check" htmlFor="accept-terms"><input id="accept-terms" name="terms" type="checkbox" value="yes" required={preview === ''} /><span>Accept Terms of Service</span></label>

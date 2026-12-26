@@ -6,6 +6,7 @@ import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { SoldNearby } from '../../components/SoldNearby';
 import { AreaFaq } from '../../components/AreaFaq';
+import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { areaFaqs } from '../../lib/area-faqs.mjs';
 
 export const metadata = pageMeta(
@@ -30,6 +31,7 @@ export default function WaterfrontPage() {
       valueHref="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield"
       path="/waterfront/"
       crumb="Waterfront"
+      heroClassName="is-asset-hub"
       proof="Shoreline homes and cottages, with a specialist who knows the lakes and the communities along them."
       points={[
         { title: 'Better pricing', body: 'Shoreline, season, and setting are priced for the people buying and the people selling, not treated like an ordinary house.' },
@@ -37,6 +39,16 @@ export default function WaterfrontPage() {
         { title: 'Dedicated specialists', body: 'Recreational property stays with people who know the lakes and the communities along them.' },
       ]}
     >
+      <AssetPresetBar
+        label="Waterfront searches"
+        links={[
+          { href: '/grand-bend/', label: 'Grand Bend' },
+          { href: '/bayfield/', label: 'Bayfield' },
+          { href: '/goderich/waterfront/', label: 'Goderich' },
+          { href: '/long-point/waterfront/', label: 'Long Point' },
+          { href: '/featured-listings/?collection=waterfront', label: 'Featured waterfront' },
+        ]}
+      />
       <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} countLabel="active listings along this shore." />
       <section className="area-actions" data-cta-group="shore">
         <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my home worth?</a>

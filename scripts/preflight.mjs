@@ -7,7 +7,7 @@ import { preflightFixturesEnabled } from '../lib/preflight-fixtures.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PORT = Number(process.env.PREFLIGHT_PORT || 3064);
 const BASE = 'http://localhost:' + PORT;
-const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/sellers/', '/home-valuation/', '/areas/', '/find-an-agent/', '/contact/', '/contact-us/', '/market-insights/', '/our-team/'];
+const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/sellers/', '/home-valuation/', '/areas/', '/find-an-agent/', '/contact/', '/contact-us/', '/market-insights/', '/our-team/', '/buyers/', '/account/'];
 const WIDTHS = [390, 900, 1024, 1100, 1280, 1440];
 
 function chromePath() {
@@ -556,6 +556,99 @@ async function compositeMapShot(browser, shot, canvasShot, x, y, reserve) {
   }
 }
 
+async function assertWave3(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  const shots = [
+    ['/buyers/', 'buyers'],
+    ['/sellers/', 'sellers'],
+    ['/market-insights/', 'market_insights'],
+    ['/contact-us/', 'contact_us'],
+    ['/account/', 'account'],
+  ];
+  for (const viewport of [{ width: 1440, height: 900, name: 'desktop_1440' }, { width: 390, height: 844, name: 'mobile_390' }]) {
+    for (const [route, slug] of shots) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const decline = page.getByRole('button', { name: 'Decline' });
+        if (await decline.count()) await decline.click().catch(() => {});
+        let contactMap = null;
+        if (route === '/contact-us/') {
+          const map = page.locator('.contact-office-map');
+          if (await map.count()) {
+            await map.scrollIntoViewIfNeeded();
+            const handle = await map.elementHandle();
+            const frame = handle ? await handle.contentFrame() : null;
+            if (frame) await frame.waitForLoadState('load').catch(() => {});
+            await page.waitForTimeout(2500);
+            const mapShot = path.join(artifactDir, 'r65_contact_map_' + viewport.name + '.png');
+            await map.screenshot({ path: mapShot });
+            contactMap = await page.evaluate(() => {
+              const node = document.querySelector('.contact-office-map');
+              const rect = node.getBoundingClientRect();
+              return { x: Math.round(rect.left + window.scrollX), y: Math.round(rect.top + window.scrollY) };
+            });
+            contactMap.shot = mapShot;
+            await page.evaluate(() => window.scrollTo(0, 0));
+          }
+        }
+        const layout = await page.evaluate(() => {
+          const heading = document.querySelector('h1');
+          const rect = heading ? heading.getBoundingClientRect() : null;
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            heading: heading ? (heading.textContent || '').trim() : '',
+            headingTop: rect ? rect.top : null,
+            headingWidth: rect ? rect.width : 0,
+          };
+        });
+        if (layout.overflow) throw new Error(route + ' at ' + viewport.width + 'px has horizontal overflow: ' + layout.scrollWidth + ' > ' + layout.innerWidth);
+        if (!layout.heading) throw new Error(route + ' is missing a visible page heading');
+        if (layout.headingWidth < 120 || layout.headingTop == null || layout.headingTop > viewport.height) {
+          throw new Error(route + ' heading hierarchy is not clear at ' + viewport.width + 'px');
+        }
+        if (errors.length) throw new Error(route + ' at ' + viewport.width + 'px console error: ' + errors[0]);
+        const shot = path.join(artifactDir, 'r65_' + slug + '_' + viewport.name + '.png');
+        await page.screenshot({ path: shot, fullPage: true });
+        if (contactMap) await compositeMapShot(browser, shot, contactMap.shot, contactMap.x, contactMap.y, 0);
+      }, viewport.height);
+    }
+  }
+  for (const route of ['/listings/', '/featured-listings/']) {
+    await withPage(browser, 1280, async (page, errors) => {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const toggles = await page.locator('.view-toggle').count();
+      if (toggles !== 1) throw new Error(route + ' should show one List and Map toggle, found ' + toggles);
+      const more = page.locator('button.listings-more-toggle');
+      if (await more.count() && await more.isVisible()) await more.click();
+      const openHouse = await page.evaluate(() => {
+        const label = document.querySelector('.listings-open-house');
+        const input = label ? label.querySelector('input') : null;
+        if (!label || !input) return null;
+        const box = label.getBoundingClientRect();
+        const check = input.getBoundingClientRect();
+        const style = getComputedStyle(label);
+        return {
+          direction: style.flexDirection,
+          align: style.alignItems,
+          gap: style.gap,
+          midDelta: Math.abs((check.top + check.height / 2) - (box.top + box.height / 2)),
+          checkRight: check.right,
+          labelLeft: box.left,
+        };
+      });
+      if (!openHouse) throw new Error(route + ' is missing the Open Houses Only control');
+      if (openHouse.direction !== 'row' || openHouse.align !== 'center') throw new Error(route + ' Open Houses Only is not inline with its label');
+      if (openHouse.midDelta > 8) throw new Error(route + ' Open Houses Only checkbox is not aligned beside its label');
+      if (errors.length) throw new Error(route + ' filter polish console error: ' + errors[0]);
+    });
+  }
+}
+
 async function assertAreaMap(browser) {
   const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
   fs.mkdirSync(artifactDir, { recursive: true });
@@ -1023,6 +1116,7 @@ async function main() {
         }
       }
       await assertSyntheticListingLayout(browser);
+      await assertWave3(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

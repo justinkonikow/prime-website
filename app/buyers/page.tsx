@@ -8,20 +8,65 @@ export const metadata = pageMeta(
   '/buyers',
 );
 
+const roadmap = [
+  ['1', 'Search the market', 'Start with a city, a neighbourhood, or a map, then open the homes that fit.'],
+  ['2', 'Compare the short list', 'Look at photos, price, and the listing brokerage before you book a showing.'],
+  ['3', 'Tour with a specialist', 'A PRIME specialist helps you read the property, the street, and the offer questions.'],
+  ['4', 'Offer and close', 'The same team stays with the offer, the conditions, and the closing plan.'],
+];
+
 export default function BuyersPage() {
   return (
-    <main className="page narrow form-page buyers-page">
-      <div className="eyebrow">Buyers</div>
-      <h1>Find your next home across Southwestern Ontario.</h1>
-      <p>Search active listings from brokerages across Ontario on the list or map. Create a free account anytime to compare sold prices, or ask a PRIME specialist to watch your search for you.</p>
-      <HomeSearch status="" showValue={false} />
+    <main className="page form-page buyers-page buyers-hub">
+      <section className="buyers-hero-band">
+        <div className="eyebrow">Buyers</div>
+        <h1>Find your next home across Southwestern Ontario.</h1>
+        <p>Search active listings from brokerages across Ontario on the list or map. Create a free account anytime to compare sold prices, or ask a PRIME specialist to watch your search for you.</p>
+        <HomeSearch status="" showValue={false} />
+      </section>
       <img className="buyers-hero" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
-      <h2>How a PRIME search works</h2>
-      <ul className="what-you-get">
-        <li>Search active homes by community, then open a listing for photos, price, and the listing brokerage.</li>
-        <li>Ask PRIME to watch a search. A specialist emails you personally.</li>
-        <li>Create a free account when you want recently sold prices for a home you are comparing.</li>
-      </ul>
+
+      <section className="buyer-roadmap" aria-labelledby="buyer-roadmap-heading">
+        <div className="eyebrow">Buyer roadmap</div>
+        <h2 id="buyer-roadmap-heading">How a PRIME search works</h2>
+        <ol>
+          {roadmap.map(([num, title, body]) => (
+            <li key={num}>
+              <span>{num}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="buyer-quick-links" aria-labelledby="buyer-links-heading">
+        <h2 id="buyer-links-heading">Start where the search is clearest</h2>
+        <div className="buyer-link-grid">
+          <Link href="/listings/?view=map">
+            <strong>Map Search</strong>
+            <span>See active homes on the map and the list together.</span>
+          </Link>
+          <Link href="/sold/">
+            <strong>Sold Data</strong>
+            <span>Create a free account when you want recently sold prices.</span>
+          </Link>
+          <Link href="/alerts/">
+            <strong>Off-Market Watch</strong>
+            <span>Ask PRIME to watch a search. A specialist emails you personally.</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="buyer-power" aria-labelledby="buyer-power-heading">
+        <div>
+          <div className="eyebrow">Buying power</div>
+          <h2 id="buyer-power-heading">Know the payment before you tour.</h2>
+          <p>Buying power starts with the payment you can carry, the down payment, and the homes that fit both. A PRIME specialist can walk through those numbers before you spend a weekend on showings.</p>
+        </div>
+        <Link className="button" href="/contact-us/">Talk through buying power</Link>
+      </section>
+
       <p>
         <Link className="button" href="/account/?intent=sold">Create free account</Link>
         {' '}

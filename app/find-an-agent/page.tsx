@@ -21,6 +21,20 @@ export default function FindAnAgentPage() {
       <p className="referral-lede">Tap into the PRIME Partner Referral Network. Moving across Ontario, across Canada, or internationally? We personally vet and match you with a top-producing local agent at zero extra cost to you.</p>
       <p className="referral-jump"><a className="button" href="#referral-form">Request a partner match</a></p>
 
+      <section className="partner-network-band" aria-labelledby="partner-network-heading">
+        <div className="eyebrow">Global Partner Network</div>
+        <h2 id="partner-network-heading">A vetted introduction, wherever you are going.</h2>
+        <p>PRIME stays with the introduction while a local partner carries the search, the listing, or both. The match is personal, and it costs you nothing extra.</p>
+        <ul className="partner-destinations" aria-label="Destination quick picks">
+          <li><a href="#referral-form">Toronto</a></li>
+          <li><a href="#referral-form">Ottawa</a></li>
+          <li><a href="#referral-form">Vancouver</a></li>
+          <li><a href="#referral-form">Calgary</a></li>
+          <li><a href="#referral-form">Florida</a></li>
+          <li><a href="#referral-form">Arizona</a></li>
+        </ul>
+      </section>
+
       <section className="referral-steps" aria-labelledby="referral-steps-heading">
         <h2 id="referral-steps-heading">How it works</h2>
         <ol>
