@@ -526,6 +526,36 @@ async function assertSyntheticListingLayout(browser) {
   }, 844);
 }
 
+async function compositeMapShot(browser, shot, canvasShot, x, y, reserve) {
+  const pagePng = fs.readFileSync(shot).toString('base64');
+  const mapPng = fs.readFileSync(canvasShot).toString('base64');
+  const page = await browser.newPage();
+  try {
+    const dataUrl = await page.evaluate(async ({ pagePng, mapPng, x, y, reserve }) => {
+      const load = src => new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('screenshot decode failed'));
+        image.src = src;
+      });
+      const pageImage = await load('data:image/png;base64,' + pagePng);
+      const mapImage = await load('data:image/png;base64,' + mapPng);
+      const canvas = document.createElement('canvas');
+      canvas.width = pageImage.width;
+      canvas.height = pageImage.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(pageImage, 0, 0);
+      const width = Math.min(mapImage.width, pageImage.width - x);
+      const height = Math.min(mapImage.height, pageImage.height - y - reserve);
+      if (width > 0 && height > 0) context.drawImage(mapImage, 0, 0, width, height, x, y, width, height);
+      return canvas.toDataURL('image/png');
+    }, { pagePng, mapPng, x, y, reserve });
+    fs.writeFileSync(shot, Buffer.from(dataUrl.split(',')[1], 'base64'));
+  } finally {
+    await page.close();
+  }
+}
+
 async function assertAreaMap(browser) {
   const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
   fs.mkdirSync(artifactDir, { recursive: true });
@@ -609,7 +639,7 @@ async function assertAreaMap(browser) {
       if (box && box.width > 40 && box.height > 40) {
         const canvasShot = path.join(artifactDir, name.replace(/\.png$/, '_canvas.png'));
         await canvas.screenshot({ path: canvasShot });
-        await run('python3', ['-c', 'from PIL import Image; import sys; page=Image.open(sys.argv[1]).convert("RGB"); canvas=Image.open(sys.argv[2]).convert("RGB"); x=int(float(sys.argv[3])); y=int(float(sys.argv[4])); reserve=72 if page.size[0] <= 390 else 0; canvas=canvas.crop((0, 0, min(canvas.size[0], page.size[0]-x), min(canvas.size[1], page.size[1]-y-reserve))); page.paste(canvas, (x, y)); page.save(sys.argv[1])', shot, canvasShot, String(Math.round(box.x)), String(Math.round(box.y))]);
+        await compositeMapShot(browser, shot, canvasShot, Math.round(box.x), Math.round(box.y), viewport.width <= 390 ? 72 : 0);
         fs.unlinkSync(canvasShot);
       }
       if (viewport.width <= 390) {

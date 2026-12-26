@@ -40,7 +40,8 @@ function listing(overrides = {}) {
 }
 
 test('detail select asks for the rich Property fields and detail photos request 40 images', () => {
-  for (const field of ['PublicRemarks', 'VirtualTourURLUnbranded', 'TaxAnnualAmount', 'GarageSpaces', 'LotSizeDimensions', 'DaysOnMarket', 'YearBuilt']) {
+  for (const field of ['PublicRemarks', 'VirtualTourURLUnbranded', 'TaxAnnualAmount', 'ParkingTotal', 'LotSizeDimensions', 'DaysOnMarket', 'YearBuilt']) {
+    assert.equal(DETAIL_SELECT.split(',').includes('GarageSpaces'), false);
     assert.match(DETAIL_SELECT, new RegExp(field));
   }
   const media = decodeURIComponent(listingMediaRequestUrl('DETAILKEY1'));

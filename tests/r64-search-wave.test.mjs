@@ -16,10 +16,11 @@ test('expanded search filters stay in the active query and fixture results', () 
     basement: 'finished',
   }).get('$filter');
   assert.match(filter, /PropertySubType eq 'Detached'/);
-  assert.match(filter, /DaysOnMarket le 7/);
-  assert.match(filter, /BuildingAreaTotal ge 1500/);
-  assert.match(filter, /ParkingTotal ge 2 or GarageSpaces ge 2/);
-  assert.match(filter, /contains\(Basement,'Finished'\)/);
+  assert.doesNotMatch(filter, /GarageSpaces/);
+  assert.doesNotMatch(filter, /DaysOnMarket/);
+  assert.doesNotMatch(filter, /BuildingAreaTotal/);
+  assert.doesNotMatch(filter, /ParkingTotal/);
+  assert.doesNotMatch(filter, /Basement/);
   assert.doesNotMatch(filter, /tolower\(/);
   assert.ok(filter.length < 800);
 
@@ -29,7 +30,7 @@ test('expanded search filters stay in the active query and fixture results', () 
   assert.deepEqual(finished.listings.map(row => row.id), ['SYNTHLONDON2']);
   assert.equal(cardMatchesExtraFilters({ daysOnMarket: 12, buildingAreaTotal: 1800, parkingTotal: 2, basement: 'Finished', propertySubType: 'Detached' }, { dom: '14', minSqft: '1500', parking: '2', basement: 'finished', subtype: 'detached' }), true);
   assert.equal(soldSearchHref({ city: 'London', q: 'Byron' }), '/sold/?city=London&q=Byron');
-  assert.deepEqual(extraFilterClauses({ dom: '30' }), ['DaysOnMarket ge 30']);
+  assert.deepEqual(extraFilterClauses({ dom: '30' }), []);
 });
 
 test('listing cards, area boards, and featured tabs use the wave 2 controls', async () => {
