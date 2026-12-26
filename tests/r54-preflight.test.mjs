@@ -102,7 +102,7 @@ test('default listings browse stays on London and All Ontario stays unscoped', a
   assert.match(page, /browseCity/);
   assert.match(browser, /All Ontario/);
   assert.match(browser, /onSubmit=\{submitSearch\}/);
-  assert.match(browser, /Clear filters/);
+  assert.match(browser, /Reset all/);
   assert.match(browser, /No active listings matched '/);
   assert.equal(lookupRedirect('/buy'), '/buyers/');
   assert.equal(lookupRedirect('/sell'), '/sellers/');

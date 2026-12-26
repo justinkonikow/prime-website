@@ -188,7 +188,7 @@ test('map pins skip hidden and expired rows and follow the map bounds', async ()
   assert.match(css, /\.search-split\.is-list \.search-map \{ display: none/);
   assert.match(css, /\.view-toggle/);
   assert.match(board, /trreb_idx\.disclaimer/);
-  assert.match(board, /Listing brokerage: \{pin\.listOfficeName\}/);
+  assert.match(board, /listingCardAttribution\(pin\)/);
   assert.match(style, /pmtiles:\/\//);
   assert.match(style, /\/api\/map\/tiles\//);
   assert.doesNotMatch(style, /tiles\.openfreemap\.org/);

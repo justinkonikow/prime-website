@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { readFavouriteIds, toggleFavouriteId } from '../lib/saved-homes.mjs';
 
 export type ListingCardData = {
   id: string;
@@ -17,6 +18,9 @@ export type ListingCardData = {
   transactionType?: string | null;
   listOfficeName: string;
   photo?: string | null;
+  status?: string | null;
+  daysOnMarket?: number | null;
+  buildingAreaTotal?: number | null;
 };
 
 function money(value: number | null, transactionType?: string | null) {
@@ -40,6 +44,14 @@ export function listingSpecs(listing: Pick<ListingCardData, 'beds' | 'baths' | '
     type,
     lease,
   ].filter(Boolean).join(' · ');
+}
+
+function statusPills(listing: ListingCardData) {
+  const lease = listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease';
+  const pills = [lease ? 'For Lease' : 'For Sale'];
+  if (listing.daysOnMarket != null && listing.daysOnMarket <= 7) pills.push('New');
+  else if (listing.daysOnMarket != null) pills.push(listing.daysOnMarket + 'd');
+  return pills;
 }
 
 function CardPhoto({ id, photo, eager }: { id: string; photo?: string | null; eager: boolean }) {
@@ -80,6 +92,49 @@ function CardPhoto({ id, photo, eager }: { id: string; photo?: string | null; ea
   );
 }
 
+function SaveHeart({ listingId }: { listingId: string }) {
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    setSaved(readFavouriteIds().includes(listingId));
+    const sync = () => setSaved(readFavouriteIds().includes(listingId));
+    window.addEventListener('prime-favourites', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('prime-favourites', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, [listingId]);
+
+  async function toggle(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    const next = toggleFavouriteId(listingId);
+    setSaved(next);
+    window.dispatchEvent(new Event('prime-favourites'));
+    try {
+      await fetch('/api/account/saved/', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ listingKey: listingId, remove: !next }),
+      });
+    } catch {
+      /* Signed-out visitors keep the home in this browser. */
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      className={saved ? 'listing-card-save is-saved' : 'listing-card-save'}
+      aria-pressed={saved}
+      aria-label={saved ? 'Remove saved home' : 'Save home'}
+      onClick={toggle}
+    >
+      <span aria-hidden="true">{saved ? '♥' : '♡'}</span>
+    </button>
+  );
+}
+
 export function ListingCard({
   listing,
   href,
@@ -90,12 +145,19 @@ export function ListingCard({
   eager?: boolean;
 }) {
   const specs = listingSpecs(listing);
+  const pills = statusPills(listing);
   return (
     <article className="listing-card" data-listing-card="true">
-      <Link href={href} className="listing-card-link">
-        <span className="listing-card-photo">
+      <div className="listing-card-photo">
+        <Link href={href} className="listing-card-photo-link" aria-label={listing.address || 'View listing'}>
           <CardPhoto id={listing.id} photo={listing.photo} eager={eager} />
+        </Link>
+        <span className="listing-card-pills">
+          {pills.map(pill => <span key={pill}>{pill}</span>)}
         </span>
+        <SaveHeart listingId={listing.id} />
+      </div>
+      <Link href={href} className="listing-card-link">
         <span className="listing-card-body">
           <strong className="listing-card-price">{money(listing.listPrice, listing.transactionType)}</strong>
           {specs ? <span className="listing-card-specs">{specs}</span> : null}

@@ -22,6 +22,19 @@ const built = await esbuild.build({
   write: false,
   jsx: 'automatic',
   external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl', 'pmtiles'],
+  plugins: [{
+    name: 'stub-next-link',
+    setup(build) {
+      build.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'next-link', namespace: 'stub' }));
+      build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+        contents: `import { createElement } from 'react';
+export default function Link({ href, children, ...rest }) {
+  return createElement('a', { ...rest, href: typeof href === 'string' ? href : '#' }, children);
+}`,
+        loader: 'js',
+      }));
+    },
+  }],
 });
 const outfile = path.join(process.cwd(), 'node_modules', '.cache', 'prime-area-board-round14.mjs');
 await fs.mkdir(path.dirname(outfile), { recursive: true });

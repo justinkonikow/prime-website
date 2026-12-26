@@ -24,6 +24,7 @@ export function ListingSaveShare({ listingId, address }: { listingId: string; ad
       if (!saved) next.push(listingId);
       localStorage.setItem(FAVOURITES, JSON.stringify(next.slice(0, 50)));
       setSaved(!saved);
+      window.dispatchEvent(new Event('prime-favourites'));
     } catch {
       setSaved(false);
     }

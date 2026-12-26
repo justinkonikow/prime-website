@@ -20,6 +20,19 @@ const built = await esbuild.build({
   write: false,
   jsx: 'automatic',
   external: ['react', 'react/jsx-runtime', 'react-dom', 'maplibre-gl', 'pmtiles'],
+  plugins: [{
+    name: 'stub-next-link',
+    setup(build) {
+      build.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'next-link', namespace: 'stub' }));
+      build.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+        contents: `import { createElement } from 'react';
+export default function Link({ href, children, ...rest }) {
+  return createElement('a', { ...rest, href: typeof href === 'string' ? href : '#' }, children);
+}`,
+        loader: 'js',
+      }));
+    },
+  }],
 });
 const outfile = path.join(process.cwd(), 'node_modules', '.cache', 'prime-area-board-test.mjs');
 await fs.mkdir(path.dirname(outfile), { recursive: true });
@@ -67,8 +80,9 @@ test('the listing grid renders before about copy, with search and a first card',
   assert.match(html, /© OpenStreetMap contributors/);
   assert.doesNotMatch(html, /area-map|area-pin/);
   assert.match(html, /Listing information is courtesy of the listing brokerage/);
-  assert.match(html, /3 bd · 2 ba/);
-  assert.match(html, /Active/);
+  assert.match(html, /3 Beds · 2 Baths/);
+  assert.match(html, /For Sale/);
+  assert.match(html, /Open in Full Map Search/);
   assert.equal(html.includes('Synthetic 2 Example Street'), false);
 });
 

@@ -31,6 +31,14 @@ function sameOrigin(request: Request) {
 
 export async function GET(request: Request, context: { params: Promise<{ action: string }> }) {
   const { action } = await context.params;
+  if (action === 'saved') {
+    try {
+      const saved = await consumerAccounts().savedHomes(consumerCookie(request));
+      return json(200, { signedIn: true, homes: saved.homes });
+    } catch {
+      return json(401, { signedIn: false, homes: [] });
+    }
+  }
   if (action !== 'session') return json(404, { error: 'Not found.' });
   try {
     const token = consumerCookie(request);
@@ -121,7 +129,7 @@ export async function POST(request: Request, context: { params: Promise<{ action
     }
     const input = await readBody(request);
     const token = consumerCookie(request);
-    if (input.listingKey) return json(200, await accounts.saveHome(token, input.listingKey));
+    if (input.listingKey) return json(200, await accounts.saveHome(token, String(input.listingKey), input.remove === true));
     const saved = await accounts.saveSearch(token, input);
     return json(200, saved);
   } catch (error) {

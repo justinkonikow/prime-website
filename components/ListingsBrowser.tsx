@@ -9,6 +9,7 @@ import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
 import { ListingCard } from './ListingCard';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 import { resolveListingsCity } from '../lib/listing-search.mjs';
+import { SEARCH_FILTER_KEYS, soldSearchHref } from '../lib/listing-filters.mjs';
 
 const PAGE_SIZE = 12;
 
@@ -30,6 +31,15 @@ export type ActiveCard = {
   lat?: number | null;
   lng?: number | null;
   photo?: string | null;
+  status?: string | null;
+  daysOnMarket?: number | null;
+  buildingAreaTotal?: number | null;
+  livingAreaRange?: string | null;
+  garageSpaces?: number | null;
+  parkingTotal?: number | null;
+  basement?: string | null;
+  openHouse?: boolean;
+  waterfront?: string | null;
 };
 
 export type ActiveFeed = {
@@ -71,7 +81,7 @@ function PreviewPhoto({ id, photo }: { id: string; photo?: string | null }) {
 
 function filterParams(initial: Record<string, string>, view: 'list' | 'map', viewport: MapView | null, bounds: MapBounds | null) {
   const params = new URLSearchParams();
-  for (const key of ['q', 'city', 'asset', 'transaction', 'minPrice', 'maxPrice', 'beds', 'baths']) {
+  for (const key of ['q', 'city', 'asset', 'transaction', 'minPrice', 'maxPrice', 'beds', 'baths', ...SEARCH_FILTER_KEYS]) {
     if (initial[key]) params.set(key, initial[key]);
   }
   params.set('view', view);
@@ -103,7 +113,8 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
   const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [sort, setSort] = useState('newest');
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [sort, setSort] = useState(initial.sort || 'newest');
   const [shown, setShown] = useState(PAGE_SIZE);
   const [view, setView] = useState<'list' | 'map'>(initial.view === 'map' ? 'map' : 'list');
   const [bounds, setBounds] = useState<MapBounds | null>(null);
@@ -127,6 +138,8 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   const sorted = [...feedState.listings].sort((left, right) => {
     if (sort === 'price-asc') return (left.listPrice ?? Number.POSITIVE_INFINITY) - (right.listPrice ?? Number.POSITIVE_INFINITY);
     if (sort === 'price-desc') return (right.listPrice ?? Number.NEGATIVE_INFINITY) - (left.listPrice ?? Number.NEGATIVE_INFINITY);
+    if (sort === 'dom') return (left.daysOnMarket ?? Number.POSITIVE_INFINITY) - (right.daysOnMarket ?? Number.POSITIVE_INFINITY);
+    if (sort === 'sqft') return (right.buildingAreaTotal ?? Number.NEGATIVE_INFINITY) - (left.buildingAreaTotal ?? Number.NEGATIVE_INFINITY);
     return 0;
   });
   const visible = sorted.slice(0, shown);
@@ -151,6 +164,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   widen.set('asset', 'residential');
   widen.set('transaction', 'sale');
   const clearHref = action;
+  const soldHref = soldSearchHref(initial);
   const activeFilters = [
     initial.q ? { key: 'q', label: 'Search: "' + initial.q + '"' } : null,
     initial.city && initial.city !== 'All' ? { key: 'city', label: 'City: ' + initial.city } : null,
@@ -158,6 +172,12 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
     initial.maxPrice ? { key: 'maxPrice', label: 'Max price: ' + initial.maxPrice } : null,
     initial.beds ? { key: 'beds', label: 'Beds: ' + initial.beds } : null,
     initial.baths ? { key: 'baths', label: 'Baths: ' + initial.baths } : null,
+    initial.subtype ? { key: 'subtype', label: 'Subtype: ' + initial.subtype } : null,
+    initial.dom ? { key: 'dom', label: initial.dom === '30' ? '30+ days' : initial.dom + ' days' } : null,
+    initial.minSqft ? { key: 'minSqft', label: 'Min sqft: ' + initial.minSqft } : null,
+    initial.parking ? { key: 'parking', label: 'Parking: ' + initial.parking + '+' } : null,
+    initial.basement ? { key: 'basement', label: 'Basement: ' + initial.basement } : null,
+    initial.openHouses ? { key: 'openHouses', label: 'Open houses' } : null,
   ].filter(Boolean) as { key: string; label: string }[];
   function withoutFilter(key: string) {
     const params = new URLSearchParams();
@@ -242,16 +262,37 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         </div>
         <div className="listings-map-tools">
           <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>Filters</button>
+          <label className="listings-sort-inline">Sort
+            <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="dom">Days on Market</option>
+              <option value="sqft">Largest Sqft</option>
+            </select>
+          </label>
           <div className="view-toggle map-view-toggle" role="group" aria-label="Results view">
             <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
             <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
           </div>
         </div>
-        <div id="listings-filter-panel" className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'}>
+        <div id="listings-filter-panel" className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'} data-filter-drawer="true">
         <label>City
           <select aria-label="City / municipality / county" name="city" defaultValue={initial.city && initial.city !== 'All' ? initial.city : (primeOnly ? 'All Ontario' : 'London')}>
             {CITIES.map(city => <option key={city}>{city}</option>)}
           </select>
+        </label>
+        <label>Price
+          <span className="listings-price-pair">
+            <input aria-label="Minimum price" name="minPrice" inputMode="numeric" placeholder="Min" value={minPrice} onChange={event => setMinPrice(formatTypedPrice(event.target.value))} />
+            <input aria-label="Maximum price" name="maxPrice" inputMode="numeric" placeholder="Max" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} />
+          </span>
+        </label>
+        <label>Beds / Baths
+          <span className="listings-price-pair">
+            <input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" placeholder="Beds" defaultValue={initial.beds || ''} />
+            <input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" placeholder="Baths" defaultValue={initial.baths || ''} />
+          </span>
         </label>
         <label>Property type
           <select aria-label="Property type" name="asset" defaultValue={asset}>
@@ -262,6 +303,47 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             <option value="recreational">Waterfront</option>
           </select>
         </label>
+        <button type="button" className="btn btn--secondary listings-more-toggle" aria-expanded={moreOpen} aria-controls="listings-more-filters" onClick={() => setMoreOpen(value => !value)}>More Filters</button>
+        <div id="listings-more-filters" className={moreOpen || filtersOpen ? 'listings-more-filters is-open' : 'listings-more-filters'} data-more-filters="true">
+        <label>Property subtype
+          <select aria-label="Property subtype" name="subtype" defaultValue={initial.subtype || ''}>
+            <option value="">Any</option>
+            <option value="detached">Detached</option>
+            <option value="semi-detached">Semi-Detached</option>
+            <option value="townhouse">Townhouse</option>
+            <option value="condo">Condo</option>
+            <option value="vacant-land">Vacant Land</option>
+            <option value="farm-rural">Farm/Rural</option>
+            <option value="commercial">Commercial</option>
+          </select>
+        </label>
+        <label>Days on market
+          <select aria-label="Days on market" name="dom" defaultValue={initial.dom || ''}>
+            <option value="">Any</option>
+            <option value="1">1 day</option>
+            <option value="3">3 days</option>
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+            <option value="30">30+ days</option>
+          </select>
+        </label>
+        <label>Minimum sqft<input aria-label="Minimum sqft" name="minSqft" inputMode="numeric" defaultValue={initial.minSqft || ''} /></label>
+        <label>Garage / parking
+          <select aria-label="Garage / parking" name="parking" defaultValue={initial.parking || ''}>
+            <option value="">Any</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+          </select>
+        </label>
+        <label>Basement
+          <select aria-label="Basement" name="basement" defaultValue={initial.basement || ''}>
+            <option value="">Any</option>
+            <option value="finished">Finished</option>
+            <option value="walkout">Walkout</option>
+            <option value="separate">Separate Entrance</option>
+          </select>
+        </label>
         <label>Transaction type
           <select aria-label="Transaction type" name="transaction" defaultValue={transaction}>
             <option value="all">All</option>
@@ -269,10 +351,16 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             <option value="lease">Lease</option>
           </select>
         </label>
-        <label>Minimum price<input aria-label="Minimum price" name="minPrice" inputMode="numeric" value={minPrice} onChange={event => setMinPrice(formatTypedPrice(event.target.value))} /></label>
-        <label>Maximum price<input aria-label="Maximum price" name="maxPrice" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} /></label>
-        <label>Minimum bedrooms<input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" defaultValue={initial.beds || ''} /></label>
-        <label>Minimum bathrooms<input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" defaultValue={initial.baths || ''} /></label>
+        <label className="listings-open-house">
+          <input type="checkbox" name="openHouses" value="1" defaultChecked={initial.openHouses === '1'} />
+          Open Houses Only
+        </label>
+        <div className="listings-status-toggle" role="group" aria-label="Active or sold">
+          <span aria-current="page">Active</span>
+          <Link href={soldHref}>Sold</Link>
+        </div>
+        <button className="btn btn--primary listings-apply" type="submit">Apply filters</button>
+        </div>
         </div>
         <input type="hidden" name="view" value={view} />
       </form>
@@ -299,16 +387,9 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                       <Link href={withoutFilter(filter.key)}>{filter.label} ×</Link>
                     </li>
                   ))}
-                  <li><Link href={clearHref}>Clear filters</Link></li>
+                  <li><Link href={clearHref}>Reset all</Link></li>
                 </ul>
-              ) : <Link href={clearHref}>Clear filters</Link>}
-              <label>Sort
-                <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
-                  <option value="newest">Newest</option>
-                  <option value="price-asc">Price, low to high</option>
-                  <option value="price-desc">Price, high to low</option>
-                </select>
-              </label>
+              ) : <Link href={clearHref}>Reset all</Link>}
               <div className="view-toggle" role="group" aria-label="Results view">
                 <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
                 <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
@@ -375,7 +456,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
           {feedState.available && recovery.suggestion ? <p>Did you mean {recovery.suggestion}?</p> : null}
           {feedState.available ? (
             <>
-              {initial.q ? <p><Link href={clearHref}>Clear filters</Link></p> : null}
+              {initial.q ? <p><Link href={clearHref}>Reset all</Link></p> : null}
               <p>{recovery.contact ? <Link href={recovery.href}>Ask the PRIME team to search with you</Link> : <Link href={recovery.href}>Widen this search</Link>}</p>
               <p><Link className="btn btn--secondary watch-search" href={watchHref}>Ask PRIME to watch this search</Link></p>
               <SaveSearch sourcePage="/listings/" area={initial.city && initial.city !== 'All' && initial.city !== 'All Ontario' ? initial.city : ''} criteria={criteria || 'Active residential listings'} buttonLabel="Ask PRIME to watch this" />

@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { reportNamedEvent } from './report-lead';
 import { finishInquiry, inquiryFields } from './inquiry-fields';
 import { competingBrokerageEmail, VOW_BROKERAGE_BLOCK_MESSAGE } from '../lib/vow-access.mjs';
+import { SavedHomes } from './SavedHomes';
 
 type Preview = '' | 'signup' | 'terms' | 'welcome';
 type AccountTab = 'create' | 'signin';
@@ -189,6 +190,7 @@ export function AccountDesk({
         <h1>Your email is verified</h1>
         <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
         <p><a href="/alerts/">Watch a search</a></p>
+        <SavedHomes />
         <form className="inquiry-form" onSubmit={savePassword}>
           <h2>Change your password</h2>
           <p>You are signed in. You can change the password you chose when you registered. Use 8 to 128 characters. It lasts 90 days.</p>

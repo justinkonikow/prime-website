@@ -174,7 +174,7 @@ async function assertSearchFlows(page) {
   for (const term of ['st thomas', 'St. Thomas', 'Bayfield', 'Grand Bend', 'Port Stanley', 'Strathroy', 'Woodstock', 'Sarnia', 'Stratford', 'St. Marys', 'london ontario']) {
     await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
     await page.locator('input[aria-label="Search listings"]').fill(term);
-    await page.locator('button[type="submit"]').click();
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
     await page.waitForURL(/[?&]q=/);
     const url = new URL(page.url());
     const city = url.searchParams.get('city') || '';
@@ -188,7 +188,7 @@ async function assertSearchFlows(page) {
   const empty = await page.locator('main').innerText();
   if (!/No active listings matched 'zzzz-no-match'/.test(empty)) throw new Error('empty search state missing');
   if (/Toronto|Brampton/i.test(empty)) throw new Error('empty search widened to Toronto or Brampton');
-  await page.getByRole('link', { name: 'Clear filters' }).first().click();
+  await page.getByRole('link', { name: 'Reset all' }).first().click();
   await page.waitForURL(/\/listings\/?$/);
   const resetCity = await page.locator('select[aria-label="City / municipality / county"]').inputValue();
   if (resetCity !== 'London') throw new Error('clear filters did not restore London');
@@ -451,6 +451,13 @@ async function assertSyntheticListingLayout(browser) {
         similar: document.querySelectorAll('[data-similar-homes="true"] .listing-card').length,
         tabSideBySide: tabBoxes.length === 2 && Math.abs(tabBoxes[0].top - tabBoxes[1].top) < 4 && tabBoxes[1].left >= tabBoxes[0].right - 1,
         radios: document.querySelectorAll('.listing-lead-card input[type="radio"]').length,
+        dayClip: (() => {
+          const card = document.querySelector('[data-lead-card="true"]');
+          const chips = [...document.querySelectorAll('.day-strip button')];
+          if (!card || chips.length < 3) return true;
+          const edge = card.getBoundingClientRect().right;
+          return chips.some(chip => chip.getBoundingClientRect().right > edge + 1);
+        })(),
       };
     });
     if (layout.overflow) throw new Error('synthetic listing desktop has horizontal overflow');
@@ -465,8 +472,10 @@ async function assertSyntheticListingLayout(browser) {
     }
     if (layout.similar < 3) throw new Error('synthetic listing similar homes are not photo cards');
     if (!layout.tabSideBySide || layout.radios) throw new Error('synthetic listing lead tabs are stacked');
+    if (layout.dayClip) throw new Error('synthetic listing desktop date chip clips the lead card');
     if (errors.length) throw new Error('synthetic listing desktop console error: ' + errors[0]);
     await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_desktop_1440.png'), fullPage: true });
+    await page.screenshot({ path: path.join(artifactDir, 'r64_synthetic_listing_desktop_1440.png'), fullPage: true });
   }, 900);
   await withPage(browser, 390, async (page, errors) => {
     const response = await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
@@ -487,15 +496,187 @@ async function assertSyntheticListingLayout(browser) {
         barVisible: Boolean(bar && getComputedStyle(bar).display !== 'none' && rect && rect.height >= 44),
         counter: Boolean(document.querySelector('.listing-counter')),
         heroWidth: document.querySelector('.listing-hero')?.getBoundingClientRect().width || 0,
+        barWrap: [...document.querySelectorAll('.listing-mobile-bar a')].some(link => {
+          const style = getComputedStyle(link);
+          return style.whiteSpace !== 'nowrap' || link.scrollWidth > link.clientWidth + 1;
+        }),
+        dayColumns: (() => {
+          const chips = [...document.querySelectorAll('.day-strip button')].slice(0, 3);
+          if (chips.length < 3) return false;
+          const tops = chips.map(chip => chip.getBoundingClientRect().top);
+          return Math.max(...tops) - Math.min(...tops) < 4;
+        })(),
+        timeColumns: (() => {
+          const chips = [...document.querySelectorAll('.time-strip button')];
+          if (chips.length < 3) return false;
+          const tops = chips.map(chip => chip.getBoundingClientRect().top);
+          return Math.max(...tops) - Math.min(...tops) < 4;
+        })(),
       };
     });
     if (layout.overflow) throw new Error('synthetic listing mobile has horizontal overflow');
     if (!layout.barVisible) throw new Error('synthetic listing mobile action bar is missing');
     if (!layout.counter) throw new Error('synthetic listing mobile photo counter is missing');
     if (layout.heroWidth < 380) throw new Error('synthetic listing mobile gallery is not full bleed');
+    if (layout.barWrap) throw new Error('synthetic listing mobile action bar wraps');
+    if (!layout.dayColumns || !layout.timeColumns) throw new Error('synthetic listing mobile date or time chips are not a 3-column row');
     if (errors.length) throw new Error('synthetic listing mobile console error: ' + errors[0]);
     await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_mobile_390.png'), fullPage: true });
+    await page.screenshot({ path: path.join(artifactDir, 'r64_synthetic_listing_mobile_390.png'), fullPage: true });
   }, 844);
+}
+
+async function assertAreaMap(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      const response = await page.goto(BASE + '/london/', { waitUntil: 'domcontentloaded' });
+      if (!response || response.status() >= 400) throw new Error('london area page returned ' + (response && response.status()));
+      await settle(page);
+      const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+      if (await decline.count()) await decline.click();
+      await page.waitForSelector('[data-board-map="true"] [data-price-pill]', { timeout: 15000 });
+      await page.waitForSelector('[data-board-map="true"] [data-map-ready="true"]', { timeout: 15000 });
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('[data-board-map="true"] .search-map-canvas');
+        const map = canvas && canvas.__primeMap;
+        return Boolean(map && map.loaded() && map.areTilesLoaded());
+      }, null, { timeout: 15000 });
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        const canvas = document.querySelector('[data-board-map="true"] .search-map-canvas');
+        const map = canvas && canvas.__primeMap;
+        if (map) {
+          map.resize();
+          map.triggerRepaint();
+        }
+      });
+      await page.waitForTimeout(600);
+      const layout = await page.evaluate(() => {
+        const board = document.querySelector('[data-board-map="true"]');
+        const map = board && board.querySelector('[data-map-panel="true"]');
+        const canvas = map && map.querySelector('.maplibregl-canvas, canvas');
+        const list = board && board.querySelector('.search-split.is-map .search-list');
+        const toggle = board && [...board.querySelectorAll('.view-toggle')].find(node => node.getBoundingClientRect().width > 0);
+        const pills = [...(board ? board.querySelectorAll('[data-price-pill]') : [])];
+        const visibleButtons = [...(board ? board.querySelectorAll('button') : [])].filter(node => {
+          const style = getComputedStyle(node);
+          const box = node.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && box.width > 2 && box.height > 2;
+        });
+        const mapBox = map ? map.getBoundingClientRect() : null;
+        const canvasBox = canvas ? canvas.getBoundingClientRect() : null;
+        const listBox = list ? list.getBoundingClientRect() : null;
+        const filters = board && [...board.querySelectorAll('.area-filters-open, .area-more-toggle')].find(node => node.getBoundingClientRect().width > 0);
+        return {
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+          mapHeight: mapBox ? mapBox.height : 0,
+          mapWidth: mapBox ? mapBox.width : 0,
+          mapTop: mapBox ? mapBox.top : 9999,
+          canvasHeight: canvasBox ? canvasBox.height : 0,
+          listWidth: listBox ? listBox.width : 0,
+          listDisplay: list ? getComputedStyle(list).display : 'none',
+          toggle: Boolean(toggle),
+          listButtons: visibleButtons.filter(node => (node.textContent || '').trim() === 'List').length,
+          showListings: visibleButtons.some(node => (node.textContent || '').trim() === 'Show listings'),
+          filters: Boolean(filters && filters.getBoundingClientRect().width > 0),
+          pills: pills.length,
+          hearts: board ? board.querySelectorAll('.listing-card-save').length : 0,
+          fixture: /Synthetic Street|Fixture Avenue|Synthetic Brokerage/.test(board ? board.textContent || '' : ''),
+        };
+      });
+      if (layout.overflow) throw new Error('london area map overflowed at ' + viewport.width);
+      if (layout.mapHeight < 280 || layout.mapWidth < 280) throw new Error('london area map is missing at ' + viewport.width);
+      if (layout.mapTop > viewport.height - 120) throw new Error('london area map is below the first screen at ' + viewport.width);
+      if (layout.canvasHeight < 240) throw new Error('london area map canvas is missing at ' + viewport.width);
+      if (!layout.toggle) throw new Error('london area Map/List toggle is missing at ' + viewport.width);
+      if (layout.listButtons !== 1) throw new Error('london area page shows ' + layout.listButtons + ' List buttons at ' + viewport.width);
+      if (!layout.filters) throw new Error('london area filter control is missing at ' + viewport.width);
+      if (viewport.width >= 1280 && layout.showListings) throw new Error('london area desktop still shows the mobile Show listings button');
+      if (!layout.pills) throw new Error('london area map rendered no price pills at ' + viewport.width);
+      if (!layout.hearts) throw new Error('london area cards are missing save hearts at ' + viewport.width);
+      if (!layout.fixture) throw new Error('london area page is not showing synthetic fixtures');
+      if (viewport.width >= 1280 && (layout.listDisplay === 'none' || layout.listWidth < 280)) {
+        throw new Error('london area desktop split list is missing');
+      }
+      if (errors.length) throw new Error('london area map console error: ' + errors[0]);
+      const name = viewport.width >= 1280 ? 'r64_area_map_desktop_1440.png' : 'r64_area_map_mobile_390.png';
+      const shot = path.join(artifactDir, name);
+      await page.screenshot({ path: shot, fullPage: false });
+      const canvas = page.locator('[data-board-map="true"] .search-map-canvas');
+      const box = await canvas.boundingBox();
+      if (box && box.width > 40 && box.height > 40) {
+        const canvasShot = path.join(artifactDir, name.replace(/\.png$/, '_canvas.png'));
+        await canvas.screenshot({ path: canvasShot });
+        await run('python3', ['-c', 'from PIL import Image; import sys; page=Image.open(sys.argv[1]).convert("RGB"); canvas=Image.open(sys.argv[2]).convert("RGB"); x=int(float(sys.argv[3])); y=int(float(sys.argv[4])); reserve=72 if page.size[0] <= 390 else 0; canvas=canvas.crop((0, 0, min(canvas.size[0], page.size[0]-x), min(canvas.size[1], page.size[1]-y-reserve))); page.paste(canvas, (x, y)); page.save(sys.argv[1])', shot, canvasShot, String(Math.round(box.x)), String(Math.round(box.y))]);
+        fs.unlinkSync(canvasShot);
+      }
+      if (viewport.width <= 390) {
+        await page.locator('[data-board-map="true"] .map-price-pill').first().click();
+        await page.waitForSelector('[data-board-map="true"] .map-preview', { timeout: 5000 });
+        const preview = await page.locator('[data-board-map="true"] .map-preview').boundingBox();
+        if (!preview || preview.y < 0 || preview.y + preview.height > viewport.height + 1) {
+          throw new Error('london area mobile map preview is off screen');
+        }
+      }
+    }, viewport.height);
+  }
+}
+
+async function assertWave2Search(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('listings desktop returned ' + (response && response.status()));
+    await settle(page);
+    const more = page.locator('button.listings-more-toggle');
+    if (await more.count()) await more.click();
+    const subtype = page.locator('select[aria-label="Property subtype"]');
+    if (!(await subtype.isVisible())) throw new Error('desktop more filters did not reveal property subtype');
+    const text = await page.locator('main').innerText();
+    if (!/Synthetic Street|Fixture Avenue/.test(text)) throw new Error('listings desktop is not showing synthetic fixtures');
+    if (/Listing brokerage:/i.test(text)) throw new Error('listings desktop cards still use the brokerage prefix');
+    if (errors.length) throw new Error('listings desktop filter console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_listings_filters_desktop_1440.png'), fullPage: true });
+  }, 900);
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('listings mobile map returned ' + (response && response.status()));
+    await settle(page);
+    const mapVisible = await page.locator('[data-map-panel="true"]').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.height > 80 && rect.top < window.innerHeight;
+    }).catch(() => false);
+    if (!mapVisible) throw new Error('listings mobile map is not visible before opening filters');
+    const drawerHidden = await page.locator('#listings-filter-panel').evaluate(node => getComputedStyle(node).display === 'none');
+    if (!drawerHidden) throw new Error('listings mobile filters stayed open over the map');
+    await page.locator('button.listings-filters-toggle').click();
+    if (!(await page.locator('select[aria-label="Property subtype"]').isVisible())) {
+      throw new Error('listings mobile filter drawer did not open');
+    }
+    if (errors.length) throw new Error('listings mobile filter console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_listings_filters_mobile_390.png'), fullPage: true });
+  }, 844);
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/featured-listings/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('featured listings returned ' + (response && response.status()));
+    await settle(page);
+    const hero = await page.locator('.featured-hero').innerText();
+    if (!/PRIME Featured Listings/.test(hero)) throw new Error('featured listings hero is missing');
+    const tabs = await page.locator('.featured-tabs a').allTextContents();
+    for (const label of ['All Featured', 'Luxury & Estates', 'Waterfront', 'Residential', 'Farms & Rural', 'Commercial']) {
+      if (!tabs.includes(label)) throw new Error('featured listings tab missing: ' + label);
+    }
+    const cards = await page.locator('[data-listing-card="true"] .listing-card-broker').allTextContents();
+    if (cards.some(text => /Listing brokerage:/i.test(text))) throw new Error('featured cards still use the brokerage prefix');
+    if (cards.length && !cards.some(text => text.includes('Synthetic Brokerage'))) {
+      throw new Error('featured listings preflight is not on synthetic fixtures');
+    }
+    if (errors.length) throw new Error('featured listings console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_featured_listings_desktop_1440.png'), fullPage: true });
+  }, 900);
 }
 
 async function main() {
@@ -536,6 +717,8 @@ async function main() {
           if (errors.length) throw new Error('listings controls at ' + width + 'px console error: ' + errors[0]);
         });
       }
+      await assertWave2Search(browser);
+      await assertAreaMap(browser);
       await withPage(browser, 1280, async (page, errors) => {
         await assertSearchFlows(page);
         if (errors.length) throw new Error('listings search flow console error: ' + errors[0]);

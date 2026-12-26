@@ -183,7 +183,7 @@ test('listings search UI keeps the query visible and drops the filler sentence',
   const browser = await fs.readFile('components/ListingsBrowser.tsx', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
   assert.match(browser, /No active listings matched '/);
-  assert.match(browser, /Clear filters/);
+  assert.match(browser, /Reset all/);
   assert.match(browser, /Ask PRIME to watch this search/);
   assert.match(browser, /Search: "/);
   assert.match(browser, /All Ontario/);
