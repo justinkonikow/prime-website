@@ -1,0 +1,1141 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+import { preflightFixturesEnabled } from '../lib/preflight-fixtures.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const PORT = Number(process.env.PREFLIGHT_PORT || 3064);
+const BASE = 'http://localhost:' + PORT;
+const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/sellers/', '/home-valuation/', '/areas/', '/find-an-agent/', '/contact/', '/contact-us/', '/market-insights/', '/our-team/', '/buyers/', '/account/'];
+const WIDTHS = [390, 900, 1024, 1100, 1280, 1440];
+
+function chromePath() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].filter(Boolean);
+  return candidates.find(file => fs.existsSync(file)) || '';
+}
+
+function run(command, args, env = process.env) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd: ROOT, env, stdio: 'inherit' });
+    child.on('exit', code => code === 0 ? resolve() : reject(new Error(command + ' exited ' + code)));
+  });
+}
+
+async function waitForHealth() {
+  const started = Date.now();
+  while (Date.now() - started < 60000) {
+    try {
+      const response = await fetch(BASE + '/api/health');
+      if (response.ok) return;
+    } catch {
+      /* server is still starting */
+    }
+    await new Promise(resolve => setTimeout(resolve, 400));
+  }
+  throw new Error('preflight server did not become healthy');
+}
+
+async function withPage(browser, width, fn, height) {
+  const page = await browser.newPage({ viewport: { width, height: height || (width <= 390 ? 844 : 1100) } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(String(error && error.message || error)));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  await page.addInitScript(() => {
+    window.__primeCsp = [];
+    document.addEventListener('securitypolicyviolation', event => {
+      window.__primeCsp.push(String(event.violatedDirective || '') + ' ' + String(event.blockedURI || ''));
+    });
+  });
+  try {
+    await fn(page, errors);
+  } finally {
+    await page.close();
+  }
+}
+
+async function settle(page) {
+  await page.waitForLoadState('domcontentloaded');
+  await page.waitForTimeout(1200);
+  await page.evaluate(async () => {
+    const images = [...document.images].filter(img => {
+      if (img.complete) return false;
+      if (img.loading !== 'lazy') return true;
+      const rect = img.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight && rect.width > 0 && rect.height > 0;
+    });
+    await Promise.race([
+      Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      }))),
+      new Promise(resolve => setTimeout(resolve, 8000)),
+    ]);
+  });
+}
+
+async function assertLayout(page, route, width) {
+  const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+  if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+  await settle(page);
+  const metrics = await page.evaluate(() => {
+    const broken = [...document.images]
+      .filter(img => {
+        const src = img.currentSrc || img.src || '';
+        return src.startsWith(location.origin) && img.naturalWidth <= 0;
+      })
+      .map(img => img.currentSrc || img.src);
+    return {
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      broken,
+    };
+  });
+  if (metrics.scrollWidth > metrics.innerWidth) {
+    throw new Error(route + ' at ' + width + 'px overflowed: ' + metrics.scrollWidth + ' > ' + metrics.innerWidth);
+  }
+  if (metrics.broken.length) throw new Error(route + ' at ' + width + 'px has broken images');
+  const header = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('.prime-nav a, .prime-nav button')];
+    return nodes.filter(node => {
+      const style = window.getComputedStyle(node);
+      const rect = node.getBoundingClientRect();
+      return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+    }).map(node => ({
+      name: (node.textContent || node.getAttribute('aria-label') || '').trim(),
+      right: node.getBoundingClientRect().right,
+    }));
+  });
+  for (const item of header) {
+    if (item.right > width + 0.5) throw new Error(route + ' header clipped at ' + width + 'px: ' + item.name);
+  }
+  const signIn = header.find(item => /Sign in|My account/.test(item.name));
+  if (!signIn) throw new Error(route + ' at ' + width + 'px is missing the Sign in control');
+}
+
+async function assertListingsControls(page, width) {
+  await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  if (width <= 767) {
+    const toggle = page.locator('button.listings-filters-toggle');
+    if (await toggle.count() && await toggle.isVisible()) await toggle.click();
+  }
+  const box = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll('form.listings-filters input, form.listings-filters select, form.listings-filters button')];
+    return nodes.map(node => {
+      const rect = node.getBoundingClientRect();
+      const style = window.getComputedStyle(node);
+      return {
+        name: node.getAttribute('aria-label') || node.textContent.trim() || node.getAttribute('name') || node.tagName,
+        right: rect.right,
+        left: rect.left,
+        width: rect.width,
+        hidden: (node instanceof HTMLInputElement && node.type === 'hidden') || style.display === 'none' || style.visibility === 'hidden',
+      };
+    });
+  });
+  for (const item of box) {
+    if (item.hidden || item.width <= 0) continue;
+    if (item.right > width + 0.5 || item.left < -0.5) {
+      throw new Error('listings control clipped at ' + width + 'px: ' + item.name);
+    }
+  }
+  const city = await page.locator('select[aria-label="City / municipality / county"]').inputValue();
+  const first = await page.locator('select[aria-label="City / municipality / county"] option').first().textContent();
+  if (city !== 'London') throw new Error('default city is not London');
+  if ((first || '').trim() !== 'All Ontario') throw new Error('All Ontario is not the first city option');
+  const cards = await page.locator('[data-listing-card="true"] .listing-card-broker').allTextContents();
+  if (!cards.length) throw new Error('listing cards are missing the attribution footer');
+  if (cards.some(text => /Listing brokerage:/i.test(text))) throw new Error('listing cards still use the brokerage prefix');
+  if (!cards.some(text => text.includes('SYNTHLONDON1, Synthetic Brokerage'))) {
+    throw new Error('listing card footer is missing the MLS number and brokerage');
+  }
+}
+
+async function assertSearchFlows(page) {
+  await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+  await page.locator('input[aria-label="Search listings"]').fill('london ontario');
+  await page.locator('input[aria-label="Search listings"]').press('Enter');
+  await page.waitForURL(/q=london(\+|%20)ontario/i);
+  const londonText = await page.locator('main').innerText();
+  if (/Toronto|Brampton/i.test(londonText)) throw new Error('london ontario widened outside London');
+  if (!/Synthetic Street|Fixture Avenue/i.test(londonText)) {
+    throw new Error('london ontario search did not stay on the synthetic London fixtures');
+  }
+
+  for (const term of ['st thomas', 'St. Thomas', 'Bayfield', 'Grand Bend', 'Port Stanley', 'Strathroy', 'Woodstock', 'Sarnia', 'Stratford', 'St. Marys', 'london ontario']) {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await page.locator('input[aria-label="Search listings"]').fill(term);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+    await page.waitForURL(/[?&]q=/);
+    const url = new URL(page.url());
+    const city = url.searchParams.get('city') || '';
+    if (term !== 'london ontario' && city === 'London') throw new Error(term + ' kept the default London city');
+    if (term === 'london ontario' && city && city !== 'London') throw new Error('london ontario left London');
+    const text = await page.locator('main').innerText();
+    if (/No active listings matched/.test(text)) throw new Error(term + ' returned no synthetic listings');
+  }
+
+  await page.goto(BASE + '/listings/?q=zzzz-no-match', { waitUntil: 'domcontentloaded' });
+  const empty = await page.locator('main').innerText();
+  if (!/No active listings matched 'zzzz-no-match'/.test(empty)) throw new Error('empty search state missing');
+  if (/Toronto|Brampton/i.test(empty)) throw new Error('empty search widened to Toronto or Brampton');
+  await page.getByRole('link', { name: 'Reset all' }).first().click();
+  await page.waitForURL(/\/listings\/?$/);
+  const resetCity = await page.locator('select[aria-label="City / municipality / county"]').inputValue();
+  if (resetCity !== 'London') throw new Error('clear filters did not restore London');
+}
+
+function boxesIntersect(a, b) {
+  return Boolean(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+}
+
+async function assertMapSearchEntryLinks(page) {
+  await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  const homeHrefs = await page.locator('a', { hasText: 'Map Search' }).evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || ''));
+  if (!homeHrefs.length || homeHrefs.some(href => !href.includes('/listings/') || !href.includes('view=map'))) {
+    throw new Error('homepage Map Search does not open the listings map');
+  }
+  await page.goto(BASE + '/buyers/', { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  const buyerHrefs = await page.locator('a', { hasText: 'Map Search' }).evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || ''));
+  if (!buyerHrefs.length || buyerHrefs.some(href => !href.includes('/listings/') || !href.includes('view=map'))) {
+    throw new Error('buyers Map Search does not open the listings map');
+  }
+}
+
+async function assertMapSearch(page, errors, viewport, entry) {
+  const label = entry + ' at ' + viewport.width + 'x' + viewport.height;
+  const response = await page.goto(BASE + entry, { waitUntil: 'domcontentloaded' });
+  if (!response || response.status() >= 400) throw new Error(label + ' returned ' + (response && response.status()));
+  await page.waitForURL(/\/listings\/?\?.*view=map/);
+  await settle(page);
+  await page.waitForSelector('[data-map-canvas][data-map-ready="true"]', { timeout: 20000 });
+  await page.waitForFunction(() => {
+    const host = document.querySelector('[data-map-canvas]');
+    const map = host && host.__primeMap;
+    if (!map || !map.loaded()) return false;
+    const tiles = map.getSource('protomaps') || map.getSource('fallback');
+    const pills = [...document.querySelectorAll('.map-price-pill')].filter(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    });
+    return Boolean(tiles && pills.length);
+  }, null, { timeout: 20000 });
+  const metrics = await page.evaluate(() => {
+    const box = node => {
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return { width: rect.width, height: rect.height, top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+    };
+    const inside = (inner, outer) => Boolean(inner && outer
+      && inner.left >= outer.left - 0.5
+      && inner.right <= outer.right + 0.5
+      && inner.top >= outer.top - 0.5
+      && inner.bottom <= outer.bottom + 0.5);
+    const host = document.querySelector('[data-map-canvas]');
+    const canvas = document.querySelector('.maplibregl-canvas, canvas');
+    const hostBox = box(host);
+    const pills = [...document.querySelectorAll('.map-price-pill')].map(node => box(node)).filter(item => item && item.width > 0 && item.height > 0);
+    const attrib = box(document.querySelector('.maplibregl-ctrl-attrib') || document.querySelector('.maplibregl-ctrl-bottom-right'));
+    const attribButton = box(document.querySelector('.maplibregl-ctrl-attrib-button'));
+    const disclaimer = [...document.querySelectorAll('.fine-print p, .legal-fine-print p, p')].find(node => /deemed reliable/i.test(node.textContent || ''));
+    return {
+      host: hostBox,
+      canvas: box(canvas),
+      panel: box(document.querySelector('[data-map-panel]')),
+      toggle: box([...document.querySelectorAll('.view-toggle')].find(node => node.getBoundingClientRect().width > 0) || null),
+      search: box(document.querySelector('input[aria-label="Search listings"]')),
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 0.5,
+      pills,
+      pillsInside: pills.every(pill => inside(pill, hostBox)),
+      attrib,
+      attribButton,
+      attribInside: inside(attrib, hostBox) && (!attribButton || inside(attribButton, hostBox)),
+      disclaimer: box(disclaimer),
+      list: box(document.querySelector('.search-split.is-map .search-list')),
+      style: host && host.getAttribute('data-map-style'),
+      csp: window.__primeCsp || [],
+      canvasInView: Boolean(hostBox && hostBox.bottom > 0 && hostBox.top < window.innerHeight && hostBox.height > 0),
+    };
+  });
+  const minHeight = viewport.width <= 390 ? 480 : 300;
+  if (!metrics.host || metrics.host.height < minHeight) throw new Error(label + ' map container height is ' + (metrics.host && metrics.host.height));
+  if (!metrics.host || metrics.host.width < 320) throw new Error(label + ' map container width is ' + (metrics.host && metrics.host.width));
+  if (!metrics.canvas || metrics.canvas.height < minHeight || metrics.canvas.width < 320) {
+    throw new Error(label + ' map canvas is missing a visible box');
+  }
+  if (!metrics.pills.length) throw new Error(label + ' rendered no price-pill markers');
+  if (!metrics.pillsInside) throw new Error(label + ' price-pill markers left the map container');
+  if (!metrics.attribInside) throw new Error(label + ' MapLibre attribution is not fully inside the map container');
+  if (metrics.attrib && metrics.disclaimer && boxesIntersect(metrics.attrib, metrics.disclaimer)) {
+    throw new Error(label + ' MapLibre attribution overlaps the PropTx disclaimer');
+  }
+  if (!metrics.style) throw new Error(label + ' map style did not mount');
+  if (viewport.width <= 390 && !metrics.canvasInView) throw new Error(label + ' map is not visible in the phone viewport');
+  if (metrics.overflow) throw new Error(label + ' has horizontal overflow');
+  if (!metrics.search || metrics.search.width < 120) throw new Error(label + ' search control is missing');
+  if (!metrics.toggle || metrics.toggle.width < 80) throw new Error(label + ' Map/List toggle is missing');
+  if (metrics.csp.length) throw new Error(label + ' CSP violation: ' + metrics.csp[0]);
+  if (viewport.width >= 1280) {
+    if (!metrics.list || metrics.list.width < 280) throw new Error(label + ' desktop split list is missing');
+    if (!metrics.host || metrics.host.width < metrics.list.width) throw new Error(label + ' desktop map is not the wider split pane');
+  }
+  if (viewport.width <= 390) {
+    await page.locator('.map-price-pill').first().click();
+    await page.waitForSelector('.map-preview', { timeout: 5000 });
+    const preview = await page.locator('.map-preview').innerText();
+    if (!/Synthetic|Fixture Avenue|Synthetic Street|Fixture Byron/.test(preview)) {
+      throw new Error(label + ' price pill tap did not open a synthetic listing preview');
+    }
+    const previewBox = await page.locator('.map-preview').boundingBox();
+    if (!previewBox || previewBox.height < 80 || previewBox.width < 200) {
+      throw new Error(label + ' listing preview card is not visible');
+    }
+    if (previewBox.y < 0 || previewBox.y + previewBox.height > viewport.height + 1) {
+      throw new Error(label + ' listing preview card is outside the phone viewport');
+    }
+    const bannerBox = await page.locator('.consent-banner').boundingBox();
+    if (bannerBox && boxesIntersect(
+      { left: previewBox.x, right: previewBox.x + previewBox.width, top: previewBox.y, bottom: previewBox.y + previewBox.height },
+      { left: bannerBox.x, right: bannerBox.x + bannerBox.width, top: bannerBox.y, bottom: bannerBox.y + bannerBox.height },
+    )) {
+      throw new Error(label + ' listing preview card is covered by the cookie banner');
+    }
+    const bar = await page.locator('.context-bar, .proto-mobile-bar').first().boundingBox();
+    if (bar && boxesIntersect(
+      { left: previewBox.x, right: previewBox.x + previewBox.width, top: previewBox.y, bottom: previewBox.y + previewBox.height },
+      { left: bar.x, right: bar.x + bar.width, top: bar.y, bottom: bar.y + bar.height },
+    )) {
+      throw new Error(label + ' listing preview card overlaps the mobile bottom bar');
+    }
+  }
+  if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+}
+
+async function assertConsentGeometry(browser) {
+  const routes = ['/sellers/', '/buyers/', '/find-an-agent/', '/contact-us/'];
+  const primary = {
+    '/sellers/': 'button[type="submit"]',
+    '/buyers/': 'button[type="submit"]',
+    '/find-an-agent/': 'button[type="submit"]',
+    '/contact-us/': 'button[type="submit"]',
+  };
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    for (const route of routes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const geometry = await page.evaluate(() => {
+          const visible = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return null;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 1 || rect.height < 1) return null;
+            return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+          };
+          const banner = visible(document.querySelector('.consent-banner'));
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar', '.page-mobile-actions']
+            .map(sel => ({ sel, box: visible(document.querySelector(sel)) }))
+            .filter(item => item.box);
+          return { banner, bars, width: window.innerWidth, height: window.innerHeight };
+        });
+        if (!geometry.banner) throw new Error(route + ' cookie banner missing at ' + viewport.width + 'x' + viewport.height);
+        if (viewport.width <= 768) {
+          for (const bar of geometry.bars) {
+            if (boxesIntersect(geometry.banner, bar.box)) {
+              throw new Error(route + ' cookie banner overlaps ' + bar.sel + ' at ' + viewport.width + 'x' + viewport.height);
+            }
+          }
+        }
+        if (viewport.width >= 769) {
+          if (geometry.banner.width > 360) throw new Error(route + ' desktop cookie banner is wider than 360px');
+          if (geometry.width - geometry.banner.right > 24) throw new Error(route + ' desktop cookie banner is not anchored to the right');
+        }
+        const button = page.locator(primary[route]).first();
+        if (!(await button.count())) throw new Error(route + ' primary form button missing');
+        await button.scrollIntoViewIfNeeded();
+        const hit = await button.evaluate(node => {
+          const rect = node.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const top = document.elementFromPoint(x, y);
+          const banner = document.querySelector('.consent-banner');
+          const bannerRect = banner ? banner.getBoundingClientRect() : null;
+          const covered = bannerRect && rect.left < bannerRect.right && rect.right > bannerRect.left && rect.top < bannerRect.bottom && rect.bottom > bannerRect.top;
+          return {
+            clear: Boolean(top && (top === node || node.contains(top))),
+            covered: Boolean(covered),
+            tag: top ? top.tagName : '',
+          };
+        });
+        if (hit.covered || !hit.clear) throw new Error(route + ' primary button is blocked by the cookie banner at ' + viewport.width + 'x' + viewport.height);
+        if (errors.length) throw new Error(route + ' consent geometry console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const step = await page.evaluate(() => {
+        const box = node => {
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+        };
+        const bannerNode = document.querySelector('.consent-banner');
+        const next = [...document.querySelectorAll('button')].find(node => /Next: where should we send it/.test(node.textContent || ''));
+        return {
+          height: window.innerHeight,
+          banner: box(bannerNode),
+          heading: box(document.querySelector('.step-progress')),
+          address: box(document.querySelector('input[name="address"]')),
+          type: box(document.querySelector('select[name="assetClass"]')),
+          next: box(next),
+        };
+      });
+      const label = viewport.width + 'x' + viewport.height;
+      for (const [name, rect] of [['heading', step.heading], ['address', step.address], ['property type', step.type], ['Next button', step.next]]) {
+        if (!rect) throw new Error('sellers Step 1 ' + name + ' missing at ' + label);
+        if (rect.top < 0 || rect.bottom > step.height) throw new Error('sellers Step 1 ' + name + ' is not fully visible at ' + label);
+        if (boxesIntersect(rect, step.banner)) throw new Error('sellers Step 1 ' + name + ' intersects the cookie banner at ' + label);
+      }
+      if (errors.length) throw new Error('sellers consent fold console error: ' + errors[0]);
+    }, viewport.height);
+  }
+}
+
+async function assertSyntheticListingLayout(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('synthetic listing desktop returned ' + (response && response.status()));
+    await settle(page);
+    if (await page.locator('.consent-banner button', { hasText: 'Accept' }).count()) {
+      await page.locator('.consent-banner button', { hasText: 'Accept' }).click();
+      await page.waitForTimeout(200);
+    }
+    const layout = await page.evaluate(() => {
+      const main = document.querySelector('[data-listing-main="true"]');
+      const aside = document.querySelector('[data-lead-card="true"]');
+      const tabs = [...document.querySelectorAll('[data-lead-tabs="true"] [role="tab"]')];
+      const photos = [...document.querySelectorAll('.listing-mosaic img')].filter(img => {
+        const rect = img.getBoundingClientRect();
+        return rect.width > 40 && rect.height > 40;
+      });
+      const tabBoxes = tabs.map(tab => tab.getBoundingClientRect());
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        mainWidth: main ? main.getBoundingClientRect().width : 0,
+        asideWidth: aside ? aside.getBoundingClientRect().width : 0,
+        asidePosition: aside ? getComputedStyle(aside.parentElement).position : '',
+        photos: photos.length,
+        remarks: Boolean(document.querySelector('[data-public-remarks="true"]')?.textContent?.includes('Bright detached family home')),
+        tabs: Boolean(document.querySelector('[data-jump-tabs="true"]')),
+        specs: Boolean(document.querySelector('[data-spec-strip="true"]')),
+        details: Boolean(document.querySelector('[data-property-details="true"]')),
+        rooms: Boolean(document.querySelector('[data-room-table="true"] table')),
+        mortgage: Boolean(document.querySelector('[data-mortgage="true"]')),
+        similar: document.querySelectorAll('[data-similar-homes="true"] .listing-card').length,
+        tabSideBySide: tabBoxes.length === 2 && Math.abs(tabBoxes[0].top - tabBoxes[1].top) < 4 && tabBoxes[1].left >= tabBoxes[0].right - 1,
+        radios: document.querySelectorAll('.listing-lead-card input[type="radio"]').length,
+        dayClip: (() => {
+          const card = document.querySelector('[data-lead-card="true"]');
+          const chips = [...document.querySelectorAll('.day-strip button')];
+          if (!card || chips.length < 3) return true;
+          const edge = card.getBoundingClientRect().right;
+          return chips.some(chip => chip.getBoundingClientRect().right > edge + 1);
+        })(),
+      };
+    });
+    if (layout.overflow) throw new Error('synthetic listing desktop has horizontal overflow');
+    if (layout.mainWidth < 680) throw new Error('synthetic listing main column is ' + layout.mainWidth);
+    if (layout.asideWidth < 340) throw new Error('synthetic listing lead card is ' + layout.asideWidth);
+    if (layout.asidePosition !== 'sticky') throw new Error('synthetic listing lead card is not sticky');
+    if (layout.photos < 4) throw new Error('synthetic listing mosaic shows ' + layout.photos + ' photos');
+    const thumbsVisible = await page.locator('.listing-thumbs').evaluate(node => getComputedStyle(node).display !== 'none').catch(() => false);
+    if (thumbsVisible) throw new Error('synthetic listing desktop still shows the thumbnail strip under the mosaic');
+    if (!layout.remarks || !layout.tabs || !layout.specs || !layout.details || !layout.rooms || !layout.mortgage) {
+      throw new Error('synthetic listing desktop is missing a required section');
+    }
+    if (layout.similar < 3) throw new Error('synthetic listing similar homes are not photo cards');
+    if (!layout.tabSideBySide || layout.radios) throw new Error('synthetic listing lead tabs are stacked');
+    if (layout.dayClip) throw new Error('synthetic listing desktop date chip clips the lead card');
+    if (errors.length) throw new Error('synthetic listing desktop console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_desktop_1440.png'), fullPage: true });
+    await page.screenshot({ path: path.join(artifactDir, 'r64_synthetic_listing_desktop_1440.png'), fullPage: true });
+  }, 900);
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('synthetic listing mobile returned ' + (response && response.status()));
+    await settle(page);
+    const bannerOpen = await page.locator('.consent-banner').count();
+    if (bannerOpen) {
+      const hidden = await page.locator('.listing-mobile-bar').evaluate(node => getComputedStyle(node).display === 'none');
+      if (!hidden) throw new Error('mobile listing action bar stayed visible while the cookie notice was open');
+      await page.locator('.consent-banner button', { hasText: 'Accept' }).click();
+      await page.waitForTimeout(200);
+    }
+    const layout = await page.evaluate(() => {
+      const bar = document.querySelector('[data-mobile-bar="true"]');
+      const rect = bar ? bar.getBoundingClientRect() : null;
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        barVisible: Boolean(bar && getComputedStyle(bar).display !== 'none' && rect && rect.height >= 44),
+        counter: Boolean(document.querySelector('.listing-counter')),
+        heroWidth: document.querySelector('.listing-hero')?.getBoundingClientRect().width || 0,
+        barWrap: [...document.querySelectorAll('.listing-mobile-bar a')].some(link => {
+          const style = getComputedStyle(link);
+          return style.whiteSpace !== 'nowrap' || link.scrollWidth > link.clientWidth + 1;
+        }),
+        dayColumns: (() => {
+          const chips = [...document.querySelectorAll('.day-strip button')].slice(0, 3);
+          if (chips.length < 3) return false;
+          const tops = chips.map(chip => chip.getBoundingClientRect().top);
+          return Math.max(...tops) - Math.min(...tops) < 4;
+        })(),
+        timeColumns: (() => {
+          const chips = [...document.querySelectorAll('.time-strip button')];
+          if (chips.length < 3) return false;
+          const tops = chips.map(chip => chip.getBoundingClientRect().top);
+          return Math.max(...tops) - Math.min(...tops) < 4;
+        })(),
+      };
+    });
+    if (layout.overflow) throw new Error('synthetic listing mobile has horizontal overflow');
+    if (!layout.barVisible) throw new Error('synthetic listing mobile action bar is missing');
+    if (!layout.counter) throw new Error('synthetic listing mobile photo counter is missing');
+    if (layout.heroWidth < 380) throw new Error('synthetic listing mobile gallery is not full bleed');
+    if (layout.barWrap) throw new Error('synthetic listing mobile action bar wraps');
+    if (!layout.dayColumns || !layout.timeColumns) throw new Error('synthetic listing mobile date or time chips are not a 3-column row');
+    if (errors.length) throw new Error('synthetic listing mobile console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_mobile_390.png'), fullPage: true });
+    await page.screenshot({ path: path.join(artifactDir, 'r64_synthetic_listing_mobile_390.png'), fullPage: true });
+  }, 844);
+}
+
+async function compositeMapShot(browser, shot, canvasShot, x, y, reserve) {
+  const pagePng = fs.readFileSync(shot).toString('base64');
+  const mapPng = fs.readFileSync(canvasShot).toString('base64');
+  const page = await browser.newPage();
+  try {
+    const dataUrl = await page.evaluate(async ({ pagePng, mapPng, x, y, reserve }) => {
+      const load = src => new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error('screenshot decode failed'));
+        image.src = src;
+      });
+      const pageImage = await load('data:image/png;base64,' + pagePng);
+      const mapImage = await load('data:image/png;base64,' + mapPng);
+      const canvas = document.createElement('canvas');
+      canvas.width = pageImage.width;
+      canvas.height = pageImage.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(pageImage, 0, 0);
+      const width = Math.min(mapImage.width, pageImage.width - x);
+      const height = Math.min(mapImage.height, pageImage.height - y - reserve);
+      if (width > 0 && height > 0) context.drawImage(mapImage, 0, 0, width, height, x, y, width, height);
+      return canvas.toDataURL('image/png');
+    }, { pagePng, mapPng, x, y, reserve });
+    fs.writeFileSync(shot, Buffer.from(dataUrl.split(',')[1], 'base64'));
+  } finally {
+    await page.close();
+  }
+}
+
+async function assertWave3(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  const shots = [
+    ['/buyers/', 'buyers'],
+    ['/sellers/', 'sellers'],
+    ['/market-insights/', 'market_insights'],
+    ['/contact-us/', 'contact_us'],
+    ['/account/', 'account'],
+  ];
+  for (const viewport of [{ width: 1440, height: 900, name: 'desktop_1440' }, { width: 390, height: 844, name: 'mobile_390' }]) {
+    for (const [route, slug] of shots) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const decline = page.getByRole('button', { name: 'Decline' });
+        if (await decline.count()) await decline.click().catch(() => {});
+        let contactMap = null;
+        if (route === '/contact-us/') {
+          const map = page.locator('.contact-office-map');
+          if (await map.count()) {
+            await map.scrollIntoViewIfNeeded();
+            const handle = await map.elementHandle();
+            const frame = handle ? await handle.contentFrame() : null;
+            if (frame) await frame.waitForLoadState('load').catch(() => {});
+            await page.waitForTimeout(2500);
+            const mapShot = path.join(artifactDir, 'r65_contact_map_' + viewport.name + '.png');
+            await map.screenshot({ path: mapShot });
+            contactMap = await page.evaluate(() => {
+              const node = document.querySelector('.contact-office-map');
+              const rect = node.getBoundingClientRect();
+              return { x: Math.round(rect.left + window.scrollX), y: Math.round(rect.top + window.scrollY) };
+            });
+            contactMap.shot = mapShot;
+            await page.evaluate(() => window.scrollTo(0, 0));
+          }
+        }
+        const layout = await page.evaluate(() => {
+          const heading = document.querySelector('h1');
+          const rect = heading ? heading.getBoundingClientRect() : null;
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            heading: heading ? (heading.textContent || '').trim() : '',
+            headingTop: rect ? rect.top : null,
+            headingWidth: rect ? rect.width : 0,
+          };
+        });
+        if (layout.overflow) throw new Error(route + ' at ' + viewport.width + 'px has horizontal overflow: ' + layout.scrollWidth + ' > ' + layout.innerWidth);
+        if (!layout.heading) throw new Error(route + ' is missing a visible page heading');
+        if (layout.headingWidth < 120 || layout.headingTop == null || layout.headingTop > viewport.height) {
+          throw new Error(route + ' heading hierarchy is not clear at ' + viewport.width + 'px');
+        }
+        if (errors.length) throw new Error(route + ' at ' + viewport.width + 'px console error: ' + errors[0]);
+        const shot = path.join(artifactDir, 'r65_' + slug + '_' + viewport.name + '.png');
+        await page.screenshot({ path: shot, fullPage: true });
+        if (contactMap) await compositeMapShot(browser, shot, contactMap.shot, contactMap.x, contactMap.y, 0);
+      }, viewport.height);
+    }
+  }
+  for (const route of ['/listings/', '/featured-listings/']) {
+    await withPage(browser, 1280, async (page, errors) => {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const toggles = await page.locator('.view-toggle').count();
+      if (toggles !== 1) throw new Error(route + ' should show one List and Map toggle, found ' + toggles);
+      const more = page.locator('button.listings-more-toggle');
+      if (await more.count() && await more.isVisible()) await more.click();
+      const openHouse = await page.evaluate(() => {
+        const label = document.querySelector('.listings-open-house');
+        const input = label ? label.querySelector('input') : null;
+        if (!label || !input) return null;
+        const box = label.getBoundingClientRect();
+        const check = input.getBoundingClientRect();
+        const style = getComputedStyle(label);
+        return {
+          direction: style.flexDirection,
+          align: style.alignItems,
+          gap: style.gap,
+          midDelta: Math.abs((check.top + check.height / 2) - (box.top + box.height / 2)),
+          checkRight: check.right,
+          labelLeft: box.left,
+        };
+      });
+      if (!openHouse) throw new Error(route + ' is missing the Open Houses Only control');
+      if (openHouse.direction !== 'row' || openHouse.align !== 'center') throw new Error(route + ' Open Houses Only is not inline with its label');
+      if (openHouse.midDelta > 8) throw new Error(route + ' Open Houses Only checkbox is not aligned beside its label');
+      if (errors.length) throw new Error(route + ' filter polish console error: ' + errors[0]);
+    });
+  }
+}
+
+async function assertAreaMap(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      const response = await page.goto(BASE + '/london/', { waitUntil: 'domcontentloaded' });
+      if (!response || response.status() >= 400) throw new Error('london area page returned ' + (response && response.status()));
+      await settle(page);
+      const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+      if (await decline.count()) await decline.click();
+      await page.waitForSelector('[data-board-map="true"] [data-price-pill]', { timeout: 15000 });
+      await page.waitForSelector('[data-board-map="true"] [data-map-ready="true"]', { timeout: 15000 });
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('[data-board-map="true"] .search-map-canvas');
+        const map = canvas && canvas.__primeMap;
+        return Boolean(map && map.loaded() && map.areTilesLoaded());
+      }, null, { timeout: 15000 });
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        const canvas = document.querySelector('[data-board-map="true"] .search-map-canvas');
+        const map = canvas && canvas.__primeMap;
+        if (map) {
+          map.resize();
+          map.triggerRepaint();
+        }
+      });
+      await page.waitForTimeout(600);
+      const layout = await page.evaluate(() => {
+        const board = document.querySelector('[data-board-map="true"]');
+        const map = board && board.querySelector('[data-map-panel="true"]');
+        const canvas = map && map.querySelector('.maplibregl-canvas, canvas');
+        const list = board && board.querySelector('.search-split.is-map .search-list');
+        const toggle = board && [...board.querySelectorAll('.view-toggle')].find(node => node.getBoundingClientRect().width > 0);
+        const pills = [...(board ? board.querySelectorAll('[data-price-pill]') : [])];
+        const visibleButtons = [...(board ? board.querySelectorAll('button') : [])].filter(node => {
+          const style = getComputedStyle(node);
+          const box = node.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && box.width > 2 && box.height > 2;
+        });
+        const mapBox = map ? map.getBoundingClientRect() : null;
+        const canvasBox = canvas ? canvas.getBoundingClientRect() : null;
+        const listBox = list ? list.getBoundingClientRect() : null;
+        const filters = board && [...board.querySelectorAll('.area-filters-open, .area-more-toggle')].find(node => node.getBoundingClientRect().width > 0);
+        return {
+          overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+          mapHeight: mapBox ? mapBox.height : 0,
+          mapWidth: mapBox ? mapBox.width : 0,
+          mapTop: mapBox ? mapBox.top : 9999,
+          canvasHeight: canvasBox ? canvasBox.height : 0,
+          listWidth: listBox ? listBox.width : 0,
+          listDisplay: list ? getComputedStyle(list).display : 'none',
+          toggle: Boolean(toggle),
+          listButtons: visibleButtons.filter(node => (node.textContent || '').trim() === 'List').length,
+          showListings: visibleButtons.some(node => (node.textContent || '').trim() === 'Show listings'),
+          filters: Boolean(filters && filters.getBoundingClientRect().width > 0),
+          pills: pills.length,
+          hearts: board ? board.querySelectorAll('.listing-card-save').length : 0,
+          fixture: /Synthetic Street|Fixture Avenue|Synthetic Brokerage/.test(board ? board.textContent || '' : ''),
+        };
+      });
+      if (layout.overflow) throw new Error('london area map overflowed at ' + viewport.width);
+      if (layout.mapHeight < 280 || layout.mapWidth < 280) throw new Error('london area map is missing at ' + viewport.width);
+      if (layout.mapTop > viewport.height - 120) throw new Error('london area map is below the first screen at ' + viewport.width);
+      if (layout.canvasHeight < 240) throw new Error('london area map canvas is missing at ' + viewport.width);
+      if (!layout.toggle) throw new Error('london area Map/List toggle is missing at ' + viewport.width);
+      if (layout.listButtons !== 1) throw new Error('london area page shows ' + layout.listButtons + ' List buttons at ' + viewport.width);
+      if (!layout.filters) throw new Error('london area filter control is missing at ' + viewport.width);
+      if (viewport.width >= 1280 && layout.showListings) throw new Error('london area desktop still shows the mobile Show listings button');
+      if (!layout.pills) throw new Error('london area map rendered no price pills at ' + viewport.width);
+      if (!layout.hearts) throw new Error('london area cards are missing save hearts at ' + viewport.width);
+      if (!layout.fixture) throw new Error('london area page is not showing synthetic fixtures');
+      if (viewport.width >= 1280 && (layout.listDisplay === 'none' || layout.listWidth < 280)) {
+        throw new Error('london area desktop split list is missing');
+      }
+      if (errors.length) throw new Error('london area map console error: ' + errors[0]);
+      const name = viewport.width >= 1280 ? 'r64_area_map_desktop_1440.png' : 'r64_area_map_mobile_390.png';
+      const shot = path.join(artifactDir, name);
+      await page.screenshot({ path: shot, fullPage: false });
+      const canvas = page.locator('[data-board-map="true"] .search-map-canvas');
+      const box = await canvas.boundingBox();
+      if (box && box.width > 40 && box.height > 40) {
+        const canvasShot = path.join(artifactDir, name.replace(/\.png$/, '_canvas.png'));
+        await canvas.screenshot({ path: canvasShot });
+        await compositeMapShot(browser, shot, canvasShot, Math.round(box.x), Math.round(box.y), viewport.width <= 390 ? 72 : 0);
+        fs.unlinkSync(canvasShot);
+      }
+      if (viewport.width <= 390) {
+        await page.locator('[data-board-map="true"] .map-price-pill').first().click();
+        await page.waitForSelector('[data-board-map="true"] .map-preview', { timeout: 5000 });
+        const preview = await page.locator('[data-board-map="true"] .map-preview').boundingBox();
+        if (!preview || preview.y < 0 || preview.y + preview.height > viewport.height + 1) {
+          throw new Error('london area mobile map preview is off screen');
+        }
+      }
+    }, viewport.height);
+  }
+}
+
+async function assertWave2Search(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('listings desktop returned ' + (response && response.status()));
+    await settle(page);
+    const more = page.locator('button.listings-more-toggle');
+    if (await more.count()) await more.click();
+    const subtype = page.locator('select[aria-label="Property subtype"]');
+    if (!(await subtype.isVisible())) throw new Error('desktop more filters did not reveal property subtype');
+    const text = await page.locator('main').innerText();
+    if (!/Synthetic Street|Fixture Avenue/.test(text)) throw new Error('listings desktop is not showing synthetic fixtures');
+    if (/Listing brokerage:/i.test(text)) throw new Error('listings desktop cards still use the brokerage prefix');
+    if (errors.length) throw new Error('listings desktop filter console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_listings_filters_desktop_1440.png'), fullPage: true });
+  }, 900);
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('listings mobile map returned ' + (response && response.status()));
+    await settle(page);
+    const mapVisible = await page.locator('[data-map-panel="true"]').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.height > 80 && rect.top < window.innerHeight;
+    }).catch(() => false);
+    if (!mapVisible) throw new Error('listings mobile map is not visible before opening filters');
+    const drawerHidden = await page.locator('#listings-filter-panel').evaluate(node => getComputedStyle(node).display === 'none');
+    if (!drawerHidden) throw new Error('listings mobile filters stayed open over the map');
+    await page.locator('button.listings-filters-toggle').click();
+    if (!(await page.locator('select[aria-label="Property subtype"]').isVisible())) {
+      throw new Error('listings mobile filter drawer did not open');
+    }
+    if (errors.length) throw new Error('listings mobile filter console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_listings_filters_mobile_390.png'), fullPage: true });
+  }, 844);
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/featured-listings/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('featured listings returned ' + (response && response.status()));
+    await settle(page);
+    const hero = await page.locator('.featured-hero').innerText();
+    if (!/PRIME Featured Listings/.test(hero)) throw new Error('featured listings hero is missing');
+    const tabs = await page.locator('.featured-tabs a').allTextContents();
+    for (const label of ['All Featured', 'Luxury & Estates', 'Waterfront', 'Residential', 'Farms & Rural', 'Commercial']) {
+      if (!tabs.includes(label)) throw new Error('featured listings tab missing: ' + label);
+    }
+    const cards = await page.locator('[data-listing-card="true"] .listing-card-broker').allTextContents();
+    if (cards.some(text => /Listing brokerage:/i.test(text))) throw new Error('featured cards still use the brokerage prefix');
+    if (cards.length && !cards.some(text => text.includes('Synthetic Brokerage'))) {
+      throw new Error('featured listings preflight is not on synthetic fixtures');
+    }
+    if (errors.length) throw new Error('featured listings console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r64_featured_listings_desktop_1440.png'), fullPage: true });
+  }, 900);
+}
+
+async function main() {
+  await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
+  if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
+    throw new Error('npm run build:next must finish before npm run preflight');
+  }
+  const executablePath = chromePath();
+  if (!executablePath) throw new Error('Chrome is required for the preflight layout gate');
+  const env = {
+    ...process.env,
+    AMPRE_IDX_TOKEN: '',
+    PRIME_TEST_MODE: '1',
+    PRIME_PREFLIGHT_FIXTURES: '1',
+    PRIME_SYNTHETIC_LISTING: '1',
+    PORT: String(PORT),
+  };
+  if (!preflightFixturesEnabled(env)) throw new Error('preflight fixtures stayed disabled');
+  const nextBin = path.join(ROOT, 'node_modules', '.bin', 'next');
+  const server = spawn(nextBin, ['start', '--hostname', 'localhost', '--port', String(PORT)], {
+    cwd: ROOT,
+    env,
+    stdio: 'inherit',
+  });
+  try {
+    await waitForHealth();
+    const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
+    try {
+      for (const width of WIDTHS) {
+        for (const route of ROUTES) {
+          await withPage(browser, width, async (page, errors) => {
+            await assertLayout(page, route, width);
+            if (errors.length) throw new Error(route + ' at ' + width + 'px console error: ' + errors[0]);
+          });
+        }
+        await withPage(browser, width, async (page, errors) => {
+          await assertListingsControls(page, width);
+          if (errors.length) throw new Error('listings controls at ' + width + 'px console error: ' + errors[0]);
+        });
+      }
+      await assertWave2Search(browser);
+      await assertAreaMap(browser);
+      await withPage(browser, 1280, async (page, errors) => {
+        await assertSearchFlows(page);
+        if (errors.length) throw new Error('listings search flow console error: ' + errors[0]);
+      });
+      await withPage(browser, 390, async (page, errors) => {
+        await assertMapSearchEntryLinks(page);
+        if (errors.length) throw new Error('map search entry links console error: ' + errors[0]);
+      }, 844);
+      for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 1024 }, { width: 1280, height: 800 }]) {
+        for (const entry of ['/listings/?view=map', '/map-search/']) {
+          await withPage(browser, viewport.width, async (page, errors) => {
+            await assertMapSearch(page, errors, viewport, entry);
+          }, viewport.height);
+        }
+      }
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.locator('button.menu-toggle').click();
+        const menuHref = await page.locator('.nav-links.open a', { hasText: 'Map Search' }).getAttribute('href');
+        if (!menuHref || !menuHref.includes('view=map')) throw new Error('mobile menu Map Search does not open the listings map');
+        await page.locator('.nav-links.open a', { hasText: 'Map Search' }).click();
+        await page.waitForURL(/view=map/);
+        await assertMapSearch(page, errors, { width: 390, height: 844 }, '/listings/?view=map');
+      }, 844);
+      await withPage(browser, 1280, async (page, errors) => {
+        await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const seller = await page.evaluate(() => {
+          const form = document.querySelector('#seller-value, .seller-value-lead, .valuation-steps');
+          const footer = document.querySelector('.site-footer, footer');
+          const address = document.querySelector('input[name="address"]');
+          return {
+            form: form ? form.textContent || '' : '',
+            footer: footer ? footer.textContent || '' : '',
+            placeholder: address ? address.getAttribute('placeholder') || '' : '',
+          };
+        });
+        if (!seller.form) throw new Error('sellers valuation form section missing');
+        if (/Villagewalk/.test(seller.form)) throw new Error('sellers valuation form still shows the London office address');
+        if (/123 Main Street, London, ON/.test(seller.placeholder) || /123 Main Street, London, ON/.test(seller.form)) {
+          throw new Error('sellers valuation form still uses the London-only address placeholder');
+        }
+        if (seller.placeholder !== 'Street address, town or city') throw new Error('sellers address placeholder was not updated');
+        if (!/Villagewalk/.test(seller.footer)) throw new Error('footer is missing the brokerage office address');
+        if (errors.length) throw new Error('sellers page console error: ' + errors[0]);
+      });
+      for (const width of [1280, 1440]) {
+        await withPage(browser, width, async (page, errors) => {
+          await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+          await settle(page);
+          const fold = await page.evaluate(() => {
+            const field = document.querySelector('input[name="address"]');
+            const rect = field ? field.getBoundingClientRect() : null;
+            return { top: rect ? rect.top : null, bottom: rect ? rect.bottom : null, height: window.innerHeight };
+          });
+          if (fold.top == null || fold.top > fold.height - 24 || fold.bottom < 0) {
+            throw new Error('sellers Step 1 is not visible above the fold at ' + width + 'px');
+          }
+          if (errors.length) throw new Error('sellers fold console error: ' + errors[0]);
+        });
+      }
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const fold = await page.evaluate(() => {
+          const field = document.querySelector('input[name="address"]');
+          return { top: field ? field.getBoundingClientRect().top : null };
+        });
+        if (fold.top == null || fold.top > 620) throw new Error('sellers Step 1 is still too far down the mobile page');
+        if (errors.length) throw new Error('sellers mobile fold console error: ' + errors[0]);
+      });
+      for (const width of [390, 1280]) {
+        await withPage(browser, width, async (page, errors) => {
+          await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+          await settle(page);
+          const banner = await page.evaluate(() => {
+            const node = document.querySelector('.consent-banner');
+            const hero = document.querySelector('.hc-hero, main');
+            const rect = node ? node.getBoundingClientRect() : null;
+            const heroRect = hero ? hero.getBoundingClientRect() : null;
+            return {
+              present: !!node,
+              position: node ? getComputedStyle(node).position : '',
+              top: rect ? rect.top : null,
+              height: rect ? rect.height : null,
+              heroTop: heroRect ? heroRect.top : null,
+              viewport: window.innerHeight,
+            };
+          });
+          if (!banner.present) throw new Error('cookie banner missing at ' + width + 'px');
+          if (banner.position !== 'fixed') throw new Error('cookie banner is not pinned at the bottom');
+          if (banner.top == null || banner.top < banner.viewport * 0.55) throw new Error('cookie banner is still pushing the top of the page down');
+          if (width >= 769 && banner.height != null && banner.height > 180) throw new Error('cookie banner is taller than a compact card');
+          if (width < 769 && banner.height != null && banner.height > 96) throw new Error('cookie banner is taller than a compact bar');
+          if (banner.heroTop != null && banner.heroTop > 180) throw new Error('cookie banner is pushing the hero down');
+          if (errors.length) throw new Error('cookie banner console error: ' + errors[0]);
+        });
+      }
+      await assertConsentGeometry(browser);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/find-an-agent/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const jump = page.locator('a[href="#referral-form"]');
+        if (!(await jump.count()) || !(await jump.first().isVisible())) throw new Error('find-an-agent mobile jump button missing');
+        await jump.first().click();
+        const formTop = await page.locator('#referral-form').evaluate(node => node.getBoundingClientRect().top);
+        if (formTop > 240) throw new Error('partner match button did not bring the referral form into view');
+        if (errors.length) throw new Error('find-an-agent console error: ' + errors[0]);
+      });
+      await withPage(browser, 1280, async (page, errors) => {
+        await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const team = await page.evaluate(() => {
+          const cards = [...document.querySelectorAll('.agent-card')];
+          const social = document.querySelectorAll('.agent-card .agent-social, .agent-card a[href*="instagram.com"], .agent-card a[href*="youtube.com"]');
+          const phones = cards.map(card => card.querySelector('a[href^="tel:"]')?.getAttribute('href') || '');
+          const forms = cards.map(card => Boolean(card.querySelector('form')));
+          const footerSocial = document.querySelectorAll('.footer-social a[href*="instagram.com"], .footer-social a[href*="youtube.com"]');
+          return {
+            cards: cards.length,
+            social: social.length,
+            phones,
+            forms,
+            footerSocial: footerSocial.length,
+            phoneText: document.body.innerText,
+          };
+        });
+        if (team.cards < 1) throw new Error('our-team is missing agent cards');
+        if (team.social) throw new Error('our-team agent cards still repeat corporate social links');
+        if (team.phones.some(href => !href.includes('5194739992') && !href.includes('519-473-9992'))) {
+          throw new Error('our-team agent cards are missing the tracked brokerage phone');
+        }
+        if (team.forms.some(present => !present)) throw new Error('our-team agent cards are missing an agent lead form');
+        if (team.footerSocial < 2) throw new Error('footer is missing PRIME corporate social links');
+        if (!team.phoneText.includes('519-473-9992')) throw new Error('our-team is missing the brokerage phone');
+        if (errors.length) throw new Error('our-team console error: ' + errors[0]);
+      });
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const signup = await page.evaluate(() => {
+          const box = document.querySelector('input[name="consumerAttestation"]');
+          return {
+            present: Boolean(box),
+            checked: box instanceof HTMLInputElement ? box.checked : true,
+            required: box instanceof HTMLInputElement ? box.required : false,
+            label: box ? (box.closest('label')?.textContent || '') : '',
+          };
+        });
+        if (!signup.present) throw new Error('VOW signup is missing the consumer attestation checkbox');
+        if (signup.checked) throw new Error('VOW consumer attestation is checked by default');
+        if (!signup.required) throw new Error('VOW consumer attestation is not required');
+        if (!/consumer looking to buy or sell real estate for personal use/i.test(signup.label)) {
+          throw new Error('VOW consumer attestation copy is missing');
+        }
+        if (!/VOW Terms of Use/i.test(signup.label)) throw new Error('VOW attestation does not mention the Terms of Use');
+        if (errors.length) throw new Error('account signup console error: ' + errors[0]);
+      });
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const summary = page.locator('.agent-card .agent-ask summary').first();
+        if (!(await summary.count())) throw new Error('our-team agent inquiry summary missing at 390px');
+        await summary.click();
+        const width = await page.evaluate(() => {
+          const form = document.querySelector('.agent-card .agent-ask[open] form, .agent-card .agent-ask[open] .inquiry-form');
+          const field = form ? form.querySelector('input[name="name"], input, textarea') : null;
+          const card = document.querySelector('.agent-card:has(.agent-ask[open])');
+          return {
+            form: form ? form.getBoundingClientRect().width : 0,
+            field: field ? field.getBoundingClientRect().width : 0,
+            card: card ? card.getBoundingClientRect().width : 0,
+            open: Boolean(document.querySelector('.agent-ask[open]')),
+          };
+        });
+        if (!width.open) throw new Error('our-team agent inquiry did not open at 390px');
+        if (width.form < 320) throw new Error('our-team expanded inquiry form is narrower than 320px at 390px');
+        if (width.field < 320) throw new Error('our-team expanded inquiry field is narrower than 320px at 390px');
+        if (errors.length) throw new Error('our-team form width console error: ' + errors[0]);
+      }, 844);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/account/?mode=signin', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const signin = await page.evaluate(() => {
+          const heading = document.querySelector('.account-desk h1')?.textContent || '';
+          const tab = document.querySelector('#account-tab-signin');
+          const magic = [...document.querySelectorAll('button')].some(node => /Email me a sign-in link/.test(node.textContent || ''));
+          const helper = document.body.innerText;
+          return {
+            heading,
+            selected: tab ? tab.getAttribute('aria-selected') : '',
+            magic,
+            helper,
+            createHeading: /Create a free account/.test(heading),
+          };
+        });
+        if (signin.heading !== 'Sign in to your account') throw new Error('account sign-in tab heading missing for ?mode=signin');
+        if (signin.selected !== 'true') throw new Error('account Sign in tab is not selected for ?mode=signin');
+        if (!signin.magic) throw new Error('account sign-in tab is missing the one-time email link form');
+        if (!/primebrokerage\.ca/.test(signin.helper) || !/no separate portal/i.test(signin.helper)) {
+          throw new Error('account sign-in tab is missing the shared buyer, seller, and team sign-in note');
+        }
+        if (errors.length) throw new Error('account sign-in console error: ' + errors[0]);
+      }, 844);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/sellers/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.locator('input[name="address"]').fill('42 Main St, Bayfield, ON');
+        await page.locator('select[name="assetClass"]').selectOption('cottage');
+        await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+        await page.locator('.valuation-steps[data-step="2"]').waitFor();
+        const back = page.getByRole('button', { name: 'Back', exact: true });
+        if (!(await back.count())) throw new Error('sellers Step 2 is missing the Back button');
+        if (!(await page.getByRole('button', { name: 'Edit address' }).count())) throw new Error('sellers Step 2 is missing the Edit address button');
+        await back.click();
+        await page.locator('.valuation-steps[data-step="1"]').waitFor();
+        const restored = await page.evaluate(() => ({
+          address: document.querySelector('input[name="address"]')?.value || '',
+          type: document.querySelector('select[name="assetClass"]')?.value || '',
+        }));
+        if (restored.address !== '42 Main St, Bayfield, ON') throw new Error('sellers Back did not preserve the typed address');
+        if (restored.type !== 'cottage') throw new Error('sellers Back did not preserve the selected property type');
+        await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+        await page.locator('.valuation-steps[data-step="2"]').waitFor();
+        await page.locator('input[name="timeline"][value="curious"]').check();
+        await page.locator('input[name="firstName"]').fill('Preview');
+        await page.locator('input[name="email"]').fill('preview@example.invalid');
+        await page.locator('input[name="phone"]').fill('abc');
+        await page.locator('input[name="consent"]').check();
+        await page.getByRole('button', { name: 'Send me my value range' }).click();
+        const phoneAlert = await page.locator('[role="alert"]').allTextContents();
+        if (!phoneAlert.some(text => /10-digit phone number/.test(text))) {
+          throw new Error('sellers phone validation did not reject abc');
+        }
+        if (await page.locator('.thank-you').count()) throw new Error('sellers accepted an invalid phone number');
+        if (errors.length) throw new Error('sellers back and phone console error: ' + errors[0]);
+      }, 844);
+      for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 1024 }]) {
+        for (const route of ['/sellers/', '/home-valuation/']) {
+          await withPage(browser, viewport.width, async (page, errors) => {
+            await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+            await settle(page);
+            await page.locator('input[name="address"]').fill('42 Main St, Bayfield, ON');
+            await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
+            await page.locator('.valuation-steps[data-step="2"]').waitFor();
+            const phone = page.locator('input[name="phone"]');
+            const notes = page.locator('textarea[name="notes"]');
+            await phone.scrollIntoViewIfNeeded();
+            await notes.scrollIntoViewIfNeeded();
+            const clearance = await page.evaluate(() => {
+              const box = node => {
+                if (!node) return null;
+                const rect = node.getBoundingClientRect();
+                return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+              };
+              const banner = document.querySelector('.consent-banner');
+              return {
+                banner: box(banner),
+                phone: box(document.querySelector('input[name="phone"]')),
+                notes: box(document.querySelector('textarea[name="notes"]')),
+                padding: getComputedStyle(document.querySelector('.valuation-steps[data-step="2"]')).paddingBottom,
+              };
+            });
+            const label = route + ' Step 2 at ' + viewport.width + 'x' + viewport.height;
+            if (!clearance.banner) throw new Error(label + ' cookie banner missing');
+            if (!clearance.phone || !clearance.notes) throw new Error(label + ' phone or notes field missing');
+            if (boxesIntersect(clearance.phone, clearance.banner)) throw new Error(label + ' phone field is covered by the cookie banner');
+            if (boxesIntersect(clearance.notes, clearance.banner)) throw new Error(label + ' notes field is covered by the cookie banner');
+            if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+          }, viewport.height);
+        }
+      }
+      await assertSyntheticListingLayout(browser);
+      await assertWave3(browser);
+      await withPage(browser, 390, async (page, errors) => {
+        await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.locator('button.menu-toggle').click();
+        if (!(await page.locator('.nav-links.open').count())) throw new Error('mobile menu did not open');
+        await page.keyboard.press('Escape');
+        if (await page.locator('.nav-links.open').count()) throw new Error('Escape did not close the mobile menu');
+        if (errors.length) throw new Error('mobile menu console error: ' + errors[0]);
+      });
+    } finally {
+      await browser.close();
+    }
+  } finally {
+    server.kill('SIGTERM');
+  }
+  console.log('PREFLIGHT PASS');
+}
+
+main().catch(error => {
+  console.error(error && error.message ? error.message : error);
+  process.exitCode = 1;
+});

@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIME Real Estate | Southwestern Ontario</title>
+<style>/* ============================================================
+   PRIME Real Estate — Colors & Type
+   Current system (Apr 2026). Navy dominant, cornflower accented,
+   light gray scaffolded. Legacy values listed at bottom only.
+   ============================================================ */
+
+/* ---- Webfonts ----
+   Avenir is the working sans (primary typeface), supplied as an OTF.
+   Only a single weight shipped (Roman / 400). Other weights fall back to
+   the OS stack until additional faces are provided.
+   Cormorant Garamond is RESERVED for the SWO Capital Markets Brief
+   cinematic editorial treatment. Do not use on any other collateral. */
+@font-face {
+  font-family: 'Avenir';
+  src: url("/assets/239babb2-b89e-439a-a64f-dee58db45558.otf") format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/10c1cc77-d723-4392-8c61-189329c00a2e.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/6b6744d8-d587-483c-a4e6-c3a003ff43bf.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fbff55d4-f955-42b0-bafc-5b7e844e2329.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/d7914aca-8b8f-4827-ab2b-8842a262a9ec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/1d87a39c-7aa6-482a-8e28-86a37b5aeafb.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/10c1cc77-d723-4392-8c61-189329c00a2e.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/6b6744d8-d587-483c-a4e6-c3a003ff43bf.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fbff55d4-f955-42b0-bafc-5b7e844e2329.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/d7914aca-8b8f-4827-ab2b-8842a262a9ec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/1d87a39c-7aa6-482a-8e28-86a37b5aeafb.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/10c1cc77-d723-4392-8c61-189329c00a2e.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/6b6744d8-d587-483c-a4e6-c3a003ff43bf.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fbff55d4-f955-42b0-bafc-5b7e844e2329.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/d7914aca-8b8f-4827-ab2b-8842a262a9ec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/1d87a39c-7aa6-482a-8e28-86a37b5aeafb.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/10c1cc77-d723-4392-8c61-189329c00a2e.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/6b6744d8-d587-483c-a4e6-c3a003ff43bf.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fbff55d4-f955-42b0-bafc-5b7e844e2329.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/d7914aca-8b8f-4827-ab2b-8842a262a9ec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/1d87a39c-7aa6-482a-8e28-86a37b5aeafb.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  /* ============ BRAND PALETTE ============ */
+  --prime-navy:          #1B2562;  /* Primary. 50-70% of any layout. */
+  --prime-cornflower:    #39B2F8;  /* Accent. Headers, rules, type-on-navy, accent lines. */
+  --prime-gray:          #E8EDF5;  /* Background workhorse. Panels, dividers. */
+  --prime-white:         #FFFFFF;  /* Body copy areas, page base. */
+  --prime-black:         #000000;  /* Reserved for globe in logomark ONLY. */
+
+  /* ============ EXTENDED NEUTRALS (derived, for UI scaffolding) ============ */
+  --prime-gray-50:       #F5F7FB;  /* Lightest surface */
+  --prime-gray-100:      #E8EDF5;  /* = --prime-gray. Panels. */
+  --prime-gray-200:      #D2DAE8;  /* Dividers on light backgrounds */
+  --prime-gray-300:      #B4C0D4;  /* Disabled text, hairlines */
+  --prime-gray-500:      #6B7A99;  /* Tertiary body */
+  --prime-gray-700:      #3F4A6B;  /* Secondary body */
+  --prime-gray-900:      #1B2562;  /* = navy. Primary body on light. */
+
+  /* ============ NAVY TINT SCALE (for dark UI depth) ============ */
+  --prime-navy-900:      #10173F;  /* Deepest, used sparingly */
+  --prime-navy-800:      #141C50;
+  --prime-navy-700:      #1B2562;  /* = --prime-navy */
+  --prime-navy-600:      #2B3880;
+  --prime-navy-500:      #3F4FA0;
+
+  /* ============ CORNFLOWER TINT SCALE ============ */
+  --prime-cornflower-700: #1780C8;  /* Hover/pressed for links */
+  --prime-cornflower-600: #2699E0;
+  --prime-cornflower-500: #39B2F8;  /* = --prime-cornflower */
+  --prime-cornflower-300: #8ED2F9;  /* Soft tint for surfaces */
+  --prime-cornflower-100: #D9EEFD;  /* Lightest surface tint */
+
+  /* ============ SEMANTIC — light mode (default) ============ */
+  --bg:                  var(--prime-white);
+  --bg-subtle:           var(--prime-gray-50);
+  --bg-panel:            var(--prime-gray-100);
+  --bg-inverse:          var(--prime-navy);
+
+  --fg:                  var(--prime-navy);        /* Primary text */
+  --fg-secondary:        var(--prime-gray-700);
+  --fg-tertiary:         var(--prime-gray-500);
+  --fg-inverse:          var(--prime-white);       /* Text on navy */
+  --fg-accent:           var(--prime-cornflower);  /* On navy, or as highlight */
+
+  --border:              var(--prime-gray-200);
+  --border-strong:       var(--prime-navy);
+  --rule-accent:         var(--prime-cornflower);  /* Cornflower rules */
+
+  --link:                var(--prime-cornflower-700);
+  --link-on-dark:        var(--prime-cornflower);
+
+  /* ============ TYPOGRAPHY ============ */
+  --font-sans:           'Avenir', 'Avenir Next', 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial:      'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+                         /* Editorial serif — SWO Capital Markets Brief ONLY. */
+  --font-mono:           ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  /* Weights — restrained shifts. Bold for titles/highlighted body,
+     Regular for subtitles, Light for body. */
+  --fw-light:            300;
+  --fw-regular:          400;
+  --fw-medium:           500;
+  --fw-bold:             700;
+
+  /* Type scale — anchored to legacy print spec (10/14/30/40pt) and
+     extended for digital. All in rem; 1rem = 16px. */
+  --fs-xs:               0.75rem;   /* 12 */
+  --fs-sm:               0.875rem;  /* 14 — subtitle */
+  --fs-base:             1rem;      /* 16 — body digital */
+  --fs-md:               1.125rem;  /* 18 */
+  --fs-lg:               1.25rem;   /* 20 */
+  --fs-xl:               1.5rem;    /* 24 */
+  --fs-2xl:              1.875rem;  /* 30 — title print */
+  --fs-3xl:              2.5rem;    /* 40 — title large */
+  --fs-4xl:              3.25rem;   /* 52 */
+  --fs-5xl:              5rem;      /* 80 — Facebook post hero */
+  --fs-6xl:              6.5rem;    /* 104 — Instagram story hero */
+
+  --lh-tight:            1.1;       /* Display headlines */
+  --lh-snug:             1.25;      /* Titles */
+  --lh-normal:           1.5;       /* Body */
+  --lh-relaxed:          1.7;       /* Long-form */
+
+  --tracking-tight:      -0.01em;
+  --tracking-normal:     0;
+  --tracking-wide:       0.08em;    /* Eyebrow / small caps */
+  --tracking-wider:      0.15em;    /* "REAL ESTATE" logo-feel lockups */
+
+  /* ============ SPACING ============ */
+  --space-0:             0;
+  --space-1:             0.25rem;   /*  4 */
+  --space-2:             0.5rem;    /*  8 */
+  --space-3:             0.75rem;   /* 12 */
+  --space-4:             1rem;      /* 16 */
+  --space-5:             1.5rem;    /* 24 */
+  --space-6:             2rem;      /* 32 */
+  --space-7:             3rem;      /* 48 */
+  --space-8:             4rem;      /* 64 */
+  --space-9:             6rem;      /* 96 */
+  --space-10:            8rem;      /* 128 */
+
+  /* ============ RADII ============ */
+  /* PRIME leans rectilinear/editorial. Radii are minimal. */
+  --radius-none:         0;
+  --radius-sm:           2px;       /* Input corners */
+  --radius-md:           4px;       /* Buttons, cards */
+  --radius-lg:           8px;       /* Large surfaces, modals */
+  --radius-pill:         999px;     /* Tags, small status chips */
+
+  /* ============ ELEVATION ============ */
+  /* Navy-tinted shadows — never neutral gray. Editorial, not material. */
+  --shadow-xs:           0 1px 2px rgba(27, 37, 98, 0.06);
+  --shadow-sm:           0 2px 6px rgba(27, 37, 98, 0.08);
+  --shadow-md:           0 8px 24px rgba(27, 37, 98, 0.10);
+  --shadow-lg:           0 20px 48px rgba(27, 37, 98, 0.14);
+  --shadow-xl:           0 32px 80px rgba(27, 37, 98, 0.20);
+  --shadow-inset:        inset 0 1px 0 rgba(255, 255, 255, 0.08); /* Subtle top-gloss on navy */
+
+  /* ============ MOTION ============ */
+  /* Restrained. Editorial tempo. No bounces. */
+  --ease-standard:       cubic-bezier(0.32, 0.08, 0.24, 1);
+  --ease-out:            cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:            120ms;
+  --dur-base:            200ms;
+  --dur-slow:            360ms;
+
+  /* ============ LAYOUT ============ */
+  --content-max:         1200px;
+  --prose-max:           68ch;
+  --gutter:              clamp(1rem, 4vw, 2.5rem);
+
+  /* Cornflower rule — appears above footers, under headlines */
+  --cornflower-rule:     2px solid var(--prime-cornflower);
+  --cornflower-rule-thick: 4px solid var(--prime-cornflower);
+}
+
+/* ============================================================
+   BASE TYPOGRAPHY
+   Weight hierarchy: Bold for titles + highlighted body,
+   Regular for subtitles, Light for body.
+   Initial caps on headlines + subheads. Emails/URLs lowercase.
+   ============================================================ */
+
+html { font-family: var(--font-sans); color: var(--fg); background: var(--bg); }
+body { font-family: var(--font-sans); font-weight: var(--fw-light); font-size: var(--fs-base); line-height: var(--lh-normal); color: var(--fg); }
+
+h1, .h1 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+/* Eyebrow — the PRIME small-caps accent, cornflower on navy or navy on light */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--prime-cornflower);
+}
+
+/* Subtitle — Regular weight, steady cadence under titles */
+.subtitle {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--fg-secondary);
+}
+
+/* Body — Light weight. The default. */
+p, .body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+}
+
+/* Highlighted body — Bold inline emphasis (phone numbers, agent names) */
+.highlight, strong, b {
+  font-weight: var(--fw-bold);
+  color: var(--fg);
+}
+
+/* Small / caption */
+small, .small {
+  font-size: var(--fs-sm);
+  color: var(--fg-secondary);
+}
+
+/* Cornflower inline accent — phone, URL, contact fragments */
+.accent {
+  color: var(--prime-cornflower);
+  font-weight: var(--fw-medium);
+}
+
+/* ------ Editorial — SWO Capital Markets Brief ONLY ------ */
+.editorial {
+  font-family: var(--font-editorial);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-normal);
+}
+.editorial-display {
+  font-family: var(--font-editorial);
+  font-weight: var(--fw-regular);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* ------ Links ------ */
+a { color: var(--link); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+a:hover { color: var(--prime-cornflower-600); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ------ Section breaks: cornflower underline ------ */
+.section-break {
+  border: none;
+  border-top: var(--cornflower-rule);
+  margin: var(--space-6) 0;
+}
+
+/* ============================================================
+   LEGACY APPENDIX — 2021 system. DO NOT USE ON NEW ASSETS.
+   Kept here for historical code that references them.
+   ============================================================ */
+:root {
+  --legacy-dark-blue:    #1B1E2A;  /* Primary, 2021 */
+  --legacy-light-blue:   #699ABD;  /* Secondary, 2021 */
+  --legacy-light-grey:   #E2E3E4;
+  --legacy-dark-grey:    #58595A;
+  --legacy-brand-blue:   #19469D;  /* CTA, 2021 */
+  --legacy-brand-orange: #F5821F;  /* CTA, 2021 — RETIRED */
+}
+</style>
+<style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url("/assets/4753c7cc-7cd3-41be-880c-6d46330b4f2a.png");
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url("/assets/5e6ee4a5-d937-4335-b32f-c1c6b71ca86f.png");
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url("/assets/27dd7ee9-03ee-47cd-93d6-9dd968200a22.png");
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<style>.leaflet-cluster-anim .leaflet-marker-icon, .leaflet-cluster-anim .leaflet-marker-shadow {
+	-webkit-transition: -webkit-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-moz-transition: -moz-transform 0.3s ease-out, opacity 0.3s ease-in;
+	-o-transition: -o-transform 0.3s ease-out, opacity 0.3s ease-in;
+	transition: transform 0.3s ease-out, opacity 0.3s ease-in;
+}
+
+.leaflet-cluster-spider-leg {
+	/* stroke-dashoffset (duration and function) should match with leaflet-marker-icon transform in order to track it exactly */
+	-webkit-transition: -webkit-stroke-dashoffset 0.3s ease-out, -webkit-stroke-opacity 0.3s ease-in;
+	-moz-transition: -moz-stroke-dashoffset 0.3s ease-out, -moz-stroke-opacity 0.3s ease-in;
+	-o-transition: -o-stroke-dashoffset 0.3s ease-out, -o-stroke-opacity 0.3s ease-in;
+	transition: stroke-dashoffset 0.3s ease-out, stroke-opacity 0.3s ease-in;
+}
+</style>
+<style>.marker-cluster-small {
+	background-color: rgba(181, 226, 140, 0.6);
+	}
+.marker-cluster-small div {
+	background-color: rgba(110, 204, 57, 0.6);
+	}
+
+.marker-cluster-medium {
+	background-color: rgba(241, 211, 87, 0.6);
+	}
+.marker-cluster-medium div {
+	background-color: rgba(240, 194, 12, 0.6);
+	}
+
+.marker-cluster-large {
+	background-color: rgba(253, 156, 115, 0.6);
+	}
+.marker-cluster-large div {
+	background-color: rgba(241, 128, 23, 0.6);
+	}
+
+	/* IE 6-8 fallback colors */
+.leaflet-oldie .marker-cluster-small {
+	background-color: rgb(181, 226, 140);
+	}
+.leaflet-oldie .marker-cluster-small div {
+	background-color: rgb(110, 204, 57);
+	}
+
+.leaflet-oldie .marker-cluster-medium {
+	background-color: rgb(241, 211, 87);
+	}
+.leaflet-oldie .marker-cluster-medium div {
+	background-color: rgb(240, 194, 12);
+	}
+
+.leaflet-oldie .marker-cluster-large {
+	background-color: rgb(253, 156, 115);
+	}
+.leaflet-oldie .marker-cluster-large div {
+	background-color: rgb(241, 128, 23);
+}
+
+.marker-cluster {
+	background-clip: padding-box;
+	border-radius: 20px;
+	}
+.marker-cluster div {
+	width: 30px;
+	height: 30px;
+	margin-left: 5px;
+	margin-top: 5px;
+
+	text-align: center;
+	border-radius: 15px;
+	font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+	}
+.marker-cluster span {
+	line-height: 30px;
+	}</style>
+
+
+<style>
+  html, body { margin:0; padding:0; font-family: 'Avenir', sans-serif; background: #fff; }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+  /* Sprint D audit fix: visible focus for keyboard users. Uses :focus-visible
+     so mouse clicks don't render the ring; only Tab navigation does. */
+  *:focus { outline: none; }
+  *:focus-visible {
+    outline: 2px solid #39B2F8;
+    outline-offset: 2px;
+  }
+  /* Skip link — hidden until focused, lets keyboard users jump past the nav. */
+  .prime-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 12px;
+    background: #1B2562;
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    z-index: 10000;
+    transition: top 200ms cubic-bezier(0.32, 0.08, 0.24, 1);
+  }
+  .prime-skip-link:focus { top: 12px; }
+  /* Sprint D audit fix: honor iOS safe area + give the fixed mobile bottom
+     bar room without overlapping content. App container reads this padding;
+     the bar self-applies the same offset to stay above the home indicator. */
+  .prime-app-shell {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 761px) {
+    .prime-app-shell { padding-bottom: 64px; }
+  }
+</style>
+
+
+
+</head><body>
+
+<div id="root"></div>
+
+<!-- Hidden agent photo preloads. Required by agentPhoto() in prototype/data.jsx,
+     which reads the resolved blob: URL off these <img> elements by id at
+     runtime. JSX string literals aren't bundler-rewritten; DOM attributes are. -->
+<div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;">
+  <img loading="lazy" id="photo-jk" src="/assets/135d6a43-b108-4099-818e-daaf07c4ac4c.png" alt="">
+  <img loading="lazy" id="photo-ab" src="/assets/4a1be2a4-ff87-4fd7-96d0-ee9d0fa42dc2.png" alt="">
+  <img loading="lazy" id="photo-kd" src="/assets/3ab95c59-d176-4545-b77c-d0d924bdebf0.png" alt="">
+  <img loading="lazy" id="photo-ne" src="/assets/3b154faf-971d-48db-b000-4f8a12eab6e4.png" alt="">
+  <img loading="lazy" id="photo-bf" src="/assets/1803329a-ed5b-4e93-9e95-dc3b1fb35ea9.png" alt="">
+  <img loading="lazy" id="photo-sg" src="/assets/46945e1d-8d20-427d-ab63-4b00baaad532.png" alt="">
+  <img loading="lazy" id="photo-lg" src="/assets/cf22efa7-2820-4ce2-9fa7-dd8091cfb238.png" alt="">
+  <img loading="lazy" id="photo-kh" src="/assets/611f11b9-b884-4d03-b988-84e7de57a477.png" alt="">
+  <img loading="lazy" id="photo-rh" src="/assets/e0767abb-1a1c-41ff-9731-6d3bbc88ea33.png" alt="">
+  <img loading="lazy" id="photo-rm" src="/assets/63944da7-e9b7-4e8c-8d73-c282edcc2f96.png" alt="">
+  <img loading="lazy" id="photo-kp" src="/assets/74c271cd-2b8b-49cf-bde4-79298a6f20e6.png" alt="">
+  <img loading="lazy" id="photo-ap" src="/assets/5627c3cb-7da9-490a-97f4-5e21e243644c.png" alt="">
+  <img loading="lazy" id="photo-rp" src="/assets/dcb85194-5871-4743-8c6f-7caf3d4fb756.png" alt="">
+  <img loading="lazy" id="photo-apt" src="/assets/cf4984cc-4b5e-4bb8-9a5e-f4287ed176ee.png" alt="">
+  <img loading="lazy" id="photo-sp" src="/assets/d615165f-287a-460c-ab20-c2759bc0e224.png" alt="">
+  <img loading="lazy" id="photo-as" src="/assets/b09f2197-8ede-4482-8686-efe0998c2b12.png" alt="">
+  <img loading="lazy" id="photo-ns" src="/assets/8ed2ca09-1a73-4a6b-a3d6-11611f71c0cb.png" alt="">
+  <img loading="lazy" id="photo-rs" src="/assets/be1dfc7c-eae3-4174-a316-926746063a44.png" alt="">
+  <img loading="lazy" id="photo-mt" src="/assets/1fdbe4f6-d969-4ad0-8fad-02b70f1389a2.png" alt="">
+  <img loading="lazy" id="photo-tt" src="/assets/a2aeb8e1-58b4-4fdc-a4c2-94e21473d3ed.png" alt="">
+  <img loading="lazy" id="photo-jv" src="/assets/ecc1efd2-ad52-4c27-9690-d1b793910660.png" alt="">
+  <img loading="lazy" id="photo-nv" src="/assets/93fe4513-1ddd-4095-baa5-e26eb128fa80.png" alt="">
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/assets/106a1eaa-da3c-4c6f-a1eb-148218fbfe14.js"></script><script src="/assets/2ad21666-b4fd-4104-8e39-7f3d6cdc664b.js"></script><script type="module" src="/src/main.jsx"></script></body></html>

@@ -1,0 +1,58 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run build:next
+      - name: chrome
+        run: |
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null; then
+            wget -qO- https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+            echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+            sudo apt-get update
+            sudo apt-get install -y google-chrome-stable
+          fi
+      - run: npm run preflight
+      - name: smoke
+        env:
+          AMPRE_IDX_TOKEN: ''
+          PRIME_TEST_MODE: '1'
+          PRIME_PREFLIGHT_FIXTURES: '1'
+          PRIME_PUBLIC: '0'
+          SMOKE_LOG: /tmp/prime-smoke.log
+        run: |
+          # Smoke the commit under test. The prototype host is only for a later
+          # post-deploy check via SMOKE_BASE_URL, after Render has the new build.
+          npx next start --hostname localhost --port 3065 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl -sf http://localhost:3065/api/health >/dev/null; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "local Next server exited before smoke"
+              exit 1
+            fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            echo "local Next server did not become healthy"
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://localhost:3065 npm run smoke; then
+            cat /tmp/prime-smoke.log
+            exit 1
+          fi
