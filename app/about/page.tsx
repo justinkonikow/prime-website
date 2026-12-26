@@ -6,6 +6,8 @@ import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { commercialAwardProof } from '../../lib/seller-copy.mjs';
 import { credibilityLogo } from '../../lib/credibility.mjs';
 import { quotesFor } from '../../lib/review-quotes.mjs';
+import { Wave4Hero } from '../../components/Wave4Hero';
+import { PageClose } from '../../components/PageClose';
 
 export const metadata = pageMeta(
   'About PRIME | PRIME Real Estate',
@@ -15,11 +17,23 @@ export const metadata = pageMeta(
 
 export default function AboutPage() {
   return (
-    <main className="page">
+    <main className="about-page">
+      <Wave4Hero
+        image="/images/areas/area-london.jpg"
+        imageAlt="Downtown London streetscape photographed by PRIME Media"
+        kicker="More than an agent. More than a brokerage."
+        title="Think real estate. Think PRIME."
+        lede="A real estate platform for buyers, sellers, and investors across Southwestern Ontario."
+        primaryHref="/contact-us/"
+        primaryLabel="Talk to a specialist"
+        secondaryHref="/home-valuation/"
+        secondaryLabel="What's my home worth?"
+      />
+      <div className="page">
       <div className="about-intro">
         <div>
           <p className="hc-kicker">More than an agent. More than a brokerage.</p>
-          <h1>Think real estate. Think PRIME.</h1>
+          <h2>Think real estate. Think PRIME.</h2>
           <p>A real estate platform for buyers, sellers, and investors across Southwestern Ontario.</p>
         </div>
         <Founders />
@@ -55,14 +69,15 @@ export default function AboutPage() {
         })}
       </ul>
       <ReviewsBlock quotes={quotesFor('about')} />
-      <h2>Next steps</h2>
-      <p>
-        <Link className="button" href="/listings/">Search homes</Link>
-        {' '}
-        <Link className="button" href="/home-valuation/">Get a home value</Link>
-        {' '}
-        <Link className="button secondary" href="/contact-us/">Talk to a specialist</Link>
-      </p>
+      <PageClose
+        title="Ready for the next conversation?"
+        body="Buyers can search current listings. Sellers can ask what the home could be worth. Either path starts with a specialist."
+        primaryHref="/listings/"
+        primaryLabel="Search homes"
+        secondaryHref="/contact-us/"
+        secondaryLabel="Talk to a specialist"
+      />
+      </div>
     </main>
   );
 }

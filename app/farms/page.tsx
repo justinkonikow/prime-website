@@ -1,11 +1,9 @@
-import { Suspense } from 'react';
 import { pageMeta } from '../../components/seo';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
-import { ActiveClassList } from '../../components/ActiveClassList';
-import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetClassBoard } from '../../components/AssetClassBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,25 +44,23 @@ export default function FarmsPage() {
           { href: '/home-valuation/?type=farms_land', label: 'Farm valuation' },
         ]}
       />
+      <AssetClassBoard
+        kind="farm"
+        whyTitle="Why PRIME for farms and land"
+        why={[
+          { title: 'For buyers', body: 'Soils, drainage, buildings, access, and how the land is used are part of the first review.' },
+          { title: 'For sellers', body: 'The operation is presented as a working property, not as a generic acreage listing.' },
+          { title: 'Local context', body: 'Huron, Middlesex, Perth, Oxford, and Lambton farms do not share one buyer pool.' },
+        ]}
+        listingHeading="Active farm and land listings"
+        specialistBenefit="Farm clients get a specialist who can read the operation, the ground, and the local market together."
+      />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>
-          <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" showAgreement submitLabel="Send to a farm specialist" />
-        </div>
-        <div className="listings-block">
-          <Suspense fallback={null}><FarmListings /></Suspense>
+          <SpecialistInquiry sourcePage="/farms/" assetClass="farms_land" heading="Talk with a farm and land specialist" showAgreement submitLabel="Send to a farm specialist" extraFields={[{ name: 'acreage', label: 'Approximate acreage' }, { name: 'operation', label: 'How the land is used' }]} />
         </div>
       </div>
     </PlatformLanding>
-  );
-}
-
-async function FarmListings() {
-  const snapshot = await activeClassSnapshot('farm', {}, { env: process.env });
-  return (
-    <>
-      {snapshot.count > 0 && !snapshot.capped ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active farm and land listings.</p> : null}
-      <ActiveClassList listings={snapshot.listings} heading="Active farm and land listings" selection={snapshot.count > 0 && snapshot.capped} />
-    </>
   );
 }

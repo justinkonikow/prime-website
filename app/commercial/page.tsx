@@ -1,15 +1,13 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
-import { ActiveClassList } from '../../components/ActiveClassList';
 import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { humanPathLabel } from '../../lib/path-label.mjs';
-import { activeClassSnapshot } from '../../lib/area-stats.mjs';
 import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetClassBoard } from '../../components/AssetClassBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,8 +21,8 @@ export default function CommercialPage() {
   const related = pageByPath('/commercial/')?.related || [];
   return (
     <PlatformLanding
-      image="/images/homepage/asset-commercial.jpg"
-      imageAlt="Commercial property photographed by PRIME Media"
+      image="/images/communities/poi-oxford-county.jpg"
+      imageAlt="Oxford County landmark photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Commercial property and investments, handled properly."
       lede="Commercial real estate starts with the business, not the building."
@@ -53,14 +51,25 @@ export default function CommercialPage() {
           { href: '/investing/', label: 'Investing' },
         ]}
       />
+      <AssetClassBoard
+        kind="commercial"
+        whyTitle="Why PRIME for commercial property"
+        why={[
+          { title: 'For buyers and tenants', body: 'Use, zoning, access, and the numbers behind the building come before a generic comparison.' },
+          { title: 'For owners', body: 'The property is presented to the buyers, tenants, and investors who can actually use it.' },
+          { title: 'Local context', body: 'London retail, industrial, and multi-family searches are scoped to the business, not a house average.' },
+        ]}
+        listingHeading="Active commercial listings"
+        listingId="commercial-listings"
+        specialistBenefit="Commercial clients get a specialist who starts with the business, the use, and the site constraints."
+      />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multi-family and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>
           <p><Link href="/london/commercial/">London commercial real estate</Link></p>
-          <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement submitLabel="Send to a commercial specialist" />
+          <SpecialistInquiry sourcePage="/commercial/" assetClass="commercial" heading="Talk with a commercial specialist" showAgreement submitLabel="Send to a commercial specialist" extraFields={[{ name: 'use', label: 'Intended use' }, { name: 'deal', label: 'Buy, sell, or lease' }]} />
         </div>
-        <div className="listings-block" id="commercial-listings">
-          <Suspense fallback={null}><CommercialListings /></Suspense>
+        <div className="listings-block">
           <h2>Where to go next</h2>
           <ul className="platform-links">
             {related.map((href: string) => (
@@ -70,15 +79,5 @@ export default function CommercialPage() {
         </div>
       </div>
     </PlatformLanding>
-  );
-}
-
-async function CommercialListings() {
-  const snapshot = await activeClassSnapshot('commercial', {}, { env: process.env });
-  return (
-    <>
-      {snapshot.count > 0 && !snapshot.capped ? <p className="pilot-stat"><strong>{snapshot.count.toLocaleString('en-CA')}</strong> active commercial listings.</p> : null}
-      <ActiveClassList listings={snapshot.listings} heading="Active commercial listings" selection={snapshot.count > 0 && snapshot.capped} />
-    </>
   );
 }

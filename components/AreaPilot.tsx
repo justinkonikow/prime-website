@@ -15,6 +15,7 @@ import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 import { PhotoCredit } from './PhotoCredit';
 import { AreaTourBlock } from './AreaTourBlock';
 import { submarketByPath } from '../lib/submarkets.mjs';
+import { EditorialGuide } from './EditorialGuide';
 
 type Card = {
   id: string;
@@ -143,6 +144,12 @@ export function AreaPilot({
         ) : null}
         <AreaBoard board={{ area: countArea, city: boardCity || area, community: boardCommunity, type: boardType }} countLabel={countArea ? 'active listings in ' + area + '.' : ''} />
       </section>
+      <EditorialGuide
+        place={area || title}
+        lifestyle={intro || areaIntro(area) || ('Local notes for ' + (area || title) + ' cover the streets, parks, and everyday services buyers and sellers actually use.')}
+        schools={'Confirm current school boundaries for ' + (area || title) + ' with the local school board before you buy. A nearby school on a map is a starting point, not an assignment.'}
+        commute={'Ask a specialist how ' + (area || title) + ' fits the trips your household makes for work, school, and daily errands.'}
+      />
       <section className="area-actions" data-cta-group="hero">
         <a data-cta="primary" data-hero-primary="" className="button" href={valueHref}>What&apos;s my home worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
@@ -153,8 +160,7 @@ export function AreaPilot({
       </section>
       <section className="area-about" data-area-about="true">
         <h2>About {area}</h2>
-        <details className="area-about-fold">
-          <summary>Read about {area}</summary>
+        <div className="area-about-fold">
           <img src={image} alt={imageAlt} />
           <PhotoCredit src={image} />
           <p className="area-intro">{intro || areaIntro(area)}</p>
@@ -175,7 +181,7 @@ export function AreaPilot({
               </ul>
             </nav>
           ) : null}
-        </details>
+        </div>
         {faqs.length ? <AreaFaq items={faqs} /> : null}
       </section>
       <AreaTourBlock path={sourcePage} />

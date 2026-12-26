@@ -13,6 +13,7 @@ import { MemberSoldSignIn } from '../../lib/sold-gate.mjs';
 import { AgentCompPanel } from '../../components/AgentCompPanel';
 import { AGENT_COMP_COOKIE, readAgentCompSession } from '../../lib/agent-comp.mjs';
 import { VowAccountBar } from '../../components/VowAccountBar';
+import { Wave4Hero } from '../../components/Wave4Hero';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
@@ -32,11 +33,21 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
   const input = { city: 'London', preset: '90', ...query };
 
   return (
-    <main className="page">
-      <div className="eyebrow">Members · residential sold data</div>
+    <main className="sold-page">
+      <Wave4Hero
+        image="/images/areas/area-london.jpg"
+        imageAlt="Downtown London streetscape photographed by PRIME Media"
+        kicker="Members · residential sold data"
+        title="Sold search"
+        lede="Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden."
+        primaryHref="/account/"
+        primaryLabel="Create a free account"
+        secondaryHref="/contact-us/"
+        secondaryLabel="Talk to PRIME"
+      />
+      <div className="page">
       <VowAccountBar />
-      <h1>Sold search</h1>
-      <p>Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden. One search returns at most 100 listings.</p>
+      <p>One search returns at most 100 listings.</p>
       <p><a href="/account/">Looking for sold home prices as a buyer or seller? Create a free PRIME account</a></p>
       {session && <VowSessionTouch />}
       {session && <form action="/api/member/logout" method="post"><button type="submit">Sign out {session.name}</button></form>}
@@ -46,6 +57,7 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
       <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
       <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
       <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+      </div>
     </main>
   );
 }

@@ -26,7 +26,7 @@ test('brand lines and area routes stay on the final addresses', () => {
     if (/locally owned|global reach/i.test(text)) hits.push(file);
     if (file.startsWith('lib/seo-catalog')) continue;
     if (text.replaceAll('/images/areas/', '').includes('/areas/')) hits.push(file + ' areas');
-    if (/href=["']\/agents\/?["']/.test(text)) hits.push(file + ' agents');
+    if (/href=["']\/agents\/?["']/.test(text) && !file.includes('AgentProfile') && !file.includes('agents/page')) hits.push(file + ' agents');
   }
   assert.deepEqual(hits, []);
   assert.equal(fs.existsSync('app/areas'), false);

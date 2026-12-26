@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { LeadForm } from '../../components/LeadForm';
+import { PageClose } from '../../components/PageClose';
 
 export const metadata = pageMeta(
   'Apply to PRIME | PRIME Real Estate',
@@ -18,6 +19,7 @@ export default function JoinPage() {
   return (
     <>
       <section className="join-hero">
+        <img className="join-hero-photo" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
         <div className="copy">
           <div className="hc-kicker">Apply to PRIME</div>
           <h1>Apply to join PRIME.</h1>
@@ -56,6 +58,14 @@ export default function JoinPage() {
           <p><a href="tel:+15194739992">519-473-9992</a></p>
         </div>
       </section>
+      <PageClose
+        title="Ready to apply?"
+        body="Share the practice, the asset class, and why this platform fits. PRIME leadership reviews every application confidentially."
+        primaryHref="#application"
+        primaryLabel="Start the application"
+        secondaryHref="/contact-us/"
+        secondaryLabel="Talk to PRIME"
+      />
     </>
   );
 }

@@ -1,7 +1,6 @@
 import { notFound } from 'next/navigation';
 import { pageMeta } from './seo';
 import { pageByPath, pageJsonLd } from '../lib/seo-catalog.mjs';
-import { renderSeoPageHtml } from '../lib/seo-render.mjs';
 import { CommunityPilot } from './CommunityPilot';
 import { visibleHeading } from '../lib/page-heading.mjs';
 import { JsonLd } from './JsonLd';
@@ -9,6 +8,7 @@ import { qualifiedAssetPaths } from '../lib/asset-qualify.mjs';
 import { ServiceHub } from './ServiceHub';
 import { LeadLanding } from './LeadLanding';
 import { leadPageByPath } from '../lib/lead-pages.mjs';
+import { EditorialSeo } from './EditorialSeo';
 
 const SERVICE_PATHS = new Set(['/commercial/sell/', '/commercial/properties/', '/residential/']);
 
@@ -39,5 +39,5 @@ export async function SeoPage({ path }: { path: string }) {
       </>
     );
   }
-  return <div dangerouslySetInnerHTML={{ __html: renderSeoPageHtml(page) }} />;
+  return <EditorialSeo path={path} />;
 }

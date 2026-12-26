@@ -13,8 +13,8 @@ export default function BuyerChecklistPage() {
     <ChecklistPage
       file="buyer-checklist.md"
       kicker="PRIME Real Estate Brokerage"
-      photo="/images/homepage/asset-residential.jpg"
-      photoAlt="Neighbourhood home exterior photographed by PRIME Media"
+      photo="/images/communities/poi-byron-springbank.jpg"
+      photoAlt="Springbank Park and the Thames River photographed by PRIME Media"
       close={{
         primaryHref: '/listings/',
         primaryLabel: 'Search homes',

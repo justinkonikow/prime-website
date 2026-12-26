@@ -13,6 +13,8 @@ export default function SellerChecklistPage() {
     <ChecklistPage
       file="seller-prep-checklist.md"
       kicker="PRIME Real Estate Brokerage"
+      photo="/images/areas/area-london.jpg"
+      photoAlt="Downtown London streetscape photographed by PRIME Media"
       close={{
         primaryHref: '/home-valuation/',
         primaryLabel: "What's my home worth?",

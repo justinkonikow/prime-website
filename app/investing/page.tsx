@@ -3,6 +3,9 @@ import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetClassBoard } from '../../components/AssetClassBoard';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Real Estate Investing | PRIME Real Estate',
@@ -13,8 +16,8 @@ export const metadata = pageMeta(
 export default function InvestingPage() {
   return (
     <PlatformLanding
-      image="/images/homepage/asset-commercial.jpg"
-      imageAlt="Income property photographed by PRIME Media"
+      image="/images/areas/area-london.jpg"
+      imageAlt="Downtown London streetscape photographed by PRIME Media"
       eyebrow="Investing"
       title="A platform for real estate investors."
       lede="PRIME works with investors on multi-family, cash flow, and the next property in a portfolio, including opportunities that never hit a public listing."
@@ -39,7 +42,18 @@ export default function InvestingPage() {
           { href: '/featured-listings/?asset=commercial', label: 'Featured commercial' },
         ]}
       />
-      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement submitLabel="Send to an investment specialist" />
+      <AssetClassBoard
+        kind="commercial"
+        whyTitle="Why PRIME for investors"
+        why={[
+          { title: 'For buyers', body: 'Income, expenses, and the hold plan are reviewed before a listing photo sets the story.' },
+          { title: 'For owners', body: 'A sale, refinance, or next purchase is read against the rest of the portfolio.' },
+          { title: 'Off-market context', body: 'Some opportunities are shared privately after the asset, area, and return are clear.' },
+        ]}
+        listingHeading="Active income listings"
+        specialistBenefit="Investors get a specialist who can walk through cash flow, use, and the next portfolio move."
+      />
+      <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement submitLabel="Send to an investment specialist" extraFields={[{ name: 'asset', label: 'Asset type' }, { name: 'return', label: 'Return or hold plan' }]} />
     </PlatformLanding>
   );
 }

@@ -2,6 +2,8 @@ import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { pageMeta } from '../../../components/seo';
 import { AGENT_COMP_COOKIE, agentLogForAdmin, readAgentCompSession, readAllowlist } from '../../../lib/agent-comp.mjs';
+import { Wave4Hero } from '../../../components/Wave4Hero';
+import { PageClose } from '../../../components/PageClose';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
@@ -17,11 +19,37 @@ export default async function AgentAdminPage({ searchParams }: { searchParams: P
   const session = await readAgentCompSession(jar.get(AGENT_COMP_COOKIE)?.value, process.env, Date.now());
   if (!session || session.admin !== true) {
     return (
-      <main className="page">
-        <h1>Licensed agents</h1>
-        <p>Sign in with your PRIME administrator email to manage agent access.</p>
-        <p><Link href="/sold/">Sign in on the agent sold search</Link></p>
-        <p>An agent asks the brokerage to be added. An administrator then confirms the work email on this page.</p>
+      <main className="sold-agents-page">
+        <Wave4Hero
+          image="/images/areas/area-london.jpg"
+          imageAlt="Downtown London streetscape photographed by PRIME Media"
+          kicker="Licensed agents"
+          title="Licensed agents"
+          lede="Administrators manage agent access for residential sold comps."
+          primaryHref="/sold/"
+          primaryLabel="Sign in on the agent sold search"
+          secondaryHref="/contact-us/"
+          secondaryLabel="Ask the brokerage"
+        />
+        <div className="page">
+          <article className="sold-agents-card">
+            <h2>Administrator sign-in</h2>
+            <p>Sign in with your PRIME administrator email to manage agent access.</p>
+            <p><Link className="button" href="/sold/">Sign in on the agent sold search</Link></p>
+          </article>
+          <article className="sold-agents-card">
+            <h2>How access is added</h2>
+            <p>An agent asks the brokerage to be added. An administrator then confirms the work email on this page.</p>
+          </article>
+          <PageClose
+            title="Need sold comps for a client search?"
+            body="Signed-in members can review residential sold data. The brokerage can also walk through recent sales that match the street and timing."
+            primaryHref="/account/"
+            primaryLabel="Create a free account"
+            secondaryHref="/contact-us/"
+            secondaryLabel="Talk to PRIME"
+          />
+        </div>
       </main>
     );
   }
@@ -33,6 +61,7 @@ export default async function AgentAdminPage({ searchParams }: { searchParams: P
   return (
     <main className="page">
       <h1>Licensed agents</h1>
+      <p className="eyebrow">Administrator tools</p>
       <p>Add a primebrokerage.ca work email for an agent the brokerage has approved. People in the administrator setting stay able to sign in without being on this list.</p>
       {query.saved ? <p role="status">The list was updated.</p> : null}
       {query.error ? <p role="alert">{query.error}</p> : null}

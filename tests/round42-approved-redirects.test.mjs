@@ -53,6 +53,10 @@ test('every approved redirect lands on its final target in one hop', () => {
     assert.equal(targetExists(destination), true, destination);
     for (const path of variants(row.source)) {
       if (row.host === 'www.primebrokerage.ca') {
+        if (path === '/agents' || path === '/agents/' || /^\/agents\/(justin-konikow|sam-gerofsky|julie-varley|alex-bejenaru|kimberley-depencier|nolan-edmonds|betty-fordyce|lynette-gonyou|kyle-henry|roger-horvath|ryan-mclean|kellan-paniccia|alana-pawlaszyk|rob-james-pelchat|sandra-chenier|adnan-selimovic|nathan-smith|rob-sutherland|trevor-tyson)\/?$/.test(path)) {
+          assert.equal(lookupRedirect(path), null, path);
+          continue;
+        }
         assert.equal(lookupRedirect(path), destination, row.host + ' ' + path);
         assert.equal(approvedPathRedirect(path), destination, path);
       } else {
@@ -65,8 +69,9 @@ test('every approved redirect lands on its final target in one hop', () => {
   }
   assert.equal(lookupRedirect('/sitemap/'), '/sitemap.xml');
   assert.equal(lookupRedirect('/property-states/canada/'), '/communities/');
-  assert.equal(lookupRedirect('/agents/justin-konikow'), '/our-team/');
-  assert.equal(lookupRedirect('/agents/justin-konikow/'), '/our-team/');
+  assert.equal(lookupRedirect('/agents/justin-konikow'), null);
+  assert.equal(lookupRedirect('/agents/justin-konikow/'), null);
+  assert.equal(lookupRedirect('/agents/amanda-pittao/'), '/our-team/');
   assert.equal(lookupRedirect('/'), null);
   assert.equal(lookupRedirect('/blog'), null);
   assert.equal(lookupRedirect('/blog/'), null);
@@ -89,6 +94,6 @@ test('gone paths are marked gone and keep paths are not redirected', () => {
   assert.match(middleware, /isGonePath/);
   assert.match(middleware, /status: 410/);
   const profile = fs.readFileSync('app/agents/[slug]/page.tsx', 'utf8');
-  assert.match(profile, /permanentRedirect\('\/our-team\/'\)/);
-  assert.doesNotMatch(profile, /agent-profile/);
+  assert.match(profile, /AgentProfile/);
+  assert.match(profile, /justin-konikow|agentProfile/);
 });

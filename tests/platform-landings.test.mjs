@@ -4,9 +4,9 @@ import fs from 'node:fs/promises';
 
 const pages = [
   ['app/farms/page.tsx', '/images/homepage/asset-farms.jpg', 'Farms and land'],
-  ['app/commercial/page.tsx', '/images/homepage/asset-commercial.jpg', 'Commercial property'],
-  ['app/waterfront/page.tsx', '/images/homepage/asset-recreational.jpg', 'Waterfront Homes and Cottages for Sale in Southwestern Ontario'],
-  ['app/new-development/page.tsx', '/images/homepage/asset-new-development.jpg', 'Custom builds, subdivisions, and condo developments'],
+  ['app/commercial/page.tsx', '/images/communities/poi-oxford-county.jpg', 'Commercial property'],
+  ['app/waterfront/page.tsx', '/images/areas/area-waterfront.jpg', 'Waterfront Homes and Cottages for Sale in Southwestern Ontario'],
+  ['app/new-development/page.tsx', '/images/areas/area-london.jpg', 'Custom builds, subdivisions, and condo developments'],
   ['app/sellers/page.tsx', '/images/areas/sellers-hero.jpg', 'Sell Your Home in Southwestern Ontario'],
 ];
 

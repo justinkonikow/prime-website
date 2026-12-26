@@ -15,7 +15,9 @@ test('internal redirects stay on the request host and listing keys still render'
     assert.equal(rule.destination.startsWith('/'), true, rule.source);
     assert.equal(rule.destination.includes('primebrokerage.ca'), false, rule.source);
   }
-  assert.equal(lookupRedirect('/agents'), '/our-team/');
+  assert.equal(lookupRedirect('/agents'), null);
+  assert.equal(lookupRedirect('/agents/justin-konikow'), null);
+  assert.equal(lookupRedirect('/agents/amanda-pittao'), '/our-team/');
   assert.equal(lookupRedirect('/communities/exeter'), '/exeter/');
   assert.equal(lookupRedirect('/listings/W1234567'), null);
   assert.equal(isPublicListingKey('W1234567'), true);
@@ -30,7 +32,8 @@ test('middleware redirects path aliases with the request origin', async () => {
   assert.match(source, /getRequestOrigin\(request\) \+ destination/);
   assert.doesNotMatch(source, /SITE \+ destination/);
   const agents = await fs.readFile('app/agents/page.tsx', 'utf8');
-  assert.match(agents, /permanentRedirect\('\/our-team\/'\)/);
+  assert.match(agents, /Agent directory/);
+  assert.match(agents, /\/agents\/' \+ agent\.slug/);
   assert.doesNotMatch(agents, /TeamGrid/);
 });
 

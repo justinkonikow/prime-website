@@ -7,7 +7,11 @@ import { pageByPath } from '../../lib/seo-catalog.mjs';
 import { SoldNearby } from '../../components/SoldNearby';
 import { AreaFaq } from '../../components/AreaFaq';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetHubBand } from '../../components/AssetHubBand';
 import { areaFaqs } from '../../lib/area-faqs.mjs';
+import { searchActiveResidential } from '../../lib/active-listings.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   'Lake Huron and Lake Erie Waterfront Homes for Sale',
@@ -15,12 +19,14 @@ export const metadata = pageMeta(
   '/waterfront',
 );
 
-export default function WaterfrontPage() {
+export default async function WaterfrontPage() {
   const related = pageByPath('/waterfront/')?.related || [];
+  const snapshot = await searchActiveResidential({ city: 'Lambton Shores', asset: 'residential', transaction: 'sale', waterfront: '1' }, { env: process.env });
+  const listings = (snapshot.listings || []).filter((row: { waterfront?: string | boolean }) => row.waterfront === 'Yes' || row.waterfront === true).slice(0, 6);
   return (
     <PlatformLanding
-      image="/images/homepage/asset-recreational.jpg"
-      imageAlt="Waterfront property at dusk photographed by PRIME Media"
+      image="/images/areas/area-waterfront.jpg"
+      imageAlt="Lake Huron shoreline at sunset photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Waterfront Homes and Cottages for Sale in Southwestern Ontario"
       lede="Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point."
@@ -49,13 +55,28 @@ export default function WaterfrontPage() {
           { href: '/featured-listings/?collection=waterfront', label: 'Featured waterfront' },
         ]}
       />
+      <AssetHubBand
+        whyTitle="Why PRIME for waterfront"
+        why={[
+          { title: 'For buyers', body: 'Shoreline, access, season, and setbacks are checked before a view stands in for the whole decision.' },
+          { title: 'For sellers', body: 'The property is shown from the water and the air, with the setting buyers actually compare.' },
+          { title: 'Local context', body: 'Grand Bend, Bayfield, Goderich, and Long Point are different shores, with different buyer pools.' },
+        ]}
+        specialistHref="/agents/justin-konikow/"
+        specialistName="Justin Konikow and Shannon Grogan"
+        specialistRole="Co-founders, PRIME Real Estate"
+        specialistPhoto="/shared/assets/agents/jk.png"
+        specialistBenefit="Waterfront clients get a specialist who can compare the shore, the access, and the community before the next showing."
+        listings={listings}
+        listingHeading="Active waterfront listings"
+      />
       <AreaBoard board={{ area: 'lake-huron', city: 'Lambton Shores', type: 'waterfront' }} countLabel="active listings along this shore." />
       <section className="area-actions" data-cta-group="shore">
         <a data-cta="primary" data-hero-primary="" className="button" href="/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield">What&apos;s my home worth?</a>
         <a data-cta="secondary" className="button secondary" href="#area-alert">Ask PRIME to watch this area</a>
       </section>
       <section className="page">
-        <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" submitLabel="Send to a waterfront specialist" />
+        <SpecialistInquiry sourcePage="/waterfront/" assetClass="waterfront" heading="Talk with a waterfront specialist" showAgreement watchOffer watchLabel="Ask PRIME to watch this" area="Lake Huron" criteria="Lake Huron and Lake Erie waterfront" submitLabel="Send to a waterfront specialist" extraFields={[{ name: 'shore', label: 'Lake, shore, or community' }]} />
       </section>
       <section className="area-about" data-area-about="true">
         <h2>About this shore</h2>

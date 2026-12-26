@@ -14,6 +14,7 @@ export function SpecialistInquiry({
   watchLabel = 'Ask PRIME to watch this',
   criteria = '',
   submitLabel = 'Send',
+  extraFields = [],
 }: {
   sourcePage: string;
   assetClass: string;
@@ -24,6 +25,7 @@ export function SpecialistInquiry({
   watchLabel?: string;
   criteria?: string;
   submitLabel?: string;
+  extraFields?: { name: string; label: string }[];
 }) {
   const [status, setStatus] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -52,7 +54,7 @@ export function SpecialistInquiry({
         body: JSON.stringify({
           name: form.get('name'),
           email: form.get('email'),
-          message: String(form.get('message') || '') + (form.get('watch') === 'yes' ? ' ' + watchLabel + '. A person emails you. Do not send automated listing emails. ' + criteria : ''),
+          message: String(form.get('message') || '') + extraFields.map(field => form.get(field.name) ? ' ' + field.label + ': ' + String(form.get(field.name)) : '').join('') + (form.get('watch') === 'yes' ? ' ' + watchLabel + '. A person emails you. Do not send automated listing emails. ' + criteria : ''),
           city: area,
           intent: 'general',
           kind: form.get('watch') === 'yes' ? 'alert' : 'info',
@@ -88,6 +90,9 @@ export function SpecialistInquiry({
       <p>Three details are enough. The PRIME team follows up by email.</p>
       <label className="field"><span>Name</span><input name="name" required autoComplete="name" maxLength={160} /></label>
       <label className="field"><span>Email</span><input name="email" type="email" required autoComplete="email" maxLength={254} /></label>
+      {extraFields.map(field => (
+        <label className="field" key={field.name}><span>{field.label}</span><input name={field.name} maxLength={160} /></label>
+      ))}
       <label className="field"><span>What do you need?</span><textarea name="message" required rows={4} maxLength={4000} /></label>
       <label className="check">
         <input name="consent" type="checkbox" value="yes" required />

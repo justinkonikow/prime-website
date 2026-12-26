@@ -1,9 +1,10 @@
-import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { ReviewsBlock } from '../../components/ReviewsBlock';
 import { EndorsementsShowcase } from '../../components/EndorsementsShowcase';
 import { credibilityLogo } from '../../lib/credibility.mjs';
 import { quotesFor } from '../../lib/review-quotes.mjs';
+import { Wave4Hero } from '../../components/Wave4Hero';
+import { PageClose } from '../../components/PageClose';
 
 export const metadata = pageMeta(
   'Media, Awards and Recognition | PRIME Real Estate',
@@ -65,9 +66,19 @@ function Cards({ rows }: { rows: string[][] }) {
 
 export default function AccreditationsPage() {
   return (
-    <main className="page accr-page">
-      <p className="hc-kicker">PRIME Real Estate</p>
-      <h1>Media, awards and recognition</h1>
+    <main className="accr-page">
+      <Wave4Hero
+        image="/images/areas/area-grand-bend.jpg"
+        imageAlt="Grand Bend pier at sunset photographed by PRIME Media"
+        kicker="PRIME Real Estate"
+        title="Media, awards and recognition"
+        lede="Recognition matters when it shows the marketing, media, and preparation a buyer or seller can expect."
+        primaryHref="/contact-us/"
+        primaryLabel="Talk to a specialist"
+        secondaryHref="/home-valuation/"
+        secondaryLabel="What's my home worth?"
+      />
+      <div className="page">
       <p className="accr-intro">Where PRIME and its founders have been featured, recognized and connected.</p>
       <EndorsementsShowcase />
       <p>Justin and Shannon are McGillivray Trusted Agents.</p>
@@ -88,11 +99,15 @@ export default function AccreditationsPage() {
       <h2>Reviews</h2>
       <ReviewsBlock quotes={quotesFor('home')} />
 
-      <p className="accr-cta">
-        <Link className="button" href="/contact-us/">Talk to a specialist</Link>
-        {' '}
-        <Link className="button secondary" href="/home-valuation/">What&apos;s my home worth?</Link>
-      </p>
+      <PageClose
+        title="Put that standard to work on your move."
+        body="Ask for a home valuation, or talk with a specialist about buying or selling."
+        primaryHref="/contact-us/"
+        primaryLabel="Talk to a specialist"
+        secondaryHref="/home-valuation/"
+        secondaryLabel="What's my home worth?"
+      />
+      </div>
     </main>
   );
 }

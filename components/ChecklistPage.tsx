@@ -40,14 +40,27 @@ export function ChecklistPage({
   const blocks = checklistBlocks(readChecklist(file)) as Block[];
   const { intro, sections } = sectionsOf(blocks);
   return (
-    <main className="page checklist-page">
-      <p className="eyebrow">{kicker}</p>
+    <main className="checklist-page">
+      {photo ? (
+        <section className="wave4-hero">
+          <img className="wave4-hero-photo" src={photo} alt={photoAlt || ''} />
+          <div className="wave4-hero-grad" />
+          <div className="wave4-hero-copy">
+            <p className="hc-kicker">{kicker}</p>
+            {intro.map((block, index) => {
+              if (block.type === 'h1') return <h1 key={index}>{block.text}</h1>;
+              return null;
+            })}
+          </div>
+        </section>
+      ) : null}
+      <div className="page">
+      {!photo ? <p className="eyebrow">{kicker}</p> : null}
       {intro.map((block, index) => {
-        if (block.type === 'h1') return <h1 key={index}>{block.text}</h1>;
+        if (block.type === 'h1') return photo ? null : <h1 key={index}>{block.text}</h1>;
         if (block.type === 'item') return <p className="check-item" key={index}>{block.text}</p>;
         return <p key={index}>{block.text}</p>;
       })}
-      {photo ? <img className="checklist-hero" src={photo} alt={photoAlt || ''} /> : null}
       <ChecklistSections sections={sections} />
       {close ? (
         <p className="checklist-close">
@@ -57,6 +70,7 @@ export function ChecklistPage({
         </p>
       ) : null}
       <p><a href="tel:+15194739992">Call 519-473-9992</a></p>
+      </div>
     </main>
   );
 }

@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { projectCatalog } from '../../lib/wave4.mjs';
 
 export const metadata = pageMeta(
   TITLES.newDevelopment,
@@ -11,16 +13,17 @@ export const metadata = pageMeta(
 );
 
 export default function NewHomesPage() {
+  const projects = projectCatalog().filter((project): project is NonNullable<typeof project> => Boolean(project));
   return (
     <PlatformLanding
-      image="/images/homepage/asset-new-development.jpg"
-      imageAlt="New-build model home photographed by PRIME Media"
+      image="/images/areas/area-london.jpg"
+      imageAlt="Downtown London streetscape photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Custom builds, subdivisions, and condo developments."
       lede="More than an agent or a traditional brokerage. Buy a new build, or bring a subdivision or condo development to market, with specialists for custom homes and new communities."
       actions={[
         { href: '#vip-access', label: 'Request VIP project access' },
-        { href: '#crown-sunningdale', label: 'See current projects', secondary: true },
+        { href: '#project-cards', label: 'See current projects', secondary: true },
       ]}
       valueHref="/home-valuation/?type=residential&area=London"
       path="/new-development/"
@@ -37,27 +40,32 @@ export default function NewHomesPage() {
         label="New development searches"
         links={[
           { href: '#vip-access', label: 'VIP project access' },
-          { href: '#crown-sunningdale', label: 'Sunningdale Court' },
-          { href: '#landings-port-stanley', label: 'Landings Port Stanley' },
+          { href: '/new-development/sunningdale-court/', label: 'Sunningdale Court' },
+          { href: '/new-development/landings-port-stanley/', label: 'Landings Port Stanley' },
         ]}
       />
+      <section className="project-card-grid" id="project-cards" aria-labelledby="project-cards-heading">
+        <h2 id="project-cards-heading">Current projects</h2>
+        <div>
+          {projects.map(project => (
+            <article key={project.slug} className="project-card">
+              {project.slug === 'sunningdale-court' ? <span id="crown-sunningdale" hidden /> : null}
+              {project.slug === 'landings-port-stanley' ? <span id="landings-port-stanley" hidden /> : null}
+              <img src={project.image} alt={project.alt} />
+              <p className="status-chip">{project.status}</p>
+              <h3><Link href={'/new-development/' + project.slug + '/'}>{project.name}</Link></h3>
+              <p>{project.place} · {project.builder}</p>
+              <p>{project.summary}</p>
+              <p><Link className="button" href={'/new-development/' + project.slug + '/'}>Open project</Link></p>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="platform-project" id="vip-access">
         <div className="eyebrow">VIP project access</div>
         <h2>Request VIP project access.</h2>
         <p>Register below for current floor plans, pricing, and availability directly from our team.</p>
         <SpecialistInquiry sourcePage="/new-development/" assetClass="new_development" area="London" heading="Request VIP project access" showAgreement submitLabel="Request VIP project access" />
-      </section>
-      <section className="platform-project" id="crown-sunningdale">
-        <div className="eyebrow">North London · Crown Homes</div>
-        <h2>A home shaped around you at Sunningdale Court.</h2>
-        <p>Explore custom-home options with Crown Homes in north London. Sunningdale Court sits south of Sunningdale Road, between Medway Valley and Wonderland Road. Start with the way you want to live, then compare the home design and setting that fit your plans.</p>
-        <p>Sunningdale Court and Sunningdale Crossing are separate communities. Let us know which one interests you so your questions reach the right project.</p>
-      </section>
-      <section className="platform-project" id="landings-port-stanley">
-        <div className="eyebrow">Port Stanley · Domus Developments</div>
-        <h2>Your next chapter at Landings Port Stanley.</h2>
-        <p>The Landings Condos is a Domus Developments community in Port Stanley. Its bungalow townhome designs put everyday living on the main floor, with basement space offering flexibility. Compare the layout, garage, and storage with the way you want to use your home, whether you are buying or preparing to sell.</p>
-        <p>Use the VIP form above for current floor plans, pricing, and availability directly from our team.</p>
       </section>
       <p className="fine-print">Prices, available homes, and completion dates can change. Contact PRIME for the current details of a specific home or lot before making plans.</p>
     </PlatformLanding>

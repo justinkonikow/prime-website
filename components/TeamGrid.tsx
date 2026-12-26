@@ -85,6 +85,7 @@ export function TeamGrid() {
                 <strong>{agent.name}</strong>
                 <div className="title">{agent.title}</div>
               </div>
+              <p className="agent-card-profile"><a href={'/agents/' + agent.slug + '/'}>Open profile</a></p>
               <p className="agent-card-phone">
                 <a href={'tel:' + WEBSITE_PHONE_TEL}>{WEBSITE_PHONE_DISPLAY}</a>
               </p>

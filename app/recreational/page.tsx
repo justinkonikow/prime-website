@@ -4,6 +4,10 @@ import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetHubBand } from '../../components/AssetHubBand';
+import { searchActiveResidential } from '../../lib/active-listings.mjs';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = pageMeta(
   TITLES.recreational,
@@ -11,11 +15,15 @@ export const metadata = pageMeta(
   '/recreational',
 );
 
-export default function RecreationalPage() {
+export default async function RecreationalPage() {
+  const snapshot = await searchActiveResidential({ city: 'All Ontario', asset: 'residential', transaction: 'sale', waterfront: '1' }, { env: process.env });
+  const waterfront = (snapshot.listings || []).filter((row: { waterfront?: string | boolean; propertySubType?: string | null }) => row.waterfront === 'Yes' || row.waterfront === true);
+  const cottages = waterfront.filter((row: { propertySubType?: string | null }) => /cottage|recreational/i.test(String(row.propertySubType || '')));
+  const listings = (cottages.length ? cottages : waterfront).slice(0, 6);
   return (
     <PlatformLanding
-      image="/images/homepage/asset-recreational.jpg"
-      imageAlt="Waterfront property at dusk photographed by PRIME Media"
+      image="/images/communities/poi-norfolk-long-point.jpg"
+      imageAlt="Long Point beach and lighthouse photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Recreational property."
       lede="Some properties are for living, and some are for getting away."
@@ -43,6 +51,21 @@ export default function RecreationalPage() {
           { href: '/home-valuation/?type=recreational&area=Southwestern%20Ontario', label: 'Recreational valuation' },
         ]}
       />
+      <AssetHubBand
+        whyTitle="Why PRIME for recreational property"
+        why={[
+          { title: 'For buyers', body: 'Access, season, zoning, and permitted use are checked before a weekend plan becomes an offer.' },
+          { title: 'For sellers', body: 'Cottages, bush, and acreage are shown to buyers who are looking for this kind of property.' },
+          { title: 'Local context', body: 'Lake Huron, Lake Erie, and inland retreats each have their own access and buyer pool.' },
+        ]}
+        specialistHref="/agents/justin-konikow/"
+        specialistName="Justin Konikow and Shannon Grogan"
+        specialistRole="Co-founders, PRIME Real Estate"
+        specialistPhoto="/shared/assets/agents/jk.png"
+        specialistBenefit="Recreational clients get a specialist who can compare access, season, and permitted use before the next step."
+        listings={listings}
+        listingHeading="Active recreational listings"
+      />
       <p className="asset-intro">Recreational property covers seasonal cottages, bush lots and woodlands, trail and hunting land, and rural acreage for weekends and future plans. Each one comes with its own questions: road access in every season, zoning and permitted uses, conservation authority rules, and what you can build. PRIME helps you answer them before you buy, and helps sellers reach buyers looking for exactly this kind of escape. Tell us what you have in mind, and a PRIME specialist will send properties that fit or a free opinion of what yours is worth.</p>
       <p>
         <Link href="/waterfront/">Waterfront</Link>
@@ -51,7 +74,7 @@ export default function RecreationalPage() {
         {' · '}
         <Link href="/long-point/waterfront/">Long Point</Link>
       </p>
-      <SpecialistInquiry sourcePage="/recreational/" assetClass="waterfront" heading="Talk with a PRIME specialist" showAgreement submitLabel="Send to a waterfront & recreational specialist" />
+      <SpecialistInquiry sourcePage="/recreational/" assetClass="waterfront" heading="Talk with a PRIME specialist" showAgreement submitLabel="Send to a waterfront & recreational specialist" extraFields={[{ name: 'kind', label: 'Cottage, bush, trail, or acreage' }]} />
     </PlatformLanding>
   );
 }

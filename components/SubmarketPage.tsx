@@ -6,6 +6,7 @@ import { SpecialistInquiry } from './SpecialistInquiry';
 import { NeighbourhoodVideos } from './NeighbourhoodVideos';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 import { submarketPage } from '../lib/submarkets.mjs';
+import { EditorialGuide } from './EditorialGuide';
 
 const SITE = 'https://www.primebrokerage.ca';
 
@@ -53,6 +54,12 @@ export function SubmarketPage({ path }: { path: string }) {
       <p className="submarket-lede">{page.copy.location}</p>
       <img className="submarket-hero" src={page.image} alt={page.imageAlt} />
       <PhotoCredit src={page.image} />
+      <EditorialGuide
+        place={page.name}
+        lifestyle={page.copy.lifestyle}
+        schools={'Confirm current school boundaries for ' + page.name + ' with the local school board before you buy.'}
+        commute={'Ask a specialist how ' + page.name + ' fits the trips your household makes for work, school, and daily errands.'}
+      />
       <section>
         <h2>Housing and character</h2>
         <p>{page.copy.housing}</p>

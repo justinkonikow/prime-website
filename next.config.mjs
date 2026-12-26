@@ -30,7 +30,6 @@ const nextConfig = {
       if (source === '/') continue;
       add({ source, destination, permanent: true });
     }
-    add({ source: '/agents/:slug', destination: '/our-team/', permanent: true });
     add({ source: '/map-search', destination: '/listings/?view=map', permanent: false });
     for (const rule of appRedirects()) add(rule);
     return rules;

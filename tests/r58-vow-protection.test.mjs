@@ -219,7 +219,7 @@ test('our-team cards drop corporate social icons and keep the tracked phone plus
   const profile = await fs.readFile('app/agents/[slug]/page.tsx', 'utf8');
   const footer = await fs.readFile('components/Chrome.tsx', 'utf8');
   assert.match(page, /TeamGrid/);
-  assert.match(profile, /permanentRedirect\('\/our-team\/'\)/);
+  assert.match(profile, /AgentProfile/);
   assert.equal(team.includes('agent-social'), false);
   assert.equal(team.includes('instagram.com'), false);
   assert.equal(team.includes('youtube.com'), false);

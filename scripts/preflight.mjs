@@ -649,6 +649,99 @@ async function assertWave3(browser) {
   }
 }
 
+async function assertWave4(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  const shots = [
+    ['/waterfront/', 'waterfront'],
+    ['/farms/', 'farms'],
+    ['/commercial/', 'commercial'],
+    ['/investing/', 'investing'],
+    ['/recreational/', 'recreational'],
+    ['/new-development/', 'new_development'],
+    ['/new-development/landings-port-stanley/', 'new_development_detail'],
+    ['/agents/', 'agents'],
+    ['/agents/justin-konikow/', 'agent_justin'],
+    ['/communities/', 'communities'],
+    ['/communities/london/', 'communities_slug'],
+    ['/london/byron/', 'community_section'],
+    ['/commercial/guides/commercial-property-sale-preparation/', 'community_leaf'],
+    ['/sold/', 'sold'],
+    ['/sold/agents/', 'sold_agents'],
+    ['/blog/', 'blog'],
+    ['/blog/tips-for-first-time-homebuyers/', 'blog_post'],
+    ['/testimonials/', 'testimonials'],
+    ['/about/', 'about'],
+    ['/accreditations/', 'accreditations'],
+    ['/join/', 'join'],
+    ['/alerts/', 'alerts'],
+    ['/buyer-checklist/', 'buyer_checklist'],
+    ['/seller-prep-checklist/', 'seller_prep_checklist'],
+    ['/this-page-is-not-on-the-site/', 'not_found'],
+  ];
+  for (const viewport of [{ width: 1440, height: 900, name: 'desktop_1440' }, { width: 390, height: 844, name: 'mobile_390' }]) {
+    for (const [route, slug] of shots) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const decline = page.getByRole('button', { name: 'Decline' });
+        if (await decline.count()) await decline.click().catch(() => {});
+        const layout = await page.evaluate(() => {
+          const heading = document.querySelector('h1');
+          const hero = [...document.querySelectorAll('img')].find(img => {
+            const rect = img.getBoundingClientRect();
+            const src = img.getAttribute('src') || '';
+            return rect.width > 80 && rect.height > 80 && src && !/placeholder|data:image\/svg/i.test(src);
+          });
+          const footer = document.querySelector('footer, .site-footer');
+          const footerTop = footer ? footer.getBoundingClientRect().top + window.scrollY : document.body.scrollHeight;
+          const cta = [...document.querySelectorAll('form, a.button, button, a[href*="contact"], a[href^="tel:"]')].find(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.top + window.scrollY < footerTop && rect.width > 0 && rect.height > 0;
+          });
+          const forms = [...document.querySelectorAll('form, .inquiry-form, .lead-form, #area-alert, #vip-access, #agent-contact')];
+          const addressInForm = forms.some(node => /302-200 Villagewalk Boulevard/.test(node.textContent || ''));
+          const taps = [...document.querySelectorAll('button, a.button, input, select, textarea, .wave4-hero-actions a, .project-card a.button, .agent-directory-card a.button')].filter(node => {
+            const rect = node.getBoundingClientRect();
+            const style = getComputedStyle(node);
+            const type = (node.getAttribute('type') || '').toLowerCase();
+            if (type === 'checkbox' || type === 'radio' || type === 'hidden') return false;
+            if (node.closest('.maplibregl-map, .maplibregl-ctrl, .area-map, .listing-map, [data-map], .map-shell')) return false;
+            if (node.getAttribute('aria-hidden') === 'true') return false;
+            return rect.width >= 8 && rect.height >= 8 && style.visibility !== 'hidden' && style.display !== 'none' && style.opacity !== '0';
+          }).map(node => {
+            const rect = node.getBoundingClientRect();
+            return { tag: node.tagName, height: rect.height, width: rect.width, text: (node.textContent || node.getAttribute('name') || '').trim().slice(0, 40) };
+          });
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            scrollWidth: document.documentElement.scrollWidth,
+            innerWidth: window.innerWidth,
+            heading: heading ? (heading.textContent || '').trim() : '',
+            hero: hero ? hero.getAttribute('src') : '',
+            cta: Boolean(cta),
+            addressInForm,
+            taps,
+          };
+        });
+        if (layout.overflow) throw new Error(route + ' at ' + viewport.width + 'px has horizontal overflow: ' + layout.scrollWidth + ' > ' + layout.innerWidth);
+        if (!layout.heading) throw new Error(route + ' is missing an H1');
+        if (!layout.hero) throw new Error(route + ' is missing a visible hero image');
+        if (!layout.cta) throw new Error(route + ' is missing a lead CTA above the footer');
+        if (layout.addressInForm) throw new Error(route + ' puts the London office address inside a lead form block');
+        if (viewport.width === 390) {
+          const small = layout.taps.filter(item => item.height < 44 || item.width < 44);
+          if (small.length) throw new Error(route + ' has tap targets under 44px: ' + JSON.stringify(small.slice(0, 4)));
+        }
+        const unexpected = errors.filter(message => !(slug === 'not_found' && /404/.test(message)));
+        if (unexpected.length) throw new Error(route + ' at ' + viewport.width + 'px console error: ' + unexpected[0]);
+        const shot = path.join(artifactDir, 'r66_' + slug + '_' + viewport.name + '.png');
+        await page.screenshot({ path: shot, fullPage: true });
+      }, viewport.height);
+    }
+  }
+}
+
 async function assertAreaMap(browser) {
   const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
   fs.mkdirSync(artifactDir, { recursive: true });
@@ -1117,6 +1210,7 @@ async function main() {
       }
       await assertSyntheticListingLayout(browser);
       await assertWave3(browser);
+      await assertWave4(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

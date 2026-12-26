@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
 import { ASSET_CLASSES, MAJOR_MARKETS, marketImageSources } from '../../lib/community-markets.mjs';
 import { ccCreditsFor } from '../../lib/photo-credits.mjs';
+import { Wave4Hero } from '../../components/Wave4Hero';
+import { PageClose } from '../../components/PageClose';
 
 export const metadata = pageMeta(
   'Southwestern Ontario Communities | PRIME Real Estate',
@@ -12,10 +14,19 @@ export const metadata = pageMeta(
 export default function CommunitiesPage() {
   const credits = ccCreditsFor(marketImageSources());
   return (
-    <main className="page communities-page">
-      <div className="eyebrow">Southwestern Ontario</div>
-      <h1>Communities across the region.</h1>
-      <p className="communities-lead">Start with a major market, then open a town or county for local notes and a PRIME specialist.</p>
+    <main className="communities-page">
+      <Wave4Hero
+        image="/images/areas/area-london.jpg"
+        imageAlt="Downtown London streetscape photographed by PRIME Media"
+        kicker="Southwestern Ontario"
+        title="Communities across the region."
+        lede="Start with a major market, then open a town or county for local notes and a PRIME specialist."
+        primaryHref="#major-markets-heading"
+        primaryLabel="Browse major markets"
+        secondaryHref="/contact-us/"
+        secondaryLabel="Talk to a specialist"
+      />
+      <div className="page">
 
       <section className="major-markets" aria-labelledby="major-markets-heading">
         <h2 id="major-markets-heading">Major markets</h2>
@@ -88,6 +99,15 @@ export default function CommunitiesPage() {
           </ul>
         </footer>
       ) : null}
+      <PageClose
+        title="Need a local specialist for one of these markets?"
+        body="Tell PRIME the town, the property class, and whether you are buying or selling."
+        primaryHref="/contact-us/"
+        primaryLabel="Talk to PRIME"
+        secondaryHref="/home-valuation/"
+        secondaryLabel="What's my home worth?"
+      />
+      </div>
     </main>
   );
 }
