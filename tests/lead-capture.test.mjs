@@ -205,7 +205,9 @@ test('lead capture pages keep the promise, the review copy, and the compliance l
   assert.match(home, /\/waterfront\//);
   assert.doesNotMatch(home, /asset=commercial|asset=farm|asset=recreational/);
   const detail = await fs.readFile('app/listings/[key]/page.tsx', 'utf8');
-  assert.match(detail, /Book a showing|ListingActions/);
-  assert.match(detail, /Similar active listings/);
+  assert.match(detail, /ListingDetailView/);
+  const detailView = await fs.readFile('components/ListingDetailView.tsx', 'utf8');
+  assert.match(detail, /ListingDetailView/);
+  assert.match(detailView, /Similar Homes/);
   assert.match(detail, /fetchListingPhotos/);
 });

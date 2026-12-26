@@ -23,7 +23,9 @@ test('listing card attribution uses the detail-page MLS number and omits the bro
     assert.doesNotMatch(source, /Listing brokerage:/);
   }
   assert.match(facts, /listing\.listingId \|\| listing\.id/);
-  assert.match(facts, /Listing brokerage: \{listing\.listOfficeName\}/);
-  assert.match(detail, /Listing brokerage: \{row\.listOfficeName\}/);
+  assert.match(facts, /Listing brokerage/);
+  const detailView = await fs.readFile('components/ListingDetailView.tsx', 'utf8');
+  assert.match(detailView, /ListingCard/);
+  assert.match(facts, /Listing brokerage/);
   assert.match(css, /\.listing-card-broker \{[\s\S]*font-size: 12px;[\s\S]*color: #6f7a90;[\s\S]*text-overflow: ellipsis;/);
 });

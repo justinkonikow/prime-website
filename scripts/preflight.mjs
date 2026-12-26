@@ -66,11 +66,19 @@ async function settle(page) {
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(1200);
   await page.evaluate(async () => {
-    const images = [...document.images];
-    await Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
-      img.addEventListener('load', resolve, { once: true });
-      img.addEventListener('error', resolve, { once: true });
-    })));
+    const images = [...document.images].filter(img => {
+      if (img.complete) return false;
+      if (img.loading !== 'lazy') return true;
+      const rect = img.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight && rect.width > 0 && rect.height > 0;
+    });
+    await Promise.race([
+      Promise.all(images.map(img => img.complete ? Promise.resolve() : new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      }))),
+      new Promise(resolve => setTimeout(resolve, 8000)),
+    ]);
   });
 }
 
@@ -408,6 +416,88 @@ async function assertConsentGeometry(browser) {
   }
 }
 
+async function assertSyntheticListingLayout(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 1440, async (page, errors) => {
+    const response = await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('synthetic listing desktop returned ' + (response && response.status()));
+    await settle(page);
+    if (await page.locator('.consent-banner button', { hasText: 'Accept' }).count()) {
+      await page.locator('.consent-banner button', { hasText: 'Accept' }).click();
+      await page.waitForTimeout(200);
+    }
+    const layout = await page.evaluate(() => {
+      const main = document.querySelector('[data-listing-main="true"]');
+      const aside = document.querySelector('[data-lead-card="true"]');
+      const tabs = [...document.querySelectorAll('[data-lead-tabs="true"] [role="tab"]')];
+      const photos = [...document.querySelectorAll('.listing-mosaic img')].filter(img => {
+        const rect = img.getBoundingClientRect();
+        return rect.width > 40 && rect.height > 40;
+      });
+      const tabBoxes = tabs.map(tab => tab.getBoundingClientRect());
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        mainWidth: main ? main.getBoundingClientRect().width : 0,
+        asideWidth: aside ? aside.getBoundingClientRect().width : 0,
+        asidePosition: aside ? getComputedStyle(aside.parentElement).position : '',
+        photos: photos.length,
+        remarks: Boolean(document.querySelector('[data-public-remarks="true"]')?.textContent?.includes('Bright detached family home')),
+        tabs: Boolean(document.querySelector('[data-jump-tabs="true"]')),
+        specs: Boolean(document.querySelector('[data-spec-strip="true"]')),
+        details: Boolean(document.querySelector('[data-property-details="true"]')),
+        rooms: Boolean(document.querySelector('[data-room-table="true"] table')),
+        mortgage: Boolean(document.querySelector('[data-mortgage="true"]')),
+        similar: document.querySelectorAll('[data-similar-homes="true"] .listing-card').length,
+        tabSideBySide: tabBoxes.length === 2 && Math.abs(tabBoxes[0].top - tabBoxes[1].top) < 4 && tabBoxes[1].left >= tabBoxes[0].right - 1,
+        radios: document.querySelectorAll('.listing-lead-card input[type="radio"]').length,
+      };
+    });
+    if (layout.overflow) throw new Error('synthetic listing desktop has horizontal overflow');
+    if (layout.mainWidth < 680) throw new Error('synthetic listing main column is ' + layout.mainWidth);
+    if (layout.asideWidth < 340) throw new Error('synthetic listing lead card is ' + layout.asideWidth);
+    if (layout.asidePosition !== 'sticky') throw new Error('synthetic listing lead card is not sticky');
+    if (layout.photos < 4) throw new Error('synthetic listing mosaic shows ' + layout.photos + ' photos');
+    const thumbsVisible = await page.locator('.listing-thumbs').evaluate(node => getComputedStyle(node).display !== 'none').catch(() => false);
+    if (thumbsVisible) throw new Error('synthetic listing desktop still shows the thumbnail strip under the mosaic');
+    if (!layout.remarks || !layout.tabs || !layout.specs || !layout.details || !layout.rooms || !layout.mortgage) {
+      throw new Error('synthetic listing desktop is missing a required section');
+    }
+    if (layout.similar < 3) throw new Error('synthetic listing similar homes are not photo cards');
+    if (!layout.tabSideBySide || layout.radios) throw new Error('synthetic listing lead tabs are stacked');
+    if (errors.length) throw new Error('synthetic listing desktop console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_desktop_1440.png'), fullPage: true });
+  }, 900);
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('synthetic listing mobile returned ' + (response && response.status()));
+    await settle(page);
+    const bannerOpen = await page.locator('.consent-banner').count();
+    if (bannerOpen) {
+      const hidden = await page.locator('.listing-mobile-bar').evaluate(node => getComputedStyle(node).display === 'none');
+      if (!hidden) throw new Error('mobile listing action bar stayed visible while the cookie notice was open');
+      await page.locator('.consent-banner button', { hasText: 'Accept' }).click();
+      await page.waitForTimeout(200);
+    }
+    const layout = await page.evaluate(() => {
+      const bar = document.querySelector('[data-mobile-bar="true"]');
+      const rect = bar ? bar.getBoundingClientRect() : null;
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        barVisible: Boolean(bar && getComputedStyle(bar).display !== 'none' && rect && rect.height >= 44),
+        counter: Boolean(document.querySelector('.listing-counter')),
+        heroWidth: document.querySelector('.listing-hero')?.getBoundingClientRect().width || 0,
+      };
+    });
+    if (layout.overflow) throw new Error('synthetic listing mobile has horizontal overflow');
+    if (!layout.barVisible) throw new Error('synthetic listing mobile action bar is missing');
+    if (!layout.counter) throw new Error('synthetic listing mobile photo counter is missing');
+    if (layout.heroWidth < 380) throw new Error('synthetic listing mobile gallery is not full bleed');
+    if (errors.length) throw new Error('synthetic listing mobile console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r63_synthetic_listing_mobile_390.png'), fullPage: true });
+  }, 844);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -420,6 +510,7 @@ async function main() {
     AMPRE_IDX_TOKEN: '',
     PRIME_TEST_MODE: '1',
     PRIME_PREFLIGHT_FIXTURES: '1',
+    PRIME_SYNTHETIC_LISTING: '1',
     PORT: String(PORT),
   };
   if (!preflightFixturesEnabled(env)) throw new Error('preflight fixtures stayed disabled');
@@ -718,6 +809,7 @@ async function main() {
           }, viewport.height);
         }
       }
+      await assertSyntheticListingLayout(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

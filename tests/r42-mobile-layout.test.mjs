@@ -59,17 +59,18 @@ test('gallery controls use accessible chevron buttons and distinct thumbnail sou
 });
 
 test('listing detail keeps the gallery above the mortgage estimate', async () => {
-  const detail = await fs.readFile('app/listings/[key]/page.tsx', 'utf8');
+  const detail = await fs.readFile('components/ListingDetailView.tsx', 'utf8');
   const galleryAt = detail.indexOf('<ListingGallery');
   const factsAt = detail.indexOf('part="details"');
-  const askAt = detail.indexOf('<ListingActions');
   const mortgageAt = detail.indexOf('<MortgageEstimate');
   const soldAt = detail.indexOf('<SoldPrompt');
+  const similarAt = detail.indexOf('Similar Homes');
   assert.ok(galleryAt > 0);
   assert.ok(factsAt > galleryAt);
-  assert.ok(askAt > factsAt);
-  assert.ok(mortgageAt > askAt);
+  assert.ok(mortgageAt > factsAt);
   assert.ok(soldAt > mortgageAt);
+  assert.ok(similarAt > soldAt);
+  assert.match(detail, /ListingActions/);
   assert.doesNotMatch(detail, /\u2014/);
 });
 

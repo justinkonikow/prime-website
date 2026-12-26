@@ -127,7 +127,7 @@ export function SoldView({ result, query, mode, focus }: { result: Result; query
               <div className="sold-swatch">{row.daysOnMarket == null ? 'DOM not reported' : `${row.daysOnMarket} days`}</div>
               <div>
                 <p className="sold-price">{formatCad(row.soldPrice)} {row.listPrice != null && <span className="sold-list-price">list {formatCad(row.listPrice)}{row.soldToListPercent != null ? ` · ${row.soldToListPercent}% of list` : ''}</span>}</p>
-                <p>{row.address || 'Address withheld by the seller'}</p>
+                <p><Link href={'/sold/' + row.id + '/'}>{row.address || 'Address withheld by the seller'}</Link></p>
                 <p className="broker listing-card-broker">{listingCardAttribution(row)}</p>
                 <p>{[row.city, row.beds == null ? null : row.beds + ' bd', row.baths == null ? null : row.baths + ' ba', row.soldDate ? 'Sold ' + row.soldDate : null, row.propertyType].filter(Boolean).join(' · ')}{row.daysOnMarket != null && <> · <span className="sold-dom">{row.daysOnMarket} days on market</span></>}</p>
               </div>

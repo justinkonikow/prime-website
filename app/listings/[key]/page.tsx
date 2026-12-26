@@ -1,13 +1,7 @@
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { pageMeta } from '../../../components/seo';
-import { ListingActions } from '../../../components/ListingActions';
-import { ListingGallery, ListingMobileBar } from '../../../components/ListingGallery';
 import { BackToListings } from '../../../components/BackToListings';
-import { SoldPrompt } from '../../../components/SoldPrompt';
-import { ListingFacts, listingMoney } from '../../../components/ListingFacts';
-import { MortgageEstimate } from '../../../components/MortgageEstimate';
-import { ViewGate } from '../../../components/ViewGate';
+import { ListingDetailView } from '../../../components/ListingDetailView';
 import { fetchListingPhotos, getActiveResidentialListing, searchActiveResidential } from '../../../lib/active-listings.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
 import { listingAreaFallback, lookupRedirect } from '../../../lib/seo-catalog.mjs';
@@ -71,43 +65,14 @@ export default async function ListingDetailPage({ params, searchParams }: { para
     ? await searchActiveResidential({ city: listing.city, asset: 'residential', transaction: 'sale' }, { env: process.env })
     : null;
   const similar = (similarFeed?.listings || []).filter((row: { id: string }) => row.id !== listing.id).slice(0, 3);
-  const specialist = specialistArea('residential');
   return (
-    <main className="page listing-detail">
-      <p><BackToListings from={from} /></p>
-      <ListingFacts listing={listing} part="header" />
-      {photos.length ? (
-        <ListingGallery photos={photos} />
-      ) : (
-        <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
-      )}
-      <ListingFacts listing={listing} part="details" />
-      <ListingActions
-        listingId={listing.id}
-        city={listing.city || ''}
-        address={listing.address || ''}
-        specialist={specialist}
-      />
-      {listing.transactionType !== 'For Lease' && listing.transactionType !== 'For Sale or Lease' && listing.listPrice != null ? (
-        <MortgageEstimate price={listing.listPrice} />
-      ) : null}
-      <SoldPrompt area={listing.city || ''} />
-      <ViewGate />
-      <section>
-        <h2>Similar active listings</h2>
-        {similar.length ? similar.map((row: { id: string; address: string | null; city: string | null; listPrice: number | null; listOfficeName: string }) => (
-          <article key={row.id} className="sold-card" data-listing-card="true">
-            <div>
-              <p className="sold-price">{listingMoney(row.listPrice)}</p>
-              <p><Link href={'/listings/' + row.id + '/'}>{row.address || 'Address withheld by the seller'}</Link></p>
-              <p>Listing brokerage: {row.listOfficeName}</p>
-              <p>{row.city}</p>
-            </div>
-          </article>
-        )) : <p>No other active listings were returned for this area.</p>}
-      </section>
-      <Notices />
-      <ListingMobileBar />
-    </main>
+    <ListingDetailView
+      listing={listing}
+      photos={photos}
+      similar={similar}
+      specialist={specialistArea('residential')}
+      back={<p><BackToListings from={from} /></p>}
+      notices={<Notices />}
+    />
   );
 }

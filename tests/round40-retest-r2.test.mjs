@@ -224,13 +224,12 @@ test('ask about this home hides showing fields until Book a showing', () => {
     address: '18 Synthetic Crescent',
     specialist: { label: 'Residential', email: 'info@primebrokerage.ca', contact: 'PRIME team' },
   }));
-  assert.match(html, /Ask a question/);
-  assert.match(html, /Book a showing/);
-  assert.match(html, /Request property details/);
-  assert.match(html, /checked=""[^>]*value="question"|value="question"[^>]*checked/);
-  assert.match(html, /Send question/);
-  assert.doesNotMatch(html, /Requested day/);
-  assert.doesNotMatch(html, /Preferred time/);
+  assert.match(html, /Ask a Question/);
+  assert.match(html, /Book a Showing/);
+  assert.match(html, /aria-selected="true"/);
+  assert.match(html, /Request showing/);
+  assert.match(html, /Requested day/);
+  assert.doesNotMatch(html, /input[^>]*type="radio"/);
   assert.doesNotMatch(html, /Send to PRIME/);
 });
 
@@ -267,10 +266,13 @@ test('Canadian mortgage helper uses semi-annual compounding', async () => {
   assert.ok(payment > 2200 && payment < 2400);
   assert.equal(canadianMonthlyPayment(120000, 0, 25), 400);
   const html = renderToStaticMarkup(createElement(views.MortgageEstimate, { price: 500000 }));
-  assert.match(html, /Monthly payment estimate/);
+  assert.match(html, /Mortgage/);
   assert.match(html, /4\.75|value="4.75"/);
-  assert.match(html, /Estimate only, not mortgage advice. Taxes, condo fees, and mortgage insurance are not included./);
-  const detail = await fs.readFile('app/listings/[key]/page.tsx', 'utf8');
+  assert.match(html, /Estimate only, not mortgage advice/);
+  assert.match(html, /5% down/);
+  assert.match(html, /CMHC/);
+  assert.match(html, /Ontario land transfer tax/);
+  const detail = await fs.readFile('components/ListingDetailView.tsx', 'utf8');
   assert.match(detail, /MortgageEstimate/);
   assert.match(detail, /For Lease/);
   assert.doesNotMatch(html + detail, /\u2014/);
