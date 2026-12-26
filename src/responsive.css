@@ -812,11 +812,11 @@ button.area-filters-close {
   .agent-comp-form, .agent-comp-signin { grid-template-columns: 1fr !important; }
   .agent-comp-signin button, .agent-comp-form button { width: 100%; white-space: normal; }
   form.area-search.is-open, .listings-filter-panel.is-open {
-    overflow-y: auto !important;
-    max-height: calc(100dvh - 80px);
-    padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    max-height: min(80dvh, calc(100dvh - 80px));
+    padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
   }
-  form.area-search.is-open { z-index: 220 !important; }
+  form.area-search.is-open { z-index: 240 !important; }
   body:has(form.area-search.is-open) .context-bar,
   body:has(.listings-filter-panel.is-open) .context-bar,
   body:has(.nav-links.open) .context-bar,

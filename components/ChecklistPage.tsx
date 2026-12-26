@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { checklistBlocks, readChecklist } from '../lib/checklist-render.mjs';
+import { ChecklistItem } from './ChecklistItem';
 import { ChecklistSections } from './ChecklistSections';
 
 type Block = { type: string; text: string };
@@ -58,7 +59,7 @@ export function ChecklistPage({
       {!photo ? <p className="eyebrow">{kicker}</p> : null}
       {intro.map((block, index) => {
         if (block.type === 'h1') return photo ? null : <h1 key={index}>{block.text}</h1>;
-        if (block.type === 'item') return <p className="check-item" key={index}>{block.text}</p>;
+        if (block.type === 'item') return <ChecklistItem text={block.text} key={index} />;
         return <p key={index}>{block.text}</p>;
       })}
       <ChecklistSections sections={sections} />

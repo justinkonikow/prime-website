@@ -203,7 +203,7 @@ export function AreaBoard({
         <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {countLabel}</p>
       ) : null}
       <div className="area-filter-bar">
-        <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters</button>
+        <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}</button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
         <label className="area-search-field">Search
           <input aria-label="Search listings" value={query} onChange={event => setQuery(event.target.value)} placeholder="Address, street, or MLS number" />
@@ -223,8 +223,16 @@ export function AreaBoard({
           <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}>Map</button>
         </div>
       </div>
+      <div className="listings-quick-chips" aria-label="Quick filters">
+        <button type="button" onClick={() => setFiltersOpen(true)}>Price</button>
+        <button type="button" onClick={() => setFiltersOpen(true)}>Beds</button>
+        <button type="button" onClick={() => setFiltersOpen(true)}>Type</button>
+        <span aria-current="page">Sale</span>
+        <a href={soldHref}>Sold</a>
+      </div>
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
+        <div className="listings-filter-scroll">
         <label className="area-sort-drawer">Sort
           <select aria-label="Sort listings in filters" value={sort} onChange={event => setSort(event.target.value)}>
             <option value="newest">Newest</option>
@@ -305,7 +313,11 @@ export function AreaBoard({
             <a href={soldHref}>Sold</a>
           </div>
         </div>
-        <button type="button" className="area-filters-close" onClick={() => setFiltersOpen(false)}>Show listings</button>
+        </div>
+        <div className="listings-sheet-actions">
+          <button type="button" className="btn btn--secondary" onClick={resetFilters}>Reset</button>
+          <button type="button" className="area-filters-close" onClick={() => setFiltersOpen(false)}>Show {listings.length.toLocaleString('en-CA')} homes</button>
+        </div>
       </form>
       {activeFilters.length ? (
         <ul className="active-filter-pills" aria-label="Active filters">

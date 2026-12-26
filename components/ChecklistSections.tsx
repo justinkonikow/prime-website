@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { ChecklistItem } from './ChecklistItem';
 
 type Block = { type: string; text: string };
 
@@ -25,7 +26,7 @@ export function ChecklistSections({ sections }: { sections: { heading: string; b
           <div className="checklist-section-body">
             {section.blocks.map((block, index) => (
               block.type === 'item'
-                ? <p className="check-item" key={index}>{block.text}</p>
+                ? <ChecklistItem text={block.text} key={index} />
                 : <p key={index}>{block.text}</p>
             ))}
           </div>

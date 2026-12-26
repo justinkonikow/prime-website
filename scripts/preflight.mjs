@@ -483,8 +483,18 @@ async function assertSyntheticListingLayout(browser) {
     await settle(page);
     const bannerOpen = await page.locator('.consent-banner').count();
     if (bannerOpen) {
-      const hidden = await page.locator('.listing-mobile-bar').evaluate(node => getComputedStyle(node).display === 'none');
-      if (!hidden) throw new Error('mobile listing action bar stayed visible while the cookie notice was open');
+      const stacked = await page.evaluate(() => {
+        const banner = document.querySelector('.consent-banner');
+        const bar = document.querySelector('.listing-mobile-bar');
+        if (!banner || !bar) return { barVisible: false, overlap: true };
+        const bannerBox = banner.getBoundingClientRect();
+        const barBox = bar.getBoundingClientRect();
+        const barVisible = getComputedStyle(bar).display !== 'none' && barBox.height >= 44;
+        const overlap = bannerBox.bottom > barBox.top + 1 && bannerBox.top < barBox.bottom - 1;
+        return { barVisible, overlap, bannerBottom: bannerBox.bottom, barTop: barBox.top };
+      });
+      if (!stacked.barVisible) throw new Error('mobile listing action bar hid while the cookie notice was open');
+      if (stacked.overlap) throw new Error('mobile listing action bar overlaps the cookie notice');
       await page.locator('.consent-banner button', { hasText: 'Accept' }).click();
       await page.waitForTimeout(200);
     }
@@ -795,7 +805,7 @@ async function assertAreaMap(browser) {
           listDisplay: list ? getComputedStyle(list).display : 'none',
           toggle: Boolean(toggle),
           listButtons: visibleButtons.filter(node => (node.textContent || '').trim() === 'List').length,
-          showListings: visibleButtons.some(node => (node.textContent || '').trim() === 'Show listings'),
+          showListings: visibleButtons.some(node => /^(Show listings|Show [\d,]+ homes)$/.test((node.textContent || '').trim())),
           filters: Boolean(filters && filters.getBoundingClientRect().width > 0),
           pills: pills.length,
           hearts: board ? board.querySelectorAll('.listing-card-save').length : 0,
@@ -892,6 +902,238 @@ async function assertWave2Search(browser) {
     }
     if (errors.length) throw new Error('featured listings console error: ' + errors[0]);
     await page.screenshot({ path: path.join(artifactDir, 'r64_featured_listings_desktop_1440.png'), fullPage: true });
+  }, 900);
+}
+
+async function assertWave5(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('r67 listings map returned ' + (response && response.status()));
+    await settle(page);
+    await page.waitForSelector('[data-map-ready="true"]', { timeout: 20000 });
+    const layout = await page.evaluate(() => {
+      const visibleField = node => {
+        if (!node) return false;
+        if (node instanceof HTMLInputElement && node.type === 'hidden') return false;
+        const style = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+      };
+      const fields = [...document.querySelectorAll('#listings-filter-panel input, #listings-filter-panel select')].filter(visibleField);
+      const map = document.querySelector('[data-map-panel="true"]');
+      const banner = document.querySelector('.consent-banner');
+      const bar = document.querySelector('.context-bar');
+      const box = node => {
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, height: rect.height };
+      };
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        fields: fields.length,
+        map: box(map),
+        banner: box(banner),
+        bannerPosition: banner ? getComputedStyle(banner).position : '',
+        bar: box(bar),
+        fixture: /\$500|Synthetic|Fixture/.test(document.body.innerText) || document.querySelectorAll('.map-price-pill').length > 0,
+      };
+    });
+    if (layout.overflow) throw new Error('r67 listings map overflowed at 390');
+    if (layout.fields) throw new Error('r67 listings map still shows filter fields in the initial phone viewport');
+    if (!layout.map || layout.map.height < 844 * 0.55) throw new Error('r67 listings map height is ' + (layout.map && layout.map.height));
+    if (!layout.map || layout.map.top > 420) throw new Error('r67 listings map top is ' + (layout.map && layout.map.top));
+    if (!layout.banner || layout.bannerPosition !== 'fixed') throw new Error('r67 cookie banner is not fixed on listings map');
+    if (layout.banner && layout.bar && boxesIntersect(layout.banner, layout.bar)) throw new Error('r67 cookie banner intersects the contact bar on listings map');
+    if (!layout.fixture) throw new Error('r67 listings map is not on synthetic fixtures');
+    if (errors.length) throw new Error('r67 listings map console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r67_mobile_map_390.png'), fullPage: false });
+    await page.screenshot({ path: path.join(artifactDir, 'r67_mobile_map_390_full.png'), fullPage: true });
+    await page.locator('button.listings-filters-toggle').click();
+    const drawer = await page.evaluate(() => {
+      const panel = document.querySelector('#listings-filter-panel');
+      const text = panel ? panel.innerText : '';
+      return {
+        open: panel && getComputedStyle(panel).display !== 'none',
+        reset: /\bReset\b/.test(text),
+        show: /Show [\d,]+ homes/.test(text),
+      };
+    });
+    if (!drawer.open || !drawer.reset || !drawer.show) throw new Error('r67 listings filter drawer is missing Reset or Show N homes');
+    const actionsVisible = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('.listings-sheet-actions a, .listings-sheet-actions button')];
+      return buttons.length >= 2 && buttons.every(node => {
+        const rect = node.getBoundingClientRect();
+        const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return rect.height >= 44 && rect.top >= 0 && rect.bottom <= window.innerHeight && top && (node === top || node.contains(top));
+      });
+    });
+    if (!actionsVisible) throw new Error('r67 listings filter actions are covered or outside the phone viewport');
+    const coveredField = await page.evaluate(() => {
+      const actions = document.querySelector('.listings-sheet-actions');
+      if (!actions) return 'missing actions';
+      const bar = actions.getBoundingClientRect();
+      const field = [...document.querySelectorAll('#listings-filter-panel input, #listings-filter-panel select')].find(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.height > 0 && rect.top < bar.bottom && rect.bottom > bar.top && rect.bottom <= window.innerHeight;
+      });
+      return field ? (field.getAttribute('aria-label') || field.name || 'field') : '';
+    });
+    if (coveredField) throw new Error('r67 listings filter actions cover ' + coveredField);
+    await page.screenshot({ path: path.join(artifactDir, 'r67_listings_filters_open_mobile_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    const response = await page.goto(BASE + '/london/', { waitUntil: 'domcontentloaded' });
+    if (!response || response.status() >= 400) throw new Error('r67 london returned ' + (response && response.status()));
+    await settle(page);
+    await page.waitForSelector('[data-board-map="true"] [data-map-ready="true"]', { timeout: 20000 });
+    const layout = await page.evaluate(() => {
+      const map = document.querySelector('[data-map-panel="true"]');
+      const rect = map ? map.getBoundingClientRect() : null;
+      const mapButton = [...document.querySelectorAll('.area-board .view-toggle button')].find(node => (node.textContent || '').trim() === 'Map');
+      const search = document.querySelector('.area-board .area-search-field input');
+      return {
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        top: rect ? rect.top : 9999,
+        height: rect ? rect.height : 0,
+        mapButtonRight: mapButton ? mapButton.getBoundingClientRect().right : 9999,
+        searchWidth: search ? search.getBoundingClientRect().width : 0,
+        fixture: /Synthetic|Fixture|\$500/.test(document.body.innerText) || document.querySelectorAll('.map-price-pill').length > 0,
+      };
+    });
+    if (layout.overflow) throw new Error('r67 london map overflowed at 390');
+    if (layout.mapButtonRight > 390) throw new Error('r67 london Map toggle is clipped at ' + layout.mapButtonRight);
+    if (layout.searchWidth < 240) throw new Error('r67 london search field is only ' + layout.searchWidth + 'px wide');
+    if (layout.top > 420) throw new Error('r67 london map top is ' + layout.top);
+    if (layout.height < 844 * 0.5) throw new Error('r67 london map height is ' + layout.height);
+    if (!layout.fixture) throw new Error('r67 london map is not on synthetic fixtures');
+    if (errors.length) throw new Error('r67 london console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r67_area_map_mobile_390.png'), fullPage: false });
+    await page.locator('.area-filters-open').click();
+    const drawer = await page.locator('form.area-search.is-open').innerText();
+    if (!/\bReset\b/.test(drawer) || !/Show [\d,]+ homes/.test(drawer)) throw new Error('r67 london filter drawer is missing Reset or Show N homes');
+    const areaActionsVisible = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('.area-search.is-open .listings-sheet-actions button')];
+      return buttons.length >= 2 && buttons.every(node => {
+        const rect = node.getBoundingClientRect();
+        const top = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return rect.height >= 44 && rect.top >= 0 && rect.bottom <= window.innerHeight && top && (node === top || node.contains(top));
+      });
+    });
+    if (!areaActionsVisible) throw new Error('r67 london filter actions are covered or outside the phone viewport');
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('#mortgage').scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: '5% down' }).click();
+    const five = await page.locator('#mortgage').innerText();
+    if (!/at least/.test(five) || !/land transfer tax/i.test(five)) throw new Error('r67 5% down hid the mortgage estimate');
+    await page.getByRole('button', { name: '10% down' }).click();
+    const ten = await page.locator('.mortgage-breakdown').innerText();
+    if (!/CMHC/.test(ten) || !/land transfer tax/i.test(ten)) throw new Error('r67 10% down did not update CMHC and Ontario LTT');
+    await page.locator('button.menu-toggle').click();
+    const short = await page.locator('.nav-links.open a, .nav-links.open .btn').evaluateAll(nodes => nodes.filter(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.height > 0 && rect.height < 44;
+    }).map(node => (node.textContent || '').trim()));
+    if (short.length) throw new Error('r67 mobile menu tap target under 44px: ' + short[0]);
+    await page.keyboard.press('Escape');
+    if (errors.length) throw new Error('r67 listing console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r67_mobile_listing_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+    if (await decline.count()) await decline.click();
+    const bad = [];
+    page.on('response', res => {
+      if (res.url().includes('/api/account/saved/') && res.status() >= 400) bad.push(res.status());
+    });
+    await page.locator('button.listing-card-save').first().click();
+    await page.waitForTimeout(400);
+    if (bad.length) throw new Error('r67 signed-out save home returned ' + bad[0]);
+    if (errors.length) throw new Error('r67 save home console error: ' + errors[0]);
+    const sortVisible = await page.locator('select[aria-label="Sort listings"]').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return getComputedStyle(node).display !== 'none' && rect.height >= 44 && rect.width > 0;
+    });
+    if (!sortVisible) throw new Error('r67 phone list view hid the sort control');
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/buyers/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const box = page.locator('.buyer-prep input[type="checkbox"]').first();
+    await box.check();
+    if (!(await box.isChecked())) throw new Error('r67 buyers checkbox did not stay checked');
+    const notes = page.locator('details.buyer-prep-notes');
+    await notes.locator('summary').click();
+    if (!(await notes.evaluate(node => (node).open))) throw new Error('r67 buyers accordion did not open');
+    await notes.locator('summary').click();
+    if (await notes.evaluate(node => (node).open)) throw new Error('r67 buyers accordion did not close');
+    if (errors.length) throw new Error('r67 buyers console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/?view=map&beds=9&openHouses=1', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const empty = await page.locator('.listings-map-empty').innerText().catch(() => '');
+    if (!/No active listings/.test(empty)) throw new Error('r67 empty map search hid the no-results message');
+    if (errors.length) throw new Error('r67 empty map console error: ' + errors[0]);
+  }, 844);
+
+  for (const shot of [
+    ['/agents/', 1440, 900, 'r67_agents_desktop_1440.png'],
+    ['/agents/', 390, 844, 'r67_agents_mobile_390.png'],
+    ['/sellers/', 390, 844, 'r67_sellers_mobile_390.png'],
+    ['/buyer-checklist/', 390, 844, 'r67_checklist_mobile_390.png'],
+    ['/listings/?view=map', 1440, 900, 'r67_listings_desktop_1440.png'],
+    ['/london/', 1440, 900, 'r67_area_map_desktop_1440.png'],
+  ]) {
+    await withPage(browser, shot[1], async (page, errors) => {
+      await page.goto(BASE + shot[0], { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+      if (await decline.count()) await decline.click();
+      if (shot[0].includes('view=map') || shot[0] === '/london/') {
+        await page.waitForSelector('[data-map-ready="true"]', { timeout: 20000 }).catch(() => {});
+      }
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      if (overflow) throw new Error(shot[0] + ' overflowed at ' + shot[1]);
+      if (shot[0] === '/sellers/') {
+        const form = await page.locator('.valuation-steps').innerText();
+        if (/Villagewalk|302-200/.test(form)) throw new Error('sellers form still shows the London office address');
+      }
+      if (shot[0] === '/buyer-checklist/') {
+        const section = page.locator('details.checklist-section').first();
+        if (!(await section.evaluate(node => (node).open))) await section.locator('summary').click();
+        const box = section.locator('input[type="checkbox"]').first();
+        await box.check();
+        if (!(await box.isChecked())) throw new Error('r67 buyer checklist checkbox did not stay checked');
+        await box.uncheck();
+        if (await box.isChecked()) throw new Error('r67 buyer checklist checkbox did not clear');
+      }
+      if (errors.length) throw new Error(shot[0] + ' console error: ' + errors[0]);
+      await page.screenshot({ path: path.join(artifactDir, shot[3]), fullPage: shot[1] >= 1440 });
+    }, shot[2]);
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('[data-map-ready="true"]', { timeout: 20000 });
+    const split = await page.evaluate(() => {
+      const list = document.querySelector('.search-split.is-map .search-list');
+      return { display: list ? getComputedStyle(list).display : 'missing', width: list ? list.getBoundingClientRect().width : 0 };
+    });
+    if (split.display === 'none' || split.width < 280) throw new Error('r67 desktop listings split list is missing');
+    if (errors.length) throw new Error('r67 desktop listings console error: ' + errors[0]);
   }, 900);
 }
 
@@ -1211,6 +1453,7 @@ async function main() {
       await assertSyntheticListingLayout(browser);
       await assertWave3(browser);
       await assertWave4(browser);
+      await assertWave5(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

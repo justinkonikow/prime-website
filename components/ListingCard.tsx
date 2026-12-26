@@ -111,6 +111,7 @@ function SaveHeart({ listingId }: { listingId: string }) {
     const next = toggleFavouriteId(listingId);
     setSaved(next);
     window.dispatchEvent(new Event('prime-favourites'));
+    if (!document.cookie.split(';').some(part => part.trim().startsWith('prime_consumer='))) return;
     try {
       await fetch('/api/account/saved/', {
         method: 'POST',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { pageMeta } from '../../components/seo';
+import { BuyerPrep } from '../../components/BuyerPrep';
 import { HomeSearch } from '../../components/HomeSearch';
 
 export const metadata = pageMeta(
@@ -57,6 +58,8 @@ export default function BuyersPage() {
           </Link>
         </div>
       </section>
+
+      <BuyerPrep />
 
       <section className="buyer-power" aria-labelledby="buyer-power-heading">
         <div>

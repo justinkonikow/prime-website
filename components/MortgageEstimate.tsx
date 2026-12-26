@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { monthlyHousingCost } from '../lib/mortgage.mjs';
+import { minimumDownPercent, monthlyHousingCost, ontarioLandTransferTax } from '../lib/mortgage.mjs';
 
 function money(value: number) {
   return new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(value);
@@ -29,6 +29,8 @@ export function MortgageEstimate({
     taxAnnual: taxAnnual || 0,
     condoFee: condoFee || 0,
   }), [price, down, mode, rate, years, taxAnnual, condoFee]);
+  const minimum = minimumDownPercent(price);
+  const landTransferTax = ontarioLandTransferTax(price);
 
   return (
     <section className="mortgage-estimate" id="mortgage" aria-labelledby="mortgage-estimate-heading" data-mortgage="true">
@@ -65,7 +67,13 @@ export function MortgageEstimate({
           <div><dt>CMHC insurance</dt><dd>{estimate.premium ? money(Math.round(estimate.premium)) + ' added to the mortgage' : 'Not required at this down payment'}</dd></div>
           <div><dt>Ontario land transfer tax</dt><dd>{estimate.landTransferTax == null ? 'Not available' : money(Math.round(estimate.landTransferTax))}</dd></div>
         </dl>
-      ) : <p>Enter a down payment that meets the Canadian minimum, plus a rate and amortization, to see an estimate.</p>}
+      ) : (
+        <p role="status">
+          {minimum == null
+            ? 'Enter a down payment that meets the Canadian minimum, plus a rate and amortization, to see an estimate.'
+            : 'This price needs at least ' + minimum.toFixed(1) + '% down. Ontario land transfer tax is ' + (landTransferTax == null ? 'not available' : money(Math.round(landTransferTax))) + '.'}
+        </p>
+      )}
       <p className="mortgage-payment">{estimate == null ? 'Estimate unavailable.' : money(Math.round(estimate.total)) + ' per month'}</p>
       <p>Estimate only, not mortgage advice. Monthly total includes principal and interest, property tax, and condo fees. CMHC mortgage default insurance is added to the mortgage when the down payment is under 20%.</p>
     </section>

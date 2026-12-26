@@ -261,7 +261,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <button className="btn btn--primary" type="submit">Search</button>
         </div>
         <div className="listings-map-tools">
-          <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>Filters</button>
+          <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}</button>
           <label className="listings-sort-inline">Sort
             <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
               <option value="newest">Newest</option>
@@ -276,7 +276,25 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
           </div>
         </div>
+        <div className="listings-quick-chips" aria-label="Quick filters">
+          <button type="button" onClick={() => setFiltersOpen(true)}>Price</button>
+          <button type="button" onClick={() => setFiltersOpen(true)}>Beds</button>
+          <button type="button" onClick={() => setFiltersOpen(true)}>Type</button>
+          <span aria-current="page">Sale</span>
+          <Link href={soldHref}>Sold</Link>
+        </div>
+        {filtersOpen ? <button type="button" className="listings-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
         <div id="listings-filter-panel" className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'} data-filter-drawer="true">
+        <div className="listings-filter-scroll">
+        <label className="listings-sort-sheet">Sort
+          <select aria-label="Sort listings in filters" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="dom">Days on Market</option>
+            <option value="sqft">Largest Sqft</option>
+          </select>
+        </label>
         <label>City
           <select aria-label="City / municipality / county" name="city" defaultValue={initial.city && initial.city !== 'All' ? initial.city : (primeOnly ? 'All Ontario' : 'London')}>
             {CITIES.map(city => <option key={city}>{city}</option>)}
@@ -362,6 +380,11 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         <button className="btn btn--primary listings-apply" type="submit">Apply filters</button>
         </div>
         </div>
+        <div className="listings-sheet-actions">
+          <a className="btn btn--secondary" href={clearHref}>Reset</a>
+          <button className="btn btn--primary" type="submit">Show {feedState.count.toLocaleString('en-CA')} homes</button>
+        </div>
+        </div>
         <input type="hidden" name="view" value={view} />
       </form>
       </div>
@@ -377,6 +400,13 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         </div>
       ) : feedState.available && (feedState.live || view === 'map') ? (
         <div>
+          {view === 'map' && sorted.length === 0 ? (
+            <div role="status" className="notice listings-map-empty">
+              <h2>{initial.q ? "No active listings matched '" + initial.q + "'" : 'No active listings in this search.'}</h2>
+              <p>Try a different city, street, or postal code, or reset the filters and browse again.</p>
+              <p><a href={clearHref}>Reset all</a></p>
+            </div>
+          ) : null}
           <div className="results-head">
             <p data-listing-count="true">{!feedState.live ? 'No active listings in this map area. Move the map and search this area again.' : feedState.capped ? (primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.') + ' Results are limited to 100 listings. Create a free account to see recently sold prices.' : <>{primeOnly ? 'Showing current PRIME listings.' : 'Showing current listings from Ontario brokerages.'} <strong>{feedState.count.toLocaleString('en-CA')}</strong> {asset === 'residential' && transaction === 'sale' ? 'active residential listing' : 'active listing'}{feedState.count === 1 ? '' : 's'} in this search. Create a free account to see recently sold prices.</>}</p>
             <div className="results-tools listings-toolbar">

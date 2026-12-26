@@ -128,7 +128,8 @@ test('community aliases, menu density, and polish copy stay in place', async () 
   assert.match(account, /name="privacy"/);
   assert.match(account, /name="bonaFide"/);
   assert.match(account, /name="relationship"/);
-  assert.match(css, /min-height: 32px/);
+  assert.match(css, /min-height: 44px/);
+  assert.match(css, /nav-links\.open a/);
   assert.match(css, /consent-banner/);
   assert.doesNotMatch(communities + home + byron + account, /\u2014/);
 });
