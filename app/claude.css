@@ -2534,7 +2534,8 @@ main.buyers-hub .buyers-hero-band .hc-search form {
 .asset-why, .editorial-guide, .project-card-grid, .agent-directory-grid { margin: 32px 0; }
 .asset-why-grid, .editorial-guide-grid, .project-card-grid > div, .agent-directory-grid, .project-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .asset-why-grid article, .editorial-guide-grid article, .project-card, .agent-directory-card, .blog-card, .blog-featured, .blog-author { background: #f7f1e8; padding: 20px; }
-.project-card img, .blog-card img, .blog-featured img, .agent-directory-card img, .project-gallery-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-card img, .blog-card img, .blog-featured img, .project-gallery-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.agent-directory-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; background: #10173f; display: block; }
 .asset-specialist, .blog-author { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; margin: 32px 0; }
 .asset-specialist img, .agent-portrait, .blog-author img { width: 100%; object-fit: cover; background: #10173f; }
 .agent-luxury { background: #f7f4ee; }
@@ -2558,7 +2559,8 @@ main.buyers-hub .buyers-hero-band .hc-search form {
 .blog-card img { margin-bottom: 12px; }
 .join-hero { min-height: 520px; }
 .join-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.join-hero .copy { position: absolute; left: 64px; right: 64px; bottom: 72px; z-index: 1; color: #fff; text-align: left; max-width: 920px; }
+.join-hero-grad { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgba(16, 23, 63, 0.92) 0%, rgba(16, 23, 63, 0.68) 48%, rgba(16, 23, 63, 0.28) 100%), linear-gradient(180deg, rgba(16, 23, 63, 0.28) 0%, rgba(16, 23, 63, 0.18) 42%, rgba(16, 23, 63, 0.72) 100%); }
+.join-hero .copy { position: absolute; left: 64px; right: 64px; bottom: 72px; z-index: 2; color: #fff; text-align: left; max-width: 920px; }
 .join-hero h1, .join-hero p, .join-hero .hc-kicker { color: #fff; }
 .join-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 64px; }
 .join-pillars article { background: #f7f1e8; padding: 28px; border-top: 0; }

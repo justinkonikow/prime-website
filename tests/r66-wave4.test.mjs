@@ -40,6 +40,12 @@ test('Wave 4 templates keep luxury heroes, lead CTAs, and live agent profiles', 
   const missing = await fs.readFile('app/not-found.tsx', 'utf8');
   const blog = await fs.readFile('app/blog/[slug]/page.tsx', 'utf8');
   const preflight = await fs.readFile('scripts/preflight.mjs', 'utf8');
+  const css = await fs.readFile('app/claude.css', 'utf8');
+  const join = await fs.readFile('app/join/page.tsx', 'utf8');
+  assert.match(css, /\.agent-directory-card img \{[^}]*aspect-ratio: 4 \/ 5/);
+  assert.match(css, /\.agent-directory-card img \{[^}]*object-position: 50% 15%/);
+  assert.match(join, /join-hero-grad/);
+  assert.match(css, /\.join-hero-grad/);
   assert.match(waterfront, /Why PRIME for waterfront/);
   assert.match(waterfront, /\/agents\/justin-konikow\//);
   assert.match(profile, /EndorsementsShowcase/);

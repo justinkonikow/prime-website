@@ -20,6 +20,7 @@ export default function JoinPage() {
     <>
       <section className="join-hero">
         <img className="join-hero-photo" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
+        <div className="join-hero-grad" aria-hidden="true" />
         <div className="copy">
           <div className="hc-kicker">Apply to PRIME</div>
           <h1>Apply to join PRIME.</h1>
