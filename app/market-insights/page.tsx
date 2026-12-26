@@ -20,8 +20,8 @@ const regions = [
     title: 'Elgin and Lake Erie',
     body: 'Port Stanley, St. Thomas, and the Lake Erie shore each have their own season, access, and buyer pool.',
     href: '/communities/',
-    image: '/images/areas/sellers-hero.jpg',
-    alt: 'Home photographed by PRIME Media',
+    image: '/images/areas/area-port-stanley.jpg',
+    alt: 'Port Stanley Main Beach photographed by PRIME Media',
   },
   {
     title: 'Huron and Lake Huron',

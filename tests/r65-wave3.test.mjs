@@ -43,6 +43,12 @@ test('R65 luxury templates keep required copy and avoid the office address on va
   assert.match(insights, /Elgin and Lake Erie/);
   assert.match(insights, /Huron and Lake Huron/);
   assert.match(insights, /Oxford and Perth/);
+  assert.match(insights, /\/images\/areas\/area-london\.jpg/);
+  assert.match(insights, /\/images\/areas\/area-port-stanley\.jpg/);
+  assert.match(insights, /\/images\/areas\/area-grand-bend\.jpg/);
+  assert.match(insights, /\/images\/communities\/poi-perth-county\.jpg/);
+  assert.match(insights, /Port Stanley Main Beach photographed by PRIME Media/);
+  assert.doesNotMatch(insights, /sellers-hero|area-byron|asset-luxury|asset-residential|asset-new-development/);
   assert.match(insights, /Request local market brief/);
   assert.match(insights, /data-market-widget="placeholder"/);
   assert.match(account, /SavedHomes/);
