@@ -633,6 +633,8 @@ async function assertWave3(browser) {
       await settle(page);
       const toggles = await page.locator('.view-toggle').count();
       if (toggles !== 1) throw new Error(route + ' should show one List and Map toggle, found ' + toggles);
+      const filters = page.locator('button.listings-filters-toggle');
+      if (await filters.count() && await filters.isVisible()) await filters.click();
       const more = page.locator('button.listings-more-toggle');
       if (await more.count() && await more.isVisible()) await more.click();
       const openHouse = await page.evaluate(() => {
@@ -858,6 +860,8 @@ async function assertWave2Search(browser) {
     const response = await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
     if (!response || response.status() >= 400) throw new Error('listings desktop returned ' + (response && response.status()));
     await settle(page);
+    const filters = page.locator('button.listings-filters-toggle');
+    if (await filters.count() && await filters.isVisible()) await filters.click();
     const more = page.locator('button.listings-more-toggle');
     if (await more.count()) await more.click();
     const subtype = page.locator('select[aria-label="Property subtype"]');
@@ -1269,6 +1273,107 @@ async function assertWave6(browser) {
   }, 900);
 }
 
+async function assertWave7(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  const routes = [
+    ['/sold/SYNTHLONDON1/', 'sold'],
+    ['/listings/', 'list'],
+    ['/huron-county/', 'county'],
+    ['/listings/SYNTHLONDON1/', 'detail'],
+  ];
+
+  async function pageGuards(page, label, width) {
+    const state = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      dash: (document.body.innerText || '').includes('\u2014'),
+      hero: (() => {
+        const hero = document.querySelector('.wave4-hero h1, h1');
+        if (!hero) return null;
+        const rect = hero.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0 && rect.height > 0;
+      })(),
+    }));
+    if (state.overflow) throw new Error(label + ' has horizontal overflow at ' + width + 'px');
+    if (state.dash) throw new Error(label + ' rendered copy contains an em dash');
+    if (!state.hero) throw new Error(label + ' is missing a heading or hero above the fold at ' + width + 'px');
+  }
+
+  async function tapTargets(page, selector, label) {
+    const short = await page.locator(selector).evaluateAll(nodes => nodes.filter(node => {
+      const rect = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || rect.width <= 0 || rect.height <= 0) return false;
+      return rect.height < 44;
+    }).map(node => (node.getAttribute('aria-label') || node.textContent || node.tagName).trim().slice(0, 40)));
+    if (short.length) throw new Error(label + ' tap target under 44px: ' + short[0]);
+  }
+
+  for (const width of [390, 1440]) {
+    for (const [route, slug] of routes) {
+      await withPage(browser, width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+        if (await decline.count()) await decline.click();
+        if (slug === 'county') {
+          await page.waitForSelector('[data-listing-card="true"]', { state: 'attached', timeout: 15000 });
+        }
+        await pageGuards(page, route, width);
+        if (slug === 'sold') {
+          const gate = await page.locator('[data-sold-gate="member"]').innerText();
+          if (!/Member sign-in/.test(gate)) throw new Error('sold detail is missing the member sign-in card');
+          if (!/sold price/i.test(gate) || !/Days on market/i.test(gate)) throw new Error('sold detail is missing member benefits');
+          if (!/Create a free account/.test(gate)) throw new Error('sold detail is missing the create account path');
+          if (/\$[0-9]/.test(gate)) throw new Error('sold detail gate exposed a price');
+          const hero = page.locator('.wave4-hero');
+          if (!(await hero.count())) throw new Error('sold detail is missing the hero');
+          await tapTargets(page, '.sold-gate-form input, .sold-gate-form button, .sold-gate-create a, .wave4-hero .button', 'sold detail');
+        }
+        if (slug === 'list') {
+          const card = page.locator('[data-listing-card="true"]').first();
+          if (!(await card.count())) throw new Error('list search has no listing card');
+          const box = await card.boundingBox();
+          const viewH = width <= 390 ? 844 : 900;
+          if (!box || box.y >= viewH) throw new Error('list search card is below the first viewport at ' + width + 'px');
+          await tapTargets(page, 'button.listings-filters-toggle, input[aria-label="Search listings"], select[aria-label="Sort listings"]', 'list search');
+        }
+        if (slug === 'county') {
+          const text = await page.locator('body').innerText();
+          if (/Nothing is listed in this search right now/.test(text)) throw new Error('Huron County board is still empty');
+          if (!(await page.locator('.county-chips a').count())) throw new Error('Huron County board is missing community chips');
+          if (!(await page.locator('[data-listing-card="true"]').count())) throw new Error('Huron County board has no listing card');
+          await tapTargets(page, '.county-chips a, button.area-filters-open, input[aria-label="Search listings"]', 'Huron County');
+        }
+        if (slug === 'detail') {
+          const mls = page.locator('.listing-mls').first();
+          if (!(await mls.count())) throw new Error('listing detail is missing the MLS number');
+          const mlsBox = await mls.boundingBox();
+          if (!mlsBox || mlsBox.height > 28) throw new Error('listing detail MLS number wraps at ' + width + 'px');
+          if (width >= 1440) {
+            const sticky = await page.locator('.listing-detail-aside').evaluate(node => getComputedStyle(node).position);
+            if (sticky !== 'sticky') throw new Error('listing detail inquiry card is not sticky at 1440px');
+            await page.locator('[data-lead-card="true"]').scrollIntoViewIfNeeded();
+            await page.evaluate(() => window.scrollBy(0, 240));
+            const lead = await page.locator('[data-lead-card="true"]').boundingBox();
+            if (!lead || lead.y < 0 || lead.y >= 900) throw new Error('listing detail inquiry card did not stay in view at 1440px');
+          }
+        }
+        if (errors.length) throw new Error(route + ' at ' + width + 'px console error: ' + errors[0]);
+        await page.screenshot({ path: path.join(artifactDir, 'r69_' + slug + '_' + width + '.png'), fullPage: false });
+      }, width <= 390 ? 844 : 900);
+    }
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/featured-listings/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await tapTargets(page, '.featured-tabs a', 'featured listings');
+    if (errors.length) throw new Error('featured listings console error: ' + errors[0]);
+  }, 844);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -1587,6 +1692,7 @@ async function main() {
       await assertWave4(browser);
       await assertWave5(browser);
       await assertWave6(browser);
+      await assertWave7(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

@@ -12,6 +12,7 @@ import { assertVowRateLimit } from '../../../lib/vow-rate-limit.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../../lib/vow-policy.mjs';
 import { MemberSoldSignIn } from '../../../lib/sold-gate.mjs';
 import { specialistArea } from '../../../lib/specialist-routing.mjs';
+import { Wave4Hero } from '../../../components/Wave4Hero';
 
 export const dynamic = 'force-dynamic';
 export const metadata = pageMeta(
@@ -21,13 +22,14 @@ export const metadata = pageMeta(
   false,
 );
 
-function Notices() {
+function Notices({ compact = false }: { compact?: boolean }) {
+  const className = compact ? 'notice sold-notice-compact' : 'notice';
   return (
     <>
-      <p className="notice">{VOW_RELIABLE_NOTICE}</p>
-      <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
-      <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>
-      <p className="notice">{VOW_COPYRIGHT_NOTICE}</p>
+      <p className={className}>{VOW_RELIABLE_NOTICE}</p>
+      <p className={className}>{VOW_BONA_FIDE_NOTICE}</p>
+      <p className={className}>{VOW_NOT_FULL_ACCESS_NOTICE}</p>
+      <p className={className}>{VOW_COPYRIGHT_NOTICE}</p>
     </>
   );
 }
@@ -38,12 +40,23 @@ export default async function SoldDetailPage({ params }: { params: Promise<{ key
   const session = await readActiveMemberSession(jar.get('prime_member')?.value, process.env, Date.now());
   if (!session) {
     return (
-      <main className="page">
-        <div className="eyebrow">Members · residential sold data</div>
-        <VowAccountBar />
-        <h1>Sold listing</h1>
-        <MemberSoldSignIn />
-        <Notices />
+      <main className="sold-page sold-detail-page">
+        <Wave4Hero
+          image="/images/areas/area-london.jpg"
+          imageAlt="London streetscape photographed by PRIME Media"
+          kicker="Members"
+          title="Sold listing"
+          lede="Sign in to review this residential sale. Active listings stay public. Sold prices stay with members."
+          primaryHref="/account/?intent=sold"
+          primaryLabel="Create a free account"
+          secondaryHref="/contact-us/"
+          secondaryLabel="Talk to PRIME"
+        />
+        <div className="page">
+          <VowAccountBar />
+          <MemberSoldSignIn />
+          <Notices compact />
+        </div>
       </main>
     );
   }

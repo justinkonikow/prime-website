@@ -147,9 +147,8 @@ export function ListingFacts({
         listing.beds == null ? null : listing.beds + ' bd',
         listing.baths == null ? null : listing.baths + ' ba',
         listing.propertyType,
-        mlsLabel(listing) ? 'MLS# ' + mlsLabel(listing) : null,
         lease ? 'For Lease' : null,
-      ].filter(Boolean).join(' · ')}</p>
+      ].filter(Boolean).join(' · ')}{mlsLabel(listing) ? <>{listing.beds != null || listing.baths != null || listing.propertyType || lease ? ' · ' : ''}<span className="listing-mls">MLS# {mlsLabel(listing)}</span></> : null}</p>
     </>
   );
   const specs = (

@@ -203,6 +203,21 @@ export function AreaBoard({
       {payload && countLabel && reported != null && reported > 0 && payload.available && !payload.capped ? (
         <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {countLabel}</p>
       ) : null}
+      {board.area === 'huron-county' ? (
+        <nav className="county-chips" aria-label="Huron County communities">
+          <a href="/bayfield/">Bayfield</a>
+          <a href="/goderich/">Goderich</a>
+          <a href="/exeter/">Exeter</a>
+          <a href="/grand-bend/">Grand Bend</a>
+        </nav>
+      ) : null}
+      {board.area === 'elgin-county' ? (
+        <nav className="county-chips" aria-label="Elgin County communities">
+          <a href="/st-thomas/">St. Thomas</a>
+          <a href="/port-stanley/">Port Stanley</a>
+          <a href="/aylmer/">Aylmer</a>
+        </nav>
+      ) : null}
       <div className="area-filter-bar">
         <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
@@ -356,7 +371,13 @@ export function AreaBoard({
             <div className="area-card area-skeleton" />
           </div>
         ) : null}
-        {payload && reported === 0 ? <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p> : null}
+        {payload && reported === 0 ? (
+          <div className="county-empty">
+            <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p>
+            <p>Ask PRIME to watch this area, or open the full map search.</p>
+            <p><a className="btn btn--primary" href="/listings/?view=map">Open map search</a></p>
+          </div>
+        ) : null}
         {listings.length ? (
           <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
             <div className="search-list">
