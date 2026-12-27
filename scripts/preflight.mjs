@@ -638,9 +638,10 @@ async function assertWave3(browser) {
       const openHouse = await page.evaluate(() => {
         const label = document.querySelector('.listings-open-house');
         const input = label ? label.querySelector('input') : null;
-        if (!label || !input) return null;
+        const mark = label ? (label.querySelector('.open-house-switch') || input) : null;
+        if (!label || !input || !mark) return null;
         const box = label.getBoundingClientRect();
-        const check = input.getBoundingClientRect();
+        const check = mark.getBoundingClientRect();
         const style = getComputedStyle(label);
         return {
           direction: style.flexDirection,
@@ -1137,6 +1138,137 @@ async function assertWave5(browser) {
   }, 900);
 }
 
+async function assertWave6(browser) {
+  const artifactDir = fs.existsSync('/opt/cursor/artifacts') ? '/opt/cursor/artifacts' : path.join(ROOT, 'tmp-artifacts');
+  fs.mkdirSync(artifactDir, { recursive: true });
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('[data-map-ready="true"]', { timeout: 20000 });
+    const layout = await page.evaluate(() => {
+      const menu = document.querySelector('button.menu-toggle');
+      const search = document.querySelector('input[aria-label="Search listings"]');
+      const banner = document.querySelector('.consent-banner');
+      const bar = document.querySelector('.context-bar');
+      const placeholder = search ? search.getAttribute('placeholder') || '' : '';
+      const clipped = search ? search.scrollWidth > search.clientWidth + 1 && !search.value : false;
+      return {
+        menu: menu ? menu.getBoundingClientRect() : null,
+        menuText: menu ? (menu.textContent || '').trim() : '',
+        placeholder,
+        clipped,
+        bannerHeight: banner ? banner.getBoundingClientRect().height : 0,
+        barText: bar ? bar.innerText : '',
+        barWrap: bar ? [...bar.querySelectorAll('a')].some(link => link.scrollWidth > link.clientWidth + 1) : true,
+        style: document.querySelector('[data-map-canvas="true"]')?.getAttribute('data-map-style') || '',
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      };
+    });
+    if (!layout.menu || layout.menu.width < 44 || layout.menu.height < 44 || layout.menu.width > 52) throw new Error('r68 menu button is not a 44px icon control');
+    if (/Menu/.test(layout.menuText)) throw new Error('r68 menu button still shows the Menu label');
+    if (layout.placeholder !== 'Search city, street, or MLS...') throw new Error('r68 search placeholder is ' + layout.placeholder);
+    if (layout.clipped) throw new Error('r68 search placeholder is clipped');
+    if (layout.bannerHeight > 72) throw new Error('r68 cookie notice is ' + layout.bannerHeight + 'px tall');
+    if (!/Watch/.test(layout.barText) || /Ask PRIME to/.test(layout.barText)) throw new Error('r68 mobile bar still wraps the watch label');
+    if (layout.barWrap) throw new Error('r68 mobile bar text wraps');
+    if (layout.style !== 'voyager' && layout.style !== 'osm' && layout.style !== 'protomaps') throw new Error('r68 map style is ' + layout.style);
+    if (layout.overflow) throw new Error('r68 listings map overflowed');
+    if (errors.length) throw new Error('r68 listings map console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_mobile_map_390.png'), fullPage: false });
+    await page.locator('button.listings-filters-toggle').click();
+    const sheet = await page.evaluate(() => {
+      const head = document.querySelector('.listings-filter-panel.is-open .filter-sheet-head');
+      const pills = [...document.querySelectorAll('.listings-filter-panel.is-open .filter-pill')];
+      return {
+        head: Boolean(head && getComputedStyle(head).display !== 'none'),
+        pills: pills.length,
+        beds: pills.some(node => (node.textContent || '').trim() === '3+'),
+      };
+    });
+    if (!sheet.head || !sheet.beds || sheet.pills < 6) throw new Error('r68 filter sheet is missing the app header or bed pills');
+    await page.screenshot({ path: path.join(artifactDir, 'r68_listings_filters_open_mobile_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/london/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('[data-board-map="true"] [data-map-ready="true"]', { timeout: 20000 });
+    const placeholder = await page.locator('input[aria-label="Search listings"]').getAttribute('placeholder');
+    if (placeholder !== 'Search city, street, or MLS...') throw new Error('r68 london search placeholder is ' + placeholder);
+    if (errors.length) throw new Error('r68 london console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_area_map_mobile_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/synthetic-listing/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const tabs = await page.evaluate(() => {
+      const nav = document.querySelector('.listing-jump-tabs');
+      const links = nav ? [...nav.querySelectorAll('a')] : [];
+      const tops = links.map(link => link.getBoundingClientRect().top);
+      return {
+        wrap: tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 4,
+        nowrap: nav ? getComputedStyle(nav).whiteSpace === 'nowrap' || getComputedStyle(nav).flexWrap === 'nowrap' : false,
+      };
+    });
+    if (tabs.wrap || !tabs.nowrap) throw new Error('r68 listing jump tabs wrapped');
+    await page.locator('.listing-jump-tabs a', { hasText: 'Mortgage' }).click();
+    await page.waitForTimeout(300);
+    const clipped = await page.evaluate(() => {
+      const nav = document.querySelector('.listing-jump-tabs');
+      const mortgage = document.querySelector('#mortgage');
+      const details = mortgage && mortgage.closest('details');
+      const summary = details && details.querySelector('summary');
+      const heading = summary && getComputedStyle(summary).display !== 'none' ? summary : document.querySelector('#mortgage-estimate-heading');
+      if (!heading || !nav) return true;
+      return heading.getBoundingClientRect().top < nav.getBoundingClientRect().bottom - 1;
+    });
+    if (clipped) throw new Error('r68 mortgage heading is clipped by the jump tabs');
+    const bar = await page.locator('.listing-mobile-bar').innerText();
+    if (!/Book Tour/.test(bar) || /Book Showing/.test(bar)) throw new Error('r68 listing bar labels were not shortened');
+    if (errors.length) throw new Error('r68 listing console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_mobile_listing_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/buyer-checklist/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+    if (await decline.count()) await decline.click();
+    const section = page.locator('details.checklist-section').first();
+    if (!(await section.evaluate(node => node.open))) await section.locator('summary').click();
+    const row = await page.evaluate(() => {
+      const item = document.querySelector('.check-item');
+      const input = item ? item.querySelector('input') : null;
+      const text = item ? item.querySelector('span') : null;
+      if (!item || !input || !text) return null;
+      const box = input.getBoundingClientRect();
+      const label = text.getBoundingClientRect();
+      return { beside: label.left >= box.right - 1, display: getComputedStyle(item).display };
+    });
+    if (!row || row.display !== 'flex' || !row.beside) throw new Error('r68 checklist checkbox is not beside its label');
+    if (errors.length) throw new Error('r68 checklist console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_checklist_mobile_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    if (errors.length) throw new Error('r68 home console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_home_mobile_390.png'), fullPage: false });
+  }, 844);
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('[data-map-ready="true"]', { timeout: 20000 });
+    const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+    if (await decline.count()) await decline.click();
+    if (errors.length) throw new Error('r68 desktop listings console error: ' + errors[0]);
+    await page.screenshot({ path: path.join(artifactDir, 'r68_listings_desktop_1440.png'), fullPage: true });
+  }, 900);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -1454,6 +1586,7 @@ async function main() {
       await assertWave3(browser);
       await assertWave4(browser);
       await assertWave5(browser);
+      await assertWave6(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

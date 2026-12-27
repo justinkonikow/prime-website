@@ -6,7 +6,8 @@ import { SaveSearch } from './SaveSearch';
 import { formatTypedPrice, widenNote, widenSearch } from '../lib/search-widen.mjs';
 import { MAP_ATTRIBUTION, mapPins, readSavedMapView } from '../lib/map-search.mjs';
 import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
-import { ListingCard } from './ListingCard';
+import { ListingCard, SaveHeart } from './ListingCard';
+import { BATH_OPTIONS, BED_OPTIONS, FilterChoice, FilterSheetHead } from './FilterChoice';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 import { resolveListingsCity } from '../lib/listing-search.mjs';
 import { SEARCH_FILTER_KEYS, soldSearchHref } from '../lib/listing-filters.mjs';
@@ -112,6 +113,11 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   const landing = '/waterfront/';
   const [minPrice, setMinPrice] = useState(formatTypedPrice(initial.minPrice || ''));
   const [maxPrice, setMaxPrice] = useState(formatTypedPrice(initial.maxPrice || ''));
+  const [query, setQuery] = useState(initial.q || '');
+  const [beds, setBeds] = useState(initial.beds || '');
+  const [baths, setBaths] = useState(initial.baths || '');
+  const [assetChoice, setAssetChoice] = useState(asset);
+  const [openHouses, setOpenHouses] = useState(initial.openHouses === '1');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [sort, setSort] = useState(initial.sort || 'newest');
@@ -255,13 +261,19 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
       <div className="filter-tools">
       <form className="search-line listings-filters" action={action} method="get" onSubmit={submitSearch}>
         <div className="listings-search-row">
-        <label className="grow">Search
-          <input aria-label="Search listings" name="q" defaultValue={initial.q || ''} placeholder="Address, city, neighbourhood, or postal code" />
+        <label className="grow luxury-search">
+          <span className="sr-only">Search</span>
+          <svg className="luxury-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" /><path d="M20 20l-3.4-3.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          <input aria-label="Search listings" name="q" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search city, street, or MLS..." />
+          {query ? <button type="button" className="luxury-search-clear" aria-label="Clear search" onClick={() => setQuery('')}>×</button> : null}
+          <button className="luxury-search-submit" type="submit" aria-label="Search"><span className="sr-only">Search</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" /><path d="M20 20l-3.4-3.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg></button>
         </label>
-        <button className="btn btn--primary" type="submit">Search</button>
         </div>
         <div className="listings-map-tools">
-          <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}</button>
+          <button type="button" className="btn btn--secondary listings-filters-toggle" aria-expanded={filtersOpen} aria-controls="listings-filter-panel" onClick={() => setFiltersOpen(value => !value)}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+            Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}
+          </button>
           <label className="listings-sort-inline">Sort
             <select aria-label="Sort listings" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
               <option value="newest">Newest</option>
@@ -272,8 +284,8 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             </select>
           </label>
           <div className="view-toggle map-view-toggle" role="group" aria-label="Results view">
-            <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}>List</button>
-            <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}>Map</button>
+            <button type="button" aria-pressed={view === 'list'} onClick={() => chooseView('list')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>List</button>
+            <button type="button" aria-pressed={view === 'map'} onClick={() => chooseView('map')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4l6 2 5-2v16l-5 2-6-2-5 2V6l5-2z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>Map</button>
           </div>
         </div>
         <div className="listings-quick-chips" aria-label="Quick filters">
@@ -285,6 +297,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
         </div>
         {filtersOpen ? <button type="button" className="listings-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
         <div id="listings-filter-panel" className={filtersOpen ? 'listings-filter-panel is-open' : 'listings-filter-panel'} data-filter-drawer="true">
+        <FilterSheetHead onClose={() => setFiltersOpen(false)} />
         <div className="listings-filter-scroll">
         <label className="listings-sort-sheet">Sort
           <select aria-label="Sort listings in filters" value={sort} onChange={event => { setSort(event.target.value); setShown(PAGE_SIZE); }}>
@@ -306,21 +319,14 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
             <input aria-label="Maximum price" name="maxPrice" inputMode="numeric" placeholder="Max" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} />
           </span>
         </label>
-        <label>Beds / Baths
-          <span className="listings-price-pair">
-            <input aria-label="Minimum bedrooms" name="beds" inputMode="numeric" placeholder="Beds" defaultValue={initial.beds || ''} />
-            <input aria-label="Minimum bathrooms" name="baths" inputMode="numeric" placeholder="Baths" defaultValue={initial.baths || ''} />
-          </span>
-        </label>
-        <label>Property type
-          <select aria-label="Property type" name="asset" defaultValue={asset}>
-            <option value="all">All</option>
-            <option value="residential">Residential</option>
-            <option value="commercial">Commercial</option>
-            <option value="farm">Farm & Land</option>
-            <option value="recreational">Waterfront</option>
-          </select>
-        </label>
+        <div className="filter-price-presets" aria-label="Price presets">
+          {[['', 'Any'], ['500000', 'Under $500k'], ['750000', 'Under $750k'], ['1000000', 'Under $1M'], ['1500000', 'Under $1.5M']].map(([value, label]) => (
+            <button key={label} type="button" className={maxPrice.replace(/\D/g, '') === value ? 'filter-pill is-active' : 'filter-pill'} aria-pressed={maxPrice.replace(/\D/g, '') === value} onClick={() => setMaxPrice(value ? formatTypedPrice(value) : '')}>{label}</button>
+          ))}
+        </div>
+        <FilterChoice legend="Beds" name="beds" ariaLabel="Minimum bedrooms" value={beds} options={BED_OPTIONS} onChange={setBeds} />
+        <FilterChoice legend="Baths" name="baths" ariaLabel="Minimum bathrooms" value={baths} options={BATH_OPTIONS} onChange={setBaths} />
+        <FilterChoice legend="Property type" name="asset" ariaLabel="Property type" value={assetChoice} options={[{ value: 'all', label: 'All' }, { value: 'residential', label: 'Residential' }, { value: 'commercial', label: 'Commercial' }, { value: 'farm', label: 'Farm & Land' }, { value: 'recreational', label: 'Waterfront' }]} onChange={setAssetChoice} />
         <button type="button" className="btn btn--secondary listings-more-toggle" aria-expanded={moreOpen} aria-controls="listings-more-filters" onClick={() => setMoreOpen(value => !value)}>More Filters</button>
         <div id="listings-more-filters" className={moreOpen || filtersOpen ? 'listings-more-filters is-open' : 'listings-more-filters'} data-more-filters="true">
         <label>Property subtype
@@ -370,7 +376,8 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
           </select>
         </label>
         <label className="listings-open-house">
-          <input type="checkbox" name="openHouses" value="1" defaultChecked={initial.openHouses === '1'} />
+          <input type="checkbox" name="openHouses" value="1" checked={openHouses} onChange={event => setOpenHouses(event.target.checked)} />
+          <span className="open-house-switch" aria-hidden="true" />
           Open Houses Only
         </label>
         <div className="listings-status-toggle" role="group" aria-label="Active or sold">
@@ -459,6 +466,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
               {preview ? (
                 <article className="map-preview" data-listing-card="true">
                   <button type="button" className="map-preview-close" aria-label="Close" onClick={closePreview}>×</button>
+                  <SaveHeart listingId={preview.id} />
                   <Link className="map-preview-link" href={'/listings/' + preview.id + '/' + '?from=' + encodeURIComponent(returnPath)}>
                     <PreviewPhoto id={preview.id} photo={preview.photo} />
                     <span className="map-preview-copy">

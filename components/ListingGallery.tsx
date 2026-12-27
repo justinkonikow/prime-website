@@ -3,6 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { WEBSITE_PHONE_TEL } from '../lib/site-config';
 
+function BarIcon({ name }: { name: 'calendar' | 'chat' | 'phone' | 'home' | 'search' }) {
+  const paths: Record<string, string> = {
+    calendar: 'M7 4v3M17 4v3M4 9h16M6 6h12a2 2 0 012 2v11H4V8a2 2 0 012-2z',
+    chat: 'M5 6h14v9H8l-3 3V6z',
+    phone: 'M7 3h3l1.5 4-2 1.5a12 12 0 006 6L17 13l4 1.5V18a2 2 0 01-2 2A16 16 0 015 5a2 2 0 012-2z',
+    home: 'M4 11l8-7 8 7v9H4z',
+    search: 'M11 5a6 6 0 100 12 6 6 0 000-12zM20 20l-3.5-3.5',
+  };
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={paths[name]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 function Chevron({ direction }: { direction: 'left' | 'right' }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -150,9 +161,9 @@ export function ListingGallery({
 export function ListingMobileBar({ mode = 'active' }: { mode?: 'active' | 'sold' }) {
   return (
     <nav className="listing-mobile-bar" aria-label="Listing actions" data-mobile-bar="true">
-      {mode === 'sold' ? <a href="/sellers/">Get valuation</a> : <a href="#book-showing">Book Showing</a>}
-      {mode === 'sold' ? <a href="/sold/">Sold search</a> : <a href="#ask-question">Ask Question</a>}
-      <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
+      {mode === 'sold' ? <a href="/sellers/"><BarIcon name="home" />Get valuation</a> : <a href="#book-showing"><BarIcon name="calendar" />Book Tour</a>}
+      {mode === 'sold' ? <a href="/sold/"><BarIcon name="search" />Sold search</a> : <a href="#ask-question"><BarIcon name="chat" />Ask</a>}
+      <a href={'tel:' + WEBSITE_PHONE_TEL}><BarIcon name="phone" />Call</a>
     </nav>
   );
 }

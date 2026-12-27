@@ -19,7 +19,11 @@ export function ListingJumpTabs({ sold = false }: { sold?: boolean }) {
     if (!nodes.length) return undefined;
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible?.target?.id) setActive(visible.target.id);
+      if (visible?.target?.id) {
+        setActive(visible.target.id);
+        const link = document.querySelector('.listing-jump-tabs a[href="#' + visible.target.id + '"]');
+        if (link instanceof HTMLElement) link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }
     }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.15, 0.4] });
     nodes.forEach(node => observer.observe(node));
     return () => observer.disconnect();
@@ -32,10 +36,22 @@ export function ListingJumpTabs({ sold = false }: { sold?: boolean }) {
           href={'#' + id}
           className={active === id ? 'is-active' : undefined}
           aria-current={active === id ? 'true' : undefined}
-          onClick={() => {
+          onClick={event => {
+            event.preventDefault();
             const node = document.getElementById(id);
             const panel = node instanceof HTMLDetailsElement ? node : node?.closest('details');
             if (panel) panel.open = true;
+            const summary = panel?.querySelector('summary');
+            const heading = summary && getComputedStyle(summary).display !== 'none' ? summary : node;
+            const tabs = document.querySelector('.listing-jump-tabs');
+            const header = document.querySelector('.site-chrome');
+            if (heading instanceof HTMLElement) {
+              const offset = (header?.getBoundingClientRect().height || 64) + (tabs?.getBoundingClientRect().height || 56) + 10;
+              const top = heading.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+            }
+            history.replaceState(null, '', '#' + id);
+            setActive(id);
           }}
         >
           {label}

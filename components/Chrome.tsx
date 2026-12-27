@@ -75,6 +75,32 @@ const MOBILE = [
 const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist', 'find-an-agent']);
 const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'farms']);
 
+function shortBarLabel(label: string) {
+  if (label === 'Ask PRIME to watch') return 'Watch';
+  if (label === "What's my home worth?") return 'Value';
+  if (label === 'Talk to a specialist') return 'Talk';
+  if (label === 'Talk with an investment specialist') return 'Talk';
+  if (label === 'Talk with a commercial specialist') return 'Talk';
+  if (label === 'Talk with a farm specialist') return 'Talk';
+  if (label === 'Request VIP access') return 'VIP';
+  if (label === 'Apply to join') return 'Apply';
+  return label;
+}
+
+function BarIcon({ name }: { name: 'bell' | 'spark' | 'phone' | 'mail' | 'calendar' | 'chat' | 'home' | 'search' }) {
+  const paths: Record<string, string> = {
+    bell: 'M6 9a6 6 0 1112 0c0 7 3 7 3 7H3s3 0 3-7M10 19a2 2 0 004 0',
+    spark: 'M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3z',
+    phone: 'M7 3h3l1.5 4-2 1.5a12 12 0 006 6L17 13l4 1.5V18a2 2 0 01-2 2A16 16 0 015 5a2 2 0 012-2z',
+    mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+    calendar: 'M7 4v3M17 4v3M4 9h16M6 6h12a2 2 0 012 2v11H4V8a2 2 0 012-2z',
+    chat: 'M5 6h14v9H8l-3 3V6z',
+    home: 'M4 11l8-7 8 7v9H4z',
+    search: 'M11 5a6 6 0 100 12 6 6 0 000-12zM20 20l-3.5-3.5',
+  };
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={paths[name]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
 export function contextBar(pathname: string) {
   const path = (pathname || '/').split('?')[0];
   if (path.startsWith('/join')) {
@@ -223,7 +249,13 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           <span className="nav-account-full">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
           <span className="nav-account-short">{accountLabel === 'My account' ? 'My account' : 'Sign in'}</span>
         </Link>
-        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen(value => !value)}>{open ? 'Close ×' : 'Menu'}</button>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="primary-navigation-links" aria-label={open ? 'Close' : 'Menu'} onClick={() => setOpen(value => !value)}>
+          {open ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          ) : (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14M5 16h14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          )}
+        </button>
       </nav>
       </div>
       <ConsentBanner />
@@ -261,9 +293,9 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         </div>
       </footer>
       <nav className={bare.startsWith('/home-valuation') ? 'context-bar is-compact' : 'context-bar'} aria-label="Page actions">
-        {bare.startsWith('/home-valuation') ? null : <Link href={bar.href}>{bar.label}</Link>}
-        <a href={'tel:' + WEBSITE_PHONE_TEL}>Call</a>
-        <a href="mailto:info@primebrokerage.ca">Email</a>
+        {bare.startsWith('/home-valuation') ? null : <Link href={bar.href} aria-label={bar.label}><BarIcon name={bar.label === 'Ask PRIME to watch' ? 'bell' : 'spark'} /><span>{shortBarLabel(bar.label)}</span></Link>}
+        <a href={'tel:' + WEBSITE_PHONE_TEL} aria-label="Call"><BarIcon name="phone" /><span>Call</span></a>
+        <a href="mailto:info@primebrokerage.ca" aria-label="Email"><BarIcon name="mail" /><span>Email</span></a>
       </nav>
       <nav className="proto-mobile-bar" aria-label="Mobile">
         {MOBILE.map(([href, label, icon]) => (

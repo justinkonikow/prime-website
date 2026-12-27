@@ -72,7 +72,7 @@ test('search filters keep Search after the last field and List Map beside result
     feed: { available: true, live: true, count: 1, capped: false, reason: 'ok', error: null, listings: [card] },
   }));
   const baths = html.indexOf('Minimum bathrooms');
-  const search = html.indexOf('>Search</button>');
+  const search = html.indexOf('aria-label="Search"');
   assert.ok(baths > 0);
   assert.ok(search > 0);
   assert.ok(search < baths);

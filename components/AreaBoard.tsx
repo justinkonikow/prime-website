@@ -8,7 +8,8 @@ import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs'
 import { cardMatchesExtraFilters, soldSearchHref } from '../lib/listing-filters.mjs';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 import { MapCanvas, type MapBounds } from './MapCanvas';
-import { ListingCard, type ListingCardData } from './ListingCard';
+import { ListingCard, SaveHeart, type ListingCardData } from './ListingCard';
+import { BATH_OPTIONS, BED_OPTIONS, FilterChoice, FilterSheetHead } from './FilterChoice';
 
 export type BoardCard = ListingCardData & {
   status: string;
@@ -203,10 +204,16 @@ export function AreaBoard({
         <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {countLabel}</p>
       ) : null}
       <div className="area-filter-bar">
-        <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}</button>
+        <button type="button" className="area-filters-open" aria-expanded={filtersOpen} aria-controls="area-filters" onClick={() => setFiltersOpen(true)}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          Filters{activeFilters.length ? <span className="listings-filter-count">{activeFilters.length}</span> : null}
+        </button>
         <span className="area-type-chip">{listingTypeLabel(type)}</span>
-        <label className="area-search-field">Search
-          <input aria-label="Search listings" value={query} onChange={event => setQuery(event.target.value)} placeholder="Address, street, or MLS number" />
+        <label className="area-search-field luxury-search">
+          <span className="sr-only">Search</span>
+          <svg className="luxury-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.7" /><path d="M20 20l-3.4-3.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+          <input aria-label="Search listings" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search city, street, or MLS..." />
+          {query ? <button type="button" className="luxury-search-clear" aria-label="Clear search" onClick={() => setQuery('')}>×</button> : null}
         </label>
         <label className="listings-sort-inline">Sort
           <select aria-label="Sort listings" value={sort} onChange={event => setSort(event.target.value)}>
@@ -219,8 +226,8 @@ export function AreaBoard({
         </label>
         <button type="button" className="btn btn--secondary area-more-toggle" aria-expanded={moreOpen} aria-controls="area-more-filters" onClick={() => setMoreOpen(value => !value)}>More Filters</button>
         <div className="view-toggle" role="group" aria-label="Results view">
-          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
-          <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}>Map</button>
+          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>List</button>
+          <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4l6 2 5-2v16l-5 2-6-2-5 2V6l5-2z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>Map</button>
         </div>
       </div>
       <div className="listings-quick-chips" aria-label="Quick filters">
@@ -232,6 +239,7 @@ export function AreaBoard({
       </div>
       {filtersOpen ? <button type="button" className="area-filters-backdrop" aria-label="Close filters" onClick={() => setFiltersOpen(false)} /> : null}
       <form id="area-filters" className={filtersOpen ? 'area-search is-open' : 'area-search'} action="#area-listings" onSubmit={event => event.preventDefault()} role={filtersOpen ? 'dialog' : undefined} aria-label={filtersOpen ? 'Filters' : undefined}>
+        <FilterSheetHead onClose={() => setFiltersOpen(false)} />
         <div className="listings-filter-scroll">
         <label className="area-sort-drawer">Sort
           <select aria-label="Sort listings in filters" value={sort} onChange={event => setSort(event.target.value)}>
@@ -248,13 +256,18 @@ export function AreaBoard({
         <label>Maximum price
           <input aria-label="Maximum price" inputMode="numeric" value={maxPrice} onChange={event => setMaxPrice(formatTypedPrice(event.target.value))} />
         </label>
-        <label>Bedrooms
+        <div className="filter-price-presets" aria-label="Price presets">
+          {[['', 'Any'], ['500000', 'Under $500k'], ['750000', 'Under $750k'], ['1000000', 'Under $1M'], ['1500000', 'Under $1.5M']].map(([value, label]) => (
+            <button key={label} type="button" className={maxPrice.replace(/\D/g, '') === value ? 'filter-pill is-active' : 'filter-pill'} aria-pressed={maxPrice.replace(/\D/g, '') === value} onClick={() => setMaxPrice(value ? formatTypedPrice(value) : '')}>{label}</button>
+          ))}
+        </div>
+        <label className="area-compact-filter">Bedrooms
           <input aria-label="Minimum bedrooms" inputMode="numeric" value={beds} onChange={event => setBeds(event.target.value.replace(/\D/g, '').slice(0, 2))} />
         </label>
-        <label>Bathrooms
+        <label className="area-compact-filter">Bathrooms
           <input aria-label="Minimum bathrooms" inputMode="numeric" value={baths} onChange={event => setBaths(event.target.value.replace(/\D/g, '').slice(0, 2))} />
         </label>
-        <label>Type
+        <label className="area-compact-filter">Type
           <select aria-label="Property type" value={type} onChange={event => setType(event.target.value)}>
             <option value="residential">Homes</option>
             <option value="waterfront">Waterfront</option>
@@ -262,6 +275,11 @@ export function AreaBoard({
             <option value="land">Land</option>
           </select>
         </label>
+        <div className="area-pill-filters">
+          <FilterChoice legend="Beds" ariaLabel="Minimum bedrooms pills" value={beds} options={BED_OPTIONS} onChange={setBeds} />
+          <FilterChoice legend="Baths" ariaLabel="Minimum bathrooms pills" value={baths} options={BATH_OPTIONS} onChange={setBaths} />
+          <FilterChoice legend="Property type" ariaLabel="Property type pills" value={type} options={[{ value: 'residential', label: 'Homes' }, { value: 'waterfront', label: 'Waterfront' }, { value: 'commercial', label: 'Commercial' }, { value: 'land', label: 'Land' }]} onChange={setType} />
+        </div>
         <div id="area-more-filters" className={moreOpen || filtersOpen ? 'area-more-filters is-open' : 'area-more-filters'}>
           <label>Property subtype
             <select aria-label="Property subtype" value={subtype} onChange={event => setSubtype(event.target.value)}>
@@ -306,6 +324,7 @@ export function AreaBoard({
           </label>
           <label className="listings-open-house">
             <input type="checkbox" checked={openHouses} onChange={event => setOpenHouses(event.target.checked)} />
+            <span className="open-house-switch" aria-hidden="true" />
             Open Houses Only
           </label>
           <div className="listings-status-toggle" role="group" aria-label="Active or sold">
@@ -369,10 +388,12 @@ export function AreaBoard({
               {preview ? (
                 <article className="map-preview" data-listing-card="true">
                   <button type="button" className="map-preview-close" aria-label="Close" onClick={() => setSelected('')}>×</button>
+                  <SaveHeart listingId={preview.id} />
                   <a className="map-preview-link" href={'/listings/' + preview.id + '/'}>
                     {preview.photo ? <img src={preview.photo} alt="" /> : <span className="map-preview-photo" aria-hidden="true" />}
                     <span className="map-preview-copy">
                       <p className="sold-price">{preview.listPrice == null ? 'Price not reported' : new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(preview.listPrice)}</p>
+                      <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba'].filter(Boolean).join(' · ')}</p>
                       <p>{preview.address || 'Address withheld by the seller'}</p>
                       <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
                     </span>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, activeMapStyle, rasterFallbackStyle } from '../lib/map-search.mjs';
+import { LONDON_HOME_VIEW, MAP_BOUNDS, MAP_MAX_ZOOM, VOYAGER_PROBE, osmRasterStyle, rasterFallbackStyle, selfHostedStyle, voyagerTileUsable } from '../lib/map-search.mjs';
 
 export type MapPin = { id: string; lat: number; lng: number; listOfficeName: string; listPrice?: number | null; priceLabel?: string };
 export type MapBounds = { west: number; south: number; east: number; north: number };
@@ -67,11 +67,12 @@ export function MapCanvas({
       const saved = initialViewRef.current;
       const first = pinsRef.current[0];
       const start = saved || (fitPinsOnLoadRef.current && first ? { lng: first.lng, lat: first.lat, zoom: 10 } : LONDON_HOME_VIEW);
-      const style = await resolveMapStyle();
+      const resolved = await resolveMapStyle();
       if (cancelled || !ref.current) return;
+      let styleKind = resolved.kind;
       map = new maplibregl.Map({
         container: ref.current,
-        style: style as any,
+        style: resolved.style as any,
         center: [start.lng, start.lat],
         zoom: start.zoom,
         maxZoom: MAP_MAX_ZOOM,
@@ -80,7 +81,6 @@ export function MapCanvas({
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
-      let usedFallback = Boolean((style as { name?: string }).name === 'PRIME fallback map');
       let listingsMounted = false;
       const mountListings = () => {
         if (cancelled || !map) return;
@@ -99,7 +99,7 @@ export function MapCanvas({
         if (ref.current) {
           (ref.current as any).__primeMap = map;
           ref.current.setAttribute('data-map-ready', 'true');
-          ref.current.setAttribute('data-map-style', usedFallback ? 'fallback' : 'pmtiles');
+          ref.current.setAttribute('data-map-style', styleKind);
         }
         reportMap(map, onBoundsRef.current, onViewportRef.current);
         readyRef.current = true;
@@ -112,13 +112,15 @@ export function MapCanvas({
       };
       map.on('load', mountListings);
       map.on('error', (event: any) => {
-        if (cancelled || usedFallback || !map) return;
+        if (cancelled || styleKind === 'osm' || !map) return;
         const message = String(event && event.error && event.error.message || event && event.message || '');
-        if (map.isStyleLoaded() && map.getSource('protomaps') && !/pmtiles|failed to fetch|404|tile/i.test(message)) return;
-        usedFallback = true;
+        if (/glyph|font|sprite/i.test(message)) return;
+        if (map.isStyleLoaded() && !/failed to fetch|404|tile|ajax|pmtiles/i.test(message)) return;
+        const nextKind = styleKind === 'voyager' ? 'protomaps' : 'osm';
+        styleKind = nextKind;
         listingsMounted = false;
         readyRef.current = false;
-        map.setStyle(rasterFallbackStyle() as any);
+        map.setStyle((nextKind === 'protomaps' ? selfHostedStyle(window.location.origin) : osmRasterStyle()) as any);
         map.once('styledata', () => {
           if (!cancelled && map && map.isStyleLoaded()) mountListings();
         });
@@ -171,14 +173,14 @@ export function MapCanvas({
 }
 
 async function resolveMapStyle() {
-  const primary = activeMapStyle({ MAP_ORIGIN: window.location.origin });
   try {
-    const response = await fetch('/api/map/tiles/', { headers: { Range: 'bytes=0-6' } });
-    if (response.ok || response.status === 206) return primary;
+    const response = await fetch(VOYAGER_PROBE);
+    const bytes = response.ok ? await response.arrayBuffer() : new ArrayBuffer(0);
+    if (voyagerTileUsable(bytes.byteLength)) return { kind: 'voyager', style: rasterFallbackStyle() };
   } catch {
-    /* token-free raster tiles keep the map visible */
+    /* Voyager is unavailable or watermarked. Use the self-hosted basemap. */
   }
-  return rasterFallbackStyle();
+  return { kind: 'protomaps', style: selfHostedStyle(window.location.origin) };
 }
 
 function addListingLayers(map: any, pins: MapPin[], onSelect: (id: string) => void) {
@@ -198,7 +200,7 @@ function addListingLayers(map: any, pins: MapPin[], onSelect: (id: string) => vo
     type: 'circle',
     source: 'listings',
     filter: ['has', 'point_count'],
-    paint: { 'circle-color': '#10173f', 'circle-radius': 18, 'circle-stroke-width': 2, 'circle-stroke-color': '#ffffff' },
+    paint: { 'circle-color': '#0B1A33', 'circle-radius': 18, 'circle-stroke-width': 3, 'circle-stroke-color': '#C5A25D' },
   });
   map.addLayer({
     id: 'cluster-count',

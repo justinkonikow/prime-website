@@ -92,7 +92,7 @@ function CardPhoto({ id, photo, eager }: { id: string; photo?: string | null; ea
   );
 }
 
-function SaveHeart({ listingId }: { listingId: string }) {
+export function SaveHeart({ listingId }: { listingId: string }) {
   const [saved, setSaved] = useState(false);
   useEffect(() => {
     setSaved(readFavouriteIds().includes(listingId));
