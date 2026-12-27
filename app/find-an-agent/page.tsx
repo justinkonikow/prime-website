@@ -1,5 +1,6 @@
 import { pageMeta } from '../../components/seo';
 import { LeadForm } from '../../components/LeadForm';
+import { Wave4Hero } from '../../components/Wave4Hero';
 
 export const metadata = pageMeta(
   'Find an Agent Anywhere | PRIME Partner Referral Network',
@@ -15,11 +16,18 @@ const steps = [
 
 export default function FindAnAgentPage() {
   return (
-    <main className="page referral-page">
-      <div className="eyebrow">PRIME Partner Referral Network</div>
-      <h1>Looking for a trusted agent anywhere on the planet?</h1>
-      <p className="referral-lede">Tap into the PRIME Partner Referral Network. Moving across Ontario, across Canada, or internationally? We personally vet and match you with a top-producing local agent at zero extra cost to you.</p>
-      <p className="referral-jump"><a className="button" href="#referral-form">Request a partner match</a></p>
+    <main className="page referral-page referral-luxury">
+      <Wave4Hero
+        image="/images/areas/area-london.jpg"
+        imageAlt="Downtown London streetscape photographed by PRIME Media"
+        kicker="PRIME Partner Referral Network"
+        title="Looking for a trusted agent anywhere on the planet?"
+        lede="Tap into the PRIME Partner Referral Network. Moving across Ontario, across Canada, or internationally? We personally vet and match you with a top-producing local agent at zero extra cost to you."
+        primaryHref="#referral-form"
+        primaryLabel="Request a partner match"
+        secondaryHref="/our-team/"
+        secondaryLabel="Meet the PRIME team"
+      />
 
       <section className="partner-network-band" aria-labelledby="partner-network-heading">
         <div className="eyebrow">Global Partner Network</div>
@@ -61,6 +69,7 @@ export default function FindAnAgentPage() {
 
       <section className="referral-form" id="referral-form" aria-labelledby="referral-form-heading">
         <h2 id="referral-form-heading">Request a vetted agent</h2>
+        <p>Share the destination and your timing. A PRIME specialist reviews the request and follows up within one business day.</p>
         <LeadForm
           sourcePage="/find-an-agent/"
           intent="buy"

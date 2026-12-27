@@ -8,5 +8,9 @@ export const metadata = pageMeta(
 );
 
 export default function TeamPage() {
-  return <TeamGrid />;
+  return (
+    <main className="team-page">
+      <TeamGrid />
+    </main>
+  );
 }

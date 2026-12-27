@@ -1374,6 +1374,183 @@ async function assertWave7(browser) {
   }, 844);
 }
 
+async function assertWave8(browser) {
+  const routes = [
+    ['/home-valuation/', 'valuation'],
+    ['/account/', 'account'],
+    ['/featured-listings/', 'featured'],
+    ['/our-team/', 'team'],
+    ['/find-an-agent/', 'referral'],
+    ['/market-insights/', 'insights'],
+    ['/contact-us/', 'contact'],
+  ];
+
+  async function pageGuards(page, label, width) {
+    const state = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+      dash: (document.body.innerText || '').includes('\u2014'),
+      hero: (() => {
+        const hero = document.querySelector('h1');
+        if (!hero) return null;
+        const rect = hero.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0 && rect.height > 0;
+      })(),
+    }));
+    if (state.overflow) throw new Error(label + ' has horizontal overflow at ' + width + 'px');
+    if (state.dash) throw new Error(label + ' rendered copy contains an em dash');
+    if (!state.hero) throw new Error(label + ' is missing a heading above the fold at ' + width + 'px');
+  }
+
+  async function tapTargets(page, selector, label) {
+    const short = await page.locator(selector).evaluateAll(nodes => nodes.filter(node => {
+      const rect = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden' || rect.width <= 0 || rect.height <= 0) return false;
+      return rect.height < 44;
+    }).map(node => (node.getAttribute('aria-label') || node.textContent || node.tagName).trim().slice(0, 40)));
+    if (short.length) throw new Error(label + ' tap target under 44px: ' + short[0]);
+  }
+
+  for (const width of [390, 1440]) {
+    for (const [route, slug] of routes) {
+      await withPage(browser, width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        await pageGuards(page, slug, width);
+        if (slug === 'valuation') {
+          await tapTargets(page, '.valuation-pill-row button, .valuation-step-pills span, .valuation-step-pills button', 'home valuation');
+          const valuation = await page.evaluate(() => ({
+            hero: Boolean(document.querySelector('.valuation-hero h1')),
+            pills: document.querySelectorAll('.valuation-pill-row button').length,
+            address: /Villagewalk|302-200/.test((document.querySelector('main') || document.body).innerText || ''),
+            formTop: document.querySelector('.valuation-steps') ? document.querySelector('.valuation-steps').getBoundingClientRect().top : 9999,
+          }));
+          if (!valuation.hero) throw new Error('home valuation is missing the editorial hero');
+          if (valuation.pills < 6) throw new Error('home valuation is missing the property type pills');
+          if (valuation.address) throw new Error('home valuation shows the London office address');
+          if (valuation.formTop >= (width <= 390 ? 844 : 900)) throw new Error('home valuation form is below the fold at ' + width + 'px');
+        }
+        if (slug === 'account') {
+          await tapTargets(page, '.account-tabs button', 'account');
+          const account = await page.evaluate(() => ({
+            hero: Boolean(document.querySelector('.account-hero img')),
+            benefits: document.querySelectorAll('.account-value article').length,
+            desk: Boolean(document.querySelector('.account-desk, .account-welcome')),
+          }));
+          if (!account.hero) throw new Error('account is missing the member hero photograph');
+          if (account.benefits < 3) throw new Error('account is missing the member benefit cards');
+          if (!account.desk) throw new Error('account desk is missing');
+        }
+        if (slug === 'featured') {
+          await tapTargets(page, '.featured-tabs a', 'featured listings');
+          const featured = await page.evaluate(() => {
+            const card = document.querySelector('.listing-card');
+            const photo = document.querySelector('.featured-hero img');
+            return {
+              hero: Boolean(document.querySelector('.featured-hero h1')),
+              photo: photo ? photo.getAttribute('src') || '' : '',
+              cardTop: card ? card.getBoundingClientRect().top : 9999,
+            };
+          });
+          if (!featured.hero) throw new Error('featured listings hero is missing');
+          if (!/area-london\.jpg/.test(featured.photo)) throw new Error('featured listings hero is missing the streetscape photograph');
+          if (featured.cardTop >= (width <= 390 ? 844 : 900)) throw new Error('featured listing card is below the fold at ' + width + 'px');
+        }
+        if (slug === 'team') {
+          await tapTargets(page, '.team-filters button', 'our team');
+          await page.locator('.agent-card img').first().scrollIntoViewIfNeeded();
+          const portrait = await page.evaluate(() => {
+            const frame = document.querySelector('.agent-card .frame');
+            const img = document.querySelector('.agent-card img');
+            if (!frame || !img) return null;
+            const rect = frame.getBoundingClientRect();
+            const style = getComputedStyle(img);
+            return {
+              ratio: rect.width > 0 ? rect.height / rect.width : 0,
+              position: style.objectPosition,
+            };
+          });
+          if (!portrait) throw new Error('our team portrait is missing');
+          if (portrait.ratio < 1.15 || portrait.ratio > 1.4) throw new Error('our team portrait is not framed 4/5');
+          if (!/50%\s+15%/.test(portrait.position)) throw new Error('our team portrait crop is not 50% 15%');
+        }
+        if (slug === 'referral') {
+          const referral = await page.evaluate(() => ({
+            hero: Boolean(document.querySelector('.wave4-hero h1')),
+            steps: document.querySelectorAll('.referral-steps li').length,
+            form: Boolean(document.querySelector('#referral-form form, #referral-form .inquiry-form')),
+          }));
+          if (!referral.hero) throw new Error('find an agent is missing the referral hero');
+          if (referral.steps < 3) throw new Error('find an agent is missing the referral steps');
+          if (!referral.form) throw new Error('find an agent inquiry form is missing');
+        }
+        if (slug === 'insights') {
+          const insights = await page.evaluate(() => ({
+            kpis: document.querySelectorAll('.insights-kpis article').length,
+            house: [...document.querySelectorAll('.market-insights-page img')].some(img => /sellers-hero|asset-luxury|asset-residential|Brucefield|Driftwood|Pinetree|HULS/i.test(img.getAttribute('src') || '')),
+          }));
+          if (insights.kpis < 4) throw new Error('market insights is missing the KPI highlight cards');
+          if (insights.house) throw new Error('market insights is using a property photo');
+        }
+        if (slug === 'contact') {
+          const contact = await page.evaluate(() => ({
+            cards: document.querySelectorAll('.contact-direct a').length,
+            map: Boolean(document.querySelector('.contact-office-map')),
+            address: /Villagewalk/.test((document.querySelector('.contact-hq') || document.body).innerText || ''),
+          }));
+          if (contact.cards < 3) throw new Error('contact is missing the direct contact cards');
+          if (!contact.map) throw new Error('contact headquarters map is missing');
+          if (!contact.address) throw new Error('contact page is missing the brokerage address');
+          await tapTargets(page, '.contact-direct a, .contact-consult .button', 'contact');
+        }
+        if (errors.length) throw new Error(route + ' at ' + width + 'px console error: ' + errors[0]);
+      }, width <= 390 ? 844 : 900);
+    }
+  }
+
+  for (const route of ['/listings/', '/london/']) {
+    await withPage(browser, 1440, async (page, errors) => {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const pills = await page.evaluate(() => {
+        const nodes = [...document.querySelectorAll('.listings-quick-chips span, .listings-quick-chips a')];
+        return nodes.map(node => {
+          const style = getComputedStyle(node);
+          return {
+            text: (node.textContent || '').trim(),
+            display: style.display,
+            align: style.alignItems,
+            decoration: style.textDecorationLine,
+            height: node.getBoundingClientRect().height,
+          };
+        });
+      });
+      for (const pill of pills) {
+        if (pill.display !== 'flex' && pill.display !== 'inline-flex') throw new Error(route + ' ' + pill.text + ' pill is not vertically centered');
+        if (pill.align !== 'center') throw new Error(route + ' ' + pill.text + ' pill text is not centered');
+        if (pill.decoration !== 'none') throw new Error(route + ' ' + pill.text + ' pill still has a link underline');
+        if (pill.height < 44) throw new Error(route + ' ' + pill.text + ' pill is under 44px');
+      }
+      if (errors.length) throw new Error(route + ' pill console error: ' + errors[0]);
+    }, 900);
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/account/?preview=welcome', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const signedIn = await page.evaluate(() => ({
+      homes: Boolean(document.querySelector('[data-saved-homes="true"]')),
+      searches: Boolean(document.querySelector('[data-saved-searches="true"]')),
+      alerts: Boolean(document.querySelector('[data-price-alerts="true"]')),
+    }));
+    if (!signedIn.homes || !signedIn.searches || !signedIn.alerts) throw new Error('signed-in account is missing Saved Homes, Saved Searches, or Price Alerts');
+    const memberHero = await page.locator('.account-hero h1').innerText();
+    if (!/member desk/i.test(memberHero)) throw new Error('signed-in account is missing the member desk hero');
+    if (errors.length) throw new Error('signed-in account console error: ' + errors[0]);
+  }, 900);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -1520,6 +1697,10 @@ async function main() {
         const jump = page.locator('a[href="#referral-form"]');
         if (!(await jump.count()) || !(await jump.first().isVisible())) throw new Error('find-an-agent mobile jump button missing');
         await jump.first().click();
+        await page.waitForFunction(() => {
+          const form = document.querySelector('#referral-form');
+          return Boolean(form) && form.getBoundingClientRect().top <= 240;
+        }, null, { timeout: 3000 }).catch(() => {});
         const formTop = await page.locator('#referral-form').evaluate(node => node.getBoundingClientRect().top);
         if (formTop > 240) throw new Error('partner match button did not bring the referral form into view');
         if (errors.length) throw new Error('find-an-agent console error: ' + errors[0]);
@@ -1693,6 +1874,7 @@ async function main() {
       await assertWave5(browser);
       await assertWave6(browser);
       await assertWave7(browser);
+      await assertWave8(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

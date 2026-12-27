@@ -12,6 +12,12 @@ export const metadata = pageMeta(
   false,
 );
 
+const memberBenefits = [
+  ['Saved homes', 'Keep the homes you mark from search or a listing page in one place.'],
+  ['Saved searches', 'Ask PRIME to watch an area. A specialist follows up. The watch does not send automated listing emails.'],
+  ['Price alerts', 'Start a search watch when you want a local advisor to follow new matches and price changes with you.'],
+];
+
 export default async function AccountPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   const preview = query.preview === 'signup' || query.preview === 'terms' || query.preview === 'welcome' ? query.preview : '';
@@ -22,11 +28,31 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     mode: typeof query.mode === 'string' ? query.mode : '',
     tab: typeof query.tab === 'string' ? query.tab : '',
   });
+  const welcome = preview === 'welcome';
   return (
-    <main className="page narrow form-page lead-page account-page">
-      <p className="eyebrow">Consumer account</p>
-      <VowAccountBar />
-      <AccountDesk preview={preview} area={area} asset={asset} sourcePage={sourcePage} initialTab={initialTab} />
+    <main className="page form-page lead-page account-page account-luxury">
+      <section className="account-hero" aria-labelledby="account-heading">
+        <img src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
+        <div className="account-hero-copy">
+          <p className="eyebrow">Consumer account</p>
+          <h1 id="account-heading">{welcome ? 'Your member desk.' : 'A private place for the homes you are watching.'}</h1>
+          <p>{welcome ? 'Saved homes, watched searches, and price alerts stay with your PRIME account.' : 'Create a free account to see sold prices nearby and save homes. Active listings stay open without an account.'}</p>
+          <VowAccountBar />
+        </div>
+      </section>
+      <div className={welcome ? 'account-shell is-member' : 'account-shell'}>
+        {welcome ? null : (
+          <aside className="account-value" aria-label="Member benefits">
+            {memberBenefits.map(([title, body]) => (
+              <article key={title}>
+                <h2>{title}</h2>
+                <p>{body}</p>
+              </article>
+            ))}
+          </aside>
+        )}
+        <AccountDesk preview={preview} area={area} asset={asset} sourcePage={sourcePage} initialTab={initialTab} />
+      </div>
     </main>
   );
 }

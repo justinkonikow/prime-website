@@ -35,19 +35,38 @@ const regions = [
     body: 'Woodstock, Tillsonburg, Stratford, and the surrounding townships are read as local markets, not as a London average.',
     href: '/communities/',
     image: '/images/communities/poi-perth-county.jpg',
-    alt: 'Perth County landscape photographed by PRIME Media',
+    alt: 'Downtown streetscape in Perth County photographed by PRIME Media',
   },
+];
+
+const highlights = [
+  ['4', 'Regional desks', 'London and Middlesex, the Lake Erie shore, Lake Huron, and Oxford and Perth are briefed as separate markets.'],
+  ['Local', 'Place before price', 'A neighbourhood, a shoreline road, and a farm township are read on their own terms.'],
+  ['Quarterly', 'Briefing cadence', 'Ask for the quarterly briefing by region and property class.'],
+  ['1:1', 'Specialist reply', 'A local PRIME specialist replies with the context for the neighbourhood you name.'],
 ];
 
 export default function InsightsPage() {
   return (
-    <main className="page market-insights-page">
-      <section className="insights-hero">
-        <div className="eyebrow">Market intelligence</div>
-        <h1>A Southwestern Ontario market briefing.</h1>
-        <p className="market-insights-lead">PRIME follows London and Middlesex, Lambton Shores, Huron County, Elgin County, and the communities between them. Use this hub for the local questions that shape a buy or a sale, then ask for a brief on the neighbourhood you care about.</p>
+    <main className="page market-insights-page insights-luxury">
+      <section className="insights-hero insights-hero-editorial">
+        <img src="/images/areas/area-grand-bend.jpg" alt="Grand Bend pier at sunset photographed by PRIME Media" />
+        <div className="insights-hero-copy">
+          <div className="eyebrow">Market intelligence</div>
+          <h1>A Southwestern Ontario market briefing.</h1>
+          <p className="market-insights-lead">PRIME follows London and Middlesex, Lambton Shores, Huron County, Elgin County, and the communities between them. Use this hub for the local questions that shape a buy or a sale, then ask for a brief on the neighbourhood you care about.</p>
+        </div>
       </section>
-      <img className="market-insights-photo" src="/images/areas/area-grand-bend.jpg" alt="Grand Bend pier at sunset photographed by PRIME Media" />
+
+      <section className="insights-kpis" aria-label="Market briefing highlights">
+        {highlights.map(([value, label, body]) => (
+          <article key={label}>
+            <strong>{value}</strong>
+            <h2>{label}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </section>
 
       <section className="insights-regions" aria-labelledby="insights-regions-heading">
         <h2 id="insights-regions-heading">Regional focus</h2>
@@ -63,10 +82,10 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section className="market-widget-slot" data-market-widget="placeholder" aria-labelledby="market-widget-heading">
+      <section className="market-widget-slot insights-highlights" data-market-widget="placeholder" aria-labelledby="market-widget-heading">
         <div className="eyebrow">Market trends</div>
-        <h2 id="market-widget-heading">Market trends widget</h2>
-        <p>This slot is reserved for the market trends widget. Until it is placed, ask for a local brief and a specialist will reply with the context for the neighbourhood you name.</p>
+        <h2 id="market-widget-heading">A neighbourhood brief, prepared for the place you name</h2>
+        <p>Ask for a local brief and a specialist will reply with the context for that neighbourhood. The note covers the property class, the season, and the questions that belong in the first conversation.</p>
       </section>
 
       <section>

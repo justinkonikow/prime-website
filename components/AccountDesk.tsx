@@ -187,12 +187,20 @@ export function AccountDesk({
 
   if (step === 'welcome') {
     return (
-      <div className="account-welcome" data-account-preview="welcome">
+      <div className="account-welcome account-dashboard" data-account-preview="welcome">
         <h1>Your email is verified</h1>
         <p>You can see sold prices nearby and save homes. Saved searches ask PRIME to watch an area. They do not send automated listing emails.</p>
-        <p><a href="/alerts/">Watch a search</a></p>
-        <SavedHomes />
-        <SavedSearches />
+        <div className="account-member-grid">
+          <SavedHomes preview={preview === 'welcome'} />
+          <SavedSearches preview={preview === 'welcome'} />
+          <section className="price-alerts" data-price-alerts="true">
+            <h2>Price alerts</h2>
+            <div className="saved-empty">
+              <p>Ask a PRIME specialist to watch a search. Follow-up is personal. The watch does not send automated listing emails.</p>
+              <a className="button" href="/alerts/">Watch a search</a>
+            </div>
+          </section>
+        </div>
         <form className="inquiry-form" onSubmit={savePassword}>
           <h2>Change your password</h2>
           <p>You are signed in. You can change the password you chose when you registered. Use 8 to 128 characters. It lasts 90 days.</p>

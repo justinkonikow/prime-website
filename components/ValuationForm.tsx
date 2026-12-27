@@ -99,6 +99,7 @@ export function ValuationForm({
   preview = '',
   leadIn = '',
   bullets = [],
+  typePicker = 'pills',
 }: {
   initialType?: string;
   initialArea?: string;
@@ -109,6 +110,7 @@ export function ValuationForm({
   preview?: '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
   leadIn?: string;
   bullets?: string[];
+  typePicker?: 'pills' | 'select';
 }) {
   const starting = valuationType(initialType);
   const previewPath = preview === 'thanks' || preview === 'curious' ? 'curious' : preview === 'plan' ? 'plan' : preview === 'soon' ? 'soon' : '';
@@ -360,7 +362,7 @@ export function ValuationForm({
           <p>Free, with no obligation.</p>
         </div>
       ) : null}
-      <div className="step-progress" aria-label={'Step ' + step + ' of 2'}>
+      <div className={typePicker === 'select' ? 'step-progress' : 'step-progress valuation-step-pills'} aria-label={'Step ' + step + ' of 2'}>
         {step === 2 ? (
           <button type="button" className="is-done" onClick={goBack}>1. About the property</button>
         ) : (
@@ -411,11 +413,32 @@ export function ValuationForm({
               <input type="hidden" name="area" value={sellerCity(address, initialArea)} />
             </div>
           )}
-          <label className="field"><span>Property type</span>
-            <select name="assetClass" value={propertyType} onChange={event => setPropertyType(event.target.value)}>
-              {PROPERTY_TYPES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-            </select>
-          </label>
+          {typePicker === 'select' ? (
+            <label className="field"><span>Property type</span>
+              <select name="assetClass" value={propertyType} onChange={event => setPropertyType(event.target.value)}>
+                {PROPERTY_TYPES.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+              </select>
+            </label>
+          ) : (
+            <fieldset className="valuation-type-pills">
+              <legend>Property type</legend>
+              <input type="hidden" name="assetClass" value={propertyType} />
+              <div className="valuation-pill-row" role="radiogroup" aria-label="Property type">
+                {PROPERTY_TYPES.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={propertyType === value}
+                    className={propertyType === value ? 'is-current' : ''}
+                    onClick={() => setPropertyType(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
           <button type="submit">Next: where should we send it?</button>
           <p className="form-note">Takes about 30 seconds.</p>
         </form>
@@ -427,7 +450,7 @@ export function ValuationForm({
             <button type="button" className="valuation-edit-address" onClick={goBack}>Edit address</button>
           </p>
           <p>{draft.address}</p>
-          <fieldset>
+          <fieldset className={typePicker === 'select' ? undefined : 'valuation-timeline-pills'}>
             <legend>When are you thinking of moving?</legend>
             {TIMELINES.map(item => (
               <label className="check" key={item.value}>

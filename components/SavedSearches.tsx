@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 
 type SavedSearch = { area?: string; asset?: string; sourcePage?: string; at?: string };
 
-export function SavedSearches() {
+export function SavedSearches({ preview = false }: { preview?: boolean }) {
   const [searches, setSearches] = useState<SavedSearch[]>([]);
   const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
+    if (preview) return;
     fetch('/api/account/searches/')
       .then(response => (response.ok ? response.json() : null))
       .then(data => {
@@ -17,7 +18,7 @@ export function SavedSearches() {
         setSearches(Array.isArray(data.searches) ? data.searches : []);
       })
       .catch(() => {});
-  }, []);
+  }, [preview]);
 
   return (
     <section className="saved-searches" data-saved-searches="true">
@@ -32,7 +33,12 @@ export function SavedSearches() {
             </li>
           ))}
         </ul>
-      ) : <p>Searches you ask PRIME to watch appear here. They do not send automated listing emails.</p>}
+      ) : (
+        <div className="saved-empty">
+          <p>Searches you ask PRIME to watch appear here. They do not send automated listing emails.</p>
+          <a href="/alerts/">Watch a search</a>
+        </div>
+      )}
     </section>
   );
 }

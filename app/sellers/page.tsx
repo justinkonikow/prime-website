@@ -33,7 +33,7 @@ export default function SellersPage() {
       lead={(
         <section id="seller-value" className="seller-value-lead">
           <p className="seller-coverage">Serving sellers across London, Middlesex, Elgin, Oxford, Perth, Huron, Lambton Shores, and Southwestern Ontario.</p>
-          <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" />
+          <ValuationForm initialType="residential" initialArea="Southwestern Ontario" showAgreement intro={false} sourcePage="/sellers/" typePicker="select" />
           <h2>What you get</h2>
           <ul className="what-you-get">
             <li>A pricing conversation based on the property itself.</li>

@@ -12,6 +12,12 @@ export const metadata = pageMeta(
   '/home-valuation/',
 );
 
+const benefits = [
+  ['A local specialist reviews the home', 'The range is prepared from the property, recent comparable sales, and what is competing with it today.'],
+  ['You choose the next step', 'Ask for a call if you want the full picture. There is no obligation to list.'],
+  ['The request stays with PRIME', 'A PRIME specialist follows up with the value range. Your information is not sold.'],
+];
+
 export default async function ValuationPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const query = await searchParams;
   const type = typeof query.type === 'string' ? query.type : 'residential';
@@ -19,21 +25,27 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
   const address = typeof query.address === 'string' ? query.address : '';
   const preview = valuationPreview(query) as '' | 'contact' | 'thanks' | 'curious' | 'plan' | 'soon' | 'session';
   return (
-    <main className="page valuation-page form-page lead-page" data-page-template="home_valuation" data-community="" data-asset-class="seller">
+    <main className="page valuation-page form-page lead-page valuation-luxury" data-page-template="home_valuation" data-community="" data-asset-class="seller">
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Home valuation', path: '/home-valuation/' }], '/home-valuation/')} />
-      <nav aria-label="Breadcrumb">
-        <ol>
-          <li><a href="/">Home</a><span className="crumb-sep" aria-hidden="true"> / </span></li>
-          <li>Home valuation</li>
-        </ol>
-      </nav>
-      <h1>What Is My Home Worth?</h1>
-      <div className="valuation-columns">
-        <div className="valuation-main">
+      <section className="valuation-hero" aria-labelledby="valuation-heading">
+        <img src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
+        <div className="valuation-hero-copy">
+          <nav aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/">Home</a><span className="crumb-sep" aria-hidden="true"> / </span></li>
+              <li>Home valuation</li>
+            </ol>
+          </nav>
+          <p className="eyebrow">Seller valuation</p>
+          <h1 id="valuation-heading">What Is My Home Worth?</h1>
           <p className="valuation-lede">Every valuation is reviewed by a local PRIME specialist.</p>
           <p className="valuation-lede">Free, with no obligation.</p>
+          <p className="valuation-hero-actions"><a className="button" href="#valuation-form">Start the valuation</a></p>
+        </div>
+      </section>
+      <div className="valuation-columns" id="valuation-form">
+        <div className="valuation-main">
           <ValuationForm initialType={type} initialArea={area} initialAddress={address} showAgreement intro={false} preview={preview} />
-          <p className="contact-reach"><a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
         </div>
         <aside className="valuation-proof">
           <h2>What happens next</h2>
@@ -46,6 +58,17 @@ export default async function ValuationPage({ searchParams }: { searchParams: Pr
           <FormProof />
         </aside>
       </div>
+      <section className="valuation-benefits" aria-labelledby="valuation-benefits-heading">
+        <h2 id="valuation-benefits-heading">What you receive</h2>
+        <div className="valuation-benefit-grid">
+          {benefits.map(([title, body]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
       <SellerMediaShowcase />
     </main>
   );

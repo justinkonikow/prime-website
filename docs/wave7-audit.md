@@ -173,4 +173,16 @@ Elgin County had the same empty-board bug as Huron County. It now searches St. T
 
 ## Wave 8
 
-Every template still below 9 on phone or desktop: Home, Map search, Byron, Listing detail, Sold search, Featured listings, Sellers, Home valuation, Buyers, Waterfront, Farms, Commercial, New development, Recreational, Investing, Communities, Our Team, Agent profile, Find an agent, Market insights, Blog, Account, Contact, About, 404.
+Wave 8 raises the templates that were still at 6 or 7. Scores and screenshots are in `docs/wave8-audit.md`.
+
+| Template | Wave 7 | Wave 8 |
+| --- | ---: | ---: |
+| Featured listings | 6.5 | 9 |
+| Home valuation | 6 | 9 |
+| Our Team | 7 | 9 |
+| Find an agent | 7 | 9 |
+| Market insights | 7 | 9 |
+| Account | 6 | 9 |
+| Contact | 7 | 9 |
+
+Templates still below 9 after Wave 8: Home, Map search, Byron, Listing detail, Sold search, Sellers, Buyers, Waterfront, Farms, Commercial, New development, Recreational, Investing, Communities, Agent profile, Blog, About, 404.

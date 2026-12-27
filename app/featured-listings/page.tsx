@@ -51,12 +51,15 @@ export default async function FeaturedListingsPage({ searchParams }: { searchPar
   const filtered = Boolean(initial.q || collection || (asset && asset !== 'all') || (transaction && transaction !== 'all') || (initial.city && initial.city !== 'All'));
   const tab = activeTab(collection, asset);
   return (
-    <main className="page">
+    <main className="page featured-listings-page">
       <section className="featured-hero">
-        <div className="eyebrow">PRIME Real Estate Brokerage</div>
-        <h1>PRIME Featured Listings</h1>
-        <p>Active residential, commercial, farm, and lease properties listed by PRIME Real Estate Brokerage. A quieter edit of homes, estates, waterfront, and land represented by our brokerage.</p>
-        <p><Link href="/listings/?view=map">Map Search</Link></p>
+        <img src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
+        <div className="featured-hero-copy">
+          <div className="eyebrow">PRIME Real Estate Brokerage</div>
+          <h1>PRIME Featured Listings</h1>
+          <p>Active residential, commercial, farm, and lease properties listed by PRIME Real Estate Brokerage. A quieter edit of homes, estates, waterfront, and land represented by our brokerage.</p>
+          <p><Link href="/listings/?view=map">Map Search</Link></p>
+        </div>
       </section>
       <nav className="featured-tabs" aria-label="Featured asset class">
         {TABS.map(item => (
