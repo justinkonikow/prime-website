@@ -171,7 +171,8 @@
 .platform-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .platform-cta .secondary { background: #fff; }
 .platform-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.platform-points h2 { margin: 0 0 8px; font-size: 1.35rem; letter-spacing: -0.02em; }
+.platform-points h2,
+.asset-class .platform-points h2 { margin: 0 0 8px; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; }
 .platform-points p, .platform-project p { color: #3c4560; line-height: 1.55; }
 .platform-project { margin-top: 36px; padding-top: 28px; border-top: 1px solid #e3dfd6; }
 .platform-links { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 0; list-style: none; }
@@ -861,6 +862,7 @@ input[type="radio"]:not(.hero-dot-input) {
   --container: 1200px;
   --gutter: 20px;
   --mobile-bar-h: 66px;
+  --consent-bar-h: 64px;
   --fs-h1: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
   --fs-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
   --fs-h3: 1.125rem;
@@ -894,7 +896,7 @@ p, .hc-lede, .page > p { font-size: var(--fs-body); line-height: 1.55; }
 .page { padding-block: var(--space-7); max-width: var(--container); }
 .page.narrow, .valuation-page.page { max-width: var(--container); margin-inline: auto; }
 .page.narrow .valuation-steps, .page.narrow .inquiry-form, .page.narrow form, .valuation-page .valuation-steps, .account-desk, .account-welcome { max-width: 640px; margin-left: 0; margin-right: auto; }
-.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass):not(.maplibregl-ctrl-attrib-button):not(.map-price-pill):not(.map-preview-close) {
+.btn, .button, button:not(.hero-dot):not(.area-filters-backdrop):not(.listings-filters-backdrop):not(.menu-toggle):not(.listing-nav):not(.listing-hero-open):not(.listing-thumb):not(.listing-lightbox-close):not(.listing-lightbox-nav):not(.rural-toggle):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass):not(.maplibregl-ctrl-attrib-button):not(.map-price-pill):not(.map-preview-close) {
   min-height: 48px;
   padding: 0 24px;
   border-radius: 3px;
@@ -4425,6 +4427,259 @@ body:has(#hero-class-3:checked) .hero-photo-credit-3 { opacity: 1; max-height: 4
   .blog-hub,
   .blog-article-page,
   .not-found-page { padding-bottom: calc(var(--mobile-bar-h, 66px) + 24px); }
+}
+
+/* R74 Wave 12: dock the cookie notice as a slim bar so it never covers headlines, copy, or the phone action bar. */
+.consent-banner {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 8px 20px calc(8px + env(safe-area-inset-bottom)) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(11, 26, 51, 0.1) !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #0B1A33 !important;
+  box-shadow: 0 -8px 24px rgba(11, 26, 51, 0.08) !important;
+  min-height: var(--consent-bar-h, 64px);
+}
+.consent-banner-copy p:last-child {
+  color: #0B1A33 !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+.consent-banner .btn {
+  min-height: 44px !important;
+  padding: 8px 14px !important;
+  font-size: 14px !important;
+}
+.consent-banner .btn--secondary {
+  color: #0B1A33 !important;
+  border-color: rgba(11, 26, 51, 0.18) !important;
+  background: #fff !important;
+}
+body.has-consent-banner {
+  height: 100dvh;
+  overflow: hidden;
+}
+body.has-consent-banner .prime-app-shell {
+  height: calc(100dvh - var(--consent-bar-h, 64px) - env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 16px !important;
+}
+html:has(body.has-consent-banner) {
+  scroll-padding-bottom: calc(var(--consent-bar-h, 64px) + 16px + env(safe-area-inset-bottom));
+}
+body:has(.listing-detail) .consent-banner { bottom: 0 !important; }
+@media (min-width: 769px) {
+  .consent-banner {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+  body.has-consent-banner .blog-hub .wave4-hero { min-height: 240px; }
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding: 28px 48px 16px; }
+  body.has-consent-banner .blog-featured { margin: 12px 0; }
+  body.has-consent-banner .blog-featured img {
+    min-height: 0;
+    max-height: 112px;
+  }
+  body.has-consent-banner .blog-featured h2 {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+  }
+  body.has-consent-banner .platform-hero.is-asset-hub { min-height: 0; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding-top: 24px; padding-bottom: 12px; }
+  body.has-consent-banner .platform-lead { padding-top: 4px; }
+  body.has-consent-banner .asset-hub-search { margin-top: 8px; margin-bottom: 8px; }
+  body.has-consent-banner .asset-class { padding-top: 4px; }
+  body.has-consent-banner .platform-points { margin-bottom: 8px; }
+  body.has-consent-banner .platform-points p { margin: 0; }
+  body.has-consent-banner .asset-preset-bar { margin-bottom: 8px; }
+  body.has-consent-banner .about-page .wave4-hero { min-height: 360px; }
+  body.has-consent-banner .about-page .wave4-hero-copy { padding-top: 72px; padding-bottom: 28px; }
+  body.has-consent-banner .seller-value-lead h2 { margin-top: 8px; }
+  body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding: 16px 48px 12px; }
+  body.has-consent-banner .platform-hero.is-sellers h1 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 8px; }
+  body.has-consent-banner .platform-hero.is-sellers .hc-lede { margin-bottom: 8px; }
+  body.has-consent-banner .platform-hero.is-sellers .hero-proof { display: none; }
+  body.has-consent-banner .platform-hero.is-sellers + .platform-lead { padding-top: 8px; }
+  body.has-consent-banner .platform-hero.is-sellers + .platform-lead .seller-coverage { margin-bottom: 6px; }
+  body.has-consent-banner .platform-hero.is-sellers + .platform-lead .valuation-steps { margin-top: 4px; }
+  body.has-consent-banner .seller-value-lead .what-next,
+  body.has-consent-banner .seller-value-lead .valuation-steps + p { margin-bottom: 4px; }
+  body.has-consent-banner .about-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .about-page .wave4-hero-copy { padding-top: 28px; padding-bottom: 12px; }
+  body.has-consent-banner .seller-value-lead .form-note { display: none; }
+  body.has-consent-banner .seller-value-lead h2 { margin-bottom: 4px; }
+  body.has-consent-banner .what-you-get { margin-top: 4px; }
+  body.has-consent-banner .about-page .about-intro,
+  body.has-consent-banner .about-page main { padding-top: 12px; }
+  body.has-consent-banner .buyers-hero { max-height: 148px; margin-bottom: 8px; }
+  body.has-consent-banner .buyer-advantage { margin-top: 12px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .listing-detail-aside .listing-lead-card {
+    max-height: calc(100dvh - var(--consent-bar-h, 64px) - 136px);
+  }
+}
+@media screen and (min-width: 769px) and (max-width: 1099px) {
+  body.has-consent-banner .listing-detail .listing-hero {
+    aspect-ratio: auto;
+    height: 360px;
+    max-height: 360px;
+  }
+  body.has-consent-banner .buyers-hero { max-height: 140px; margin-bottom: 8px; }
+  body.has-consent-banner .buyer-advantage { margin-top: 12px; }
+}
+@media screen and (max-width: 768px) {
+  .consent-banner {
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  body.has-consent-banner .context-bar,
+  body.has-consent-banner .proto-mobile-bar,
+  body.has-consent-banner .listing-mobile-bar,
+  body.has-consent-banner .page-mobile-actions {
+    bottom: calc(var(--consent-bar-h, 64px) + env(safe-area-inset-bottom)) !important;
+  }
+  body.has-consent-banner .prime-app-shell {
+    height: calc(100dvh - var(--mobile-bar-h, 66px) - var(--consent-bar-h, 64px) - env(safe-area-inset-bottom));
+    padding-bottom: 16px !important;
+  }
+  html:has(body.has-consent-banner) {
+    scroll-padding-bottom: calc(var(--mobile-bar-h, 66px) + var(--consent-bar-h, 64px) + 16px + env(safe-area-inset-bottom));
+  }
+  body.has-consent-banner .listings-browser.is-map .map-preview,
+  body.has-consent-banner .area-board .map-preview {
+    bottom: calc(var(--mobile-bar-h, 66px) + var(--consent-bar-h, 64px) + 10px + env(safe-area-inset-bottom)) !important;
+  }
+  body.has-consent-banner main.lead-page input,
+  body.has-consent-banner main.lead-page select,
+  body.has-consent-banner main.lead-page textarea,
+  body.has-consent-banner main.lead-page button[type="submit"] {
+    scroll-margin-bottom: calc(var(--mobile-bar-h, 66px) + var(--consent-bar-h, 64px) + 16px + env(safe-area-inset-bottom));
+  }
+  body.has-consent-banner .blog-hub .wave4-hero { min-height: 0; }
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding: 12px 20px 10px; }
+  body.has-consent-banner .blog-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 8px 0 4px;
+    padding-bottom: 4px;
+  }
+  body.has-consent-banner .blog-featured { margin: 8px 0; }
+  body.has-consent-banner .blog-featured img { max-height: 52px; min-height: 0; }
+  body.has-consent-banner .blog-featured > div { padding: 8px 14px 10px; }
+  body.has-consent-banner .blog-featured h2 { font-size: 1.15rem; line-height: 1.2; }
+  body.has-consent-banner .blog-featured p { margin: 2px 0; }
+  body.has-consent-banner .blog-featured .button { margin-top: 4px; }
+  body.has-consent-banner .agent-portrait,
+  body.has-consent-banner .agent-luxury .agent-portrait {
+    min-height: 0;
+    height: 168px;
+    max-height: 168px;
+  }
+  body.has-consent-banner .platform-hero.is-asset-hub { min-height: 0; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 12px 20px 10px; }
+  body.has-consent-banner .asset-hub-search { margin: 6px 12px; padding: 8px 10px; }
+  body.has-consent-banner .asset-hub-search p { display: none; }
+  body.has-consent-banner .asset-hub-search h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  body.has-consent-banner .asset-class { padding-top: 4px; }
+  body.has-consent-banner .platform-points h2 { margin-top: 0; }
+  body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .seller-value-lead { padding-top: 0; }
+  body.has-consent-banner .about-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .about-page .wave4-hero-copy { padding: 16px 20px 10px; }
+  body.has-consent-banner .platform-points article { padding-top: 0; }
+  body.has-consent-banner main.listings-page { padding-top: 8px; }
+  body.has-consent-banner main.listings-page h1 { margin-bottom: 6px; }
+  body.has-consent-banner .listings-page .listing-card-photo { aspect-ratio: 16 / 9; }
+  body.has-consent-banner .listing-detail .listing-hero {
+    aspect-ratio: 16 / 9;
+    max-height: 210px;
+  }
+  body.has-consent-banner .listing-detail .listing-thumbs { padding: 4px 0; }
+  body.has-consent-banner .listing-detail .listing-stage-back { margin-bottom: 4px; }
+  body.has-consent-banner .about-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .about-intro { padding-top: 8px; margin-top: 8px; }
+  body.has-consent-banner .about-intro h2 { margin-bottom: 8px; max-width: none; }
+  body.has-consent-banner .about-page .wave4-hero-copy { padding: 8px 20px 6px; }
+  body.has-consent-banner .about-page .wave4-hero h1 { margin-bottom: 6px; }
+  body.has-consent-banner .about-page .wave4-hero .hc-lede { margin-bottom: 6px; }
+  body.has-consent-banner .about-intro h2 { font-size: 1.7rem; line-height: 1.15; }
+  body.has-consent-banner .about-intro p { margin-top: 6px; line-height: 1.4; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding-top: 12px; padding-bottom: 10px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 8px; }
+  body.has-consent-banner .communities-page .market-card img { height: 72px; max-height: 72px; }
+}
+body:has(.nav-links.open) .prime-app-shell {
+  overflow: hidden !important;
+}
+@media (max-width: 640px) {
+  .agent-portrait,
+  .agent-luxury .agent-portrait {
+    min-height: 0;
+    height: 196px;
+    max-height: 196px;
+  }
+}
+body:has(.nav-links.open) {
+  overflow: hidden;
+}
+/* R74 Wave 12: keep gallery lightbox controls inside the viewport. */
+.listing-lightbox {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 72px 48px !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.listing-lightbox img {
+  width: auto !important;
+  max-width: 100%;
+  height: auto !important;
+  max-height: calc(100dvh - 140px);
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+}
+.listing-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.listing-lightbox-nav[aria-label="Previous photo"] {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.listing-lightbox-nav[aria-label="Next photo"] {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.listing-lightbox > span {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 

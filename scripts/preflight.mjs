@@ -359,8 +359,9 @@ async function assertConsentGeometry(browser) {
           }
         }
         if (viewport.width >= 769) {
-          if (geometry.banner.width > 360) throw new Error(route + ' desktop cookie banner is wider than 360px');
-          if (geometry.width - geometry.banner.right > 24) throw new Error(route + ' desktop cookie banner is not anchored to the right');
+          if (geometry.banner.width < geometry.width - 2) throw new Error(route + ' desktop cookie banner is not a full-width slim bar');
+          if (geometry.height - geometry.banner.bottom > 2) throw new Error(route + ' desktop cookie banner is not docked at the bottom');
+          if (geometry.banner.height > 88) throw new Error(route + ' desktop cookie banner is taller than a slim bar');
         }
         const button = page.locator(primary[route]).first();
         if (!(await button.count())) throw new Error(route + ' primary form button missing');
@@ -395,9 +396,11 @@ async function assertConsentGeometry(browser) {
           return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
         };
         const bannerNode = document.querySelector('.consent-banner');
+        const shell = document.querySelector('.prime-app-shell');
         const next = [...document.querySelectorAll('button')].find(node => /Next: where should we send it/.test(node.textContent || ''));
         return {
           height: window.innerHeight,
+          shellBottom: shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
           banner: box(bannerNode),
           heading: box(document.querySelector('.step-progress')),
           address: box(document.querySelector('input[name="address"]')),
@@ -409,6 +412,7 @@ async function assertConsentGeometry(browser) {
       for (const [name, rect] of [['heading', step.heading], ['address', step.address], ['property type', step.type], ['Next button', step.next]]) {
         if (!rect) throw new Error('sellers Step 1 ' + name + ' missing at ' + label);
         if (rect.top < 0 || rect.bottom > step.height) throw new Error('sellers Step 1 ' + name + ' is not fully visible at ' + label);
+        if (rect.bottom > step.shellBottom + 1) throw new Error('sellers Step 1 ' + name + ' is clipped by the reserved cookie viewport at ' + label);
         if (boxesIntersect(rect, step.banner)) throw new Error('sellers Step 1 ' + name + ' intersects the cookie banner at ' + label);
       }
       if (errors.length) throw new Error('sellers consent fold console error: ' + errors[0]);
@@ -600,7 +604,11 @@ async function assertWave3(browser) {
               return { x: Math.round(rect.left + window.scrollX), y: Math.round(rect.top + window.scrollY) };
             });
             contactMap.shot = mapShot;
-            await page.evaluate(() => window.scrollTo(0, 0));
+            await page.evaluate(() => {
+              const shell = document.querySelector('.prime-app-shell');
+              if (shell && shell.scrollHeight > shell.clientHeight + 1) shell.scrollTo(0, 0);
+              else window.scrollTo(0, 0);
+            });
           }
         }
         const layout = await page.evaluate(() => {
@@ -773,7 +781,9 @@ async function assertAreaMap(browser) {
         return Boolean(map && map.loaded() && map.areTilesLoaded());
       }, null, { timeout: 15000 });
       await page.evaluate(() => {
-        window.scrollTo(0, 0);
+        const shell = document.querySelector('.prime-app-shell');
+        if (shell && shell.scrollHeight > shell.clientHeight + 1) shell.scrollTo(0, 0);
+        else window.scrollTo(0, 0);
         const canvas = document.querySelector('[data-board-map="true"] .search-map-canvas');
         const map = canvas && canvas.__primeMap;
         if (map) {
@@ -1355,7 +1365,11 @@ async function assertWave7(browser) {
             const sticky = await page.locator('.listing-detail-aside').evaluate(node => getComputedStyle(node).position);
             if (sticky !== 'sticky') throw new Error('listing detail inquiry card is not sticky at 1440px');
             await page.locator('[data-lead-card="true"]').scrollIntoViewIfNeeded();
-            await page.evaluate(() => window.scrollBy(0, 240));
+            await page.evaluate(() => {
+              const shell = document.querySelector('.prime-app-shell');
+              if (shell && shell.scrollHeight > shell.clientHeight + 1) shell.scrollBy(0, 240);
+              else window.scrollBy(0, 240);
+            });
             const lead = await page.locator('[data-lead-card="true"]').boundingBox();
             if (!lead || lead.y < 0 || lead.y >= 900) throw new Error('listing detail inquiry card did not stay in view at 1440px');
           }
@@ -1945,6 +1959,212 @@ async function assertWave11(browser) {
   }, 900);
 }
 
+async function assertWave12(browser) {
+  const routes = ['/blog/', '/waterfront/', '/our-team/justin-konikow/'];
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    for (const route of routes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        const geometry = await page.evaluate(() => {
+          const box = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return null;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 1 || rect.height < 1) return null;
+            return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+          };
+          const banner = box(document.querySelector('.consent-banner'));
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar', '.page-mobile-actions']
+            .map(sel => ({ sel, box: box(document.querySelector(sel)) }))
+            .filter(item => item.box);
+          const shell = document.querySelector('.prime-app-shell');
+          const shellBottom = shell ? shell.getBoundingClientRect().bottom : window.innerHeight;
+          const headlines = [...document.querySelectorAll('h1, h2, h3, .blog-featured h2, .blog-card h2, .blog-featured h2 a, .blog-featured p, .blog-featured a.button, .agent-areas-label, .listing-card-price, .platform-points p')]
+            .map(node => ({ text: (node.textContent || '').trim().slice(0, 80), box: box(node) }))
+            .filter(item => item.box && item.box.bottom > 0 && item.box.top < shellBottom - 1);
+          return { banner, bars, headlines, shellBottom, width: window.innerWidth, height: window.innerHeight };
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (!geometry.banner) throw new Error(label + ' cookie banner missing');
+        if (geometry.banner.width < geometry.width - 2) throw new Error(label + ' cookie banner is not a full-width slim bar');
+        if (geometry.height - geometry.banner.bottom > 2) throw new Error(label + ' cookie banner is not docked at the bottom');
+        if (geometry.banner.height > 88) throw new Error(label + ' cookie banner is taller than a slim bar');
+        if (viewport.width <= 768) {
+          for (const bar of geometry.bars) {
+            if (boxesIntersect(geometry.banner, bar.box)) throw new Error(label + ' cookie banner overlaps ' + bar.sel);
+          }
+        }
+        for (const headline of geometry.headlines) {
+          if (boxesIntersect(geometry.banner, headline.box)) {
+            throw new Error(label + ' cookie banner overlaps headline: ' + headline.text);
+          }
+          if (headline.box.bottom > geometry.shellBottom + 1) {
+            throw new Error(label + ' first-screen text is clipped above the cookie bar: ' + headline.text);
+          }
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('button.menu-toggle').click();
+    if (!(await page.locator('.nav-links.open').count())) throw new Error('mobile menu did not open');
+    const locked = await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      return {
+        body: getComputedStyle(document.body).overflow === 'hidden' || document.body.style.overflow === 'hidden',
+        shell: shell ? getComputedStyle(shell).overflowY === 'hidden' || shell.style.overflow === 'hidden' : false,
+        top: shell ? shell.scrollTop : window.scrollY,
+      };
+    });
+    if (!locked.body || !locked.shell) throw new Error('mobile menu did not lock page scroll');
+    await page.mouse.wheel(0, 900);
+    const after = await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      return shell ? shell.scrollTop : window.scrollY;
+    });
+    if (after !== locked.top) throw new Error('mobile menu allowed the page to scroll');
+    const focused = await page.evaluate(() => (document.activeElement && (document.activeElement.textContent || document.activeElement.getAttribute('aria-label') || '')).trim());
+    if (!/Search Homes|Close|Menu/.test(focused)) throw new Error('mobile menu did not move focus into the open drawer');
+    await page.keyboard.press('Escape');
+    if (await page.locator('.nav-links.open').count()) throw new Error('Escape did not close the mobile menu');
+    if (errors.length) throw new Error('mobile menu scroll lock console error: ' + errors[0]);
+  });
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const price = await page.evaluate(() => {
+        const node = document.querySelector('.listing-card-price');
+        const shell = document.querySelector('.prime-app-shell');
+        if (!node || !shell) return null;
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom, text: (node.textContent || '').trim() };
+      });
+      if (!price) throw new Error('listings price missing at ' + viewport.width + 'x' + viewport.height);
+      if (price.top < price.shellBottom && price.bottom > price.shellBottom + 1) {
+        throw new Error('listings price is clipped above the cookie bar at ' + viewport.width + 'x' + viewport.height + ': ' + price.text);
+      }
+      if (errors.length) throw new Error('listings cookie clip console error: ' + errors[0]);
+    }, viewport.height);
+  }
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('button.listing-all-photos').click();
+    const box = await page.evaluate(() => {
+      const inside = sel => {
+        const node = document.querySelector(sel);
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right };
+      };
+      return {
+        close: inside('.listing-lightbox-close'),
+        prev: inside('.listing-lightbox-nav[aria-label="Previous photo"]'),
+        next: inside('.listing-lightbox-nav[aria-label="Next photo"]'),
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+    });
+    for (const [name, rect] of [['close', box.close], ['previous', box.prev], ['next', box.next]]) {
+      if (!rect) throw new Error('listing lightbox ' + name + ' control missing');
+      if (rect.top < 0 || rect.left < 0 || rect.bottom > box.height || rect.right > box.width) {
+        throw new Error('listing lightbox ' + name + ' control is outside the viewport');
+      }
+    }
+    await page.locator('.listing-lightbox-nav[aria-label="Next photo"]').click();
+    await page.locator('.listing-lightbox-close').click();
+    if (await page.locator('.listing-lightbox').count()) throw new Error('listing lightbox did not close');
+    if (errors.length) throw new Error('listing lightbox console error: ' + errors[0]);
+  }, 900);
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/waterfront/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const chips = await page.evaluate(() => {
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.asset-preset-bar a')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { text: (node.textContent || '').trim(), top: rect.top, bottom: rect.bottom, shellBottom };
+      }).filter(item => item.top < item.shellBottom && item.bottom > 0);
+    });
+    for (const chip of chips) {
+      if (chip.bottom > chip.shellBottom + 1) throw new Error('waterfront preset chip is clipped above the cookie bar: ' + chip.text);
+    }
+    if (errors.length) throw new Error('waterfront preset console error: ' + errors[0]);
+  }, 900);
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('button.listings-filters-toggle').click();
+    const backdrop = await page.evaluate(() => {
+      const node = document.querySelector('.listings-filters-backdrop');
+      if (!node) return { display: 'missing', height: 0 };
+      const rect = node.getBoundingClientRect();
+      return { display: getComputedStyle(node).display, height: rect.height };
+    });
+    if (backdrop.display !== 'none' && backdrop.display !== 'missing' && backdrop.height > 1) {
+      throw new Error('desktop filter backdrop is visible as a bar');
+    }
+    if (errors.length) throw new Error('desktop filter backdrop console error: ' + errors[0]);
+  }, 900);
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('button.listings-filters-toggle').click();
+    if (!(await page.locator('.listings-filter-panel.is-open').count())) throw new Error('phone filter drawer did not open');
+    const backdrop = await page.evaluate(() => {
+      const node = document.querySelector('.listings-filters-backdrop');
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return { display: getComputedStyle(node).display, width: rect.width, height: rect.height };
+    });
+    if (!backdrop || backdrop.display === 'none' || backdrop.width < 380 || backdrop.height < 800) {
+      throw new Error('phone filter backdrop is not a full-screen overlay');
+    }
+    await page.keyboard.press('Escape');
+    if (await page.locator('.listings-filter-panel.is-open').count()) throw new Error('Escape did not close the phone filter drawer');
+    if (errors.length) throw new Error('phone filter drawer console error: ' + errors[0]);
+  }, 844);
+  for (const viewport of [{ width: 390, height: 844 }, { width: 900, height: 1024 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const price = await page.evaluate(() => {
+        const node = document.querySelector('.listing-detail .sold-price');
+        const shell = document.querySelector('.prime-app-shell');
+        if (!node || !shell) return null;
+        const rect = node.getBoundingClientRect();
+        return { text: (node.textContent || '').trim(), top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom };
+      });
+      if (!price) throw new Error('listing price missing at ' + viewport.width + 'x' + viewport.height);
+      if (price.bottom > price.shellBottom + 1) {
+        throw new Error('listing price is clipped above the reserved action bars at ' + viewport.width + 'x' + viewport.height + ': ' + price.text);
+      }
+      if (errors.length) throw new Error('listing price clip console error: ' + errors[0]);
+    }, viewport.height);
+  }
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const submit = await page.evaluate(() => {
+      const node = [...document.querySelectorAll('button')].find(item => /Request showing/.test(item.textContent || ''));
+      const shell = document.querySelector('.prime-app-shell');
+      if (!node || !shell) return null;
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom };
+    });
+    if (!submit) throw new Error('listing showing button missing');
+    if (submit.bottom > submit.shellBottom + 1) throw new Error('listing showing button is clipped above the cookie bar');
+    if (errors.length) throw new Error('listing showing button console error: ' + errors[0]);
+  }, 900);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -2078,8 +2298,7 @@ async function main() {
           if (!banner.present) throw new Error('cookie banner missing at ' + width + 'px');
           if (banner.position !== 'fixed') throw new Error('cookie banner is not pinned at the bottom');
           if (banner.top == null || banner.top < banner.viewport * 0.55) throw new Error('cookie banner is still pushing the top of the page down');
-          if (width >= 769 && banner.height != null && banner.height > 180) throw new Error('cookie banner is taller than a compact card');
-          if (width < 769 && banner.height != null && banner.height > 96) throw new Error('cookie banner is taller than a compact bar');
+          if (banner.height != null && banner.height > 88) throw new Error('cookie banner is taller than a slim bar');
           if (banner.heroTop != null && banner.heroTop > 180) throw new Error('cookie banner is pushing the hero down');
           if (errors.length) throw new Error('cookie banner console error: ' + errors[0]);
         });
@@ -2272,6 +2491,7 @@ async function main() {
       await assertWave9(browser);
       await assertWave10(browser);
       await assertWave11(browser);
+      await assertWave12(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

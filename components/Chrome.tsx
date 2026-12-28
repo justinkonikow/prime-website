@@ -168,6 +168,26 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
   useEffect(() => {
+    if (!open) return;
+    const previousBody = document.body.style.overflow;
+    const previousHtml = document.documentElement.style.overflow;
+    const shell = document.querySelector('.prime-app-shell') as HTMLElement | null;
+    const previousShell = shell?.style.overflow ?? '';
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    if (shell) shell.style.overflow = 'hidden';
+    const first = [...document.querySelectorAll('.nav-links.open a, .nav-links.open button')].find(node => {
+      const el = node as HTMLElement;
+      return el.offsetParent !== null && getComputedStyle(el).display !== 'none';
+    }) as HTMLElement | undefined;
+    first?.focus();
+    return () => {
+      document.body.style.overflow = previousBody;
+      document.documentElement.style.overflow = previousHtml;
+      if (shell) shell.style.overflow = previousShell;
+    };
+  }, [open]);
+  useEffect(() => {
     const media = window.matchMedia('(min-width: 768px)');
     const syncFooter = () => {
       document.querySelectorAll('details.footer-fold').forEach(node => {

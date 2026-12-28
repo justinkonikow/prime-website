@@ -134,6 +134,14 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   viewportRef.current = viewport;
   viewRef.current = view;
   useEffect(() => { setFeedState(feed); }, [feed]);
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFiltersOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [filtersOpen]);
   const savedView = readSavedMapView(initial);
   const placeFilter = Boolean((initial.city && initial.city !== 'All' && initial.city !== 'All Ontario') || initial.q);
   const backQuery = new URLSearchParams();
