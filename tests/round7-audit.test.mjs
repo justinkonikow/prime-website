@@ -30,7 +30,13 @@ test('brand lines and area routes stay on the final addresses', () => {
   }
   assert.deepEqual(hits, []);
   assert.equal(fs.existsSync('app/areas'), false);
-  for (const page of allPages()) assert.equal(lookupRedirect(page.path), null, page.path);
+  for (const page of allPages()) {
+    if (page.path === '/residential/') {
+      assert.equal(lookupRedirect(page.path), '/listings/', page.path);
+      continue;
+    }
+    assert.equal(lookupRedirect(page.path), null, page.path);
+  }
   for (const [from, to] of MOVED_AREA_REDIRECTS) {
     assert.equal(lookupRedirect(from), to);
     assert.equal(lookupRedirect(from + '/'), to);

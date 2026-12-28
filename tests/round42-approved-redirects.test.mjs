@@ -35,13 +35,14 @@ function targetExists(destination) {
   const slug = destination.match(/^\/blog\/([^/]+)\/$/);
   if (slug) return posts.some(post => post.slug === slug[1]);
   if (/^\/new-development\/[^/]+\/$/.test(destination)) return fs.existsSync('app/new-development/[slug]/page.tsx');
+  if (/^\/our-team\/[^/]+\/$/.test(destination)) return fs.existsSync('app/our-team/[slug]/page.tsx');
   return false;
 }
 
-test('the approved map has 181 redirects, 3 gone paths, and 11 keep paths', () => {
-  assert.equal(APPROVED_REDIRECTS.length, 181);
+test('the approved map has 184 redirects, 3 gone paths, and 10 keep paths', () => {
+  assert.equal(APPROVED_REDIRECTS.length, 184);
   assert.equal(GONE_PATHS.length, 3);
-  assert.equal(KEEP_PATHS.length, 11);
+  assert.equal(KEEP_PATHS.length, 10);
   const keys = APPROVED_REDIRECTS.map(row => row.host + ' ' + (barePath(row.source) || row.source));
   assert.equal(new Set(keys).size, keys.length);
 });
@@ -53,7 +54,7 @@ test('every approved redirect lands on its final target in one hop', () => {
     assert.equal(targetExists(destination), true, destination);
     for (const path of variants(row.source)) {
       if (row.host === 'www.primebrokerage.ca') {
-        if (path === '/agents' || path === '/agents/' || /^\/agents\/(justin-konikow|sam-gerofsky|julie-varley|alex-bejenaru|kimberley-depencier|nolan-edmonds|betty-fordyce|lynette-gonyou|kyle-henry|roger-horvath|ryan-mclean|kellan-paniccia|alana-pawlaszyk|rob-james-pelchat|sandra-chenier|adnan-selimovic|nathan-smith|rob-sutherland|trevor-tyson)\/?$/.test(path)) {
+        if (path === '/agents' || path === '/agents/') {
           assert.equal(lookupRedirect(path), null, path);
           continue;
         }
@@ -69,8 +70,8 @@ test('every approved redirect lands on its final target in one hop', () => {
   }
   assert.equal(lookupRedirect('/sitemap/'), '/sitemap.xml');
   assert.equal(lookupRedirect('/property-states/canada/'), '/communities/');
-  assert.equal(lookupRedirect('/agents/justin-konikow'), null);
-  assert.equal(lookupRedirect('/agents/justin-konikow/'), null);
+  assert.equal(lookupRedirect('/agents/justin-konikow'), '/our-team/justin-konikow/');
+  assert.equal(lookupRedirect('/agents/justin-konikow/'), '/our-team/justin-konikow/');
   assert.equal(lookupRedirect('/agents/amanda-pittao/'), '/our-team/');
   assert.equal(lookupRedirect('/'), null);
   assert.equal(lookupRedirect('/blog'), null);

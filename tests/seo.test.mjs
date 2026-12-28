@@ -37,7 +37,7 @@ test('redirects follow the map and leave the test pages off the site', () => {
   const current = rows.filter(row => !row.source_site.includes('idxbroker'));
   assert.equal(current.length, 196);
   for (const omitted of OMITTED_PATHS) assert.equal(lookupRedirect(omitted), null);
-  assert.equal(lookupRedirect('/all-residential'), '/residential/');
+  assert.equal(lookupRedirect('/all-residential'), '/listings/');
   assert.equal(lookupRedirect('/communities/london'), '/london/');
   assert.equal(lookupRedirect('/communities/woodstock'), '/woodstock/');
   assert.equal(lookupRedirect('/listings/10224-lakeview-avenue'), '/grand-bend/waterfront/');

@@ -8,7 +8,6 @@
     "/investing/",
     "/new-development/",
     "/prime-privacy-policy/",
-    "/residential/",
     "/sellers/",
     "/testimonials/"
   ],
@@ -21,97 +20,97 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/adnan-selimovic/",
-      "destination": "/our-team/"
+      "destination": "/our-team/adnan-selimovic/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/alana-pawlaszyk/",
-      "destination": "/our-team/"
+      "destination": "/our-team/alana-pawlaszyk/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/alex-bejenaru/",
-      "destination": "/our-team/"
+      "destination": "/our-team/alex-bejenaru/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/betty-fordyce/",
-      "destination": "/our-team/"
+      "destination": "/our-team/betty-fordyce/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/julie-varley/",
-      "destination": "/our-team/"
+      "destination": "/our-team/julie-varley/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/justin-konikow/",
-      "destination": "/our-team/"
+      "destination": "/our-team/justin-konikow/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/kellan-paniccia/",
-      "destination": "/our-team/"
+      "destination": "/our-team/kellan-paniccia/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/kimberley-depencier/",
-      "destination": "/our-team/"
+      "destination": "/our-team/kimberley-depencier/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/kyle-henry/",
-      "destination": "/our-team/"
+      "destination": "/our-team/kyle-henry/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/lynette-gonyou/",
-      "destination": "/our-team/"
+      "destination": "/our-team/lynette-gonyou/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/nathan-smith/",
-      "destination": "/our-team/"
+      "destination": "/our-team/nathan-smith/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/nolan-edmonds/",
-      "destination": "/our-team/"
+      "destination": "/our-team/nolan-edmonds/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/rob-james-pelchat/",
-      "destination": "/our-team/"
+      "destination": "/our-team/rob-james-pelchat/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/rob-sutherland/",
-      "destination": "/our-team/"
+      "destination": "/our-team/rob-sutherland/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/roger-horvath/",
-      "destination": "/our-team/"
+      "destination": "/our-team/roger-horvath/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/ryan-mclean/",
-      "destination": "/our-team/"
+      "destination": "/our-team/ryan-mclean/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/sam-gerofsky/",
-      "destination": "/our-team/"
+      "destination": "/our-team/sam-gerofsky/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/sandra-chenier/",
-      "destination": "/our-team/"
+      "destination": "/our-team/sandra-chenier/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/agents/trevor-tyson/",
-      "destination": "/our-team/"
+      "destination": "/our-team/trevor-tyson/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -131,7 +130,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/all-residential/",
-      "destination": "/residential/"
+      "destination": "/listings/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -281,7 +280,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/10607-glendon-drive-komoka-ontario-n0l-1r0/",
-      "destination": "/middlesex-county/"
+      "destination": "/komoka/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -296,7 +295,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/3442-silverleaf-chase-london-on/",
-      "destination": "/london/residential/"
+      "destination": "/london/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -306,7 +305,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/42-scottsdale-street-london-on-n6p-1c7/",
-      "destination": "/london/residential/"
+      "destination": "/london/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -326,7 +325,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/61-deer-ridge-lane-huron-bluewater-ontario/",
-      "destination": "/new-development/the-chase-at-deer-ridge-bayfield/"
+      "destination": "/south-huron/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -336,7 +335,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4/",
-      "destination": "/london/residential/"
+      "destination": "/london/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -346,7 +345,7 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/listings/94-mill-pond-crescent-dorchester-ontario-n0l-1g5/",
-      "destination": "/middlesex-county/"
+      "destination": "/dorchester/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -451,17 +450,17 @@
     {
       "host": "www.primebrokerage.ca",
       "source": "/property-types/residential/",
-      "destination": "/residential/"
+      "destination": "/listings/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/property-types/single-family/",
-      "destination": "/residential/"
+      "destination": "/listings/"
     },
     {
       "host": "www.primebrokerage.ca",
       "source": "/property-types/townhouse/",
-      "destination": "/residential/"
+      "destination": "/listings/"
     },
     {
       "host": "www.primebrokerage.ca",
@@ -922,6 +921,21 @@
       "host": "www.primebrokerage.ca",
       "source": "/communities/ailsa-craig/",
       "destination": "/ailsa-craig/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/residential/",
+      "destination": "/listings/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/find-an-agent/",
+      "destination": "/our-team/"
+    },
+    {
+      "host": "www.primebrokerage.ca",
+      "source": "/listings/wasko-lucan-townhomes-kent-villas/4/cm/",
+      "destination": "/new-development/kent-villas-lucan/"
     }
   ]
 }

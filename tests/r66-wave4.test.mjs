@@ -32,7 +32,7 @@ test('Wave 4 templates keep luxury heroes, lead CTAs, and live agent profiles', 
   const blob = (await Promise.all(files.map(file => fs.readFile(file, 'utf8')))).join('\n');
   assert.doesNotMatch(blob, /\u2014|\u2013/);
   assert.doesNotMatch(blob, /Tennessee|Brucefield|Driftwood|Pinetree|HULS/);
-  assert.equal(lookupRedirect('/agents/justin-konikow/'), null);
+  assert.equal(lookupRedirect('/agents/justin-konikow/'), '/our-team/justin-konikow/');
   assert.equal(agentProfile('justin-konikow').name.includes('Justin'), true);
   assert.equal(projectBySlug('landings-port-stanley').status, 'Now Selling');
   const waterfront = await fs.readFile('app/waterfront/page.tsx', 'utf8');

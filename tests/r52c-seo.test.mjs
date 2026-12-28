@@ -25,7 +25,7 @@ test('every subarea page and find an agent are listed in the sitemaps', () => {
   for (const path of CORE) assert.equal(listed.has(path), true, path);
   for (const place of allSubmarkets()) assert.equal(listed.has(place.href), true, place.href);
   assert.equal(allSubmarkets().filter(place => listed.has(place.href)).length, 114);
-  assert.equal(listed.has('/find-an-agent/'), true);
+  assert.equal(listed.has('/find-an-agent/'), false);
 });
 
 test('Long Point guide pages emit breadcrumbs and subarea forms use the specialist label', async () => {

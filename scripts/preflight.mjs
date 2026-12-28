@@ -7,7 +7,7 @@ import { preflightFixturesEnabled } from '../lib/preflight-fixtures.mjs';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PORT = Number(process.env.PREFLIGHT_PORT || 3064);
 const BASE = 'http://localhost:' + PORT;
-const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/sellers/', '/home-valuation/', '/areas/', '/find-an-agent/', '/contact/', '/contact-us/', '/market-insights/', '/our-team/', '/buyers/', '/account/'];
+const ROUTES = ['/', '/listings/', '/buy/', '/sell/', '/sellers/', '/home-valuation/', '/areas/', '/testimonials/', '/contact/', '/contact-us/', '/market-insights/', '/our-team/', '/buyers/', '/account/'];
 const WIDTHS = [390, 900, 1024, 1100, 1280, 1440];
 
 function chromePath() {
@@ -323,11 +323,10 @@ async function assertMapSearch(page, errors, viewport, entry) {
 }
 
 async function assertConsentGeometry(browser) {
-  const routes = ['/sellers/', '/buyers/', '/find-an-agent/', '/contact-us/'];
+  const routes = ['/sellers/', '/buyers/', '/contact-us/'];
   const primary = {
     '/sellers/': 'button[type="submit"]',
     '/buyers/': 'button[type="submit"]',
-    '/find-an-agent/': 'button[type="submit"]',
     '/contact-us/': 'button[type="submit"]',
   };
   for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
@@ -682,7 +681,7 @@ async function assertWave4(browser) {
     ['/new-development/', 'new_development'],
     ['/new-development/landings-port-stanley/', 'new_development_detail'],
     ['/agents/', 'agents'],
-    ['/agents/justin-konikow/', 'agent_justin'],
+    ['/our-team/justin-konikow/', 'agent_justin'],
     ['/communities/', 'communities'],
     ['/communities/london/', 'communities_slug'],
     ['/london/byron/', 'community_section'],
@@ -1394,7 +1393,6 @@ async function assertWave8(browser) {
     ['/account/', 'account'],
     ['/featured-listings/', 'featured'],
     ['/our-team/', 'team'],
-    ['/find-an-agent/', 'referral'],
     ['/market-insights/', 'insights'],
     ['/contact-us/', 'contact'],
   ];
@@ -1488,16 +1486,6 @@ async function assertWave8(browser) {
           if (!portrait) throw new Error('our team portrait is missing');
           if (portrait.ratio < 1.15 || portrait.ratio > 1.4) throw new Error('our team portrait is not framed 4/5');
           if (!/50%\s+15%/.test(portrait.position)) throw new Error('our team portrait crop is not 50% 15%');
-        }
-        if (slug === 'referral') {
-          const referral = await page.evaluate(() => ({
-            hero: Boolean(document.querySelector('.wave4-hero h1')),
-            steps: document.querySelectorAll('.referral-steps li').length,
-            form: Boolean(document.querySelector('#referral-form form, #referral-form .inquiry-form')),
-          }));
-          if (!referral.hero) throw new Error('find an agent is missing the referral hero');
-          if (referral.steps < 3) throw new Error('find an agent is missing the referral steps');
-          if (!referral.form) throw new Error('find an agent inquiry form is missing');
         }
         if (slug === 'insights') {
           const insights = await page.evaluate(() => ({
@@ -2305,17 +2293,10 @@ async function main() {
       }
       await assertConsentGeometry(browser);
       await withPage(browser, 390, async (page, errors) => {
-        await page.goto(BASE + '/find-an-agent/', { waitUntil: 'domcontentloaded' });
+        const response = await page.goto(BASE + '/find-an-agent/', { waitUntil: 'domcontentloaded' });
         await settle(page);
-        const jump = page.locator('a[href="#referral-form"]');
-        if (!(await jump.count()) || !(await jump.first().isVisible())) throw new Error('find-an-agent mobile jump button missing');
-        await jump.first().click();
-        await page.waitForFunction(() => {
-          const form = document.querySelector('#referral-form');
-          return Boolean(form) && form.getBoundingClientRect().top <= 240;
-        }, null, { timeout: 3000 }).catch(() => {});
-        const formTop = await page.locator('#referral-form').evaluate(node => node.getBoundingClientRect().top);
-        if (formTop > 240) throw new Error('partner match button did not bring the referral form into view');
+        if (!response || response.status() >= 400) throw new Error('find-an-agent redirect failed');
+        if (!page.url().includes('/our-team/')) throw new Error('find-an-agent did not permanently land on /our-team/');
         if (errors.length) throw new Error('find-an-agent console error: ' + errors[0]);
       });
       await withPage(browser, 1280, async (page, errors) => {

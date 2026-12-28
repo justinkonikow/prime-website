@@ -36,11 +36,11 @@ test('R52a referral route, nav, homepage photo, and lead source stay wired', asy
   assert.match(buyers, /Moving outside our region\? Tap into the PRIME Partner Referral Network/);
   assert.match(sellers, /Moving outside our region\? Tap into the PRIME Partner Referral Network/);
   assert.match(css, /\.endorsement-logo[\s\S]*min-height: 44px/);
-  assert.equal(lookupRedirect('/find-an-agent/'), null);
-  assert.equal(lookupRedirect('/find-an-agent'), null);
+  assert.equal(lookupRedirect('/find-an-agent/'), '/our-team/');
+  assert.equal(lookupRedirect('/find-an-agent'), '/our-team/');
   assert.equal(sitePaths().includes('/find-an-agent'), true);
-  assert.equal(indexablePaths().includes('/find-an-agent'), true);
-  assert.equal(sitemapEntries('core').includes('/find-an-agent/'), true);
+  assert.equal(indexablePaths().includes('/find-an-agent'), false);
+  assert.equal(sitemapEntries('core').includes('/find-an-agent/'), false);
   assert.doesNotMatch(page + home + buyers + sellers + form, /\u2014|\u2013/);
 
   const lead = validateLead({

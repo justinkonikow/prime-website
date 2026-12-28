@@ -16,7 +16,7 @@ test('internal redirects stay on the request host and listing keys still render'
     assert.equal(rule.destination.includes('primebrokerage.ca'), false, rule.source);
   }
   assert.equal(lookupRedirect('/agents'), null);
-  assert.equal(lookupRedirect('/agents/justin-konikow'), null);
+  assert.equal(lookupRedirect('/agents/justin-konikow'), '/our-team/justin-konikow/');
   assert.equal(lookupRedirect('/agents/amanda-pittao'), '/our-team/');
   assert.equal(lookupRedirect('/communities/exeter'), '/exeter/');
   assert.equal(lookupRedirect('/listings/W1234567'), null);

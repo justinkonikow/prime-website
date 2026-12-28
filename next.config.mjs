@@ -1,5 +1,6 @@
 import { appRedirects } from './lib/seo-catalog.mjs';
 import { APPROVED_REDIRECTS, approvedPathRedirect } from './lib/approved-redirects.mjs';
+import { wave13RedirectRules } from './lib/wave13-redirects.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -23,6 +24,7 @@ const nextConfig = {
         }
       }
     };
+    for (const rule of wave13RedirectRules()) add(rule);
     for (const row of APPROVED_REDIRECTS) {
       const destination = approvedPathRedirect(row.source);
       if (!destination) continue;
