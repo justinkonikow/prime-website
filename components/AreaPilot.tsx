@@ -135,10 +135,15 @@ export function AreaPilot({
   return (
     <>
       {breadcrumb ? <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: area || title, path: sourcePage }], sourcePage)} /> : null}
+      <section className="area-poi-hero" data-poi-hero="true">
+        <img src={image} alt={imageAlt} />
+        <div className="area-poi-hero-copy">
+          <p className="hc-kicker">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="hc-lede">{lede}</p>
+        </div>
+      </section>
       <section className="area-fold">
-        <p className="hc-kicker">{eyebrow}</p>
-        <h1>{title}</h1>
-        <p className="hc-lede">{lede}</p>
         {countPlan.includes('stats') && stats && stats.count != null ? (
           <p className="pilot-stat" data-listing-count="true"><strong>{stats.count.toLocaleString('en-CA')}</strong> {stats.label}</p>
         ) : null}

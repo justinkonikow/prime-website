@@ -341,6 +341,7 @@ function syncPriceMarkers(
       event.stopPropagation();
       onSelect(pin.id);
     });
+    node.addEventListener('mouseenter', () => onSelect(pin.id));
     const marker = new maplibregl.Marker({ element: node, anchor: 'bottom' }).setLngLat([pin.lng, pin.lat]).addTo(map);
     markers.set(pin.id, marker);
   }

@@ -49,10 +49,14 @@ export function SubmarketPage({ path }: { path: string }) {
         <span aria-hidden="true"> / </span>
         <span>{page.name}</span>
       </nav>
-      <div className="eyebrow">{page.marketName}</div>
-      <h1>{page.h1}</h1>
-      <p className="submarket-lede">{page.copy.location}</p>
-      <img className="submarket-hero" src={page.image} alt={page.imageAlt} />
+      <section className="submarket-poi-hero" data-poi-hero="true">
+        <img className="submarket-hero" src={page.image} alt={page.imageAlt} />
+        <div className="submarket-poi-copy">
+          <div className="eyebrow">{page.marketName}</div>
+          <h1>{page.h1}</h1>
+          <p className="submarket-lede">{page.copy.location}</p>
+        </div>
+      </section>
       <PhotoCredit src={page.image} />
       <EditorialGuide
         place={page.name}

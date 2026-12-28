@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 
 const TABS = [
   ['overview', 'Overview'],
-  ['property-details', 'Property Details'],
+  ['property-details', 'Details'],
   ['rooms', 'Rooms'],
-  ['map-neighbourhood', 'Map & Neighbourhood'],
+  ['history', 'History'],
+  ['schools', 'Schools'],
   ['mortgage', 'Mortgage'],
-  ['similar-homes', 'Similar Homes'],
+  ['comparables', 'Comparables'],
+  ['map-neighbourhood', 'Map'],
 ] as const;
 
 export function ListingJumpTabs({ sold = false }: { sold?: boolean }) {

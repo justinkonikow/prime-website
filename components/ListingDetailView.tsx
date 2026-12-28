@@ -39,29 +39,48 @@ export function ListingDetailView({
   const lease = listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease';
   return (
     <main className="page listing-detail" data-listing-detail="true">
-      {back}
-      {photos.length ? (
-        <ListingGallery
-          photos={photos}
-          status={sold ? 'Sold' : lease ? 'For Lease' : 'For Sale'}
-          daysOnMarket={listing.daysOnMarket ?? null}
-          openHouse={Boolean(listing.openHouses && listing.openHouses.length)}
-          mapHref={mapHref}
-        />
-      ) : (
-        <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
-      )}
-      <div className="listing-header-row">
-        <ListingFacts listing={listing} part="header" sold={sold} />
-        <ListingSaveShare listingId={listing.id} address={listing.address || ''} />
+      <div className="listing-stage-media">
+        {back ? <div className="listing-stage-back">{back}</div> : null}
+        {photos.length ? (
+          <ListingGallery
+            photos={photos}
+            status={sold ? 'Sold' : lease ? 'For Lease' : 'For Sale'}
+            daysOnMarket={listing.daysOnMarket ?? null}
+            openHouse={Boolean(listing.openHouses && listing.openHouses.length)}
+            mapHref={mapHref}
+          />
+        ) : (
+          <p className="notice">Photos appear here when the public feed includes them for this listing.</p>
+        )}
+        <div className="listing-header-row">
+          <ListingFacts listing={listing} part="header" sold={sold} />
+          <ListingSaveShare listingId={listing.id} address={listing.address || ''} />
+        </div>
+        <ListingFacts listing={listing} part="specs" sold={sold} />
       </div>
-      <ListingFacts listing={listing} part="specs" sold={sold} />
-      <ListingJumpTabs sold={sold} />
-      <div className="listing-detail-grid">
+      <div className="listing-detail-aside">
+        {sold ? (
+          <aside className="listing-lead-card sold-valuation-card" data-lead-card="true">
+            <h2>Thinking of selling nearby?</h2>
+            <p>Get your free home valuation from the PRIME team.</p>
+            <a className="button" href="/sellers/">Get your free home valuation</a>
+            <p><a href="/our-team/">Meet the team</a></p>
+          </aside>
+        ) : (
+          <ListingActions
+            listingId={listing.id}
+            city={listing.city || ''}
+            address={listing.address || ''}
+            specialist={specialist}
+          />
+        )}
+      </div>
+      <div className="listing-stage-copy">
+        <ListingJumpTabs sold={sold} />
         <div className="listing-detail-main" data-listing-main="true">
           <ListingFacts listing={listing} part="overview" sold={sold} />
           <details className="listing-accordion" open>
-            <summary>Property Details</summary>
+            <summary>Details</summary>
             <ListingFacts listing={listing} part="details" sold={sold} />
           </details>
           <details className="listing-accordion" open>
@@ -69,15 +88,12 @@ export function ListingDetailView({
             <ListingFacts listing={listing} part="rooms" sold={sold} />
           </details>
           <details className="listing-accordion" open>
-            <summary>Map & Neighbourhood</summary>
-            <section id="map-neighbourhood" className="listing-section">
-              <h2>Map & Neighbourhood</h2>
-              {listing.lat != null && listing.lng != null ? (
-                <ListingMap id={listing.id} lat={listing.lat} lng={listing.lng} listOfficeName={listing.listOfficeName} listPrice={sold ? listing.soldPrice : listing.listPrice} />
-              ) : <p>A map pin is not available for this listing.</p>}
-              <p><a href={mapHref}>View in full Map Search</a></p>
-              <p><a href={place.href}>{place.label} homes and area guide</a></p>
-            </section>
+            <summary>History</summary>
+            <ListingFacts listing={listing} part="history" sold={sold} />
+          </details>
+          <details className="listing-accordion" open>
+            <summary>Schools</summary>
+            <ListingFacts listing={listing} part="schools" sold={sold} />
           </details>
           {!sold && !lease && listing.listPrice != null ? (
             <details className="listing-accordion" open>
@@ -87,9 +103,10 @@ export function ListingDetailView({
           ) : null}
           {!sold ? <SoldPrompt area={listing.city || ''} /> : null}
           <details className="listing-accordion" open>
-            <summary>Similar Homes</summary>
-            <section id="similar-homes" className="listing-section" data-similar-homes="true">
-              <h2>Similar Homes</h2>
+            <summary>Comparables</summary>
+            <section id="comparables" className="listing-section" data-similar-homes="true">
+              <h2>Comparables</h2>
+              <p className="sr-only">Similar Homes</p>
               {similar.length ? (
                 <div className="listing-card-grid listing-similar-grid">
                   {similar.map(row => (
@@ -99,24 +116,18 @@ export function ListingDetailView({
               ) : <p>No other listings were returned for this area.</p>}
             </section>
           </details>
+          <details className="listing-accordion" open>
+            <summary>Map</summary>
+            <section id="map-neighbourhood" className="listing-section">
+              <h2>Map</h2>
+              {listing.lat != null && listing.lng != null ? (
+                <ListingMap id={listing.id} lat={listing.lat} lng={listing.lng} listOfficeName={listing.listOfficeName} listPrice={sold ? listing.soldPrice : listing.listPrice} />
+              ) : <p>A map pin is not available for this listing.</p>}
+              <p><a href={mapHref}>View in full Map Search</a></p>
+              <p><a href={place.href}>{place.label} homes and area guide</a></p>
+            </section>
+          </details>
           {notices}
-        </div>
-        <div className="listing-detail-aside">
-          {sold ? (
-            <aside className="listing-lead-card sold-valuation-card" data-lead-card="true">
-              <h2>Thinking of selling nearby?</h2>
-              <p>Get your free home valuation from the PRIME team.</p>
-              <a className="button" href="/sellers/">Get your free home valuation</a>
-              <p><a href="/our-team/">Meet the team</a></p>
-            </aside>
-          ) : (
-            <ListingActions
-              listingId={listing.id}
-              city={listing.city || ''}
-              address={listing.address || ''}
-              specialist={specialist}
-            />
-          )}
         </div>
       </div>
       {!sold ? <ViewGate /> : null}

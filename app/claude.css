@@ -2683,6 +2683,13 @@ main.buyers-hub .buyers-hero-band .hc-search form {
   .area-fold .hc-kicker { display: none; }
   .area-fold h1 { font-size: 1.25rem; line-height: 1.15; margin: 0 0 4px; }
   .area-fold .hc-lede { display: none; }
+  .area-poi-hero { min-height: 112px; }
+  .area-poi-hero-copy { padding: 16px 16px 14px; }
+  .area-poi-hero h1 { font-size: 1.25rem; line-height: 1.15; margin: 0; }
+  .area-poi-hero .hc-kicker,
+  .area-poi-hero .hc-lede { display: none; }
+  .submarket-poi-hero { min-height: 220px; }
+  .submarket-poi-copy { padding: 48px 16px 18px; }
   .area-board .area-type-chip,
   .area-board .listings-sort-inline,
   .area-board .area-more-toggle { display: none !important; }
@@ -3818,4 +3825,243 @@ main.contact-luxury.page { max-width: none; padding: 0 0 48px; }
   .insights-hero-editorial { min-height: 280px; }
   .contact-hero { min-height: 240px; }
 }
+
+/* Wave 9: HouseSigma listing, sold, map, and neighbourhood boards. */
+main.page.listing-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.listing-stage-media { order: 1; min-width: 0; }
+.listing-stage-copy { order: 2; min-width: 0; }
+main.page.listing-detail > .listing-detail-aside { order: 3; min-width: 0; }
+main.page.listing-detail > .view-gate,
+main.page.listing-detail > .listing-mobile-bar { order: 4; }
+.listing-stage-back { margin: 0 0 8px; }
+.listing-detail .listing-card-broker,
+.listing-details .listing-card-broker {
+  display: block;
+  color: #6f7a90;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1100px) {
+  main.page.listing-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    column-gap: 20px;
+    row-gap: 12px;
+    align-items: start;
+    max-width: 1280px;
+  }
+  main.page.listing-detail > .listing-stage-media { grid-column: 1; grid-row: 1; order: 0; }
+  main.page.listing-detail > .listing-detail-aside {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    order: 0;
+    position: sticky;
+    top: 76px;
+    align-self: start;
+  }
+  main.page.listing-detail > .listing-stage-copy { grid-column: 1; grid-row: 2; order: 0; }
+  main.page.listing-detail > .view-gate,
+  main.page.listing-detail > .listing-mobile-bar { grid-column: 1 / -1; order: 0; }
+  .listing-mosaic { min-height: 332px; height: 332px; }
+  .listing-detail-aside .listing-lead-card {
+    max-height: calc(100dvh - 140px);
+    overflow: auto;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(11, 26, 51, 0.1);
+  }
+  .listing-detail-aside .listing-lead-card > p { display: none; }
+  .listing-detail-aside .listing-lead-form .field { margin: 0 0 4px; }
+  .listing-detail-aside .listing-lead-form input,
+  .listing-detail-aside .listing-lead-form select { min-height: 36px; }
+  .listing-detail-aside .listing-lead-form textarea { min-height: 44px; }
+  .listing-detail-aside .day-strip,
+  .listing-detail-aside .time-strip { margin-bottom: 6px; }
+  .listing-detail-aside .day-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .listing-detail-aside .day-strip button { min-height: 32px; padding: 0 4px; font-size: 12px; }
+  .listing-detail-aside .listing-lead-form .field span { font-size: 12px; }
+  .listing-detail-aside .check { margin: 4px 0; }
+  .listing-detail-aside .check span { font-size: 12px; line-height: 1.3; }
+  .listing-detail-aside .listing-lead-form button[type="submit"] {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+  .listing-detail-aside .listing-lead-actions,
+  .listing-detail-aside .specialist-card { display: none; }
+  .listing-spec-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 10px 0 0; }
+  .listing-spec-strip li { padding: 8px; }
+}
+.sold-search-body { padding-top: 20px; }
+.sold-page .wave4-hero { min-height: 340px; }
+.sold-page .wave4-hero-copy { padding: 64px 48px 32px; }
+.sold-page .wave4-hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
+.sold-search-body:has([data-sold-preview="locked"]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 8px 24px;
+  align-items: start;
+}
+.sold-search-body:has([data-sold-preview="locked"]) > .sold-preview { grid-column: 1; grid-row: 1 / span 3; }
+.sold-search-body:has([data-sold-preview="locked"]) > #sold-member-gate { grid-column: 2; grid-row: 1 / span 3; }
+.sold-search-body:has([data-sold-preview="locked"]) > :not(.sold-preview):not(#sold-member-gate) { grid-column: 1 / -1; }
+.sold-preview-head h2 { margin: 4px 0 8px; color: #0B1A33; }
+.sold-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.sold-preview-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 168px;
+  border-radius: 18px;
+  background: #0B1A33;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.1);
+}
+.sold-preview-card img {
+  display: block;
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  filter: blur(7px);
+  transform: scale(1.08);
+}
+.sold-preview-copy {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(11, 26, 51, 0.78);
+  color: #fff;
+}
+.sold-preview-copy span { color: rgba(255, 255, 255, 0.82); font-size: 13px; }
+.sold-price-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  margin-top: 4px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #C5A25D;
+  color: #0B1A33;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+}
+.sold-gate-card {
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(11, 26, 51, 0.08);
+  background: #fff;
+}
+.sold-search-cap { color: #5c6784; }
+@media (max-width: 900px) {
+  .sold-search-body:has([data-sold-preview="locked"]) { grid-template-columns: 1fr; }
+  .sold-search-body:has([data-sold-preview="locked"]) > .sold-preview,
+  .sold-search-body:has([data-sold-preview="locked"]) > #sold-member-gate { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .sold-preview-grid { grid-template-columns: 1fr; }
+  .sold-page .wave4-hero { min-height: 0; }
+  .sold-page .wave4-hero-copy { padding: 28px 20px 18px; }
+  .sold-page .wave4-hero-lede { display: none; }
+  .sold-page .wave4-hero h1 { font-size: 2rem; }
+}
+@media (min-width: 1100px) {
+  .search-split.is-map { grid-template-columns: minmax(0, 58%) minmax(320px, 42%); }
+  .search-split.is-map .search-list { background: #FAF8F5; border: 0; }
+  .listings-browser.is-map .listings-filters { gap: 8px; }
+}
+.map-list-card.is-active .listing-card,
+.area-card.is-active .listing-card,
+.map-list-card.is-active,
+.area-card.is-active {
+  outline: 2px solid #C5A25D;
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+.map-price-pill.is-selected {
+  background: #0B1A33;
+  color: #fff;
+  border-color: #C5A25D;
+  box-shadow: 0 0 0 2px #C5A25D, 0 8px 18px rgba(11, 26, 51, 0.22);
+}
+.maplibregl-ctrl-group button {
+  width: 44px !important;
+  height: 44px !important;
+}
+.area-poi-hero {
+  position: relative;
+  min-height: 168px;
+  overflow: hidden;
+  background: #0B1A33;
+  color: #fff;
+}
+.area-poi-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.area-poi-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 28px 48px 24px;
+  background: linear-gradient(180deg, rgba(11, 26, 51, 0.18), rgba(11, 26, 51, 0.72));
+}
+.area-poi-hero h1 { margin: 4px 0 6px; color: #fff; }
+.area-poi-hero .hc-lede { margin: 0; color: rgba(255, 255, 255, 0.92); max-width: 62ch; }
+.area-poi-hero .hc-kicker { color: #C5A25D; }
+.area-about img,
+.submarket-hero { border-radius: 18px; }
+.submarket-poi-hero {
+  position: relative;
+  min-height: 280px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0B1A33;
+  color: #fff;
+}
+.submarket-poi-hero .submarket-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.submarket-poi-copy {
+  position: relative;
+  z-index: 1;
+  padding: 72px 28px 28px;
+  background: linear-gradient(180deg, rgba(11, 26, 51, 0.12), rgba(11, 26, 51, 0.74));
+}
+.submarket-poi-copy h1,
+.submarket-poi-copy .eyebrow,
+.submarket-poi-copy .submarket-lede { color: #fff; }
+.submarket-page section,
+#submarket-inquiry {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(11, 26, 51, 0.06);
+}
+
 

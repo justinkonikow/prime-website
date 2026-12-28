@@ -9,7 +9,7 @@ import { VowError } from '../../lib/vow-client.mjs';
 import { appendVowAudit, auditDirectory } from '../../lib/vow-audit.mjs';
 import { assertVowRateLimit } from '../../lib/vow-rate-limit.mjs';
 import { VOW_BONA_FIDE_NOTICE, VOW_COPYRIGHT_NOTICE, VOW_NOT_FULL_ACCESS_NOTICE, VOW_RELIABLE_NOTICE } from '../../lib/vow-policy.mjs';
-import { MemberSoldSignIn } from '../../lib/sold-gate.mjs';
+import { MemberSoldSignIn, SoldPreviewGrid } from '../../lib/sold-gate.mjs';
 import { AgentCompPanel } from '../../components/AgentCompPanel';
 import { AGENT_COMP_COOKIE, readAgentCompSession } from '../../lib/agent-comp.mjs';
 import { VowAccountBar } from '../../components/VowAccountBar';
@@ -38,21 +38,24 @@ export default async function SoldPage({ searchParams }: { searchParams: Promise
         image="/images/areas/area-london.jpg"
         imageAlt="Downtown London streetscape photographed by PRIME Media"
         kicker="Members · residential sold data"
-        title="Sold search"
-        lede="Residential sales for signed-in PRIME members. Rentals are excluded. Records without display permission or a listing brokerage are hidden."
-        primaryHref="/account/"
+        title="Sold prices, after you sign in"
+        lede="Compare recent residential sales across Southwestern Ontario. Create a free account to open sold prices, sale dates, and nearby comparisons."
+        primaryHref="/account/?intent=sold"
         primaryLabel="Create a free account"
-        secondaryHref="/contact-us/"
-        secondaryLabel="Talk to PRIME"
+        secondaryHref="#sold-member-gate"
+        secondaryLabel="Sign in"
       />
-      <div className="page">
+      <div className="page sold-search-body">
       <VowAccountBar />
-      <p>One search returns at most 100 listings.</p>
-      <p><a href="/account/">Looking for sold home prices as a buyer or seller? Create a free PRIME account</a></p>
       {session && <VowSessionTouch />}
       {session && <form action="/api/member/logout" method="post"><button type="submit">Sign out {session.name}</button></form>}
-      <AgentCompPanel agent={agent} query={query} />
+      {!session ? <SoldPreviewGrid /> : null}
+      <p><a href="/account/">Looking for sold home prices as a buyer or seller? Create a free PRIME account</a></p>
+      <div id="sold-member-gate">
       {!session ? <MemberSoldSignIn error={query.error} /> : <Results session={session} input={input} query={query} />}
+      </div>
+      <AgentCompPanel agent={agent} query={query} />
+      <p className="sold-search-cap">One search returns at most 100 listings.</p>
       <p className="notice">{VOW_RELIABLE_NOTICE}</p>
       <p className="notice">{VOW_BONA_FIDE_NOTICE}</p>
       <p className="notice">{VOW_NOT_FULL_ACCESS_NOTICE}</p>

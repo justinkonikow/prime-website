@@ -64,6 +64,8 @@ export type ListingFactFields = {
   originalListPrice?: number | null;
   listingContractDate?: string | null;
   rooms?: Array<{ name: string; level: string; dimensions: string; description?: string }>;
+  priceHistory?: Array<{ date: string; event: string; price: number | null }>;
+  schools?: Array<{ name: string; level: string; distance: string }>;
   openHouses?: Array<{ date: string; start: string; end: string; remarks?: string }>;
   delta?: { label: string } | null;
 };
@@ -118,7 +120,7 @@ export function ListingFacts({
   sold = false,
 }: {
   listing: ListingFactFields;
-  part?: 'all' | 'header' | 'details' | 'overview' | 'rooms' | 'specs';
+  part?: 'all' | 'header' | 'details' | 'overview' | 'rooms' | 'specs' | 'history' | 'schools';
   sold?: boolean;
 }) {
   const lease = listing.transactionType === 'For Lease' || listing.transactionType === 'For Sale or Lease';
@@ -257,11 +259,44 @@ export function ListingFacts({
       ) : <p>Room dimensions were not included for this listing.</p>}
     </section>
   );
+  const history = (
+    <section id="history" className="listing-section" data-price-history="true">
+      <h2>History</h2>
+      {listing.priceHistory && listing.priceHistory.length ? (
+        <table className="listing-room-table">
+          <thead><tr><th>Date</th><th>Event</th><th>Price</th></tr></thead>
+          <tbody>
+            {listing.priceHistory.map(row => (
+              <tr key={row.date + row.event}><td>{row.date}</td><td>{row.event}</td><td>{row.price == null ? 'Price on request' : listingMoney(row.price)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p>Price history was not included for this listing.</p>}
+    </section>
+  );
+  const schools = (
+    <section id="schools" className="listing-section" data-schools="true">
+      <h2>Schools</h2>
+      <p>School names below are a starting point. Confirm current boundaries with the local school board before you buy.</p>
+      {listing.schools && listing.schools.length ? (
+        <table className="listing-room-table">
+          <thead><tr><th>School</th><th>Level</th><th>Distance</th></tr></thead>
+          <tbody>
+            {listing.schools.map(row => (
+              <tr key={row.name}><td>{row.name}</td><td>{row.level}</td><td>{row.distance}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p>Nearby schools were not included for this listing.</p>}
+    </section>
+  );
   if (part === 'header') return <article data-listing-card="true" className="listing-facts">{header}</article>;
   if (part === 'specs') return specs;
   if (part === 'overview') return overview;
   if (part === 'details') return <article data-listing-card="true" className="listing-details">{details}</article>;
   if (part === 'rooms') return rooms;
+  if (part === 'history') return history;
+  if (part === 'schools') return schools;
   return (
     <article data-listing-card="true" className="listing-facts">
       {header}

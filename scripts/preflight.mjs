@@ -1551,6 +1551,195 @@ async function assertWave8(browser) {
   }, 900);
 }
 
+async function assertWave9(browser) {
+  const routes = ['/listings/SYNTHLONDON1/', '/sold/', '/listings/?view=map', '/london/byron/'];
+  for (const width of [390, 900, 1440]) {
+    const height = width === 390 ? 844 : 900;
+    for (const route of routes) {
+      await withPage(browser, width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+        if (overflow) throw new Error(route + ' has horizontal overflow at ' + width + 'px');
+        if (errors.length) throw new Error(route + ' at ' + width + 'px console error: ' + errors[0]);
+      }, height);
+    }
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const layout = await page.evaluate(() => {
+      const card = document.querySelector('[data-lead-card="true"]');
+      const mosaic = document.querySelector('.listing-mosaic');
+      const box = card ? card.getBoundingClientRect() : null;
+      const mosaicBox = mosaic ? mosaic.getBoundingClientRect() : null;
+      const ids = ['overview', 'property-details', 'rooms', 'history', 'schools', 'mortgage', 'comparables', 'map-neighbourhood'];
+      return {
+        card: box ? { top: box.top, bottom: box.bottom, left: box.left, right: box.right } : null,
+        mosaicRight: mosaicBox ? mosaicBox.right : 0,
+        missing: ids.filter(id => !document.getElementById(id)),
+        attribution: (document.querySelector('.listing-details .listing-card-broker') || {}).textContent || '',
+        prefix: /Listing brokerage:/i.test(document.body.innerText || ''),
+        fixture: /synthetic fixture/i.test(document.body.innerText || ''),
+      };
+    });
+    if (!layout.card) throw new Error('listing detail inquiry card is missing');
+    if (layout.card.top < 0 || layout.card.bottom > 900 || layout.card.left < 0 || layout.card.right > 1440) {
+      throw new Error('listing detail inquiry card is outside the 1440x900 viewport: ' + JSON.stringify(layout.card));
+    }
+    if (layout.card.left < layout.mosaicRight - 8) throw new Error('listing detail inquiry card is not beside the photo mosaic');
+    if (layout.missing.length) throw new Error('listing detail is missing sections: ' + layout.missing.join(', '));
+    if (!/SYNTHLONDON1, Synthetic Brokerage/.test(layout.attribution)) throw new Error('listing detail attribution is ' + layout.attribution);
+    if (layout.prefix) throw new Error('listing detail still uses the brokerage prefix');
+    if (!layout.fixture) throw new Error('listing detail is not on the synthetic fixture');
+    if (errors.length) throw new Error('listing detail desktop console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const bar = await page.locator('.listing-mobile-bar').innerText();
+    if (!/Book Tour/.test(bar)) throw new Error('listing detail phone is missing the Book Tour bar');
+    const barBox = await page.locator('.listing-mobile-bar').boundingBox();
+    if (!barBox || barBox.height < 44) throw new Error('listing detail Book Tour bar is under 44px');
+    if (errors.length) throw new Error('listing detail phone console error: ' + errors[0]);
+  }, 844);
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 900, height: 900 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/sold/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const sold = await page.evaluate(() => {
+        const preview = document.querySelector('[data-sold-preview="locked"]');
+        const text = preview ? preview.innerText : '';
+        return {
+          preview: Boolean(preview),
+          cards: preview ? preview.querySelectorAll('.sold-preview-card').length : 0,
+          badges: preview ? [...preview.querySelectorAll('.sold-price-badge')].map(node => (node.textContent || '').trim()) : [],
+          price: /\$\s*\d|\d{1,3},\d{3}/.test(text),
+          signIn: Boolean(document.querySelector('[data-sold-gate="member"]')),
+        };
+      });
+      if (!sold.preview || sold.cards < 4) throw new Error('sold search preview grid is missing at ' + viewport.width);
+      if (sold.badges.length < 4 || sold.badges.some(label => label !== 'Sold price locked')) throw new Error('sold search preview badges are wrong at ' + viewport.width);
+      if (sold.price) throw new Error('sold search preview shows a price while signed out at ' + viewport.width);
+      if (!sold.signIn) throw new Error('sold search member sign-in is missing at ' + viewport.width);
+      if (errors.length) throw new Error('sold search console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('.map-price-pill', { timeout: 20000 });
+    await page.locator('.map-list-card').first().hover();
+    await page.waitForTimeout(200);
+    const synced = await page.locator('.map-price-pill.is-selected').count();
+    if (!synced) throw new Error('map search card hover did not select a price pin');
+    const split = await page.evaluate(() => {
+      const map = document.querySelector('[data-map-panel="true"]');
+      const list = document.querySelector('.search-split.is-map .search-list');
+      return {
+        map: map ? map.getBoundingClientRect().width : 0,
+        list: list ? list.getBoundingClientRect().width : 0,
+      };
+    });
+    if (split.list < 280 || split.map < split.list) throw new Error('map search desktop split is off: ' + JSON.stringify(split));
+    if (errors.length) throw new Error('map search desktop console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/map-search/', { waitUntil: 'domcontentloaded' });
+    await page.waitForURL(/view=map/);
+    await settle(page);
+    const controls = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll('.view-toggle button, .listings-filters-toggle, .maplibregl-ctrl-zoom-in, .maplibregl-ctrl-zoom-out')];
+      return nodes.filter(node => {
+        const rect = node.getBoundingClientRect();
+        const style = getComputedStyle(node);
+        return style.display !== 'none' && rect.width > 0 && rect.height > 0;
+      }).map(node => ({ text: (node.getAttribute('aria-label') || node.textContent || '').trim().slice(0, 24), height: node.getBoundingClientRect().height, width: node.getBoundingClientRect().width }));
+    });
+    const short = controls.filter(item => item.height < 44 || item.width < 44);
+    if (!controls.length) throw new Error('map search phone controls are missing');
+    if (short.length) throw new Error('map search phone control under 44px: ' + JSON.stringify(short[0]));
+    await page.locator('.view-toggle button', { hasText: 'List' }).click();
+    await page.waitForSelector('.listings-browser:not(.is-map) .listing-card', { timeout: 8000 });
+    await page.locator('.view-toggle button', { hasText: 'Map' }).click();
+    await page.waitForSelector('.listings-browser.is-map .map-price-pill', { timeout: 15000 });
+    await page.locator('.listings-filters-toggle').click();
+    if (!(await page.locator('.listings-filter-panel.is-open').count())) throw new Error('map search phone filter sheet did not open');
+    await page.locator('.listings-filter-panel.is-open .filter-sheet-close').click();
+    if (await page.locator('.listings-filter-panel.is-open').count()) throw new Error('map search phone filter sheet did not close');
+
+    async function searchFor(query) {
+      const input = page.locator('input[aria-label="Search listings"]');
+      await input.fill(query);
+      await input.press('Enter');
+      await page.waitForLoadState('domcontentloaded');
+      await settle(page);
+    }
+    async function listText() {
+      const listButton = page.locator('.view-toggle button', { hasText: 'List' });
+      if (await listButton.count()) await listButton.click();
+      await page.waitForTimeout(400);
+      return page.locator('main').innerText();
+    }
+    await searchFor('london ontario');
+    if (!/q=london(\+|%20)ontario/i.test(page.url())) throw new Error('london ontario search did not submit');
+    if (!/Synthetic Street|Fixture Avenue|Fixture Byron/.test(await listText())) {
+      throw new Error('map search did not return synthetic London fixtures for london ontario');
+    }
+    await searchFor('London, ON');
+    if (!/Synthetic Street|Fixture Avenue|Fixture Byron/.test(await listText())) {
+      throw new Error('map search did not return synthetic London fixtures for London, ON');
+    }
+    await searchFor('Byron');
+    if (!/Fixture Avenue|Fixture Byron/.test(await listText())) {
+      throw new Error('map search did not return synthetic Byron fixtures');
+    }
+    await searchFor('zzzz-no-match');
+    const empty = await page.locator('main').innerText();
+    if (!/No active listings matched/.test(empty)) throw new Error('map search empty state is missing');
+    await page.locator('a', { hasText: 'Reset all' }).first().click();
+    await page.waitForLoadState('domcontentloaded');
+    await settle(page);
+    if (!/Synthetic Street|Fixture Avenue|Fixture Byron/.test(await listText())) {
+      throw new Error('map search reset did not restore synthetic fixtures');
+    }
+    if (errors.length) throw new Error('map search phone console error: ' + errors[0]);
+  }, 844);
+
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/london/byron/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('[data-board-map="true"] [data-map-ready="true"]', { timeout: 20000 });
+      const byron = await page.evaluate(() => {
+        const hero = document.querySelector('[data-poi-hero="true"] img');
+        const form = document.querySelector('#area-alert');
+        return {
+          src: hero ? hero.getAttribute('src') || '' : '',
+          alt: hero ? hero.getAttribute('alt') || '' : '',
+          map: Boolean(document.querySelector('[data-board-map="true"]')),
+          fixture: /Fixture Avenue|Fixture Byron|Synthetic Brokerage/.test(document.body.innerText || ''),
+          address: /Villagewalk|302-200/.test(form ? form.innerText : ''),
+          guide: Boolean(document.querySelector('[data-area-about="true"], .editorial-guide, .area-about')),
+        };
+      });
+      if (!/poi-byron-springbank/.test(byron.src)) throw new Error('Byron hero is not the Springbank POI photo');
+      if (/house|Brucefield|Driftwood|Pinetree|HULS/i.test(byron.alt)) throw new Error('Byron hero alt text is not a point of interest');
+      if (!byron.map) throw new Error('Byron board map is missing');
+      if (!byron.fixture) throw new Error('Byron board is not showing synthetic fixtures');
+      if (byron.address) throw new Error('Byron lead form includes the London office address');
+      if (!byron.guide) throw new Error('Byron neighbourhood guide is missing');
+      if (errors.length) throw new Error('Byron console error: ' + errors[0]);
+    }, viewport.height);
+  }
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -1875,6 +2064,7 @@ async function main() {
       await assertWave6(browser);
       await assertWave7(browser);
       await assertWave8(browser);
+      await assertWave9(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);
