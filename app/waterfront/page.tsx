@@ -8,6 +8,7 @@ import { SoldNearby } from '../../components/SoldNearby';
 import { AreaFaq } from '../../components/AreaFaq';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { AssetHubBand } from '../../components/AssetHubBand';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
 import { areaFaqs } from '../../lib/area-faqs.mjs';
 import { searchActiveResidential } from '../../lib/active-listings.mjs';
 
@@ -27,9 +28,9 @@ export default async function WaterfrontPage() {
     <PlatformLanding
       image="/images/areas/area-waterfront.jpg"
       imageAlt="Lake Huron shoreline at sunset photographed by PRIME Media"
-      eyebrow="The PRIME platform"
+      eyebrow="Asset class"
       title="Waterfront Homes and Cottages for Sale in Southwestern Ontario"
-      lede="Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point."
+      lede="Waterfront is an asset class. Lake Huron living, from Grand Bend to Bayfield, and Lake Erie at Long Point, priced for shoreline, season, and setting."
       actions={[
         { href: '#area-alert', label: 'Talk with a waterfront specialist' },
         { href: '/home-valuation/?type=waterfront&area=Grand%20Bend%20to%20Bayfield', label: "What's my home worth?", secondary: true },
@@ -38,6 +39,15 @@ export default async function WaterfrontPage() {
       path="/waterfront/"
       crumb="Waterfront"
       heroClassName="is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search waterfront homes and cottages"
+          lede="Filter shoreline listings, then open the map for Grand Bend, Bayfield, Goderich, and Long Point."
+          mapHref="/listings/?view=map&asset=recreational&waterfront=1"
+          hidden={{ asset: 'recreational', waterfront: '1', transaction: 'sale' }}
+          placeholder="Search a shore, town, or MLS..."
+        />
+      )}
       proof="Shoreline homes and cottages, with a specialist who knows the lakes and the communities along them."
       points={[
         { title: 'Better pricing', body: 'Shoreline, season, and setting are priced for the people buying and the people selling, not treated like an ordinary house.' },
@@ -60,7 +70,7 @@ export default async function WaterfrontPage() {
         why={[
           { title: 'For buyers', body: 'Shoreline, access, season, and setbacks are checked before a view stands in for the whole decision.' },
           { title: 'For sellers', body: 'The property is shown from the water and the air, with the setting buyers actually compare.' },
-          { title: 'Local context', body: 'Grand Bend, Bayfield, Goderich, and Long Point are different shores, with different buyer pools.' },
+          { title: 'Asset class, not a town', body: 'Waterfront is a property class. Grand Bend, Bayfield, Goderich, and Long Point are different shores inside that class, not the category itself.' },
         ]}
         specialistHref="/agents/justin-konikow/"
         specialistName="Justin Konikow and Shannon Grogan"

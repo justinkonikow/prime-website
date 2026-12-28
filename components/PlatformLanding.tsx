@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { MobileActionBar } from './MobileActionBar';
+import { PhotoCredit } from './PhotoCredit';
 import { ReviewsBlock } from './ReviewsBlock';
 import { quotesFor } from '../lib/review-quotes.mjs';
 import { JsonLd } from './JsonLd';
@@ -66,6 +67,7 @@ export function PlatformLanding({
           {proof ? <p className="hero-proof">{proof}</p> : null}
         </div>
       </section>
+      <PhotoCredit src={image} />
       {lead ? <div className="platform-lead">{lead}</div> : null}
       <section className="asset-class">
         <div className="asset-class-inner">

@@ -4,6 +4,8 @@ import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { AssetClassBoard } from '../../components/AssetClassBoard';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
+import { AreaBoard } from '../../components/AreaBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,12 +25,21 @@ export default function FarmsPage() {
       lede="Farms are businesses, homes and legacies all at once, and selling or buying one takes more than a real estate licence."
       actions={[
         { href: '#area-alert', label: 'Talk with a farm and land specialist' },
-        { href: '#area-alert', label: 'Talk to a farm specialist', secondary: true },
+        { href: '/home-valuation/?type=farms_land', label: 'Talk to a farm specialist', secondary: true },
       ]}
       valueHref="/home-valuation/?type=farms_land"
       path="/farms/"
       crumb="Farms and land"
       heroClassName="is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search farms and land"
+          lede="Start with acreage, operation, and county, then open the map for current farm and land listings."
+          mapHref="/listings/?view=map&asset=farm"
+          hidden={{ asset: 'farm', transaction: 'sale' }}
+          placeholder="Search a county, road, or MLS..."
+        />
+      )}
       proof="Farms and land are priced from the operation, the ground, and the local market."
       points={[
         { title: 'Better pricing', body: 'Pricing starts from the land, the operation, and the local market, not a generic city average.' },
@@ -55,6 +66,7 @@ export default function FarmsPage() {
         listingHeading="Active farm and land listings"
         specialistBenefit="Farm clients get a specialist who can read the operation, the ground, and the local market together."
       />
+      <AreaBoard board={{ area: 'huron-farms', city: 'Huron East', type: 'land' }} />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s agricultural team includes people who farm. We help you look at the whole operation: soils and drainage, buildings and their condition, access, any leases or quota, and how the property fits your plans. Across Huron, Middlesex, Perth, Oxford, Lambton and beyond, we work with cash-crop operators, livestock farmers, hobby farmers and families passing on the home farm. Tell us what you need, and a PRIME farm specialist will send matching properties or a confidential opinion of value.</p>

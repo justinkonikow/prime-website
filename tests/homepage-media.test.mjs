@@ -13,7 +13,7 @@ const cardImages = [
 
 test('homepage hero and asset cards use the approved PRIME Media photos', async () => {
   const page = await fs.readFile('app/page.tsx', 'utf8');
-  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8');
+  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8') + '\n' + await fs.readFile('lib/hero-slides.mjs', 'utf8');
   const css = await fs.readFile('app/claude.css', 'utf8');
   const source = page + '\n' + slides;
   for (const name of cardImages) {

@@ -73,7 +73,7 @@ test('communities start list includes every published area page', async () => {
   const markets = await fs.readFile('lib/community-markets.mjs', 'utf8');
   assert.match(page, /Major markets/);
   assert.match(page, /Explore by Asset Class/);
-  for (const path of ['/london/', '/grand-bend/', '/huron-county/', '/exeter/', '/sarnia/', '/chatham-kent/', '/london/byron/', '/goderich/waterfront/', '/waterfront/', '/featured-listings/']) {
+  for (const path of ['/london/', '/grand-bend/', '/huron-county/', '/exeter/', '/sarnia/', '/chatham-kent/', '/london/byron/', '/goderich/waterfront/', '/waterfront/', '/luxury/', '/estates/']) {
     assert.match(markets, new RegExp(path.replaceAll('/', '\\/')));
   }
 });

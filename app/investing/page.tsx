@@ -4,6 +4,8 @@ import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { quotesFor } from '../../lib/review-quotes.mjs';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { AssetClassBoard } from '../../components/AssetClassBoard';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
+import { AreaBoard } from '../../components/AreaBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +27,15 @@ export default function InvestingPage() {
       path="/investing/"
       crumb="Investing"
       heroClassName="is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search income property"
+          lede="Filter multi-family and commercial listings, then open the map before you underwrite the next hold."
+          mapHref="/listings/?view=map&asset=commercial"
+          hidden={{ asset: 'commercial', transaction: 'sale' }}
+          placeholder="Search a city, asset, or MLS..."
+        />
+      )}
       proof="Portfolio, cash flow, and off-market opportunities, reviewed with an investment specialist."
       reviewSlot={quotesFor('commercial').length ? 'commercial' : ''}
       points={[
@@ -53,6 +64,7 @@ export default function InvestingPage() {
         listingHeading="Active income listings"
         specialistBenefit="Investors get a specialist who can walk through cash flow, use, and the next portfolio move."
       />
+      <AreaBoard board={{ area: 'london-commercial', city: 'London', type: 'commercial' }} />
       <SpecialistInquiry sourcePage="/investing/" assetClass="commercial" heading="Talk with an investment specialist" showAgreement submitLabel="Send to an investment specialist" extraFields={[{ name: 'asset', label: 'Asset type' }, { name: 'return', label: 'Return or hold plan' }]} />
     </PlatformLanding>
   );

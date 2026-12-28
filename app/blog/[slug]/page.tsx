@@ -46,12 +46,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div>
             <h2>PRIME Real Estate</h2>
             <p>These guides help buyers and sellers prepare the questions that matter, then talk with a specialist about the property in front of them.</p>
-            <p><Link href="/agents/justin-konikow/">Open the specialist profile</Link></p>
+            <p className="blog-quiet-cta">
+              <Link href="/buyers/">Buyer guide</Link>
+              <Link href="/sellers/">Seller guide</Link>
+              <Link href="/agents/justin-konikow/">Open the specialist profile</Link>
+            </p>
           </div>
         </aside>
-        <BlogLeadCapture sourcePage={'/blog/' + post.slug + '/'} />
         <section className="blog-related" aria-labelledby="related-heading">
-          <h2 id="related-heading">Related reading</h2>
+          <h2 id="related-heading">Related guides</h2>
           <div className="blog-hub-grid">
             {related.map(item => {
               const relatedPhoto = blogPhoto(item.slug);
@@ -64,6 +67,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             })}
           </div>
         </section>
+        <BlogLeadCapture sourcePage={'/blog/' + post.slug + '/'} />
       </div>
     </main>
   );

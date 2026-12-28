@@ -5,6 +5,8 @@ import { PlatformLanding } from '../../components/PlatformLanding';
 import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { AssetHubBand } from '../../components/AssetHubBand';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
+import { AreaBoard } from '../../components/AreaBoard';
 import { searchActiveResidential } from '../../lib/active-listings.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -29,12 +31,21 @@ export default async function RecreationalPage() {
       lede="Some properties are for living, and some are for getting away."
       actions={[
         { href: '#area-alert', label: 'Talk with a PRIME specialist' },
-        { href: '#area-alert', label: 'Talk to a waterfront & cottage specialist', secondary: true },
+        { href: '/waterfront/', label: 'Talk to a waterfront & cottage specialist', secondary: true },
       ]}
       valueHref="/home-valuation/?type=recreational&area=Southwestern%20Ontario"
       path="/recreational/"
       crumb="Recreational"
       heroClassName="is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search recreational property"
+          lede="Look for cottages, bush, and acreage, then open the map for access, season, and setting."
+          mapHref="/listings/?view=map&asset=recreational"
+          hidden={{ asset: 'recreational', transaction: 'sale' }}
+          placeholder="Search a lake, town, or MLS..."
+        />
+      )}
       proof="Cottages, bush, and acreage stay with a specialist who knows access, season, and permitted use."
       points={[
         { title: 'Better pricing', body: 'Access, season, and permitted use are part of the price, for the person buying and the person selling.' },
@@ -66,6 +77,7 @@ export default async function RecreationalPage() {
         listings={listings}
         listingHeading="Active recreational listings"
       />
+      <AreaBoard board={{ city: 'Long Point', type: 'waterfront' }} />
       <p className="asset-intro">Recreational property covers seasonal cottages, bush lots and woodlands, trail and hunting land, and rural acreage for weekends and future plans. Each one comes with its own questions: road access in every season, zoning and permitted uses, conservation authority rules, and what you can build. PRIME helps you answer them before you buy, and helps sellers reach buyers looking for exactly this kind of escape. Tell us what you have in mind, and a PRIME specialist will send properties that fit or a free opinion of what yours is worth.</p>
       <p>
         <Link href="/waterfront/">Waterfront</Link>

@@ -1834,6 +1834,117 @@ async function assertWave10(browser) {
   }
 }
 
+async function assertWave11(browser) {
+  const routes = [
+    ['/waterfront/', 'waterfront'],
+    ['/luxury/', 'luxury'],
+    ['/estates/', 'estates'],
+    ['/farms/', 'farms'],
+    ['/commercial/', 'commercial'],
+    ['/new-development/', 'newdev'],
+    ['/recreational/', 'recreational'],
+    ['/investing/', 'investing'],
+    ['/our-team/justin-konikow/', 'agent'],
+    ['/blog/', 'blog'],
+    ['/blog/tips-for-first-time-homebuyers/', 'article'],
+    ['/404-check/', 'notfound'],
+  ];
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 900, height: 900 }, { width: 390, height: 844 }]) {
+    for (const [route, slug] of routes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (slug === 'notfound') {
+          if (!response || response.status() !== 404) throw new Error('404 check did not return 404');
+        } else if (!response || response.status() >= 400) {
+          throw new Error(route + ' returned ' + (response && response.status()));
+        }
+        await settle(page);
+        const state = await page.evaluate((name) => {
+          const h1 = document.querySelector('h1');
+          const h1Box = h1 ? h1.getBoundingClientRect() : null;
+          const form = document.querySelector('form, .inquiry-form, #area-alert, #agent-contact, #vip-access');
+          const cta = [...document.querySelectorAll('a.button, button, .hc-search button, .hc-search input, .asset-hub-search button')].find(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0;
+          });
+          const hero = document.querySelector('.hc-hero-photo, .wave4-hero-photo, .agent-portrait');
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            h1: Boolean(h1Box && h1Box.top < window.innerHeight && h1Box.height > 0),
+            cta: Boolean(cta),
+            address: /Villagewalk|302-200/.test(form ? form.innerText || '' : ''),
+            search: Boolean(document.querySelector('.asset-hub-search input, .hc-search input')),
+            map: Boolean(document.querySelector('[data-board-map="true"], a[href*="view=map"]')),
+            hero: hero ? hero.getAttribute('src') || '' : '',
+            text: document.body.innerText || '',
+            name,
+          };
+        }, slug);
+        if (state.overflow) throw new Error(slug + ' has horizontal overflow at ' + viewport.width + 'px');
+        if (!state.h1) throw new Error(slug + ' is missing a heading above the fold at ' + viewport.width + 'px');
+        if (!state.cta) throw new Error(slug + ' is missing a visible CTA at ' + viewport.width + 'px');
+        if (state.address) throw new Error(slug + ' puts the London office address in a lead form');
+        if (['waterfront', 'luxury', 'estates', 'farms', 'commercial', 'newdev', 'recreational', 'investing'].includes(slug)) {
+          if (!state.search) throw new Error(slug + ' is missing the asset class search entry');
+          if (!state.map) throw new Error(slug + ' is missing the map search preview');
+          if (/Brucefield|Driftwood|Pinetree|HULS/i.test(state.hero)) throw new Error(slug + ' uses a banned photo');
+          if (slug === 'luxury' || slug === 'estates' || slug === 'waterfront') {
+            if (/asset-luxury|asset-residential|sellers-hero/i.test(state.hero)) throw new Error(slug + ' hero uses a house photo');
+            if (!/asset class|property class/i.test(state.text)) throw new Error(slug + ' is not framed as an asset class');
+          }
+        }
+        if (slug === 'agent') {
+          if (!/Book a consultation/.test(state.text)) throw new Error('agent profile is missing the consultation card');
+          if (!/Areas served|London/.test(state.text)) throw new Error('agent profile is missing areas served');
+          if (viewport.width === 390) {
+            const bar = await page.locator('.page-mobile-actions, .context-bar').first().textContent().catch(() => '');
+            if (!/Consult|Book a consultation|Call/i.test(bar || '')) throw new Error('agent profile phone action bar is missing');
+          }
+        }
+        if (slug === 'blog' && !(await page.locator('.blog-chips button').count())) throw new Error('blog hub is missing topic filter pills');
+        if (slug === 'article' && !(await page.locator('.blog-measure').count())) throw new Error('blog article is missing the reading measure');
+        if (slug === 'notfound') {
+          for (const label of ['Map Search', 'Sellers', 'Communities', 'Contact']) {
+            if (!state.text.includes(label)) throw new Error('404 page is missing ' + label);
+          }
+          if (!state.search) throw new Error('404 page is missing the home search bar');
+        }
+        const unexpected = errors.filter(message => !(slug === 'notfound' && /404/.test(message)));
+        if (unexpected.length) throw new Error(slug + ' at ' + viewport.width + 'px console error: ' + unexpected[0]);
+      }, viewport.height);
+    }
+  }
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const visibleCredit = async () => page.evaluate(() => {
+      const credits = [...document.querySelectorAll('.hero-photo-credit')];
+      const shown = credits.find(node => {
+        const style = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        return style.opacity !== '0' && rect.height > 4;
+      });
+      return shown ? (shown.textContent || '') : '';
+    });
+    await page.locator('label.hero-dot-0').click();
+    const homeCredit = await visibleCredit();
+    if (/Ontario Street|Stratford|Wikimedia/i.test(homeCredit)) {
+      throw new Error('homepage photo credit does not match the active slide');
+    }
+    await page.locator('label.hero-dot-3').click();
+    const stratfordCredit = await visibleCredit();
+    if (!/Ontario Street/.test(stratfordCredit)) {
+      throw new Error('homepage photo credit does not match the active slide');
+    }
+    await page.locator('label.hero-dot-0').click();
+    const again = await visibleCredit();
+    if (/Ontario Street|Stratford|Wikimedia/i.test(again)) {
+      throw new Error('homepage photo credit does not match the active slide');
+    }
+    if (errors.length) throw new Error('homepage credit console error: ' + errors[0]);
+  }, 900);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -2160,6 +2271,7 @@ async function main() {
       await assertWave8(browser);
       await assertWave9(browser);
       await assertWave10(browser);
+      await assertWave11(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

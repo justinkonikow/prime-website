@@ -12,7 +12,7 @@ import { EndorsementsShowcase } from '../components/EndorsementsShowcase';
 import { MobileActionBar } from '../components/MobileActionBar';
 import { ListingCard } from '../components/ListingCard';
 import { CredibilityBanner } from '../components/CredibilityBanner';
-import { PhotoCredit } from '../components/PhotoCredit';
+import { HeroPhotoCredits } from '../components/HeroPhotoCredits';
 
 export const dynamic = 'force-dynamic';
 
@@ -101,7 +101,7 @@ export default function HomePage() {
           <HomeSearch status={status} />
         </div>
       </section>
-      <PhotoCredit src="/images/communities/poi-perth-county.jpg" />
+      <HeroPhotoCredits />
       <CredibilityBanner />
       <section className="hero-platform" aria-label="How PRIME works">
         <ul>

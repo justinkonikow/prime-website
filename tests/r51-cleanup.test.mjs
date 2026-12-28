@@ -4,12 +4,13 @@ import fs from 'node:fs/promises';
 
 test('R51 homepage photos stay unique and the property-class line is updated', async () => {
   const page = await fs.readFile('app/page.tsx', 'utf8');
-  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8');
-  const images = [...(page.replace(/<PhotoCredit[\s\S]*?\/>/, '') + '\n' + slides).matchAll(/\/images\/[^"'`\s]+/g)].map(match => match[0]);
+  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8') + '\n' + await fs.readFile('lib/hero-slides.mjs', 'utf8');
+  const images = [...(page.replace(/<HeroPhotoCredits[\s\S]*?\/>/, '') + '\n' + slides).matchAll(/\/images\/[^"'`\s]+/g)].map(match => match[0]);
   assert.ok(images.length >= 12);
   assert.equal(new Set(images).size, images.length);
   assert.match(page, /specialists dedicated to your property class/);
-  assert.match(page, /poi-perth-county\.jpg/);
+  assert.match(page, /HeroPhotoCredits/);
+  assert.match(slides, /poi-perth-county\.jpg/);
   assert.match(slides, /label: 'Byron'/);
   assert.match(slides, /label: 'Stratford'/);
   assert.doesNotMatch(slides, /asset-farms\.jpg|asset-commercial\.jpg/);

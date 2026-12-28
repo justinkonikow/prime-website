@@ -110,7 +110,7 @@ test('community aliases, menu density, and polish copy stay in place', async () 
   const css = await fs.readFile('app/claude.css', 'utf8');
   const marketData = await fs.readFile('lib/community-markets.mjs', 'utf8');
   assert.doesNotMatch(communities, /No two signature cards share a photograph/);
-  assert.match(marketData, /href: '\/featured-listings\/'/);
+  assert.match(marketData, /href: '\/luxury\/'/);
   assert.doesNotMatch(communities + marketData, /name: 'Luxury & Estates',\s*href: '\/sellers\/'/);
   assert.match(home, /asset-residential-resale\.jpg/);
   assert.doesNotMatch(home, /hero-glendon-twilight\.jpg/);

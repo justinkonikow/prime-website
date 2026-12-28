@@ -9,7 +9,7 @@ test('R50 high-impact pages use the corrected heroes, forms, and calls to action
   const landing = await fs.readFile('components/PlatformLanding.tsx', 'utf8');
   const sellers = await fs.readFile('app/sellers/page.tsx', 'utf8');
   const home = await fs.readFile('app/page.tsx', 'utf8');
-  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8');
+  const slides = await fs.readFile('components/HeroSlides.tsx', 'utf8') + '\n' + await fs.readFile('lib/hero-slides.mjs', 'utf8');
   const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
   const commercial = await fs.readFile('app/commercial/page.tsx', 'utf8');
   const farms = await fs.readFile('app/farms/page.tsx', 'utf8');
@@ -62,7 +62,7 @@ test('R50 polish keeps specialist labels, checklist layout, and contact options'
   const investing = await fs.readFile('app/investing/page.tsx', 'utf8');
   const checklist = await fs.readFile('components/ChecklistSections.tsx', 'utf8');
   const contact = await fs.readFile('app/contact-us/page.tsx', 'utf8');
-  const blog = await fs.readFile('app/blog/page.tsx', 'utf8');
+  const blog = await fs.readFile('app/blog/page.tsx', 'utf8') + '\n' + await fs.readFile('components/BlogHub.tsx', 'utf8');
   const insights = await fs.readFile('app/market-insights/page.tsx', 'utf8');
   const landings = await fs.readFile('lib/lead-pages.mjs', 'utf8');
   const about = await fs.readFile('app/about/page.tsx', 'utf8');

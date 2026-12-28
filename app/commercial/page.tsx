@@ -8,6 +8,8 @@ import { humanPathLabel } from '../../lib/path-label.mjs';
 import { commercialAwardSentence } from '../../lib/seller-copy.mjs';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
 import { AssetClassBoard } from '../../components/AssetClassBoard';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
+import { AreaBoard } from '../../components/AreaBoard';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,6 +37,15 @@ export default function CommercialPage() {
       crumb="Commercial"
       reviewSlot="commercial"
       heroClassName="is-commercial is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search commercial property"
+          lede="Filter retail, industrial, office, and multi-family listings, then open the map for the business location."
+          mapHref="/listings/?view=map&asset=commercial"
+          hidden={{ asset: 'commercial', transaction: 'sale' }}
+          placeholder="Search a city, use, or MLS..."
+        />
+      )}
       proof="Commercial work starts with the business, the use, and the numbers behind the building."
       points={[
         { title: 'Better pricing', body: 'The price follows the income, the use, and the location, for owners and for buyers.' },
@@ -63,6 +74,7 @@ export default function CommercialPage() {
         listingId="commercial-listings"
         specialistBenefit="Commercial clients get a specialist who starts with the business, the use, and the site constraints."
       />
+      <AreaBoard board={{ area: 'london-commercial', city: 'London', type: 'commercial' }} />
       <div className="listing-stack">
         <div className="specialist-block">
           <p className="asset-intro">PRIME&apos;s commercial team helps owners, investors and tenants buy, sell and lease industrial, retail, office, multi-family and development property across London and Southwestern Ontario. We look at the intended use, zoning, leases, operating costs and the numbers behind them, then use our platform and in-house media team to reach the right buyers or tenants. {commercialAwardSentence() ? commercialAwardSentence() + ' ' : ''}Tell us about your property or your search, and a PRIME commercial specialist will follow up.</p>

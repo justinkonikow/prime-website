@@ -27,7 +27,8 @@ test('major markets use unique local landmark photos and live submarket links', 
     assert.equal(linked.includes(href), true, href);
   }
   assert.equal(ASSET_CLASSES.some(item => item.name === 'Waterfront' && item.href === '/waterfront/' && item.image === '/images/areas/area-waterfront.jpg'), true);
-  assert.equal(ASSET_CLASSES.some(item => item.name === 'Luxury & Estates' && item.href === '/featured-listings/'), true);
+  assert.equal(ASSET_CLASSES.some(item => item.name === 'Luxury & Estates' && item.href === '/luxury/'), true);
+  assert.equal(ASSET_CLASSES.some(item => item.links?.some(link => link.href === '/estates/')), true);
   assert.equal(ASSET_CLASSES.some(item => item.links?.some(link => link.href === '/vacant-land/')), true);
 });
 

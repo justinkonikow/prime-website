@@ -79,6 +79,7 @@ function shortBarLabel(label: string) {
   if (label === 'Ask PRIME to watch') return 'Watch';
   if (label === "What's my home worth?") return 'Value';
   if (label === 'Talk to a specialist') return 'Talk';
+  if (label === 'Book a consultation') return 'Consult';
   if (label === 'Talk with an investment specialist') return 'Talk';
   if (label === 'Talk with a commercial specialist') return 'Talk';
   if (label === 'Talk with a farm specialist') return 'Talk';
@@ -130,6 +131,12 @@ export function contextBar(pathname: string) {
   }
   if (path.startsWith('/farms')) {
     return { href: '/farms/#area-alert', label: 'Talk with a farm specialist' };
+  }
+  if (path.startsWith('/luxury') || path.startsWith('/estates')) {
+    return { href: path.startsWith('/estates') ? '/estates/#area-alert' : '/luxury/#area-alert', label: 'Talk to a specialist' };
+  }
+  if (path.startsWith('/agents/') || /^\/our-team\/[^/]+/.test(path)) {
+    return { href: '#agent-contact', label: 'Book a consultation' };
   }
   const head = path.split('/').filter(Boolean)[0] || '';
   if (SEARCH_ROUTES.has(head) || (head && !CONTENT_ROUTES.has(head))) {

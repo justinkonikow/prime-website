@@ -4,6 +4,8 @@ import { SpecialistInquiry } from '../../components/SpecialistInquiry';
 import { TITLES } from '../../lib/page-titles.mjs';
 import { PlatformLanding } from '../../components/PlatformLanding';
 import { AssetPresetBar } from '../../components/AssetPresetBar';
+import { AssetHubSearch } from '../../components/AssetHubSearch';
+import { AreaBoard } from '../../components/AreaBoard';
 import { projectCatalog } from '../../lib/wave4.mjs';
 
 export const metadata = pageMeta(
@@ -29,6 +31,15 @@ export default function NewHomesPage() {
       path="/new-development/"
       crumb="New development"
       heroClassName="is-asset-hub"
+      lead={(
+        <AssetHubSearch
+          heading="Search new homes and projects"
+          lede="Start with a city or project, then open the map or request VIP access for current plans and pricing."
+          mapHref="/listings/?view=map&city=London"
+          hidden={{ city: 'London', transaction: 'sale' }}
+          placeholder="Search a project, city, or MLS..."
+        />
+      )}
       proof="VIP access to current floor plans, pricing, and availability, directly from our team."
       points={[
         { title: 'Custom new builds', body: 'Start with how you want to live. Compare design, setting, and timing with a specialist before you commit to a home.' },
@@ -61,6 +72,7 @@ export default function NewHomesPage() {
           ))}
         </div>
       </section>
+      <AreaBoard board={{ city: 'London', type: 'residential' }} />
       <section className="platform-project" id="vip-access">
         <div className="eyebrow">VIP project access</div>
         <h2>Request VIP project access.</h2>

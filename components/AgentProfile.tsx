@@ -4,6 +4,7 @@ import { ReviewsBlock } from './ReviewsBlock';
 import { SpecialistInquiry } from './SpecialistInquiry';
 import { ActiveClassList } from './ActiveClassList';
 import { quotesFor } from '../lib/review-quotes.mjs';
+import { MobileActionBar } from './MobileActionBar';
 
 type Card = {
   id: string;
@@ -42,15 +43,20 @@ export function AgentProfile({
           <p className="eyebrow">{profile.title}</p>
           <h1>{profile.name}</h1>
           <p>{profile.bio || profile.name + ' helps buyers and sellers through PRIME Real Estate Brokerage.'}</p>
+          <p className="agent-areas-label">Areas served</p>
+          <ul className="agent-area-chips" aria-label="Areas served">
+            {profile.areas.map(item => <li key={item}>{item}</li>)}
+          </ul>
           <ul className="agent-benefit-list">
             {profile.benefits.map(item => <li key={item}>{item}</li>)}
           </ul>
         </div>
         <aside className="agent-contact-card" id="agent-contact">
+          <p className="eyebrow">Consultation</p>
           <h2>Talk with PRIME</h2>
           <p>Inquiries go through the brokerage. A specialist follows up by email.</p>
-          <p><a className="button" href="tel:+15194739992">Call 519-473-9992</a></p>
-          <SpecialistInquiry sourcePage={'/agents/' + profile.slug + '/'} assetClass="residential" heading="Send a note" showAgreement submitLabel="Send to PRIME" />
+          <p><a className="button" data-hero-primary="" href="#agent-consult">Book a consultation</a></p>
+          <p><a className="button secondary" href="tel:+15194739992">Call 519-473-9992</a></p>
         </aside>
       </section>
       <section className="agent-profile-meta">
@@ -63,6 +69,9 @@ export function AgentProfile({
           <ul>{profile.areas.map(item => <li key={item}>{item}</li>)}</ul>
         </article>
       </section>
+      <section className="agent-consult" id="agent-consult">
+        <SpecialistInquiry sourcePage={'/agents/' + profile.slug + '/'} assetClass="residential" heading="Book a consultation" showAgreement submitLabel="Send to PRIME" />
+      </section>
       <ActiveClassList listings={listings} heading="Active listings to review with this specialist" />
       <section className="agent-sold-note">
         <h2>Sold context</h2>
@@ -72,6 +81,7 @@ export function AgentProfile({
       {profile.slug === 'justin-konikow' ? <EndorsementsShowcase /> : null}
       <ReviewsBlock quotes={quotesFor('about')} />
       <p className="agent-profile-back"><Link href="/our-team/">See the full PRIME team</Link></p>
+      <MobileActionBar alertsHref="#agent-contact" primaryLabel="Book a consultation" />
     </main>
   );
 }
