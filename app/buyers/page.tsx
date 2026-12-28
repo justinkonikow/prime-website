@@ -27,6 +27,25 @@ export default function BuyersPage() {
       </section>
       <img className="buyers-hero" src="/images/areas/area-london.jpg" alt="Downtown London streetscape photographed by PRIME Media" />
 
+      <section className="buyer-advantage" aria-labelledby="buyer-advantage-heading">
+        <div className="eyebrow">Buyer advantage</div>
+        <h2 id="buyer-advantage-heading">Search first. Negotiate with the full picture.</h2>
+        <div className="buyer-advantage-grid">
+          <article>
+            <h3>Instant search</h3>
+            <p>Open active listings on the list or the map, then narrow by city, price, and property type.</p>
+          </article>
+          <article>
+            <h3>Off-market watch</h3>
+            <p>If the right home is not listed yet, ask PRIME to watch the search and follow up personally.</p>
+          </article>
+          <article>
+            <h3>Negotiation support</h3>
+            <p>A specialist helps you read the property, the competing homes, and the offer questions before you write.</p>
+          </article>
+        </div>
+      </section>
+
       <section className="buyer-roadmap" aria-labelledby="buyer-roadmap-heading">
         <div className="eyebrow">Buyer roadmap</div>
         <h2 id="buyer-roadmap-heading">How a PRIME search works</h2>
@@ -70,6 +89,14 @@ export default function BuyersPage() {
         <Link className="button" href="/contact-us/">Talk through buying power</Link>
       </section>
 
+      <section className="buyer-consult" aria-labelledby="buyer-consult-heading">
+        <div>
+          <div className="eyebrow">Consultation</div>
+          <h2 id="buyer-consult-heading">Talk through the search before you tour.</h2>
+          <p>Bring the cities, the payment, and the homes you have already saved. A PRIME specialist will map the next showings with you.</p>
+        </div>
+        <Link className="button" href="/contact-us/">Book a buyer consultation</Link>
+      </section>
       <p>
         <Link className="button" href="/account/?intent=sold">Create free account</Link>
         {' '}

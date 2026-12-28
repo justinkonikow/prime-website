@@ -4064,4 +4064,177 @@ main.page.listing-detail > .listing-mobile-bar { order: 4; }
   box-shadow: 0 4px 20px rgba(11, 26, 51, 0.06);
 }
 
+/* Wave 10: homepage, sellers, buyers, communities, and about. */
+.hc-hero:not(.platform-hero) h1 { letter-spacing: -0.035em; line-height: 1.02; }
+.hc-hero:not(.platform-hero) .hc-lede { max-width: 38ch; line-height: 1.45; }
+.hc-hero:not(.platform-hero) .hc-search {
+  border: 0;
+  border-top: 3px solid #C5A25D;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(11, 26, 51, 0.28);
+  overflow: hidden;
+}
+.hc-search a[href*="view=map"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #FAF8F5;
+  color: #0B1A33;
+  text-decoration: none;
+  font-weight: 700;
+}
+.hc-search-chips a { min-height: 44px; }
+.start-areas a {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.08);
+}
+.photo-credit { margin: 10px 20px 0; }
+.seller-value-lead { max-width: 760px; }
+.seller-proof-strip article,
+.seller-process-grid li {
+  border-radius: 16px;
+}
+.asset-class .seller-media-showcase h2,
+.seller-media-showcase h2,
+.seller-media-showcase h3,
+.seller-media-showcase p { color: #fff; }
+.seller-process-grid li {
+  background: #FAF8F5;
+  padding: 14px;
+  color: #0B1A33;
+}
+.seller-process-grid h3,
+.seller-process-grid p { color: #0B1A33; }
+.buyer-prep {
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.06);
+}
+.buyer-advantage,
+.buyer-consult,
+.buyer-roadmap,
+.buyer-quick-links {
+  margin: 28px 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.06);
+}
+.buyer-advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.buyer-advantage-grid article,
+.about-benefit-grid article {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.06);
+}
+.buyer-consult {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+}
+.buyers-hero {
+  border-radius: 18px;
+  max-height: 280px;
+  object-fit: cover;
+}
+.buyers-hero-band { border-radius: 0 0 22px 22px; }
+.communities-page .wave4-hero { min-height: 280px; }
+.about-page .wave4-hero { min-height: 320px; }
+.communities-page .wave4-hero-copy { padding: 36px 48px 22px; }
+.about-page .wave4-hero-copy { padding: 48px 48px 28px; }
+.communities-page .wave4-hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.5rem); }
+.communities-page .market-card img,
+.communities-page .asset-explore-card img { height: 220px; max-height: 220px; aspect-ratio: auto; }
+.major-markets,
+.asset-class-explore { margin-top: 16px; }
+.buyer-consult .button { white-space: nowrap; }
+.market-card,
+.asset-explore-card {
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(11, 26, 51, 0.08);
+}
+.market-submarkets a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #FAF8F5;
+  text-decoration: none;
+}
+.asset-class-explore {
+  padding-top: 28px;
+  border-top: 1px solid #e3dfd6;
+}
+.about-page .about-intro { margin-top: 28px; }
+.about-page .about-intro h2 { max-width: 16ch; letter-spacing: -0.03em; }
+.about-benefits { margin: 28px 0; }
+.about-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 20px;
+}
+.about-partner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.recognition-row { gap: 16px; }
+@media (max-width: 900px) {
+  .buyer-advantage-grid,
+  .about-benefit-grid { grid-template-columns: 1fr 1fr; }
+  .buyer-consult { flex-direction: column; align-items: flex-start; }
+  .communities-page .wave4-hero,
+  .about-page .wave4-hero { min-height: 240px; }
+  .communities-page .wave4-hero-copy,
+  .about-page .wave4-hero-copy { padding: 28px 20px 18px; }
+  .communities-page .market-card img,
+  .communities-page .asset-explore-card img { height: 188px; max-height: 188px; aspect-ratio: auto; }
+  .buyers-hero { max-height: 180px; }
+}
+@media (max-width: 640px) {
+  .buyer-advantage-grid,
+  .about-benefit-grid { grid-template-columns: 1fr; }
+  .hc-hero:not(.platform-hero) .hc-lede { max-width: none; }
+  .buyer-advantage,
+  .buyer-consult,
+  .buyer-roadmap,
+  .buyer-quick-links { padding: 18px 16px; margin: 18px 0; }
+  .communities-page .wave4-hero,
+  .about-page .wave4-hero { min-height: 0; }
+  .communities-page .wave4-hero h1,
+  .about-page .wave4-hero h1 { font-size: clamp(1.8rem, 8vw, 2.3rem); }
+  .hc-hero:not(.platform-hero) .hc-hero-content { padding-top: 12px; padding-bottom: 8px; }
+  .hc-hero:not(.platform-hero) .hc-lede { margin-bottom: 10px; }
+  .about-page .wave4-hero-copy { padding-top: 24px; padding-bottom: 16px; }
+  .about-page .about-intro { margin-top: 16px; }
+  .communities-page .wave4-hero-copy { padding-top: 20px; padding-bottom: 14px; }
+  .communities-page .major-markets { margin-top: 12px; }
+  .communities-page .market-card img { height: 112px; max-height: 112px; aspect-ratio: auto; }
+  main.buyers-page.page { padding-bottom: calc(var(--mobile-bar-h, 66px) + 32px); }
+  .platform-hero.is-sellers + .platform-lead .step-progress span,
+  .platform-hero.is-sellers + .platform-lead .step-progress button {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
 

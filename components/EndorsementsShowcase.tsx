@@ -87,7 +87,7 @@ export function EndorsementsShowcase() {
       <div className="endorsements-inner">
         <p className="endorsement-kicker">National endorsements</p>
         <h2 id="endorsements-heading">Recognized by Scott McGillivray and Ryan Serhant</h2>
-        <p className="endorsements-lede">National industry vetting matters for buyers and sellers in Ontario. It shows the brokerage is held to outside standards for pricing, preparation, and advice, so you can judge the team before you hire them.</p>
+        <p className="endorsements-lede">National industry vetting matters for buyers and sellers in Ontario. Outside standards for pricing, preparation, and negotiation help you protect equity, compete for the right home, and judge the brokerage before you hire it.</p>
         <div className="endorsement-grid">
           <EndorsementCard
             kicker="McGillivray Trusted Agent"

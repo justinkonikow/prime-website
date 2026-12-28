@@ -1740,6 +1740,100 @@ async function assertWave9(browser) {
   }
 }
 
+async function assertWave10(browser) {
+  const routes = [
+    ['/', 'home'],
+    ['/sellers/', 'sellers'],
+    ['/buyers/', 'buyers'],
+    ['/communities/', 'communities'],
+    ['/about/', 'about'],
+  ];
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 900, height: 900 }, { width: 390, height: 844 }]) {
+    for (const [route, slug] of routes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        const state = await page.evaluate((name) => {
+          const h1 = document.querySelector('h1');
+          const h1Box = h1 ? h1.getBoundingClientRect() : null;
+          const form = document.querySelector('form, .valuation-form, #seller-value, .buyers-hero-band');
+          const markets = [...document.querySelectorAll('.major-markets .market-card strong')].map(node => (node.textContent || '').trim());
+          const assets = [...document.querySelectorAll('.asset-class-explore .market-copy strong')].map(node => (node.textContent || '').trim());
+          const marketImages = [...document.querySelectorAll('.major-markets img')].map(node => node.getAttribute('src') || '');
+          const cta = [...document.querySelectorAll('a.button, button, .hc-search button, .hc-search input')].find(node => {
+            const rect = node.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && rect.top < window.innerHeight && rect.bottom > 0;
+          });
+          return {
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            h1: Boolean(h1Box && h1Box.top < window.innerHeight && h1Box.height > 0),
+            cta: Boolean(cta),
+            address: /Villagewalk|302-200/.test(form ? form.innerText || '' : ''),
+            search: Boolean(document.querySelector('.hc-search input, input[aria-label="Search listings"], input[name="q"]')),
+            markets,
+            assets,
+            marketImages,
+            outcome: /protect equity|buyer|seller|client/i.test(document.body.innerText || ''),
+            name,
+          };
+        }, slug);
+        if (state.overflow) throw new Error(slug + ' has horizontal overflow at ' + viewport.width + 'px');
+        if (!state.h1) throw new Error(slug + ' is missing a heading above the fold at ' + viewport.width + 'px');
+        if (!state.cta) throw new Error(slug + ' is missing a visible CTA at ' + viewport.width + 'px');
+        if (state.address) throw new Error(slug + ' puts the London office address in a lead form');
+        if ((slug === 'home' || slug === 'buyers') && !state.search) throw new Error(slug + ' is missing the search entry');
+        if (slug === 'communities') {
+          for (const market of ['London & Middlesex', 'Elgin County', 'Oxford County', 'Perth County', 'Sarnia', 'South Huron', 'Lambton Shores']) {
+            if (!state.markets.includes(market)) throw new Error('communities hub is missing ' + market);
+          }
+          if (state.markets.some(name => /Waterfront|Luxury|Estates/.test(name))) throw new Error('communities hub treats an asset class as a geographic market');
+          if (!state.assets.includes('Waterfront') || !state.assets.includes('Luxury & Estates')) throw new Error('communities hub is missing the asset class section');
+          if (state.marketImages.some(src => /sellers-hero|asset-luxury|asset-residential|Brucefield|Driftwood|Pinetree|HULS/i.test(src))) {
+            throw new Error('communities hub uses a house photo on a market card');
+          }
+          const fold = await page.evaluate(() => {
+            const name = document.querySelector('.major-markets .market-copy strong');
+            const note = document.querySelector('.major-markets .market-copy span');
+            const bar = document.querySelector('.context-bar');
+            const nameBox = name ? name.getBoundingClientRect() : null;
+            const noteBox = note ? note.getBoundingClientRect() : null;
+            const barVisible = bar && getComputedStyle(bar).display !== 'none';
+            const barBox = barVisible ? bar.getBoundingClientRect() : null;
+            return {
+              nameVisible: Boolean(nameBox && nameBox.height > 0 && nameBox.top < window.innerHeight && nameBox.bottom <= window.innerHeight),
+              noteClear: !barBox || !noteBox || noteBox.bottom <= barBox.top - 2,
+            };
+          });
+          if (!fold.nameVisible) throw new Error('communities first market name is below the fold at ' + viewport.width + 'px');
+          if (viewport.width === 390 && !fold.noteClear) throw new Error('communities first market note sits under the phone action bar');
+        }
+        if (slug === 'about' && !/Partner Referral Network|partner/i.test(await page.locator('main').innerText())) {
+          throw new Error('about page is missing the partner referral capability');
+        }
+        if (slug === 'sellers') {
+          const contrast = await page.evaluate(() => {
+            const heading = document.querySelector('#seller-media-heading');
+            const step = document.querySelector('.seller-process-grid h3');
+            const rgb = node => node ? getComputedStyle(node).color : '';
+            return {
+              heading: heading ? heading.textContent || '' : '',
+              headingColor: rgb(heading),
+              step: step ? step.textContent || '' : '',
+              stepColor: rgb(step),
+            };
+          });
+          if (!/A launch built to be seen/.test(contrast.heading)) throw new Error('sellers media heading is missing');
+          if (contrast.headingColor === 'rgb(16, 23, 63)') throw new Error('sellers media heading is not visible on the navy launch panel');
+          if (!contrast.step) throw new Error('sellers process step title is missing');
+          if (contrast.stepColor === 'rgb(255, 255, 255)') throw new Error('sellers process step title is white on a light card');
+        }
+        if (errors.length) throw new Error(slug + ' at ' + viewport.width + 'px console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -2065,6 +2159,7 @@ async function main() {
       await assertWave7(browser);
       await assertWave8(browser);
       await assertWave9(browser);
+      await assertWave10(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

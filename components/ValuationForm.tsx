@@ -364,11 +364,11 @@ export function ValuationForm({
       ) : null}
       <div className={typePicker === 'select' ? 'step-progress' : 'step-progress valuation-step-pills'} aria-label={'Step ' + step + ' of 2'}>
         {step === 2 ? (
-          <button type="button" className="is-done" onClick={goBack}>1. About the property</button>
+          <button type="button" className="is-done" onClick={goBack}>1. The property</button>
         ) : (
-          <span className="is-current">1. About the property</span>
+          <span className="is-current">1. The property</span>
         )}
-        <span className={step === 2 ? 'is-current' : ''}>2. Where should we send it?</span>
+        <span className={step === 2 ? 'is-current' : ''}>2. Where to send it</span>
       </div>
       {step === 1 ? (
         <form className="inquiry-form" onSubmit={remember}>

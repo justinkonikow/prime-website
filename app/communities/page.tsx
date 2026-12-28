@@ -20,7 +20,7 @@ export default function CommunitiesPage() {
         imageAlt="Downtown London streetscape photographed by PRIME Media"
         kicker="Southwestern Ontario"
         title="Communities across the region."
-        lede="Start with a major market, then open a town or county for local notes and a PRIME specialist."
+        lede="Start with London and Middlesex, Elgin, Oxford, Perth, Sarnia, South Huron, and Lambton Shores, then open a town for local notes."
         primaryHref="#major-markets-heading"
         primaryLabel="Browse major markets"
         secondaryHref="/contact-us/"

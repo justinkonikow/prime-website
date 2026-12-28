@@ -19,7 +19,7 @@ export default function SellersPage() {
       imageAlt="Architectural home photographed by PRIME Media"
       eyebrow="The PRIME platform"
       title="Sell Your Home in Southwestern Ontario"
-      lede="PRIME prices, presents, and negotiates the sale with a specialist who stays with you through closing."
+      lede="Find out what your home is worth, then see the pricing, media, and negotiation plan that puts it in front of the right buyers."
       actions={[
         { href: '#seller-value', label: "What's my home worth?" },
         { href: 'tel:' + WEBSITE_PHONE_TEL, label: 'Call ' + WEBSITE_PHONE_DISPLAY, secondary: true },
@@ -29,7 +29,7 @@ export default function SellersPage() {
       crumb="Sellers"
       reviewSlot="sellers"
       heroClassName="is-sellers"
-      proof="In-house media, pricing built from the property, and a specialist who stays with you through closing."
+      proof="In-house film and photography, pricing built from the property, and distribution aimed at the buyers for that home."
       lead={(
         <section id="seller-value" className="seller-value-lead">
           <p className="seller-coverage">Serving sellers across London, Middlesex, Elgin, Oxford, Perth, Huron, Lambton Shores, and Southwestern Ontario.</p>
