@@ -213,6 +213,7 @@ test('the empty area line appears only when the same count is zero', () => {
     initial: { available: true, capped: false, count: 0, listings: [], hasCoordinates: false },
   }));
   assert.match(empty, /Nothing is listed in this search right now/);
+  assert.match(empty, /data-map-panel/);
   assert.doesNotMatch(empty, /data-listing-count/);
 });
 

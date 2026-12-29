@@ -35,11 +35,6 @@ export function AccountDesk({
 
   useEffect(() => {
     if (preview) return;
-    void recordTerms();
-  }, [preview]);
-
-  useEffect(() => {
-    if (preview) return;
     const hash = window.location.hash.replace(/^#/, '');
     const verify = hash.startsWith('verify=') ? decodeURIComponent(hash.slice('verify='.length)) : '';
     const magic = hash.startsWith('magic=') ? decodeURIComponent(hash.slice('magic='.length)) : '';

@@ -7,6 +7,8 @@ import { listingTypeLabel } from '../lib/listing-type.mjs';
 import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs';
 import { cardMatchesExtraFilters, soldSearchHref } from '../lib/listing-filters.mjs';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { listingCountCopy } from '../lib/area-count-line.mjs';
+import { resolveListingCoordinates } from '../lib/ontario-coordinates.mjs';
 import { MapCanvas, type MapBounds } from './MapCanvas';
 import { ListingCard, SaveHeart, type ListingCardData } from './ListingCard';
 import { BATH_OPTIONS, BED_OPTIONS, FilterChoice, FilterSheetHead } from './FilterChoice';
@@ -147,9 +149,15 @@ export function AreaBoard({
     if (sort === 'sqft') return (right.buildingAreaTotal ?? Number.NEGATIVE_INFINITY) - (left.buildingAreaTotal ?? Number.NEGATIVE_INFINITY);
     return 0;
   });
-  const reported = !payload ? null : Number.isInteger(payload.count) ? payload.count : listings.length;
+  const clientFiltered = Boolean(query.trim() || minPrice || maxPrice || beds || baths || subtype || dom || minSqft || parking || basement || openHouses);
+  const reported = !payload ? null : clientFiltered ? listings.length : Number.isInteger(payload.count) ? payload.count : listings.length;
   const inView = listingsInView(listings, bounds);
   const pins = mapPins(listings);
+  const placePoint = resolveListingCoordinates({
+    City: board.city || board.community || '',
+    CityRegion: board.community || board.city || '',
+  }, { precise: false });
+  const placeView = pins.length ? null : { lng: placePoint.lng, lat: placePoint.lat, zoom: 12 };
   const visible = inView.slice(0, shown);
   const disclaimer = BOARD_CATALOG.trreb_idx.disclaimer;
   const watchName = board.community || board.city || '';
@@ -201,7 +209,7 @@ export function AreaBoard({
   return (
     <div className="area-board" data-area-grid="true" data-board-map="true">
       {payload && countLabel && reported != null && reported > 0 && payload.available && !payload.capped ? (
-        <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {countLabel}</p>
+        <p className="pilot-stat" data-listing-count="true"><strong>{reported.toLocaleString('en-CA')}</strong> {listingCountCopy(reported, countLabel)}</p>
       ) : null}
       {board.area === 'huron-county' ? (
         <nav className="county-chips" aria-label="Huron County communities">
@@ -370,31 +378,35 @@ export function AreaBoard({
             <div className="area-card area-skeleton" />
             <div className="area-card area-skeleton" />
           </div>
-        ) : null}
-        {payload && reported === 0 ? (
-          <div className="county-empty">
-            <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p>
-            <p>Ask PRIME to watch this area, or open the full map search.</p>
-            <p><a className="btn btn--primary" href="/listings/?view=map">Open map search</a></p>
-          </div>
-        ) : null}
-        {listings.length ? (
-          <div className={view === 'map' ? 'search-split is-map' : 'search-split is-list'}>
+        ) : (
+          <div className={(view === 'map' ? 'search-split is-map' : 'search-split is-list') + (listings.length ? '' : ' is-empty')}>
             <div className="search-list">
-              <div className="listing-card-grid area-cards">
-                {visible.map((card, index) => (
-                  <div
-                    className={selected === card.id ? 'area-card is-active' : 'area-card'}
-                    key={card.id}
-                    onMouseEnter={() => { if (view === 'map') setSelected(card.id); }}
-                  >
-                    <ListingCard listing={card} href={'/listings/' + card.id + '/'} eager={index < 6} />
+              {reported === 0 || (clientFiltered && listings.length === 0) ? (
+                <div className="county-empty" role="status">
+                  <p className="pilot-empty">{payload.available ? 'Nothing is listed in this search right now.' : 'Listings are not available in this search right now.'}</p>
+                  <p>Ask PRIME to watch this area, or open the full map search.</p>
+                  {clientFiltered ? <p><button type="button" className="btn btn--secondary" onClick={resetFilters}>Reset all</button></p> : null}
+                  <p><a className="btn btn--primary" href="/listings/?view=map">Open map search</a></p>
+                </div>
+              ) : null}
+              {listings.length ? (
+                <>
+                  <div className="listing-card-grid area-cards">
+                    {visible.map((card, index) => (
+                      <div
+                        className={selected === card.id ? 'area-card is-active' : 'area-card'}
+                        key={card.id}
+                        onMouseEnter={() => { if (view === 'map') setSelected(card.id); }}
+                      >
+                        <ListingCard listing={card} href={'/listings/' + card.id + '/'} eager={index < 6} />
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-              {shown < inView.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
-              {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
-              <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>
+                  {shown < inView.length ? <button type="button" className="button secondary" onClick={() => setShown(value => value + PAGE)}>Show more</button> : null}
+                  {payload?.capped ? <p className="pilot-note">A selection of current listings.</p> : null}
+                  <p className="area-attribution">Listing information is courtesy of the listing brokerage. The information is deemed reliable but is not guaranteed.</p>
+                </>
+              ) : null}
             </div>
             <aside className="search-map" data-map-panel="true">
               <MapCanvas
@@ -403,6 +415,7 @@ export function AreaBoard({
                 onSelect={setSelected}
                 fitToken={fitToken}
                 fitPinsOnLoad
+                initialView={placeView}
                 visible={view === 'map'}
                 selectedId={selected || null}
               />
@@ -437,7 +450,7 @@ export function AreaBoard({
               <button type="button" onClick={() => { setBounds(null); setFitToken(value => value + 1); }}>Show the whole area</button>
             </aside>
           </div>
-        ) : null}
+        )}
       </div>
       <p className="area-board-links">
         <a className="btn btn--secondary" href={mapSearchHref(board)}>Open in Full Map Search</a>

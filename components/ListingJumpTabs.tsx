@@ -2,6 +2,16 @@
 
 import { useEffect, useState } from 'react';
 
+function revealJumpTab(link: HTMLElement) {
+  const nav = link.closest('.listing-jump-tabs');
+  if (!(nav instanceof HTMLElement)) return;
+  const navBox = nav.getBoundingClientRect();
+  const linkBox = link.getBoundingClientRect();
+  const pad = 12;
+  if (linkBox.left < navBox.left + pad) nav.scrollLeft -= navBox.left + pad - linkBox.left;
+  else if (linkBox.right > navBox.right - pad) nav.scrollLeft += linkBox.right - (navBox.right - pad);
+}
+
 const TABS = [
   ['overview', 'Overview'],
   ['property-details', 'Details'],
@@ -24,7 +34,7 @@ export function ListingJumpTabs({ sold = false }: { sold?: boolean }) {
       if (visible?.target?.id) {
         setActive(visible.target.id);
         const link = document.querySelector('.listing-jump-tabs a[href="#' + visible.target.id + '"]');
-        if (link instanceof HTMLElement) link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+        if (link instanceof HTMLElement) revealJumpTab(link);
       }
     }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.15, 0.4] });
     nodes.forEach(node => observer.observe(node));
@@ -49,11 +59,19 @@ export function ListingJumpTabs({ sold = false }: { sold?: boolean }) {
             const header = document.querySelector('.site-chrome');
             if (heading instanceof HTMLElement) {
               const offset = (header?.getBoundingClientRect().height || 64) + (tabs?.getBoundingClientRect().height || 56) + 10;
-              const top = heading.getBoundingClientRect().top + window.scrollY - offset;
-              window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+              const shell = document.querySelector('.prime-app-shell');
+              if (shell instanceof HTMLElement) {
+                const top = heading.getBoundingClientRect().top - shell.getBoundingClientRect().top + shell.scrollTop - offset;
+                shell.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+              } else {
+                const top = heading.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+              }
             }
             history.replaceState(null, '', '#' + id);
             setActive(id);
+            const activeLink = document.querySelector('.listing-jump-tabs a[href="#' + id + '"]');
+            if (activeLink instanceof HTMLElement) revealJumpTab(activeLink);
           }}
         >
           {label}

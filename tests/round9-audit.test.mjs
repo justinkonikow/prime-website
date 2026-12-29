@@ -29,6 +29,7 @@ test('the active listing count renders once above the grid', () => {
   assert.match(html, /<strong>8<\/strong> active listings in Byron\./);
   assert.ok(html.indexOf('pilot-stat') < html.indexOf('pilot-listings'));
   assert.equal(renderToStaticMarkup(createElement(AreaCountLine, { count: 0, label: 'active listings in Byron.' })), '');
+  assert.match(renderToStaticMarkup(createElement(AreaCountLine, { count: 1, label: 'active listings in Komoka.' })), /<strong>1<\/strong> active listing in Komoka\./);
 });
 
 test('area pages keep a single count source above the listing grid', async () => {

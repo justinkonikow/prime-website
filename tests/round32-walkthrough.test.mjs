@@ -48,13 +48,15 @@ test('a town name search returns the matching active fixture', async () => {
   assert.match(filter, /CityRegion eq 'Grand Bend'/);
   assert.match(filter, /City eq 'Lambton Shores'/);
   assert.doesNotMatch(filter, /City eq 'Grand Bend'/);
-  assert.match(named, /City eq 'Lambton Shores'/);
+  assert.match(named, /CityRegion eq 'Grand Bend'/);
   assert.match(named, /contains\(UnparsedAddress,'Grand Bend'\)/);
   assert.doesNotMatch(named, /City eq 'London'/);
+  assert.doesNotMatch(named, /City eq 'Lambton Shores'/);
   const result = await searchActiveResidential({ q: 'Grand Bend' }, {
     env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([
-      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', CityRegion: 'Grand Bend', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'FRANKS1', City: 'Lambton Shores', CityRegion: 'Port Franks', UnparsedAddress: '4 Fixture Shore' }),
       listing({ ListingKey: 'LONDON1', City: 'London', CityRegion: 'Byron' }),
     ]),
     now: NOW,
@@ -63,7 +65,8 @@ test('a town name search returns the matching active fixture', async () => {
   const fromCity = await searchActiveResidential({ city: 'Grand Bend' }, {
     env: { AMPRE_IDX_TOKEN: 'idx-token' },
     fetchImpl: feed([
-      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'BEND1', City: 'Lambton Shores', CityRegion: 'Grand Bend', UnparsedAddress: '9 Fixture Lane' }),
+      listing({ ListingKey: 'FRANKS1', City: 'Lambton Shores', CityRegion: 'Port Franks', UnparsedAddress: '4 Fixture Shore' }),
       listing({ ListingKey: 'LONDON1', City: 'London' }),
     ]),
     now: NOW,

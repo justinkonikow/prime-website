@@ -7,6 +7,7 @@ import { NeighbourhoodVideos } from './NeighbourhoodVideos';
 import { breadcrumbJsonLd } from '../lib/structured-data.mjs';
 import { submarketPage } from '../lib/submarkets.mjs';
 import { EditorialGuide } from './EditorialGuide';
+import { AreaBoard } from './AreaBoard';
 
 const SITE = 'https://www.primebrokerage.ca';
 
@@ -58,6 +59,14 @@ export function SubmarketPage({ path }: { path: string }) {
         </div>
       </section>
       <PhotoCredit src={page.image} />
+      <p className="submarket-search-links">
+        <Link className="button" href={page.listingsHref}>Search listings in {page.name}</Link>
+        <Link href={page.listingsHref + '&view=map'}>Map Search</Link>
+      </p>
+      <AreaBoard
+        board={{ city: page.searchCity, community: page.name }}
+        countLabel={'active listings in ' + page.name + '.'}
+      />
       <EditorialGuide
         place={page.name}
         lifestyle={page.copy.lifestyle}

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { preflightFixturesEnabled } from '../lib/preflight-fixtures.mjs';
+import { newSubmarketPaths } from '../lib/submarkets.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PORT = Number(process.env.PREFLIGHT_PORT || 3064);
@@ -48,6 +49,9 @@ async function withPage(browser, width, fn, height) {
   page.on('pageerror', error => errors.push(String(error && error.message || error)));
   page.on('console', message => {
     if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('response', response => {
+    if (response.status() === 429) errors.push('429 ' + response.url());
   });
   await page.addInitScript(() => {
     window.__primeCsp = [];
@@ -779,6 +783,14 @@ async function assertAreaMap(browser) {
         const map = canvas && canvas.__primeMap;
         return Boolean(map && map.loaded() && map.areTilesLoaded());
       }, null, { timeout: 15000 });
+      const mapBox = await page.evaluate(() => {
+        const panel = document.querySelector('[data-board-map="true"] .search-map');
+        const rect = panel ? panel.getBoundingClientRect() : null;
+        return { height: rect ? rect.height : 0, viewport: window.innerHeight };
+      });
+      if (mapBox.height < 180 || mapBox.height > mapBox.viewport) {
+        throw new Error('london area map height is unusable at ' + viewport.width + 'px: ' + Math.round(mapBox.height));
+      }
       await page.evaluate(() => {
         const shell = document.querySelector('.prime-app-shell');
         if (shell && shell.scrollHeight > shell.clientHeight + 1) shell.scrollTo(0, 0);
@@ -1217,14 +1229,20 @@ async function assertWave6(browser) {
     await settle(page);
     const tabs = await page.evaluate(() => {
       const nav = document.querySelector('.listing-jump-tabs');
-      const links = nav ? [...nav.querySelectorAll('a')] : [];
-      const tops = links.map(link => link.getBoundingClientRect().top);
-      return {
-        wrap: tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 4,
-        nowrap: nav ? getComputedStyle(nav).whiteSpace === 'nowrap' || getComputedStyle(nav).flexWrap === 'nowrap' : false,
-      };
+      if (!nav) return { missing: true, clipped: [] };
+      const navBox = nav.getBoundingClientRect();
+      const clipped = [...nav.querySelectorAll('a')].flatMap(link => {
+        const rect = link.getBoundingClientRect();
+        const visible = Math.min(rect.right, navBox.right, window.innerWidth) - Math.max(rect.left, navBox.left, 0);
+        if (rect.width < 2 || visible < rect.width - 1 || rect.left < -1 || rect.right > window.innerWidth + 1) {
+          return [(link.textContent || '').trim()];
+        }
+        return [];
+      });
+      return { missing: false, clipped };
     });
-    if (tabs.wrap || !tabs.nowrap) throw new Error('r68 listing jump tabs wrapped');
+    if (tabs.missing) throw new Error('r68 listing jump tabs are missing');
+    if (tabs.clipped.length) throw new Error('r68 listing jump tab label is clipped: ' + tabs.clipped.join(', '));
     await page.locator('.listing-jump-tabs a', { hasText: 'Mortgage' }).click();
     await page.waitForTimeout(300);
     const clipped = await page.evaluate(() => {
@@ -2153,6 +2171,1891 @@ async function assertWave12(browser) {
   }, 900);
 }
 
+function parseRgb(value) {
+  const match = String(value || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?/);
+  if (!match) return null;
+  if (match[4] != null && Number(match[4]) === 0) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function contrastRatio(fg, bg) {
+  const lum = rgb => {
+    const channels = rgb.map(value => {
+      const channel = value / 255;
+      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const lighter = Math.max(lum(fg), lum(bg));
+  const darker = Math.min(lum(fg), lum(bg));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+async function assertWave14(browser) {
+  const viewports = [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ];
+  const chromeRoutes = ['/', '/listings/', '/buyers/', '/home-valuation/', '/our-team/', '/our-team/justin-konikow/', '/blog/', '/contact-us/', '/account/', '/london/', '/komoka/', '/listings/SYNTHLONDON1/'];
+  for (const viewport of viewports) {
+    for (const route of chromeRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        const response = await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        if (!response || response.status() >= 400) throw new Error(route + ' returned ' + (response && response.status()));
+        await settle(page);
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        const geometry = await page.evaluate(() => {
+          const visible = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return null;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 1 || rect.height < 1) return null;
+            return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, width: rect.width, height: rect.height, text: (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) };
+          };
+          const shell = document.querySelector('.prime-app-shell');
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => ({ sel, box: visible(document.querySelector(sel)) }))
+            .filter(item => item.box);
+          return {
+            bars,
+            shellBottom: shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            width: window.innerWidth,
+          };
+        });
+        if (geometry.overflow) throw new Error(label + ' has horizontal overflow');
+        if (viewport.width <= 768 && geometry.bars.length > 1) {
+          throw new Error(label + ' shows more than one bottom bar: ' + geometry.bars.map(item => item.sel).join(', '));
+        }
+        if (route === '/listings/SYNTHLONDON1/' && viewport.width <= 768) {
+          const listingBar = geometry.bars.find(item => item.sel === '.listing-mobile-bar');
+          if (!listingBar || !/Book Tour/.test(listingBar.box.text)) throw new Error(label + ' listing action bar is missing');
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const card = await page.evaluate(() => {
+        const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+        const root = document.querySelector('[data-listing-card="true"]');
+        const pick = sel => {
+          const node = root && root.querySelector(sel);
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, text: (node.textContent || '').trim() };
+        };
+        const broker = root && root.querySelector('.listing-card-broker');
+        const style = broker ? getComputedStyle(broker) : null;
+        return {
+          shellBottom,
+          price: pick('.listing-card-price'),
+          specs: pick('.listing-card-specs'),
+          address: pick('.listing-card-address'),
+          color: style ? style.color : '',
+          background: style ? getComputedStyle(broker.parentElement || broker).backgroundColor : '',
+        };
+      });
+      const city = await page.evaluate(() => {
+        const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+        const root = document.querySelector('[data-listing-card="true"]');
+        const pick = sel => {
+          const node = root && root.querySelector(sel);
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, text: (node.textContent || '').trim() };
+        };
+        return { shellBottom, city: pick('.listing-card-city'), broker: pick('.listing-card-broker') };
+      });
+      const label = 'listings card at ' + viewport.width + 'x' + viewport.height;
+      for (const part of ['price', 'specs', 'address']) {
+        if (!card[part]) throw new Error(label + ' is missing ' + part);
+        if (card[part].bottom > card.shellBottom + 1) throw new Error(label + ' ' + part + ' is clipped above the bottom chrome: ' + card[part].text);
+      }
+      for (const part of ['city', 'broker']) {
+        if (!city[part]) throw new Error(label + ' is missing ' + part);
+        if (city[part].bottom > city.shellBottom + 1) throw new Error(label + ' ' + part + ' is clipped above the bottom chrome: ' + city[part].text);
+      }
+      const fg = parseRgb(card.color);
+      const bg = parseRgb(card.background) || [255, 255, 255];
+      if (!fg || contrastRatio(fg, bg) < 4.5) throw new Error(label + ' brokerage line contrast is below 4.5');
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+
+    for (const route of ['/', '/buyers/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const map = await page.evaluate(() => {
+          const link = [...document.querySelectorAll('.map-search-links a, a')].find(node => {
+            if ((node.textContent || '').trim() !== 'Map Search') return false;
+            const style = getComputedStyle(node);
+            const rect = node.getBoundingClientRect();
+            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1;
+          });
+          const shell = document.querySelector('.prime-app-shell');
+          if (!link || !shell) return null;
+          const rect = link.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom };
+        });
+        const label = route + ' Map Search at ' + viewport.width + 'x' + viewport.height;
+        if (!map) throw new Error(label + ' is missing');
+        if (map.top < 0 || map.bottom > map.shellBottom + 1) throw new Error(label + ' is clipped above the bottom chrome');
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/home-valuation/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const type = await page.evaluate(() => {
+        const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+        const buttons = [...document.querySelectorAll('.valuation-type-pills button, .valuation-pill-row button')];
+        const nodes = buttons.length ? buttons : [...document.querySelectorAll('select[name="propertyType"], select')];
+        return nodes.map(node => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || node.getAttribute('aria-label') || '').trim() };
+        });
+      });
+      const label = 'valuation type at ' + viewport.width + 'x' + viewport.height;
+      if (!type.length) throw new Error(label + ' control is missing');
+      for (const item of type) {
+        if (item.bottom > item.shellBottom + 1) throw new Error(label + ' is clipped above the bottom chrome: ' + item.text);
+      }
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/our-team/justin-konikow/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const profile = await page.evaluate(() => {
+      const h1 = document.querySelector('.agent-profile-hero h1');
+      const bio = document.querySelector('.agent-profile-hero > div > p');
+      return {
+        h1Width: h1 ? h1.getBoundingClientRect().width : 0,
+        bioWidth: bio ? bio.getBoundingClientRect().width : 0,
+        bioClamp: bio ? getComputedStyle(bio).webkitLineClamp : '',
+      };
+    });
+    if (profile.h1Width < 280) throw new Error('agent profile heading is crushed at 768px: ' + profile.h1Width);
+    if (profile.bioWidth < 280) throw new Error('agent profile bio is crushed at 768px: ' + profile.bioWidth);
+    if (errors.length) throw new Error('agent profile tablet console error: ' + errors[0]);
+  }, 1024);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/blog/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const buying = await page.evaluate(() => {
+      const chip = [...document.querySelectorAll('.blog-chips button, .blog-chips a')].find(node => (node.textContent || '').trim() === 'Buying');
+      if (!chip) return null;
+      const rect = chip.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, width: window.innerWidth };
+    });
+    if (!buying) throw new Error('blog Buying chip is missing at 390px');
+    if (buying.left < 0 || buying.right > buying.width + 1) throw new Error('blog Buying chip is outside the phone viewport');
+    if (errors.length) throw new Error('blog chip console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const back = await page.locator('.listing-stage-back a').boundingBox();
+    if (!back || back.height < 44) throw new Error('Back to listings tap target is shorter than 44px');
+    await page.locator('.listing-jump-tabs a[href="#rooms"]').click();
+    await page.waitForTimeout(300);
+    const rooms = await page.evaluate(() => {
+      const node = document.getElementById('rooms');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!node || !shell) return null;
+      const rect = node.getBoundingClientRect();
+      const shellRect = shell.getBoundingClientRect();
+      return { top: rect.top, shellTop: shellRect.top, shellBottom: shellRect.bottom, scrollTop: shell.scrollTop };
+    });
+    if (!rooms || rooms.scrollTop < 40) throw new Error('listing jump tabs did not scroll the listing shell');
+    if (rooms.top < rooms.shellTop - 2 || rooms.top > rooms.shellBottom) throw new Error('listing jump tabs did not bring Rooms into the shell');
+    if (errors.length) throw new Error('listing jump console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 1280, async (page, errors) => {
+    for (const term of ['london ontario', 'London, ON', 'Byron', 'Old North', 'Komoka']) {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const input = page.locator('input[aria-label="Search listings"]');
+      await input.fill(term);
+      await input.press('Enter');
+      await page.waitForURL(/[?&]q=/);
+      await settle(page);
+      const text = await page.locator('main').innerText();
+      if (/No active listings matched/.test(text)) throw new Error(term + ' returned an empty synthetic search');
+      if (!/Synthetic|Fixture/.test(text)) throw new Error(term + ' did not stay on synthetic fixtures');
+    }
+    await page.goto(BASE + '/listings/?city=London', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.getByRole('link', { name: 'Reset all' }).first().click();
+    await page.waitForURL(/\/listings\/?$/);
+    await page.goto(BASE + '/listings/?q=zzzz-no-match', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const empty = await page.locator('main').innerText();
+    if (!/No active listings matched 'zzzz-no-match'/.test(empty)) throw new Error('empty search state missing');
+    if (!/Reset all/.test(empty)) throw new Error('empty search state is missing Reset all');
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const home = page.locator('input[aria-label="Search properties"]');
+    await home.fill('london ontario');
+    await home.press('Enter');
+    await page.waitForURL(/\/listings\/?\?q=london(\+|%20)ontario/i);
+    await page.goto(BASE + '/komoka/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('.submarket-search-links a.button').click();
+    await page.waitForURL(/\/listings\/?\?q=Komoka/);
+    await settle(page);
+    const komoka = await page.locator('main').innerText();
+    if (/No active listings matched/.test(komoka) || !/Synthetic Komoka/.test(komoka)) {
+      throw new Error('Komoka community search did not return the synthetic Komoka listing');
+    }
+    if (errors.length) throw new Error('Wave 14 search console error: ' + errors[0]);
+  }, 900);
+
+  const clipChecks = [
+    { width: 390, height: 844, route: '/listings/SYNTHLONDON1/', selector: '.listing-quick-specs, .listing-mls', label: 'listing MLS line' },
+    { width: 390, height: 844, route: '/account/', selector: 'main.account-page input[name="name"]', label: 'account name field' },
+    { width: 1440, height: 900, route: '/account/', selector: 'main.account-page input[name="name"]', label: 'account name field' },
+    { width: 390, height: 844, route: '/contact-us/', selector: '.contact-inquiry p', label: 'contact intro' },
+    { width: 1440, height: 900, route: '/contact-us/', selector: '.contact-inquiry input[name="phone"]', label: 'contact phone field' },
+    { width: 768, height: 1024, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form input', label: 'sold gate email field' },
+    { width: 390, height: 844, route: '/farms/', selector: '.platform-points h2, .asset-class h2', label: 'farms next heading' },
+    { width: 390, height: 844, route: '/home-valuation/', selector: '.valuation-pill-row button:last-child', label: 'valuation farm pill' },
+    { width: 1440, height: 900, route: '/home-valuation/', selector: '.valuation-main button[type="submit"]', label: 'valuation next button' },
+    { width: 390, height: 844, route: '/listings/SYNTHLONDON1/', selector: '.listing-header-actions button', label: 'listing save button' },
+    { width: 390, height: 844, route: '/communities/', selector: '.market-submarkets a', label: 'communities neighbourhood chip' },
+    { width: 390, height: 844, route: '/account/', selector: 'main.account-page input[name="email"]', label: 'account email field' },
+    { width: 1440, height: 900, route: '/account/', selector: 'main.account-page input[name="email"]', label: 'account email field' },
+    { width: 768, height: 1024, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form input[type="password"], .sold-gate-form input[name="password"]', label: 'sold gate password field' },
+    { width: 390, height: 844, route: '/waterfront/', selector: '.platform-points p', label: 'waterfront pricing copy' },
+    { width: 768, height: 1024, route: '/', selector: '.review-controls button, button.review-pause', label: 'homepage review controls' },
+    { width: 390, height: 844, route: '/contact-us/', selector: '.contact-inquiry input[name="email"]', label: 'contact email field' },
+    { width: 768, height: 1024, route: '/listings/SYNTHLONDON1/', selector: '.listing-spec-strip li', label: 'listing spec tile' },
+    { width: 1440, height: 900, route: '/contact-us/', selector: '.contact-inquiry select[name="intent"]', label: 'contact interest field' },
+    { width: 390, height: 844, route: '/home-valuation/', selector: '.valuation-main button[type="submit"]', label: 'valuation next button' },
+    { width: 768, height: 1024, route: '/account/', selector: 'main.account-page input[name="name"]', label: 'account name field' },
+    { width: 390, height: 844, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form input[name="email"]', label: 'sold gate email field' },
+    { width: 390, height: 844, route: '/farms/', selector: '.platform-points h2', label: 'farms marketing heading' },
+    { width: 768, height: 1024, route: '/account/', selector: 'main.account-page input[name="password"]', label: 'account password field' },
+    { width: 1440, height: 900, route: '/account/', selector: 'main.account-page input[name="password"]', label: 'account password field' },
+    { width: 390, height: 844, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form input[type="password"], .sold-gate-form input[name="password"]', label: 'sold gate password field' },
+    { width: 768, height: 1024, route: '/our-team/justin-konikow/', selector: '.agent-profile-hero li', label: 'agent profile bullet' },
+  ];
+  for (const check of clipChecks) {
+    await withPage(browser, check.width, async (page, errors) => {
+      await page.goto(BASE + check.route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const boxes = await page.evaluate((selector) => {
+        const shell = document.querySelector('.prime-app-shell');
+        if (!shell) return [];
+        const shellBottom = shell.getBoundingClientRect().bottom;
+        return [...document.querySelectorAll(selector)].filter(item => {
+          const style = getComputedStyle(item);
+          const rect = item.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1;
+        }).map(node => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || node.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 60) };
+        });
+      }, check.selector);
+      const label = check.label + ' at ' + check.width + 'x' + check.height;
+      if (!boxes.length) throw new Error(label + ' is missing');
+      const onScreen = boxes.filter(box => box.top < box.shellBottom - 1);
+      if (!onScreen.length) throw new Error(label + ' is clipped above the bottom chrome: ' + boxes[0].text);
+      for (const box of onScreen) {
+        if (box.bottom > box.shellBottom + 1) throw new Error(label + ' is clipped above the bottom chrome: ' + box.text);
+      }
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, check.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/grand-bend/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('.map-price-pill', { timeout: 8000 });
+    const pills = await page.evaluate(() => {
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.map-price-pill')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || '').trim() };
+      }).filter(item => item.top < item.shellBottom);
+    });
+    if (!pills.length) throw new Error('grand bend phone map is missing a visible price pill');
+    for (const pill of pills) {
+      if (pill.bottom > pill.shellBottom + 1) throw new Error('grand bend phone map price pill is clipped above the bottom chrome: ' + pill.text);
+    }
+    if (errors.length) throw new Error('grand bend map console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/our-team/justin-konikow/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const portrait = await page.locator('.agent-luxury .agent-portrait, .agent-portrait').first().boundingBox();
+    if (!portrait || portrait.height < 240) throw new Error('agent portrait is cropped too short at 768px: ' + (portrait && portrait.height));
+    if (errors.length) throw new Error('agent portrait console error: ' + errors[0]);
+  }, 1024);
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const overlap = await page.evaluate(() => {
+      const pause = document.querySelector('button.credibility-pause');
+      if (!pause) return null;
+      const pauseBox = pause.getBoundingClientRect();
+      const viewport = document.querySelector('.credibility-viewport');
+      const clip = viewport ? viewport.getBoundingClientRect() : null;
+      const logos = [...document.querySelectorAll('.credibility-logo')].map(node => {
+        const logo = node.getBoundingClientRect();
+        if (!clip) return logo;
+        return {
+          left: Math.max(logo.left, clip.left),
+          right: Math.min(logo.right, clip.right),
+          top: Math.max(logo.top, clip.top),
+          bottom: Math.min(logo.bottom, clip.bottom),
+        };
+      }).filter(logo => logo.right - logo.left > 1 && logo.bottom - logo.top > 1);
+      return logos.some(logo => logo.right > pauseBox.left + 1 && logo.left < pauseBox.right - 1 && logo.bottom > pauseBox.top + 1 && logo.top < pauseBox.bottom - 1);
+    });
+    if (overlap) throw new Error('homepage credibility Pause overlaps a logo at 768px');
+    if (errors.length) throw new Error('credibility pause console error: ' + errors[0]);
+  }, 1024);
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const cards = await page.evaluate(() => {
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.g-review-card, .review-card, .endorsement-card')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) };
+      }).filter(item => item.top < item.shellBottom - 1);
+    });
+    for (const card of cards) {
+      if (card.bottom > card.shellBottom + 1) throw new Error('homepage review card is clipped above the bottom chrome at 768px: ' + card.text);
+    }
+    if (errors.length) throw new Error('homepage review card console error: ' + errors[0]);
+  }, 1024);
+
+  const sliceRoutes = [
+    '/listings/?view=map', '/listings/', '/london/', '/grand-bend/', '/komoka/', '/listings/SYNTHLONDON1/',
+    '/sold/', '/sold/SYN-LON-0001/', '/', '/sellers/', '/home-valuation/', '/buyers/', '/waterfront/',
+    '/luxury/', '/estates/', '/farms/', '/commercial/', '/communities/', '/london/byron/', '/our-team/',
+    '/our-team/justin-konikow/', '/find-an-agent/', '/market-insights/', '/blog/', '/account/',
+    '/contact-us/', '/new-development/', '/new-development/landings-port-stanley/',
+    '/blog/tips-for-first-time-homebuyers/', '/blog/moving-to-sarnia-and-lambton-shores-family-relocation-guide/',
+  ];
+  for (const viewport of viewports) {
+    for (const route of sliceRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        if (route.includes('view=map') || route === '/london/' || route === '/grand-bend/' || route === '/komoka/' || route === '/london/byron/') {
+          await page.waitForSelector('.maplibregl-canvas, [data-map-ready="true"], [data-board-map="true"]', { timeout: 12000 }).catch(() => {});
+        }
+        const sliced = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          if (!shell) return ['missing shell'];
+          const shellBottom = shell.getBoundingClientRect().bottom;
+          const banner = document.querySelector('.consent-banner');
+          const bannerVisible = banner && getComputedStyle(banner).display !== 'none' && banner.getBoundingClientRect().height > 1;
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+          const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom;
+          const limit = Math.min(shellBottom, barTop, bannerVisible ? banner.getBoundingClientRect().top : shellBottom);
+          const hits = [];
+          const nodes = document.querySelectorAll('h1, h2, h3, h4, p, li, small, time, button, input, select, textarea, label, .listing-card-price, .listing-card-specs, .listing-card-address, .listing-card-city, .listing-card-broker, .map-price-pill, .area-board-links a, .asset-preset-bar a, .maplibregl-ctrl-attrib, .agent-area-chips li, .market-submarkets a');
+          for (const node of nodes) {
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2 || rect.height > 120) continue;
+            if (node.closest('.search-map-pins')) continue;
+            let visibleTop = rect.top;
+            let visibleBottom = rect.bottom;
+            let ancestor = node.parentElement;
+            while (ancestor && ancestor !== document.body) {
+              const ancestorStyle = getComputedStyle(ancestor);
+              if (/(auto|scroll|hidden|clip)/.test(ancestorStyle.overflowY) || /(auto|scroll|hidden|clip)/.test(ancestorStyle.overflow)) {
+                const ancestorRect = ancestor.getBoundingClientRect();
+                visibleTop = Math.max(visibleTop, ancestorRect.top);
+                visibleBottom = Math.min(visibleBottom, ancestorRect.bottom);
+              }
+              ancestor = ancestor.parentElement;
+            }
+            if (visibleBottom - visibleTop < 2) continue;
+            if (visibleTop > 48 && visibleTop < limit - 1 && visibleBottom > limit) {
+              hits.push((node.tagName + ' ' + (node.textContent || node.getAttribute('name') || '')).replace(/\s+/g, ' ').trim().slice(0, 60));
+            }
+          }
+          return hits.slice(0, 4);
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (sliced.length) throw new Error(label + ' first-screen control is sliced by docked chrome: ' + sliced.join(' | '));
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const short = await page.evaluate(() => {
+        const selectors = [
+          '.site-chrome .prime-nav > a:first-child',
+          '.active-filter-pills a',
+          '.active-filter-pills button',
+        ];
+        const hits = [];
+        for (const selector of selectors) {
+          for (const node of document.querySelectorAll(selector)) {
+            const style = getComputedStyle(node);
+            const rect = node.getBoundingClientRect();
+            if (style.display === 'none' || style.visibility === 'hidden' || rect.width < 1 || rect.height < 1) continue;
+            if (rect.height < 44) hits.push(selector + ' ' + Math.round(rect.height));
+          }
+        }
+        return hits;
+      });
+      if (short.length) throw new Error('listings tap target under 44px at ' + viewport.width + ': ' + short[0]);
+      if (errors.length) throw new Error('listings tap target console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/farms/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const short = await page.evaluate(() => [...document.querySelectorAll('.asset-preset-bar a')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { height: rect.height, text: (node.textContent || '').trim() };
+      }).filter(item => item.height > 0 && item.height < 44));
+      if (short.length) throw new Error('asset preset tap target under 44px at ' + viewport.width + ': ' + short[0].text);
+      if (errors.length) throw new Error('asset preset console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/sold/SYN-LON-0001/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const gate = await page.evaluate(() => {
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      const pick = sel => {
+        const node = document.querySelector(sel);
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, shellBottom };
+      };
+      return {
+        email: pick('.sold-gate-form input[name="email"], .sold-gate-form input[type="email"]'),
+        password: pick('.sold-gate-form input[name="password"], .sold-gate-form input[type="password"]'),
+        signin: pick('.sold-gate-form button'),
+        cta: [...document.querySelectorAll('.sold-detail-page .wave4-hero-actions a')].map(node => {
+          const rect = node.getBoundingClientRect();
+          const hero = document.querySelector('.sold-detail-page .wave4-hero').getBoundingClientRect();
+          return { bottom: rect.bottom, heroBottom: hero.bottom, text: (node.textContent || '').trim() };
+        }),
+      };
+    });
+    for (const part of ['email', 'password', 'signin']) {
+      if (!gate[part]) throw new Error('sold detail ' + part + ' is missing at 1440px');
+      if (gate[part].bottom > gate[part].shellBottom + 1) throw new Error('sold detail ' + part + ' is clipped above the bottom chrome at 1440px');
+    }
+    for (const cta of gate.cta) {
+      if (cta.bottom > cta.heroBottom + 1) throw new Error('sold detail hero action is clipped: ' + cta.text);
+    }
+    if (errors.length) throw new Error('sold detail desktop console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const note = await page.evaluate(() => {
+      const field = document.querySelector('.listing-lead-form textarea, textarea[name="message"]');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!field || !shell) return null;
+      const rect = field.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom };
+    });
+    if (!note) throw new Error('listing inquiry note is missing at 1440px');
+    if (note.top < note.shellBottom - 1 && note.bottom > note.shellBottom + 1) {
+      throw new Error('listing inquiry note is clipped above the bottom chrome at 1440px');
+    }
+    if (errors.length) throw new Error('listing note console error: ' + errors[0]);
+  }, 900);
+
+  for (const viewport of viewports) {
+    for (const route of ['/london/', '/grand-bend/', '/listings/?view=map']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.waitForSelector('.maplibregl-canvas, .map-price-pill, [data-listing-card="true"]', { timeout: 12000 }).catch(() => {});
+        const board = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          const shellBottom = shell ? shell.getBoundingClientRect().bottom : window.innerHeight;
+          const card = document.querySelector('.search-list [data-listing-card="true"], [data-listing-card="true"]');
+          const broker = card && card.querySelector('.listing-card-broker');
+          const attrib = document.querySelector('.maplibregl-ctrl-attrib');
+          const box = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            const rect = node.getBoundingClientRect();
+            if (style.display === 'none' || rect.width < 1 || rect.height < 1) return null;
+            return { top: rect.top, bottom: rect.bottom, text: (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48) };
+          };
+          const list = document.querySelector('.search-list');
+          return { shellBottom, broker: box(broker), attrib: box(attrib), cardTop: card ? card.getBoundingClientRect().top : null, listBottom: list && getComputedStyle(list).display !== 'none' ? list.getBoundingClientRect().bottom : null };
+        });
+        const label = route + ' board chrome at ' + viewport.width + 'x' + viewport.height;
+        if (board.broker && board.cardTop != null && board.cardTop < board.shellBottom - 8 && board.broker.top < board.shellBottom && board.broker.bottom > board.shellBottom) {
+          throw new Error(label + ' listing brokerage line is clipped above the bottom chrome: ' + board.broker.text);
+        }
+        if (board.broker && board.cardTop != null && board.cardTop < board.shellBottom - 40 && board.broker.bottom > board.shellBottom) {
+          throw new Error(label + ' listing brokerage line sits below the first screen: ' + board.broker.text);
+        }
+        if (board.broker && board.listBottom && board.broker.bottom > board.listBottom + 1) {
+          throw new Error(label + ' listing brokerage line is clipped by the results pane: ' + board.broker.text);
+        }
+        if (board.attrib && board.attrib.top < board.shellBottom - 1 && board.attrib.bottom > board.shellBottom) {
+          throw new Error(label + ' map attribution is clipped above the bottom chrome');
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const short = await page.evaluate(() => [...document.querySelectorAll('.team-intro a[href^="tel:"], .team-intro a[href^="mailto:"]')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { height: rect.height, text: (node.textContent || '').trim() };
+      }).filter(item => item.height > 0 && item.height < 44));
+      if (short.length) throw new Error('team contact tap target under 44px at ' + viewport.width + ': ' + short[0].text);
+      if (errors.length) throw new Error('team contact console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of [{ width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const pause = await page.locator('button.credibility-pause').boundingBox();
+      if (!pause || pause.height < 44) throw new Error('credibility pause tap target under 44px at ' + viewport.width + ': ' + (pause && pause.height));
+      const awards = await page.locator('a.credibility-viewport').boundingBox();
+      if (!awards || awards.height < 44) throw new Error('credibility awards tap target under 44px at ' + viewport.width + ': ' + (awards && awards.height));
+      if (errors.length) throw new Error('credibility tap console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const overlay = await page.locator('.listing-map-overlay').boundingBox();
+    if (overlay && overlay.height < 44) throw new Error('listing full map tap target under 44px at 1440px: ' + overlay.height);
+    if (errors.length) throw new Error('listing map overlay console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const dock = await page.evaluate(() => {
+      const banner = document.querySelector('.consent-banner');
+      if (!banner) return null;
+      const rect = banner.getBoundingClientRect();
+      return { bottom: rect.bottom, viewport: window.innerHeight, gap: window.innerHeight - rect.bottom };
+    });
+    if (!dock) throw new Error('account phone cookie banner is missing');
+    if (dock.gap > 1) throw new Error('account phone cookie banner is not docked: ' + dock.gap + 'px gap');
+    if (errors.length) throw new Error('account cookie console error: ' + errors[0]);
+  }, 844);
+
+  for (const viewport of viewports) {
+    for (const route of ['/listings/?view=map', '/london/', '/grand-bend/', '/london/byron/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.waitForSelector('.maplibregl-canvas, .map-price-pill', { timeout: 12000 }).catch(() => {});
+        await page.waitForTimeout(400);
+        const board = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          const panel = document.querySelector('.search-map');
+          const attrib = document.querySelector('.search-map .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib');
+          if (!shell || !panel) return null;
+          const shellBottom = shell.getBoundingClientRect().bottom;
+          const map = panel.getBoundingClientRect();
+          const attribBox = attrib ? attrib.getBoundingClientRect() : null;
+          const pills = [...document.querySelectorAll('.map-price-pill')].map(node => {
+            const rect = node.getBoundingClientRect();
+            return { text: (node.textContent || '').trim(), left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+          });
+          return {
+            shellBottom,
+            mapTop: map.top,
+            mapBottom: map.bottom,
+            mapLeft: map.left,
+            mapRight: map.right,
+            attrib: attribBox ? { top: attribBox.top, bottom: attribBox.bottom, left: attribBox.left, right: attribBox.right } : null,
+            pills,
+          };
+        });
+        const label = route + ' first-screen map at ' + viewport.width + 'x' + viewport.height;
+        if (!board) throw new Error(label + ' is missing');
+        if (board.mapTop < board.shellBottom - 8) {
+          if (board.mapBottom > board.shellBottom + 1) throw new Error(label + ' canvas runs under the docked chrome');
+          if (!board.attrib) throw new Error(label + ' attribution is missing');
+          if (board.attrib.bottom > board.shellBottom + 1 || board.attrib.top < board.mapTop - 1) {
+            throw new Error(label + ' attribution is clipped above the bottom chrome');
+          }
+          for (const pill of board.pills) {
+            if (pill.top >= board.shellBottom) continue;
+            if (pill.left < board.mapLeft - 1 || pill.right > board.mapRight + 1 || pill.top < board.mapTop - 1 || pill.bottom > board.mapBottom + 1) {
+              throw new Error(label + ' price pill is clipped by the map edge: ' + pill.text);
+            }
+          }
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/blog/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const featured = await page.evaluate(() => {
+        const img = document.querySelector('.blog-featured img');
+        const shell = document.querySelector('.prime-app-shell');
+        if (!img || !shell) return null;
+        const rect = img.getBoundingClientRect();
+        return { height: rect.height, top: rect.top, shellBottom: shell.getBoundingClientRect().bottom };
+      });
+      const minHeight = viewport.width >= 1440 ? 150 : 120;
+      if (!featured) throw new Error('blog featured image is missing at ' + viewport.width);
+      if (featured.top < featured.shellBottom && featured.height < minHeight) {
+        throw new Error('blog featured image is crushed at ' + viewport.width + ': ' + featured.height);
+      }
+      if (errors.length) throw new Error('blog featured console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/our-team/justin-konikow/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const portrait = await page.evaluate(() => {
+        const img = document.querySelector('.agent-luxury .agent-portrait, .agent-portrait');
+        if (!img) return null;
+        return { position: getComputedStyle(img).objectPosition, height: img.getBoundingClientRect().height };
+      });
+      if (!portrait) throw new Error('agent portrait is missing at ' + viewport.width);
+      if (viewport.width <= 1099 && !/^((top center)|(50% 0%)|(center top))$/.test(portrait.position) && !portrait.position.startsWith('50% 0')) {
+        throw new Error('agent portrait crops the face at ' + viewport.width + ': ' + portrait.position);
+      }
+      if (errors.length) throw new Error('agent portrait crop console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/new-development/landings-port-stanley/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const gallery = await page.evaluate(() => {
+      const img = document.querySelector('.project-gallery img');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!img || !shell) return null;
+      const rect = img.getBoundingClientRect();
+      const shellBottom = shell.getBoundingClientRect().bottom;
+      const visible = Math.max(0, Math.min(rect.bottom, shellBottom) - Math.max(rect.top, 0));
+      return { visible, top: rect.top, shellBottom };
+    });
+    if (!gallery) throw new Error('new development gallery image is missing at 390px');
+    if (gallery.top < gallery.shellBottom && gallery.visible < 80) {
+      throw new Error('new development gallery image is only a strip at 390px: ' + gallery.visible);
+    }
+    if (errors.length) throw new Error('new development gallery console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 1440, async (page, errors) => {
+    for (const route of ['/london/', '/grand-bend/', '/london/byron/']) {
+      await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const links = await page.evaluate(() => {
+        const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+        return [...document.querySelectorAll('.area-board-links a, .search-map-note')].map(node => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48) };
+        }).filter(item => item.top < item.shellBottom - 1);
+      });
+      for (const link of links) {
+        if (link.bottom > link.shellBottom + 1) throw new Error(route + ' board action is clipped above the bottom chrome at 1440px: ' + link.text);
+      }
+    }
+    if (errors.length) throw new Error('area board desktop console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const legend = await page.evaluate(() => {
+      const node = [...document.querySelectorAll('legend, button')].find(item => /Required agreements|Request/.test(item.textContent || ''));
+      const shell = document.querySelector('.prime-app-shell');
+      if (!node || !shell) return null;
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom, text: (node.textContent || '').trim().slice(0, 40) };
+    });
+    if (legend && legend.top < legend.shellBottom - 1 && legend.bottom > legend.shellBottom + 1) {
+      throw new Error('account tablet control is clipped above the bottom chrome: ' + legend.text);
+    }
+    if (errors.length) throw new Error('account tablet console error: ' + errors[0]);
+  }, 1024);
+
+  const heroRoutes = ['/blog/', '/account/', '/sellers/', '/new-development/landings-port-stanley/', '/komoka/', '/london/byron/'];
+  for (const viewport of viewports) {
+    for (const route of heroRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const clipped = await page.evaluate(() => {
+          const heroes = [...document.querySelectorAll('.wave4-hero, .account-hero, .platform-hero, .submarket-poi-hero')];
+          const hits = [];
+          for (const hero of heroes) {
+            const heroBox = hero.getBoundingClientRect();
+            if (heroBox.height < 2 || heroBox.bottom < 48) continue;
+            for (const node of hero.querySelectorAll('h1, p, a, button')) {
+              const style = getComputedStyle(node);
+              const rect = node.getBoundingClientRect();
+              if (style.display === 'none' || style.visibility === 'hidden' || rect.width < 2 || rect.height < 2) continue;
+              if (rect.bottom > heroBox.bottom + 1 || rect.top < heroBox.top - 1) {
+                hits.push((node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 48));
+              }
+            }
+          }
+          return hits.slice(0, 4);
+        });
+        const label = route + ' hero copy at ' + viewport.width + 'x' + viewport.height;
+        if (clipped.length) throw new Error(label + ' is clipped by the hero: ' + clipped.join(' | '));
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/our-team/justin-konikow/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const portrait = await page.evaluate(() => {
+        const img = document.querySelector('.agent-luxury .agent-portrait, .agent-portrait');
+        if (!img) return null;
+        return { fit: getComputedStyle(img).objectFit, height: img.getBoundingClientRect().height };
+      });
+      if (!portrait) throw new Error('agent portrait is missing at ' + viewport.width);
+      if (portrait.fit !== 'contain') throw new Error('agent portrait crops the face at ' + viewport.width + ': ' + portrait.fit);
+      if (viewport.width === 768 && portrait.height < 240) throw new Error('agent portrait is cropped too short at 768px: ' + portrait.height);
+      if (errors.length) throw new Error('agent portrait contain console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/sold/SYN-LON-0001/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const password = await page.evaluate(() => {
+      const node = document.querySelector('.sold-gate-form input[name="password"], .sold-gate-form input[type="password"]');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!node || !shell) return null;
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, shellBottom: shell.getBoundingClientRect().bottom };
+    });
+    if (!password) throw new Error('sold phone password field is missing');
+    if (password.top < password.shellBottom - 1 && password.bottom > password.shellBottom + 1) {
+      throw new Error('sold phone password field is clipped above the bottom chrome');
+    }
+    if (errors.length) throw new Error('sold phone password console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/our-team/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const chips = await page.evaluate(() => {
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.team-filters button')].map(node => {
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, shellBottom, text: (node.textContent || '').trim() };
+      }).filter(item => item.top < item.shellBottom - 1);
+    });
+    for (const chip of chips) {
+      if (chip.bottom > chip.shellBottom + 1) throw new Error('team filter chip is clipped above the bottom chrome at 768px: ' + chip.text);
+    }
+    if (errors.length) throw new Error('team filter console error: ' + errors[0]);
+  }, 1024);
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/komoka/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const overlay = await page.evaluate(() => {
+        const hero = document.querySelector('.submarket-poi-hero');
+        const lede = document.querySelector('.submarket-lede');
+        if (!hero || !lede) return null;
+        const after = getComputedStyle(hero, '::after');
+        const heroBox = hero.getBoundingClientRect();
+        const ledeBox = lede.getBoundingClientRect();
+        return {
+          content: after.content,
+          ledeRight: ledeBox.right,
+          heroRight: heroBox.right,
+          ledeBottom: ledeBox.bottom,
+          heroBottom: heroBox.bottom,
+        };
+      });
+      const label = 'komoka hero overlay at ' + viewport.width + 'x' + viewport.height;
+      if (!overlay) throw new Error(label + ' is missing');
+      if (!overlay.content || overlay.content === 'none') throw new Error(label + ' is missing the contrast scrim');
+      if (overlay.ledeRight > overlay.heroRight - 8 || overlay.ledeBottom > overlay.heroBottom + 1) {
+        throw new Error(label + ' lede leaves the hero panel');
+      }
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  const clearanceChecks = [
+    { width: 390, height: 844, route: '/blog/', selector: '.blog-featured h2', label: 'blog featured title' },
+    { width: 768, height: 1024, route: '/blog/', selector: '.blog-featured h2, .blog-featured .button', label: 'blog featured title' },
+    { width: 1440, height: 900, route: '/blog/', selector: '.blog-featured h2, .blog-featured .button', label: 'blog featured title' },
+    { width: 390, height: 844, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form button', label: 'sold sign-in button' },
+    { width: 768, height: 1024, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form button', label: 'sold sign-in button' },
+    { width: 390, height: 844, route: '/our-team/justin-konikow/', selector: '.agent-area-chips li', label: 'agent area chip' },
+    { width: 768, height: 1024, route: '/our-team/justin-konikow/', selector: '.agent-area-chips li', label: 'agent area chip' },
+    { width: 1440, height: 900, route: '/our-team/justin-konikow/', selector: '.agent-area-chips li', label: 'agent area chip' },
+    { width: 390, height: 844, route: '/luxury/', selector: '.platform-points p', label: 'asset hub pricing copy' },
+    { width: 390, height: 844, route: '/estates/', selector: '.platform-points p', label: 'asset hub pricing copy' },
+    { width: 390, height: 844, route: '/waterfront/', selector: '.platform-points p', label: 'asset hub pricing copy' },
+    { width: 768, height: 1024, route: '/komoka/', selector: '.editorial-guide p', label: 'komoka lifestyle copy', scroll: true },
+    { width: 1440, height: 900, route: '/sellers/', selector: '.what-you-get li', label: 'sellers benefit line' },
+    { width: 1440, height: 900, route: '/account/', selector: 'main.account-page input[name="password"]', label: 'account password field' },
+    { width: 390, height: 844, route: '/account/', selector: 'main.account-page input[name="email"]', label: 'account email field' },
+  ];
+  await withPage(browser, 390, async (page, errors) => {
+    const terms = [];
+    page.on('request', request => {
+      if (request.url().includes('/api/account/terms/')) terms.push(request.method());
+    });
+    for (let i = 0; i < 24; i++) {
+      await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(250);
+    }
+    if (terms.length) throw new Error('account page load records terms before the visitor opens them');
+    if (errors.length) throw new Error('account terms console error: ' + errors[0]);
+  }, 844);
+  for (const check of clearanceChecks) {
+    await withPage(browser, check.width, async (page, errors) => {
+      await page.goto(BASE + check.route, { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      if (check.scroll) {
+        await page.evaluate((selector) => {
+          const node = document.querySelector(selector);
+          const shell = document.querySelector('.prime-app-shell');
+          if (!(node instanceof HTMLElement) || !(shell instanceof HTMLElement)) return;
+          const top = node.getBoundingClientRect().top - shell.getBoundingClientRect().top + shell.scrollTop - 80;
+          shell.scrollTo(0, Math.max(0, top));
+        }, check.selector);
+        await page.waitForTimeout(200);
+      }
+      const boxes = await page.evaluate((selector) => {
+        const shell = document.querySelector('.prime-app-shell');
+        if (!shell) return [];
+        const shellBottom = shell.getBoundingClientRect().bottom;
+        const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+        const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom;
+        const limit = Math.min(shellBottom, barTop);
+        return [...document.querySelectorAll(selector)].filter(item => {
+          const style = getComputedStyle(item);
+          const rect = item.getBoundingClientRect();
+          return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 1 && rect.height > 1 && rect.height <= 140;
+        }).map(node => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, limit, text: (node.textContent || node.getAttribute('name') || '').replace(/\s+/g, ' ').trim().slice(0, 60) };
+        });
+      }, check.selector);
+      const label = check.label + ' at ' + check.width + 'x' + check.height;
+      if (!boxes.length) throw new Error(label + ' is missing');
+      const onScreen = boxes.filter(box => box.top < box.limit - 1);
+      if (!onScreen.length) throw new Error(label + ' is clipped above the bottom chrome: ' + boxes[0].text);
+      for (const box of onScreen) {
+        if (box.bottom > box.limit + 1) throw new Error(label + ' is clipped above the bottom chrome: ' + box.text);
+      }
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, check.height);
+  }
+
+  const rawSliceRoutes = [
+    '/listings/?view=map', '/listings/', '/london/', '/grand-bend/', '/komoka/', '/listings/SYNTHLONDON1/',
+    '/sold/', '/sold/SYN-LON-0001/', '/', '/sellers/', '/home-valuation/', '/buyers/', '/waterfront/',
+    '/luxury/', '/estates/', '/farms/', '/commercial/', '/communities/', '/london/byron/', '/our-team/',
+    '/our-team/justin-konikow/', '/find-an-agent/', '/market-insights/', '/blog/', '/account/',
+    '/contact-us/', '/new-development/', '/new-development/landings-port-stanley/',
+    '/blog/tips-for-first-time-homebuyers/',
+  ];
+  for (const viewport of viewports) {
+    for (const route of rawSliceRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const sliced = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          if (!shell) return ['missing shell'];
+          const shellBottom = shell.getBoundingClientRect().bottom;
+          const banner = document.querySelector('.consent-banner');
+          const bannerVisible = banner && getComputedStyle(banner).display !== 'none' && banner.getBoundingClientRect().height > 1;
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+          const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom;
+          const limit = Math.min(shellBottom, barTop, bannerVisible ? banner.getBoundingClientRect().top : shellBottom);
+          const hits = [];
+          const nodes = document.querySelectorAll('h1, h2, h3, h4, p, li, small, time, button, input, select, textarea, label, .eyebrow, .sold-preview-copy, .sold-price-badge, .agent-area-chips li, .market-submarkets a, .listing-card-broker, .map-price-pill');
+          for (const node of nodes) {
+            if (node.closest('.consent-banner, .proto-mobile-bar, .listing-mobile-bar, .context-bar, .site-chrome, .search-map-pins')) continue;
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+            const rect = node.getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2 || rect.height > 140) continue;
+            if (rect.top > 48 && rect.top < limit - 1 && rect.bottom > limit + 1) {
+              hits.push((node.tagName + ' ' + (node.textContent || node.getAttribute('name') || '')).replace(/\s+/g, ' ').trim().slice(0, 60));
+            }
+          }
+          return hits.slice(0, 4);
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (sliced.length) throw new Error(label + ' raw first-screen line is sliced by docked chrome: ' + sliced.join(' | '));
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/communities/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const photos = await page.evaluate(() => {
+        const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+        return [...document.querySelectorAll('.communities-page .market-card img')].map(img => {
+          const rect = img.getBoundingClientRect();
+          return { top: rect.top, height: rect.height, shellBottom };
+        }).filter(item => item.top < item.shellBottom - 8);
+      });
+      if (!photos.length) throw new Error('community photo is missing at ' + viewport.width);
+      for (const photo of photos) {
+        if (photo.height < 112) throw new Error('community photo is crushed at ' + viewport.width + ': ' + photo.height);
+      }
+      if (errors.length) throw new Error('community photo console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/sold/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const badges = await page.evaluate(() => {
+        const shell = document.querySelector('.prime-app-shell');
+        const shellBottom = shell.getBoundingClientRect().bottom;
+        const banner = document.querySelector('.consent-banner');
+        const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+        const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom;
+        const limit = Math.min(shellBottom, barTop, banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : shellBottom);
+        return [...document.querySelectorAll('.sold-price-badge, .sold-preview-card')].map(node => {
+          const rect = node.getBoundingClientRect();
+          return { top: rect.top, bottom: rect.bottom, limit, text: (node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) };
+        }).filter(item => item.top < item.limit - 1);
+      });
+      for (const badge of badges) {
+        if (badge.bottom > badge.limit + 1) throw new Error('sold preview badge is sliced at ' + viewport.width + ': ' + badge.text);
+      }
+      if (errors.length) throw new Error('sold preview console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of [{ width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    for (const route of ['/our-team/', '/find-an-agent/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const portraits = await page.evaluate(() => {
+          const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+          const banner = document.querySelector('.consent-banner');
+          const limit = Math.min(shellBottom, banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : shellBottom);
+          return [...document.querySelectorAll('.agent-card img, .agent-card strong')].map(node => {
+            const rect = node.getBoundingClientRect();
+            return { top: rect.top, bottom: rect.bottom, limit, text: (node.getAttribute('alt') || node.textContent || '').trim().slice(0, 40) };
+          }).filter(item => item.top < item.limit - 1);
+        });
+        for (const portrait of portraits) {
+          if (portrait.bottom > portrait.limit + 1) throw new Error(route + ' team portrait is sliced by docked chrome at ' + viewport.width + ': ' + portrait.text);
+        }
+        if (errors.length) throw new Error(route + ' team portrait console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      const tabs = document.querySelector('.listing-jump-tabs');
+      if (shell && tabs) shell.scrollTo(0, Math.max(0, tabs.getBoundingClientRect().top + shell.scrollTop - 80));
+    });
+    await page.waitForTimeout(200);
+    const peek = await page.evaluate(() => {
+      const nav = document.querySelector('.listing-jump-tabs');
+      if (!nav) return null;
+      const navBox = nav.getBoundingClientRect();
+      const hidden = [...nav.querySelectorAll('a')].find(link => link.getBoundingClientRect().left >= navBox.right - 4);
+      const peeking = [...nav.querySelectorAll('a')].find(link => {
+        const rect = link.getBoundingClientRect();
+        return rect.left < navBox.right - 12 && rect.right > navBox.right - 8;
+      });
+      return {
+        overflow: nav.scrollWidth > nav.clientWidth + 4,
+        peek: Boolean(peeking),
+        hidden: hidden ? (hidden.textContent || '').trim() : '',
+        mask: getComputedStyle(nav).maskImage || getComputedStyle(nav).webkitMaskImage,
+      };
+    });
+    if (!peek) throw new Error('listing jump tabs are missing at 390px');
+    if (peek.overflow && !peek.peek && !/gradient/.test(peek.mask || '')) {
+      throw new Error('listing jump tabs hide the next section without a peek');
+    }
+    if (errors.length) throw new Error('listing jump peek console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/contact-us/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForSelector('.maplibregl-canvas, .contact-office-map', { timeout: 8000 }).catch(() => {});
+    const map = await page.evaluate(() => {
+      const node = document.querySelector('.contact-office-map');
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      if (!node) return null;
+      const rect = node.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, shellBottom };
+    });
+    if (!map) throw new Error('contact office map is missing at 1440px');
+    if (map.top < map.shellBottom - 1 && map.bottom > map.shellBottom + 1) {
+      throw new Error('contact office map is sliced by docked chrome at 1440px');
+    }
+    if (errors.length) throw new Error('contact map console error: ' + errors[0]);
+  }, 900);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/new-development/landings-port-stanley/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const gallery = await page.evaluate(() => {
+      const img = document.querySelector('.project-gallery img');
+      const shellBottom = document.querySelector('.prime-app-shell').getBoundingClientRect().bottom;
+      const bars = ['.proto-mobile-bar', '.listing-mobile-bar']
+        .map(sel => document.querySelector(sel))
+        .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+      const limit = Math.min(shellBottom, bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom);
+      if (!img) return null;
+      const rect = img.getBoundingClientRect();
+      return { top: rect.top, bottom: rect.bottom, height: rect.height, limit };
+    });
+    if (!gallery) throw new Error('new development gallery image is missing at 390px');
+    if (gallery.top < gallery.limit - 1 && gallery.bottom > gallery.limit + 1) {
+      throw new Error('new development gallery image is sliced by docked chrome at 390px');
+    }
+    if (gallery.top < gallery.limit - 1 && gallery.height < 96) {
+      throw new Error('new development gallery image is crushed at 390px: ' + gallery.height);
+    }
+    if (errors.length) throw new Error('new development gallery console error: ' + errors[0]);
+  }, 844);
+
+  const foldChecks = [
+    { width: 390, height: 844, route: '/communities/', selector: '.market-submarkets a', label: 'communities phone chip' },
+    { width: 1440, height: 900, route: '/communities/', selector: '.market-card strong', label: 'communities desktop title' },
+    { width: 390, height: 844, route: '/our-team/justin-konikow/', selector: '.agent-benefit-list li', label: 'agent phone benefit' },
+    { width: 1440, height: 900, route: '/our-team/', selector: '.agent-card-profile', label: 'team desktop profile link' },
+    { width: 1440, height: 900, route: '/find-an-agent/', selector: '.agent-card-profile', label: 'find agent desktop profile link' },
+    { width: 1440, height: 900, route: '/buyers/', selector: '.buyer-advantage h2', label: 'buyers desktop heading' },
+    { width: 1440, height: 900, route: '/market-insights/', selector: '.insights-region-grid img', label: 'insights desktop region photo' },
+    { width: 768, height: 1024, route: '/listings/', selector: '.listing-card-photo-link', label: 'listings tablet photo' },
+    { width: 1440, height: 900, route: '/listings/?view=map', selector: '.listing-card-photo-link', label: 'map desktop photo' },
+    { width: 390, height: 844, route: '/sold/', selector: '.sold-preview-card img', label: 'sold phone preview photo' },
+  ];
+  for (const check of foldChecks) {
+    for (const viewport of viewports) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + check.route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        if (check.route.includes('view=map')) {
+          await page.waitForSelector('.listing-card-photo-link, .map-price-pill', { timeout: 12000 }).catch(() => {});
+        }
+        const boxes = await page.evaluate((selector) => {
+          const shell = document.querySelector('.prime-app-shell');
+          if (!shell) return [];
+          const shellBottom = shell.getBoundingClientRect().bottom;
+          const banner = document.querySelector('.consent-banner');
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+          const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : shellBottom;
+          const limit = Math.min(shellBottom, barTop, banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : shellBottom);
+          return [...document.querySelectorAll(selector)].map(node => {
+            const rect = node.getBoundingClientRect();
+            return { top: rect.top, bottom: rect.bottom, limit, text: (node.textContent || node.getAttribute('alt') || '').replace(/\s+/g, ' ').trim().slice(0, 48) };
+          }).filter(item => item.top > 40 && item.top < item.limit - 1);
+        }, check.selector);
+        const label = check.label + ' at ' + viewport.width + 'x' + viewport.height;
+        for (const box of boxes) {
+          if (box.bottom > box.limit + 1) throw new Error(label + ' is sliced by docked chrome: ' + box.text);
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/buyers/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const hero = await page.evaluate(() => {
+        const img = document.querySelector('.buyers-hero');
+        if (!img) return null;
+        return { height: img.getBoundingClientRect().height };
+      });
+      if (!hero) throw new Error('buyers hero is missing at ' + viewport.width);
+      if (viewport.width >= 1440 && hero.height < 140) throw new Error('buyers hero is crushed at 1440px: ' + hero.height);
+      if (errors.length) throw new Error('buyers hero console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('.listing-jump-tabs a[href="#rooms"]').click();
+    await page.waitForTimeout(300);
+    const tabs = await page.evaluate(() => {
+      const nav = document.querySelector('.listing-jump-tabs');
+      const overview = document.querySelector('.listing-jump-tabs a[href="#overview"]');
+      if (!nav || !overview) return null;
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = overview.getBoundingClientRect();
+      return { left: linkBox.left, right: linkBox.right, navLeft: navBox.left, navRight: navBox.right, text: (overview.textContent || '').trim() };
+    });
+    if (!tabs) throw new Error('listing jump tabs are missing after Rooms');
+    if (tabs.left < tabs.navLeft - 1 || tabs.right > tabs.navRight + 1) {
+      throw new Error('listing jump tabs clip Overview after Rooms: ' + tabs.text);
+    }
+    if (errors.length) throw new Error('listing jump overview console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 1280, async (page, errors) => {
+    await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const cityPill = page.locator('.active-filter-pills a', { hasText: 'City: London' }).first();
+    if (!(await cityPill.count())) throw new Error('default listings search is missing the London city filter');
+    await cityPill.click();
+    await page.waitForURL(/city=All(\+|%20)Ontario/);
+    await settle(page);
+    const cleared = await page.locator('main').innerText();
+    if (/City: London/.test(cleared)) throw new Error('clearing the London city filter left City: London in place');
+    if (!/Synthetic|Fixture/.test(cleared)) throw new Error('clearing the London city filter left the synthetic fixtures');
+    if (errors.length) throw new Error('city filter clear console error: ' + errors[0]);
+  }, 900);
+
+  const glyphRoutes = [
+    '/listings/?view=map', '/listings/', '/london/', '/grand-bend/', '/komoka/', '/listings/SYNTHLONDON1/',
+    '/sold/', '/sold/SYN-LON-0001/', '/', '/sellers/', '/home-valuation/', '/buyers/', '/waterfront/',
+    '/luxury/', '/estates/', '/farms/', '/commercial/', '/communities/', '/london/byron/', '/our-team/',
+    '/our-team/justin-konikow/', '/find-an-agent/', '/market-insights/', '/blog/', '/account/',
+    '/contact-us/', '/new-development/', '/new-development/landings-port-stanley/',
+    '/blog/tips-for-first-time-homebuyers/',
+    '/listings/?q=london%20ontario', '/listings/?q=London%2C%20ON', '/listings/?q=Komoka',
+    '/listings/?q=zzzz-no-match', '/listings/?view=map&q=zzzz-no-match',
+  ];
+  for (const viewport of viewports) {
+    for (const route of glyphRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        if (/map|london|grand-bend|komoka|byron|waterfront|luxury|estates|farms|commercial/.test(route)) {
+          await page.waitForSelector('.maplibregl-canvas, .map-price-pill, [data-listing-card="true"]', { timeout: 12000 }).catch(() => {});
+        }
+        const sliced = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          if (!shell) return ['missing shell'];
+          const shellBottom = shell.getBoundingClientRect().bottom;
+          const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1)
+            .map(node => node.getBoundingClientRect().top);
+          const limit = Math.min(shellBottom, ...(chrome.length ? chrome : [shellBottom]));
+          const hits = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!text) continue;
+            const el = node.parentElement;
+            if (!el || el.closest('.consent-banner, .proto-mobile-bar, .listing-mobile-bar, .context-bar, .site-chrome, .search-map-pins, script, style, noscript')) continue;
+            const box = el.getBoundingClientRect();
+            if (box.width < 2 || box.height < 2) continue;
+            const style = getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) {
+              if (rect.width < 2 || rect.height < 2) continue;
+              if (rect.top > 40 && rect.top < limit - 1 && rect.bottom > limit + 0.5) {
+                hits.push(text.slice(0, 48));
+              }
+            }
+          }
+          return hits.slice(0, 4);
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (sliced.length) throw new Error(label + ' glyph is sliced by docked chrome: ' + sliced.join(' | '));
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    for (const route of ['/listings/?view=map', '/london/', '/grand-bend/', '/komoka/', '/london/byron/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.waitForSelector('.map-price-pill, .maplibregl-canvas', { timeout: 12000 }).catch(() => {});
+        await page.waitForTimeout(500);
+        const overlap = await page.evaluate(() => {
+          const zoom = document.querySelector('.maplibregl-ctrl-top-right');
+          if (!zoom || getComputedStyle(zoom).display === 'none') return [];
+          const zoomBox = zoom.getBoundingClientRect();
+          return [...document.querySelectorAll('.map-price-pill')].flatMap(pill => {
+            const rect = pill.getBoundingClientRect();
+            if (rect.width < 2 || rect.height < 2) return [];
+            const hit = rect.left < zoomBox.right + 6 && rect.right > zoomBox.left - 6 && rect.top < zoomBox.bottom + 6 && rect.bottom > zoomBox.top - 6;
+            return hit ? [(pill.textContent || '').trim()] : [];
+          });
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (overlap.length) throw new Error(label + ' price pill overlaps the map zoom control: ' + overlap.join(', '));
+        const attrib = await page.locator('.maplibregl-ctrl-attrib-button').first().boundingBox().catch(() => null);
+        if (attrib && (attrib.height < 44 || attrib.width < 44)) {
+          throw new Error(label + ' map attribution tap target under 44px: ' + Math.round(attrib.width) + 'x' + Math.round(attrib.height));
+        }
+        const clippedAttrib = await page.evaluate(() => {
+          const button = document.querySelector('.maplibregl-ctrl-attrib-button');
+          const canvas = document.querySelector('.maplibregl-canvas');
+          const shell = document.querySelector('.prime-app-shell');
+          if (!button || !canvas || !shell) return null;
+          const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1)
+            .map(node => node.getBoundingClientRect().top);
+          const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+          const rect = button.getBoundingClientRect();
+          const canvasBox = canvas.getBoundingClientRect();
+          return {
+            buttonBottom: rect.bottom,
+            canvasBottom: canvasBox.bottom,
+            limit,
+            visible: rect.width > 1 && rect.height > 1,
+          };
+        });
+        if (clippedAttrib && clippedAttrib.visible && (clippedAttrib.buttonBottom > clippedAttrib.canvasBottom + 0.5 || clippedAttrib.buttonBottom > clippedAttrib.limit + 0.5)) {
+          throw new Error(label + ' map attribution button is clipped by the map or docked chrome');
+        }
+        const attribPaint = await page.evaluate(() => {
+          const button = document.querySelector('.maplibregl-ctrl-attrib-button');
+          if (!button || getComputedStyle(button).display === 'none') return null;
+          const style = getComputedStyle(button);
+          const size = Number.parseFloat(style.backgroundSize);
+          return { repeat: style.backgroundRepeat, size };
+        });
+        if (attribPaint && attribPaint.repeat !== 'no-repeat') {
+          throw new Error(label + ' map attribution icon is tiled');
+        }
+        if (attribPaint && (!Number.isFinite(attribPaint.size) || attribPaint.size > 28)) {
+          throw new Error(label + ' map attribution icon is stretched past the control');
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/sold/SYN-LON-0001/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const fields = await page.evaluate(() => {
+      const email = document.querySelector('.sold-gate-form input[name="email"]');
+      const password = document.querySelector('.sold-gate-form input[name="password"]');
+      const emailLabel = email && email.closest('label');
+      const passwordLabel = password && password.closest('label');
+      if (!email || !password || !emailLabel || !passwordLabel) return null;
+      return {
+        emailTop: email.getBoundingClientRect().top,
+        passwordTop: password.getBoundingClientRect().top,
+        emailLabelTop: emailLabel.getBoundingClientRect().top,
+        passwordLabelTop: passwordLabel.getBoundingClientRect().top,
+      };
+    });
+    if (!fields) throw new Error('sold detail sign-in fields are missing at 1440px');
+    if (Math.abs(fields.emailTop - fields.passwordTop) > 2 || Math.abs(fields.emailLabelTop - fields.passwordLabelTop) > 2) {
+      throw new Error('sold detail password label is misaligned');
+    }
+    if (errors.length) throw new Error('sold detail alignment console error: ' + errors[0]);
+  }, 900);
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/sold/SYN-LON-0001/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const create = await page.evaluate(() => {
+        const node = document.querySelector('.sold-gate-create');
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        if (!node || !shell) return null;
+        const limit = Math.min(shell.getBoundingClientRect().bottom, banner ? banner.getBoundingClientRect().top : shell.getBoundingClientRect().bottom);
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, limit };
+      });
+      if (!create) throw new Error('sold detail create-account line is missing at ' + viewport.width);
+      if (create.top > 40 && create.top < create.limit - 1 && create.bottom > create.limit + 0.5) {
+        throw new Error('sold detail create-account line is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      const session = await page.evaluate(() => {
+        const node = document.querySelector('.sold-gate-session');
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        if (!node || !shell) return null;
+        const limit = Math.min(shell.getBoundingClientRect().bottom, banner ? banner.getBoundingClientRect().top : shell.getBoundingClientRect().bottom);
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, limit };
+      });
+      if (session && session.top > 40 && session.top < session.limit - 1 && session.bottom > session.limit + 0.5) {
+        throw new Error('sold detail session line is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      if (errors.length) throw new Error('sold detail create-account console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/?q=london%20ontario', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const card = await page.evaluate(() => {
+        const address = document.querySelector('.listing-card-address');
+        const broker = document.querySelector('.listing-card-broker');
+        const shell = document.querySelector('.prime-app-shell');
+        const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1)
+          .map(node => node.getBoundingClientRect().top);
+        if (!address || !shell) return null;
+        const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+        const addressBox = address.getBoundingClientRect();
+        const brokerBox = broker ? broker.getBoundingClientRect() : null;
+        return {
+          limit,
+          addressTop: addressBox.top,
+          addressBottom: addressBox.bottom,
+          brokerTop: brokerBox ? brokerBox.top : null,
+          brokerBottom: brokerBox ? brokerBox.bottom : null,
+        };
+      });
+      if (!card) throw new Error('query search listing card is missing at ' + viewport.width);
+      if (card.addressTop > 40 && card.addressTop < card.limit - 1 && card.addressBottom > card.limit + 0.5) {
+        throw new Error('query search listing address is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      if (card.brokerTop != null && card.brokerTop > 40 && card.brokerTop < card.limit - 1 && card.brokerBottom > card.limit + 0.5) {
+        throw new Error('query search brokerage line is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      const city = await page.evaluate(() => {
+        const node = document.querySelector('.listing-card-city');
+        const shell = document.querySelector('.prime-app-shell');
+        const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(item => item && getComputedStyle(item).display !== 'none' && item.getBoundingClientRect().height > 1)
+          .map(item => item.getBoundingClientRect().top);
+        if (!node || !shell) return null;
+        const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, limit };
+      });
+      if (city && city.top > 40 && city.top < city.limit - 1 && city.bottom > city.limit + 0.5) {
+        throw new Error('query search city line is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      if (errors.length) throw new Error('query search card console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/?q=zzzz-no-match', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const empty = await page.locator('main').innerText();
+      if (!/No active listings matched 'zzzz-no-match'/.test(empty)) throw new Error('empty listings search state missing at ' + viewport.width);
+      if (!/Reset all/.test(empty)) throw new Error('empty listings search is missing Reset all at ' + viewport.width);
+      const notice = await page.evaluate(() => {
+        const node = [...document.querySelectorAll('.fine-print p, p')].find(item => /This search does not provide full access to PropTx/.test(item.textContent || ''));
+        const shell = document.querySelector('.prime-app-shell');
+        const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(item => item && getComputedStyle(item).display !== 'none' && item.getBoundingClientRect().height > 1)
+          .map(item => item.getBoundingClientRect().top);
+        if (!node || !shell) return null;
+        const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+        const rect = node.getBoundingClientRect();
+        return { top: rect.top, bottom: rect.bottom, limit };
+      });
+      if (!notice) throw new Error('empty listings search is missing the PropTx notice at ' + viewport.width);
+      if (notice.top > 40 && notice.top < notice.limit - 1 && notice.bottom > notice.limit + 0.5) {
+        throw new Error('empty listings PropTx notice is sliced by docked chrome at ' + viewport.width + 'px');
+      }
+      if (errors.length) throw new Error('empty listings search console error: ' + errors[0]);
+    }, viewport.height);
+
+    for (const route of ['/london/', '/grand-bend/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const input = page.locator('.area-search-field input, input[aria-label="Search listings"]').first();
+        await input.fill('zzzz-no-match');
+        await page.waitForTimeout(400);
+        const text = await page.locator('body').innerText();
+        if (!/Nothing is listed in this search right now/.test(text)) {
+          throw new Error(route + ' empty area search is missing the empty state at ' + viewport.width);
+        }
+        if (!/Reset all/.test(text)) throw new Error(route + ' empty area search is missing Reset all at ' + viewport.width);
+        const sliced = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          if (!shell) return ['missing shell'];
+          const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1)
+            .map(node => node.getBoundingClientRect().top);
+          const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+          const hits = [];
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const label = (node.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!label) continue;
+            const el = node.parentElement;
+            if (!el || el.closest('.consent-banner, .proto-mobile-bar, .listing-mobile-bar, .context-bar, .site-chrome, .search-map-pins, script, style, noscript')) continue;
+            const box = el.getBoundingClientRect();
+            if (box.width < 2 || box.height < 2) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) {
+              if (rect.width < 2 || rect.height < 2) continue;
+              if (rect.top > 40 && rect.top < limit - 1 && rect.bottom > limit + 0.5) hits.push(label.slice(0, 48));
+            }
+          }
+          return hits.slice(0, 4);
+        });
+        if (sliced.length) throw new Error(route + ' empty area search glyph is sliced by docked chrome at ' + viewport.width + 'px: ' + sliced.join(' | '));
+        await page.getByRole('button', { name: 'Reset all' }).first().click();
+        await page.waitForTimeout(300);
+        const restored = await page.locator('body').innerText();
+        if (/Nothing is listed in this search right now/.test(restored) || !/Synthetic|Fixture/.test(restored)) {
+          throw new Error(route + ' area Reset all did not restore synthetic listings at ' + viewport.width);
+        }
+        if (errors.length) throw new Error(route + ' empty area search console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  const hubRoutes = ['/waterfront/', '/luxury/', '/estates/', '/farms/', '/commercial/', '/new-development/', '/recreational/', '/investing/'];
+  for (const viewport of viewports) {
+    for (const route of hubRoutes) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const field = await page.evaluate(() => {
+          const input = document.querySelector('.asset-hub-search-field input, .asset-hub-search input[name="q"]');
+          if (!(input instanceof HTMLInputElement)) return null;
+          const style = getComputedStyle(input);
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          context.font = style.font;
+          const textWidth = context.measureText(input.placeholder).width;
+          const available = input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          return { placeholder: input.placeholder, textWidth, available };
+        });
+        const label = route + ' search placeholder at ' + viewport.width + 'x' + viewport.height;
+        if (!field) throw new Error(label + ' is missing');
+        if (field.textWidth > field.available + 1) throw new Error(label + ' is clipped: ' + field.placeholder);
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.evaluate(() => {
+        const tabs = document.querySelector('.listing-jump-tabs');
+        const shell = document.querySelector('.prime-app-shell');
+        if (!(tabs instanceof HTMLElement) || !(shell instanceof HTMLElement)) return;
+        const top = tabs.getBoundingClientRect().top - shell.getBoundingClientRect().top + shell.scrollTop - 72;
+        shell.scrollTo(0, Math.max(0, top));
+      });
+      await page.waitForTimeout(200);
+      const partial = await page.evaluate(() => {
+        const nav = document.querySelector('.listing-jump-tabs');
+        if (!nav) return ['missing jump tabs'];
+        const navBox = nav.getBoundingClientRect();
+        return [...nav.querySelectorAll('a')].flatMap(link => {
+          const rect = link.getBoundingClientRect();
+          const visible = Math.min(rect.right, navBox.right, window.innerWidth) - Math.max(rect.left, navBox.left, 0);
+          if (visible > 1 && visible < rect.width - 1) return [(link.textContent || '').trim()];
+          if (rect.top < navBox.bottom && rect.bottom > navBox.top && (rect.left < -1 || rect.right > window.innerWidth + 1)) return [(link.textContent || '').trim()];
+          return [];
+        });
+      });
+      if (partial.length) throw new Error('listing jump tab label is clipped at ' + viewport.width + 'px: ' + partial.join(', '));
+      if (errors.length) throw new Error('listing jump label console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    for (const route of ['/listings/?q=london%20ontario', '/listings/?q=London%2C%20ON', '/listings/?q=Byron', '/listings/?q=Komoka']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const broker = await page.evaluate(() => {
+          const banner = document.querySelector('.consent-banner');
+          const bannerTop = banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight;
+          const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+          const barTop = bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : window.innerHeight;
+          const shell = document.querySelector('.prime-app-shell');
+          const limit = Math.min(bannerTop, barTop, shell ? shell.getBoundingClientRect().bottom : window.innerHeight);
+          const node = document.querySelector('.listing-card-broker');
+          if (!node) return { missing: true, limit };
+          const rect = node.getBoundingClientRect();
+          return { text: (node.textContent || '').trim(), top: rect.top, bottom: rect.bottom, limit, height: rect.height };
+        });
+        const label = route + ' brokerage at ' + viewport.width + 'x' + viewport.height;
+        if (broker.missing) throw new Error(label + ' is missing');
+        if (broker.top < broker.limit - 1 && broker.bottom > broker.limit + 0.5) throw new Error(label + ' is sliced by docked chrome: ' + broker.text);
+        if (viewport.width >= 1440 && broker.bottom > broker.limit + 0.5) throw new Error(label + ' sits under the cookie banner: ' + broker.text);
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    for (const route of ['/our-team/', '/find-an-agent/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const report = await page.evaluate(() => {
+          const lum = (value) => {
+            const parts = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (!parts) return 1;
+            const channel = (raw) => {
+              const c = Number(raw) / 255;
+              return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            };
+            return 0.2126 * channel(parts[1]) + 0.7152 * channel(parts[2]) + 0.0722 * channel(parts[3]);
+          };
+          const ratio = (fg, bg) => {
+            const lighter = Math.max(lum(fg), lum(bg));
+            const darker = Math.min(lum(fg), lum(bg));
+            return (lighter + 0.05) / (darker + 0.05);
+          };
+          const title = document.querySelector('.agent-card .title');
+          const kicker = [...document.querySelectorAll('.hc-kicker')].find(node => (node.textContent || '').trim() === 'OUR FOUNDERS');
+          const chips = [...document.querySelectorAll('.team-filters button')].map(node => {
+            const rect = node.getBoundingClientRect();
+            return { text: (node.textContent || '').trim(), left: rect.left, right: rect.right, width: window.innerWidth };
+          });
+          return {
+            title: title ? ratio(getComputedStyle(title).color, getComputedStyle(title.parentElement).backgroundColor === 'rgba(0, 0, 0, 0)' ? 'rgb(255, 255, 255)' : getComputedStyle(title).backgroundColor) : 0,
+            titleColor: title ? getComputedStyle(title).color : '',
+            kicker: kicker ? ratio(getComputedStyle(kicker).color, 'rgb(250, 248, 245)') : 0,
+            chips,
+          };
+        });
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (report.title < 4.5) throw new Error(label + ' Realtor label contrast is below 4.5:1');
+        if (report.kicker < 4.5) throw new Error(label + ' founders kicker contrast is below 4.5:1');
+        if (viewport.width <= 768) {
+          const hidden = report.chips.filter(chip => chip.left < -1 || chip.right > chip.width + 1);
+          if (hidden.length) throw new Error(label + ' specialist filter chip is outside the viewport: ' + hidden[0].text);
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/market-insights/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const ratio = await page.evaluate(() => {
+        const node = document.querySelector('.insights-kpis strong');
+        if (!node) return 0;
+        const lum = (value) => {
+          const parts = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+          if (!parts) return 1;
+          const channel = (raw) => {
+            const c = Number(raw) / 255;
+            return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          };
+          return 0.2126 * channel(parts[1]) + 0.7152 * channel(parts[2]) + 0.0722 * channel(parts[3]);
+        };
+        const fg = lum(getComputedStyle(node).color);
+        const bg = lum('rgb(255, 255, 255)');
+        const lighter = Math.max(fg, bg);
+        const darker = Math.min(fg, bg);
+        return (lighter + 0.05) / (darker + 0.05);
+      });
+      if (ratio < 4.5) throw new Error('market insights KPI contrast is below 4.5:1 at ' + viewport.width + 'px');
+      if (errors.length) throw new Error('market insights contrast console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/communities/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const sliver = await page.evaluate(() => {
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        const limit = Math.min(
+          shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+          banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight,
+        );
+        return [...document.querySelectorAll('.market-submarkets a')].flatMap(node => {
+          const rect = node.getBoundingClientRect();
+          let top = rect.top;
+          let bottom = rect.bottom;
+          let parent = node.parentElement;
+          while (parent && parent !== document.body) {
+            const style = getComputedStyle(parent);
+            if (/(auto|scroll|hidden|clip)/.test(style.overflowY) || /(auto|scroll|hidden|clip)/.test(style.overflow)) {
+              const box = parent.getBoundingClientRect();
+              top = Math.max(top, box.top);
+              bottom = Math.min(bottom, box.bottom);
+            }
+            parent = parent.parentElement;
+          }
+          const visible = bottom - top;
+          if (visible > 1 && visible < rect.height - 1 && top < limit + 1) return [(node.textContent || '').trim()];
+          return [];
+        });
+      });
+      if (sliver.length) throw new Error('communities chip is sliced by docked chrome at ' + viewport.width + 'px: ' + sliver[0]);
+      if (errors.length) throw new Error('communities chip console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/komoka/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('.maplibregl-canvas, [data-board-map="true"], .area-board', { timeout: 12000 }).catch(() => {});
+      const board = await page.evaluate(() => ({
+        map: Boolean(document.querySelector('.area-board .search-map, .area-board .maplibregl-canvas')),
+        list: Boolean(document.querySelector('.area-board .search-list')),
+        listing: /Synthetic Komoka/.test(document.body.innerText),
+      }));
+      if (!board.map) throw new Error('Komoka community board is missing a map at ' + viewport.width + 'px');
+      if (!board.list) throw new Error('Komoka community board is missing the listing pane at ' + viewport.width + 'px');
+      if (!board.listing) throw new Error('Komoka community board is missing the synthetic Komoka listing at ' + viewport.width + 'px');
+      if (errors.length) throw new Error('Komoka board console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/komoka/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const sliced = await page.evaluate(() => {
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+        const limit = Math.min(
+          shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+          bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : window.innerHeight,
+          banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight,
+        );
+        const nodes = [
+          document.querySelector('.submarket-page .pilot-stat, .area-board .pilot-stat'),
+          ...document.querySelectorAll('.area-board button'),
+        ].filter(Boolean);
+        return nodes.flatMap(node => {
+          const rect = node.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return [];
+          if (rect.top < limit - 1 && rect.bottom > limit + 1) return [(node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)];
+          return [];
+        });
+      });
+      if (sliced.length) throw new Error('Komoka board control is sliced by docked chrome at ' + viewport.width + 'px: ' + sliced[0]);
+      const countText = await page.locator('[data-listing-count]').innerText().catch(() => '');
+      if (countText && /\b1 active listings\b/.test(countText)) {
+        throw new Error('Komoka count uses plural copy for one listing at ' + viewport.width + 'px');
+      }
+      if (errors.length) throw new Error('Komoka board clearance console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    for (const check of [
+      { route: '/kilworth/', own: 'Synthetic Kilworth', foreign: 'Synthetic Komoka' },
+      { route: '/london/lambeth/', own: 'Synthetic Lambeth', foreign: '12 Synthetic Street' },
+    ]) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + check.route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.waitForSelector('.maplibregl-canvas, [data-board-map="true"], .area-board', { timeout: 12000 }).catch(() => {});
+        const board = await page.evaluate(() => ({
+          map: Boolean(document.querySelector('.area-board .search-map, .area-board .maplibregl-canvas')),
+          list: Boolean(document.querySelector('.area-board .search-list')),
+          text: document.body.innerText || '',
+        }));
+        const label = check.route + ' community board at ' + viewport.width + 'x' + viewport.height;
+        if (!board.map) throw new Error(label + ' is missing a map');
+        if (!board.list) throw new Error(label + ' is missing the listing pane');
+        if (!board.text.includes(check.own)) throw new Error(label + ' is missing ' + check.own);
+        if (board.text.includes(check.foreign)) throw new Error(label + ' shows a listing from another community: ' + check.foreign);
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      for (const route of newSubmarketPaths()) {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        await page.waitForSelector('.area-board .search-split', { timeout: 12000 }).catch(() => {});
+        const board = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          const map = document.querySelector('.area-board .search-map');
+          const rect = map ? map.getBoundingClientRect() : null;
+          return {
+            map: Boolean(map),
+            list: Boolean(document.querySelector('.area-board .search-list')),
+            mapTop: rect ? rect.top : 9999,
+            mapBottom: rect ? rect.bottom : 0,
+            shellBottom: shell ? shell.getBoundingClientRect().bottom : 0,
+            mapSearchVisible: (() => {
+              const link = [...document.querySelectorAll('.submarket-search-links a')].find(node => /Map Search/.test(node.textContent || ''));
+              if (!link) return false;
+              const box = link.getBoundingClientRect();
+              return box.width > 40 && box.left >= 0 && box.right <= window.innerWidth + 1;
+            })(),
+          };
+        });
+        if (!board.map || !board.list) {
+          throw new Error(route + ' community board is missing the map and list at ' + viewport.width + 'px');
+        }
+        if (viewport.width <= 390 && board.mapTop > board.shellBottom - 80) {
+          throw new Error(route + ' community map is below the first screen at ' + viewport.width + 'px');
+        }
+        if (viewport.width <= 390 && board.mapTop < board.shellBottom - 8 && board.mapBottom > board.shellBottom + 1) {
+          throw new Error(route + ' community map runs under the docked chrome at ' + viewport.width + 'px');
+        }
+        if (viewport.width <= 390 && !board.mapSearchVisible) {
+          throw new Error(route + ' community Map Search link is clipped at ' + viewport.width + 'px');
+        }
+      }
+      if (errors.length) throw new Error('submarket board console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  for (const viewport of viewports) {
+    for (const route of ['/london/', '/komoka/', '/listings/?view=map']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const decline = page.locator('.consent-banner button', { hasText: 'Decline' });
+        if (await decline.count()) await decline.click();
+        await page.waitForTimeout(400);
+        const mapBox = await page.evaluate(() => {
+          const panel = document.querySelector('.search-map');
+          const rect = panel ? panel.getBoundingClientRect() : null;
+          return { height: rect ? Math.round(rect.height) : 0, viewport: window.innerHeight };
+        });
+        const label = route + ' map after consent decline at ' + viewport.width + 'x' + viewport.height;
+        if (mapBox.height < 180 || mapBox.height > mapBox.viewport) {
+          throw new Error(label + ' height is unusable: ' + mapBox.height);
+        }
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/?view=map', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.waitForSelector('.listing-card button, .save-heart', { timeout: 12000 }).catch(() => {});
+      const sliced = await page.evaluate(() => {
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+        const limit = Math.min(
+          shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+          bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : window.innerHeight,
+          banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight,
+        );
+        return [...document.querySelectorAll('.listing-card button, .save-heart')].flatMap(node => {
+          const rect = node.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return [];
+          if (rect.top < limit - 1 && rect.bottom > limit + 1) return [(node.getAttribute('aria-label') || node.textContent || 'save').trim()];
+          return [];
+        });
+      });
+      if (sliced.length) throw new Error('map save heart is sliced by docked chrome at ' + viewport.width + 'px: ' + sliced[0]);
+      if (errors.length) throw new Error('map save heart console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const sliced = await page.evaluate(() => {
+        const shell = document.querySelector('.prime-app-shell');
+        const banner = document.querySelector('.consent-banner');
+        const bars = ['.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+          .map(sel => document.querySelector(sel))
+          .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1);
+        const limit = Math.min(
+          shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+          bars.length ? Math.min(...bars.map(node => node.getBoundingClientRect().top)) : window.innerHeight,
+          banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight,
+        );
+        return [...document.querySelectorAll('.listings-page .fine-print p')].flatMap(node => {
+          const rect = node.getBoundingClientRect();
+          if (rect.width < 2 || rect.height < 2) return [];
+          if (rect.top < limit - 1 && rect.bottom > limit + 1) return [(node.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60)];
+          return [];
+        });
+      });
+      if (sliced.length) throw new Error('listings compliance line is sliced by docked chrome at ' + viewport.width + 'px: ' + sliced[0]);
+      if (errors.length) throw new Error('listings compliance console error: ' + errors[0]);
+    }, viewport.height);
+  }
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -2473,6 +4376,7 @@ async function main() {
       await assertWave10(browser);
       await assertWave11(browser);
       await assertWave12(browser);
+      await assertWave14(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);
@@ -2492,6 +4396,6 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(error && error.message ? error.message : error);
+  console.error(error && error.stack ? error.stack : error);
   process.exitCode = 1;
 });

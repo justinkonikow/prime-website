@@ -27,5 +27,5 @@ test('listing card attribution uses the detail-page MLS number and omits the bro
   const detailView = await fs.readFile('components/ListingDetailView.tsx', 'utf8');
   assert.match(detailView, /ListingCard/);
   assert.match(facts, /Listing brokerage/);
-  assert.match(css, /\.listing-card-broker \{[\s\S]*font-size: 12px;[\s\S]*color: #6f7a90;[\s\S]*text-overflow: ellipsis;/);
+  assert.match(css, /\.listing-card-broker \{[\s\S]*font-size: 12px;[\s\S]*color: #3d4a63;[\s\S]*text-overflow: ellipsis;/);
 });

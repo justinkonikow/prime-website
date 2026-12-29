@@ -43,6 +43,8 @@ export function MapCanvas({
   const initialViewRef = useRef(initialView);
   const fitPinsOnLoadRef = useRef(fitPinsOnLoad);
   const readyRef = useRef(false);
+  const clearChromeRef = useRef(false);
+  const chromePassesRef = useRef(0);
   pinsRef.current = pins;
   selectedRef.current = selectedId;
   onBoundsRef.current = onBounds;
@@ -54,8 +56,23 @@ export function MapCanvas({
     let map: any = null;
     let cancelled = false;
     let observer: ResizeObserver | null = null;
+    let shellObserver: ResizeObserver | null = null;
+    let userMoved = false;
+    let lastPanelHeight = 0;
+    clearChromeRef.current = false;
+    chromePassesRef.current = 0;
     const resize = () => {
+      const fitted = fitSearchMapPanel(ref.current);
+      const panel = ref.current && ref.current.closest('.search-map');
+      const panelHeight = panel instanceof HTMLElement ? Math.round(panel.getBoundingClientRect().height) : 0;
+      const heightChanged = panelHeight > 0 && panelHeight !== lastPanelHeight;
+      if (panelHeight > 0) lastPanelHeight = panelHeight;
       if (mapRef.current) mapRef.current.resize();
+      if (fitted && heightChanged && mapRef.current && fitPinsOnLoadRef.current && !userMoved) {
+        fitPins(mapRef.current, pinsRef.current);
+        clearChromeRef.current = true;
+        chromePassesRef.current = 0;
+      }
     };
     (async () => {
       const maplibregl = await import('maplibre-gl');
@@ -92,8 +109,11 @@ export function MapCanvas({
         }
         listingsMounted = true;
         addListingLayers(map, pinsRef.current, onSelectRef.current);
-        if (!saved && fitPinsOnLoadRef.current) fitPins(map, pinsRef.current);
-        else if (saved) map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom });
+        if (!saved && fitPinsOnLoadRef.current) {
+          fitPins(map, pinsRef.current);
+          clearChromeRef.current = true;
+          chromePassesRef.current = 0;
+        } else if (saved) map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom });
         map.resize();
         mapRef.current = map;
         if (ref.current) {
@@ -103,8 +123,14 @@ export function MapCanvas({
         }
         reportMap(map, onBoundsRef.current, onViewportRef.current);
         readyRef.current = true;
+        resize();
         const refresh = () => {
-          if (!cancelled && map) syncPriceMarkers(map, maplibregl, markersRef.current, pinsRef.current, selectedRef.current, onSelectRef.current);
+          if (cancelled || !map) return;
+          syncPriceMarkers(map, maplibregl, markersRef.current, pinsRef.current, selectedRef.current, onSelectRef.current);
+          if (clearChromeRef.current && !userMoved && chromePassesRef.current < 3) {
+            chromePassesRef.current += 1;
+            if (!clearPricePillChrome(map)) clearChromeRef.current = false;
+          }
         };
         map.on('idle', refresh);
         map.on('moveend', refresh);
@@ -125,8 +151,9 @@ export function MapCanvas({
           if (!cancelled && map && map.isStyleLoaded()) mountListings();
         });
       });
-      map.on('moveend', () => {
+      map.on('moveend', (event: any) => {
         if (!map || !readyRef.current) return;
+        if (event && event.originalEvent) userMoved = true;
         reportMap(map, onBoundsRef.current, onViewportRef.current);
         onUserMoveRef.current?.();
       });
@@ -134,13 +161,20 @@ export function MapCanvas({
         observer = new ResizeObserver(() => resize());
         observer.observe(ref.current);
       }
+      const shell = document.querySelector('.prime-app-shell');
+      if (typeof ResizeObserver !== 'undefined' && shell) {
+        shellObserver = new ResizeObserver(() => resize());
+        shellObserver.observe(shell);
+      }
       window.addEventListener('resize', resize);
+      resize();
     })();
     return () => {
       cancelled = true;
       readyRef.current = false;
       window.removeEventListener('resize', resize);
       if (observer) observer.disconnect();
+      if (shellObserver) shellObserver.disconnect();
       clearMarkers(markersRef.current);
       if (ref.current) {
         ref.current.removeAttribute('data-map-ready');
@@ -162,6 +196,9 @@ export function MapCanvas({
   useEffect(() => {
     if (!fitToken || !mapRef.current) return;
     fitPins(mapRef.current, pinsRef.current);
+    clearChromeRef.current = true;
+    chromePassesRef.current = 0;
+    clearPricePillChrome(mapRef.current);
   }, [fitToken]);
 
   useEffect(() => {
@@ -277,7 +314,79 @@ function fitPins(map: any, pins: MapPin[]) {
     south -= 0.02;
     north += 0.02;
   }
-  map.fitBounds([[west, south], [east, north]], { padding: 48, maxZoom: 13, animate: false });
+  map.fitBounds([[west, south], [east, north]], {
+    padding: { top: 56, bottom: 52, left: 48, right: 120 },
+    maxZoom: 13,
+    animate: false,
+  });
+}
+
+function clearPricePillChrome(map: any) {
+  const canvas = map && map.getCanvas && map.getCanvas();
+  const panel = canvas && (canvas.closest('.search-map') || canvas.parentElement);
+  if (!canvas || !panel) return false;
+  if (!panel.querySelector('.map-price-pill')) return true;
+  const mapBox = canvas.getBoundingClientRect();
+  const shell = document.querySelector('.prime-app-shell');
+  const visibleBottom = shell instanceof HTMLElement ? Math.min(mapBox.bottom, visibleMapLimit(shell)) : mapBox.bottom;
+  const zoom = panel.querySelector('.maplibregl-ctrl-top-right');
+  const zoomBox = zoom instanceof HTMLElement ? zoom.getBoundingClientRect() : null;
+  let dx = 0;
+  let dy = 0;
+  for (const pill of panel.querySelectorAll('.map-price-pill')) {
+    const rect = pill.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) continue;
+    if (zoomBox && rect.left < zoomBox.right + 8 && rect.right > zoomBox.left - 8 && rect.top < zoomBox.bottom + 8 && rect.bottom > zoomBox.top - 8) {
+      dx = Math.max(dx, rect.right - (zoomBox.left - 10));
+    }
+    if (rect.right > mapBox.right - 10) dx = Math.max(dx, rect.right - (mapBox.right - 10));
+    if (rect.left < mapBox.left + 10) dx = Math.min(dx, rect.left - (mapBox.left + 10));
+    if (rect.top < mapBox.top + 10) dy = Math.min(dy, rect.top - (mapBox.top + 10));
+    if (rect.bottom > visibleBottom - 10) dy = Math.max(dy, rect.bottom - (visibleBottom - 10));
+  }
+  if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return false;
+  map.panBy([dx, dy], { animate: false });
+  return true;
+}
+
+function visibleMapLimit(shell: HTMLElement) {
+  const shellBox = shell.getBoundingClientRect();
+  const shellStyle = getComputedStyle(shell);
+  const shellScrolls = /(auto|scroll)/.test(shellStyle.overflowY) && shell.clientHeight > 0 && shell.clientHeight < shell.scrollHeight;
+  let limit = shellScrolls ? Math.min(shellBox.bottom, shellBox.top + shell.clientHeight) : window.innerHeight;
+  for (const selector of ['.consent-banner', '.proto-mobile-bar', '.listing-mobile-bar', '.context-bar']) {
+    const node = document.querySelector(selector);
+    if (!(node instanceof HTMLElement)) continue;
+    const style = getComputedStyle(node);
+    if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+    const rect = node.getBoundingClientRect();
+    if (rect.height > 1 && rect.top > window.innerHeight * 0.45) limit = Math.min(limit, rect.top);
+  }
+  return limit;
+}
+
+function fitSearchMapPanel(canvas: HTMLElement | null) {
+  if (!canvas || window.innerWidth > 1099) return false;
+  const panel = canvas.closest('.search-map');
+  if (!(panel instanceof HTMLElement)) return false;
+  if (!panel.closest('.listings-browser.is-map, .area-board, .search-split.is-map')) return false;
+  if (panel.getClientRects().length === 0) return false;
+  const shell = document.querySelector('.prime-app-shell');
+  if (!(shell instanceof HTMLElement)) return false;
+  const limit = visibleMapLimit(shell);
+  const top = panel.getBoundingClientRect().top;
+  if (top >= limit - 24) return false;
+  const floor = window.innerWidth <= 390 ? 480 : 240;
+  const cap = Math.max(floor, Math.floor(window.innerHeight - 120));
+  const available = Math.floor(limit - top - 8);
+  const next = Math.max(1, Math.min(cap, available));
+  panel.style.height = next + 'px';
+  panel.style.maxHeight = next + 'px';
+  panel.style.minHeight = '0px';
+  canvas.style.height = '100%';
+  canvas.style.minHeight = '0px';
+  canvas.style.maxHeight = '100%';
+  return true;
 }
 
 function featureCollection(pins: MapPin[]) {

@@ -181,7 +181,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
   const soldHref = soldSearchHref(initial);
   const activeFilters = [
     initial.q ? { key: 'q', label: 'Search: "' + initial.q + '"' } : null,
-    initial.city && initial.city !== 'All' ? { key: 'city', label: 'City: ' + initial.city } : null,
+    initial.city && initial.city !== 'All' && initial.city !== 'All Ontario' ? { key: 'city', label: 'City: ' + initial.city } : null,
     initial.minPrice ? { key: 'minPrice', label: 'Min price: ' + initial.minPrice } : null,
     initial.maxPrice ? { key: 'maxPrice', label: 'Max price: ' + initial.maxPrice } : null,
     initial.beds ? { key: 'beds', label: 'Beds: ' + initial.beds } : null,
@@ -200,6 +200,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
       if (name === 'city' && value === 'All') continue;
       params.set(name, value);
     }
+    if (key === 'city' && action === '/listings/') params.set('city', 'All Ontario');
     const query = params.toString();
     return action + (query ? '?' + query : '');
   }

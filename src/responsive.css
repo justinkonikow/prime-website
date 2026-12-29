@@ -808,7 +808,7 @@ button.area-filters-close {
 .hub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; list-style: none; margin: 16px 0; padding: 0; }
 .hub-cards a { display: grid; gap: 6px; min-height: 44px; padding: 14px; background: #fff; border: 1px solid #e3dfd6; color: inherit; text-decoration: none; }
 .what-next { font-size: 14px; color: #3c4560; }
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .agent-comp-form, .agent-comp-signin { grid-template-columns: 1fr !important; }
   .agent-comp-signin button, .agent-comp-form button { width: 100%; white-space: normal; }
   form.area-search.is-open, .listings-filter-panel.is-open {
@@ -896,8 +896,8 @@ button.area-filters-close {
   padding: 0 12px;
 }
 button.credibility-pause {
-  min-height: 36px !important;
-  height: 36px;
+  min-height: 44px !important;
+  height: 44px;
   padding: 0 12px !important;
   flex: 0 0 auto;
 }

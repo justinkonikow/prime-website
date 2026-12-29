@@ -89,6 +89,8 @@ test('the listing grid renders before about copy, with search and a first card',
 test('an empty feed is one line and a withheld street stays off the card', () => {
   const empty = board([]);
   assert.match(empty, /Nothing is listed in this search right now/);
+  assert.match(empty, /search-split/);
+  assert.match(empty, /data-map-panel/);
   assert.equal((empty.match(/data-listing-card/g) || []).length, 0);
   assert.doesNotMatch(empty, /About the area lifestyle|Springbank Park/);
   const hidden = board([card(2)]);

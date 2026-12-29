@@ -480,7 +480,7 @@ nav[aria-label="Related"] a { color: #1b2562; }
 .team-strip strong, .team-strip span { display: block; }
 .team-strip span { font-size: 12px; color: #3c4560; }
 .step-progress { display: flex; gap: 8px; margin: 0 0 12px; }
-.step-progress span, .step-progress button { flex: 1; border: 0; border-top: 3px solid #d7d3c8; padding: 8px 0 0; background: none; text-align: left; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7a99; }
+.step-progress span, .step-progress button { flex: 1; border: 0; border-top: 3px solid #d7d3c8; padding: 8px 0 0; background: none; text-align: left; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #3d4a63; }
 .step-progress button { cursor: pointer; }
 .step-progress .is-current, .step-progress .is-done { border-top-color: #10173f; color: #10173f; }
 .thank-you { background: #fff; border: 1px solid #e3dfd6; padding: 20px; }
@@ -656,13 +656,13 @@ form.listings-filters select,
 .search-map-note[hidden] { display: none; }
 .map-preview { position: absolute; }
 .map-preview-close { position: absolute; top: 6px; right: 6px; z-index: 2; min-height: 32px; min-width: 32px; padding: 0; border: 1px solid #d7d3c8; border-radius: 999px; background: #fff; color: #10173f; font-size: 20px; line-height: 1; }
-.map-preview .listing-card-broker { margin: 0; color: #5c6578; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-preview .listing-card-broker { margin: 0; color: #3d4a63; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .map-preview-open { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .map-price-pill { min-height: 28px; padding: 0 8px; border: 1px solid #10173f; border-radius: 999px; background: #fff; color: #10173f; font-size: 12px; font-weight: 800; line-height: 26px; box-shadow: 0 2px 8px rgba(16, 23, 63, 0.18); cursor: pointer; }
 .map-price-pill.is-selected { background: #10173f; color: #fff; }
 .map-list-card.is-active .listing-card { outline: 2px solid #10173f; }
 .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-top-right { z-index: 2; }
-.maplibregl-ctrl-bottom-right { right: 8px; bottom: 8px; }
+.maplibregl-ctrl-bottom-right { right: 8px; bottom: 12px; }
 .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { max-width: calc(100% - 16px); }
 .maplibregl-ctrl-attrib-button, .maplibregl-ctrl button.maplibregl-ctrl-attrib-button { width: 24px; height: 24px; min-height: 24px; padding: 0; }
 .search-map-note, .search-map article { margin: 8px 12px; }
@@ -1296,7 +1296,7 @@ main.form-page.page .account-welcome {
   max-width: 100%;
   font-size: 12px;
   line-height: 1.35;
-  color: #6f7a90;
+  color: #3d4a63;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3104,6 +3104,7 @@ button.filter-sheet-close {
   border-radius: 18px;
 }
 .county-empty .pilot-empty { margin: 0 0 8px; }
+.county-empty .btn, .county-empty button { min-height: 44px; }
 .sold-detail-page .page { padding-top: 32px; }
 .sold-gate-card {
   max-width: 560px;
@@ -3802,7 +3803,7 @@ main.contact-luxury.page { max-width: none; padding: 0 0 48px; }
   .account-tabs button { white-space: nowrap; padding: 0 10px; font-size: 14px; }
   .team-page .founders img { max-height: 132px; }
   .team-page .founders h2 { margin-bottom: 6px; }
-  .team-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .team-filters { flex-wrap: wrap; overflow-x: visible; padding-bottom: 4px; }
   .team-filters button { flex: 0 0 auto; }
   .team-page .agent-hero p { display: none; }
   .team-page .founders { padding-top: 8px; padding-bottom: 8px; }
@@ -3847,10 +3848,15 @@ main.page.listing-detail > .listing-detail-aside { order: 3; min-width: 0; }
 main.page.listing-detail > .view-gate,
 main.page.listing-detail > .listing-mobile-bar { order: 4; }
 .listing-stage-back { margin: 0 0 8px; }
+.listing-stage-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .listing-detail .listing-card-broker,
 .listing-details .listing-card-broker {
   display: block;
-  color: #6f7a90;
+  color: #3d4a63;
   font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
@@ -4574,7 +4580,7 @@ body:has(.listing-detail) .consent-banner { bottom: 0 !important; }
     padding-bottom: 4px;
   }
   body.has-consent-banner .blog-featured { margin: 8px 0; }
-  body.has-consent-banner .blog-featured img { max-height: 52px; min-height: 0; }
+  body.has-consent-banner .blog-featured img { max-height: 148px; min-height: 120px; height: 148px; }
   body.has-consent-banner .blog-featured > div { padding: 8px 14px 10px; }
   body.has-consent-banner .blog-featured h2 { font-size: 1.15rem; line-height: 1.2; }
   body.has-consent-banner .blog-featured p { margin: 2px 0; }
@@ -4680,6 +4686,1409 @@ body:has(.nav-links.open) {
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* R76 Wave 14: one tablet bar, readable first screens, and community search. */
+.submarket-search-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 4px;
+}
+.submarket-search-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 980px) {
+  .agent-profile-hero {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+  .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-luxury .agent-portrait {
+    width: 100%;
+    height: 320px;
+    max-height: 320px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .agent-profile-hero h1 {
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    line-height: 1.15;
+  }
+  .agent-profile-hero > div > p {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+  }
+}
+@media screen and (max-width: 768px) {
+  body:has(.context-bar) .proto-mobile-bar,
+  body:has(.listing-mobile-bar) .proto-mobile-bar,
+  body:has(.listing-detail) .proto-mobile-bar,
+  body:has(.listing-detail) .context-bar {
+    display: none !important;
+  }
+  .listing-mobile-bar {
+    display: grid;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 150;
+    grid-template-columns: 1fr 1fr auto;
+    background: #fff;
+    border-top: 2px solid #39b2f8;
+  }
+  .listing-mobile-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 6px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #1b2562;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .listing-mobile-bar a:last-child {
+    background: #1b2562;
+    color: #fff;
+    padding-inline: 12px;
+  }
+  body.has-consent-banner .hc-hero-content {
+    padding-top: 16px;
+    padding-bottom: 20px;
+  }
+  body.has-consent-banner .hc-lede { margin-bottom: 8px; }
+  body.has-consent-banner .hc-search-chips { margin-top: 8px; gap: 6px; }
+  body.has-consent-banner .hc-search-meta { padding: 8px 14px; }
+  body.has-consent-banner .buyers-hero-band { padding: 16px 16px 10px; margin-bottom: 8px; }
+  body.has-consent-banner .buyers-hero-band h1 { font-size: 1.7rem; line-height: 1.12; margin-bottom: 6px; }
+  body.has-consent-banner .buyers-hero-band > p { margin-bottom: 8px; }
+  body.has-consent-banner .buyers-hero { display: none; }
+  body.has-consent-banner .blog-chips,
+  .blog-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  body.has-consent-banner .listings-page .listing-card-photo,
+  .listings-browser:not(.is-map) .listing-card-photo {
+    aspect-ratio: auto;
+    height: 108px;
+  }
+  .listing-card-body { padding: 10px 12px; gap: 2px; }
+  body.has-consent-banner .search-map,
+  body.has-consent-banner .search-map-canvas,
+  body.has-consent-banner .area-board .search-map,
+  body.has-consent-banner .area-board .search-map-canvas {
+    min-height: 480px !important;
+    height: 480px !important;
+  }
+  body.has-consent-banner .valuation-hero { min-height: 112px; }
+  body.has-consent-banner .valuation-step-pills { margin-bottom: 8px; }
+  body.has-consent-banner .contact-hero { min-height: 128px; }
+  body.has-consent-banner .contact-direct { margin-top: 8px; gap: 8px; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .communities-page .market-card img { height: 56px; max-height: 56px; }
+  body.has-consent-banner main.listings-page h1 { font-size: 1.28rem; margin-bottom: 4px; }
+  body.has-consent-banner .valuation-hero { min-height: 132px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 16px 20px 14px; }
+  body.has-consent-banner .valuation-hero h1 { font-size: 1.7rem; margin: 4px 0 6px; }
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 8px; }
+  body.has-consent-banner .contact-hero { min-height: 148px; }
+  body.has-consent-banner .contact-hero-copy { padding: 16px 20px 14px; }
+  body.has-consent-banner .contact-hero h1 { font-size: 1.8rem; margin: 4px 0 6px; }
+  body.has-consent-banner .account-hero { min-height: 148px; margin-bottom: 8px; }
+  body.has-consent-banner .account-hero-copy { padding: 16px 20px 14px; }
+  body.has-consent-banner .account-hero h1 { font-size: 1.55rem; }
+  body.has-consent-banner .submarket-poi-hero { min-height: 0; }
+  body.has-consent-banner .submarket-poi-copy { padding: 20px 16px 16px; }
+  body.has-consent-banner .wave4-hero { min-height: 0; }
+  body.has-consent-banner .wave4-hero-copy { padding-top: 20px; padding-bottom: 16px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding-bottom: 8px; }
+  body.has-consent-banner .asset-hub-search { margin-bottom: 4px; }
+}
+@media (min-width: 769px) {
+  body.has-consent-banner .listings-page .listing-card-photo,
+  body.has-consent-banner .search-split .listing-card-photo {
+    aspect-ratio: auto;
+    height: 156px;
+  }
+  body.has-consent-banner .valuation-hero { min-height: 168px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 18px 32px 14px; }
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 12px; }
+  body.has-consent-banner .contact-hero { min-height: 168px; }
+  body.has-consent-banner .account-hero { min-height: 168px; margin-bottom: 8px; }
+  body.has-consent-banner .account-hero-copy { padding-top: 20px; padding-bottom: 16px; }
+  body.has-consent-banner .listing-detail .listing-hero {
+    max-height: 280px;
+  }
+}
+
+/* R76 Wave 14 follow-up: keep first-screen facts and controls fully above docked chrome. */
+@media screen and (max-width: 768px) {
+  body.has-consent-banner:has(main.account-page) .prime-app-shell {
+    height: calc(100dvh - var(--consent-bar-h, 64px) - env(safe-area-inset-bottom));
+  }
+  body:has(main.account-page) .consent-banner {
+    bottom: env(safe-area-inset-bottom) !important;
+  }
+  body.has-consent-banner .listing-detail .listing-hero {
+    aspect-ratio: 16 / 9;
+    max-height: 168px;
+  }
+  body.has-consent-banner .listing-detail .listing-thumbs {
+    padding: 2px 0;
+  }
+  body.has-consent-banner .listing-detail .listing-thumbs button,
+  body.has-consent-banner .listing-detail .listing-thumb {
+    height: 48px;
+    min-height: 48px;
+  }
+  .listing-quick-specs {
+    margin: 4px 0 0;
+    line-height: 1.3;
+  }
+  .listing-mls { white-space: nowrap; }
+  body.has-consent-banner .valuation-hero { min-height: 108px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 12px 16px 10px; }
+  body.has-consent-banner .valuation-hero h1 { font-size: 1.55rem; margin: 2px 0 4px; }
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 8px; }
+  body.has-consent-banner .valuation-main,
+  body.has-consent-banner .valuation-proof { padding: 12px; }
+  body.has-consent-banner .valuation-step-pills {
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  body.has-consent-banner .valuation-step-pills span,
+  body.has-consent-banner .valuation-step-pills button { width: auto; flex: 1 1 0; }
+  body.has-consent-banner .valuation-type-pills { margin-bottom: 8px; }
+  body.has-consent-banner .contact-hero { min-height: 120px; }
+  body.has-consent-banner .contact-hero-copy { padding: 12px 16px 10px; }
+  body.has-consent-banner .contact-direct {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 0 12px;
+  }
+  body.has-consent-banner .contact-direct a:last-child { grid-column: 1 / -1; }
+  body.has-consent-banner .contact-direct a {
+    min-height: 52px;
+    padding: 8px 10px;
+  }
+  body.has-consent-banner .contact-direct strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  body.has-consent-banner .contact-inquiry { padding: 16px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 10px 16px 8px; }
+  body.has-consent-banner .platform-hero.is-asset-hub h1 { font-size: 1.5rem; line-height: 1.12; }
+  body.has-consent-banner .asset-hub-search { margin: 4px 12px; padding: 6px 10px; }
+  body.has-consent-banner .communities-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding: 12px 16px 10px; }
+  body.has-consent-banner .communities-page .market-card img { height: 48px; max-height: 48px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 16px 16px 12px; }
+  body.has-consent-banner .sold-gate-card { padding: 16px; }
+  body.has-consent-banner .sold-gate-benefits { gap: 6px; }
+  body.has-consent-banner .team-page .founders img { max-height: 168px; }
+  body.has-consent-banner .team-page .team-intro { padding-top: 0; }
+  body.has-consent-banner .buyers-hero-band { padding-bottom: 8px; }
+  body.has-consent-banner .buyer-advantage { margin-top: 8px; }
+  .credibility-banner { padding-right: 8px; }
+  button.credibility-pause {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    background: #fff;
+  }
+  body.has-consent-banner .valuation-hero { min-height: 96px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 10px 16px 8px; }
+  body.has-consent-banner .valuation-main { padding: 10px 12px; }
+  body.has-consent-banner .valuation-type-pills legend { margin-bottom: 6px; }
+  body.has-consent-banner .listing-detail .listing-hero { max-height: 152px; }
+  body.has-consent-banner .listing-header-actions,
+  body.has-consent-banner .listing-save-share { margin-top: 4px; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding: 8px 16px 8px; }
+  body.has-consent-banner .communities-page .market-card img { height: 36px; max-height: 36px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 8px; }
+  body.has-consent-banner .account-hero { min-height: 120px; margin-bottom: 6px; }
+  body.has-consent-banner .account-hero-copy { padding: 12px 16px 10px; }
+  body.has-consent-banner .account-desk { padding: 14px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 12px 16px 10px; }
+  body.has-consent-banner .sold-gate-card { margin-top: 8px; padding: 14px; }
+  body.has-consent-banner .sold-gate-benefits { margin: 8px 0; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-lede { margin-bottom: 6px; }
+  body.has-consent-banner .asset-hub-search .button,
+  body.has-consent-banner .asset-hub-search a { min-height: 44px; }
+  body.has-consent-banner .hc-hero { min-height: 0; }
+  body.has-consent-banner .review-controls { margin-bottom: 6px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    height: 280px;
+    max-height: 280px;
+  }
+}
+@media screen and (min-width: 769px) and (max-width: 1099px) {
+  body.has-consent-banner .listing-detail .listing-hero {
+    height: 280px;
+    max-height: 280px;
+  }
+  body.has-consent-banner .listing-detail .listing-spec-strip { margin: 8px 0; }
+}
+@media (min-width: 769px) {
+  body.has-consent-banner .valuation-hero { min-height: 140px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 12px 32px 10px; }
+  body.has-consent-banner .valuation-hero-actions { margin-top: 8px; }
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 8px; }
+  body.has-consent-banner .valuation-main,
+  body.has-consent-banner .valuation-proof { padding: 16px; }
+  body.has-consent-banner .account-hero { min-height: 140px; margin-bottom: 8px; }
+  body.has-consent-banner .account-hero-copy { padding-top: 14px; padding-bottom: 10px; }
+  body.has-consent-banner .account-desk { padding: 16px; }
+  body.has-consent-banner .contact-hero { min-height: 140px; }
+  body.has-consent-banner .contact-hero-copy { padding: 14px 32px 10px; }
+  body.has-consent-banner .contact-direct { margin-bottom: 12px; }
+  body.has-consent-banner .contact-inquiry,
+  body.has-consent-banner .contact-hq { padding: 16px; }
+  body.has-consent-banner .valuation-hero { min-height: 128px; }
+  body.has-consent-banner .valuation-hero-copy { padding: 10px 32px 8px; }
+  body.has-consent-banner .valuation-main,
+  body.has-consent-banner .valuation-proof { padding: 14px; }
+  body.has-consent-banner .valuation-type-pills { margin-bottom: 10px; }
+  body.has-consent-banner .account-hero { min-height: 128px; }
+  body.has-consent-banner .account-hero-copy { padding-top: 12px; padding-bottom: 8px; }
+  body.has-consent-banner .account-desk { padding: 14px; }
+  body.has-consent-banner .contact-hero { min-height: 128px; }
+  body.has-consent-banner .contact-hero-copy { padding: 12px 32px 8px; }
+  .credibility-banner { padding-right: 8px; }
+  button.credibility-pause {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    background: #fff;
+  }
+}
+
+/* R76 Wave 14: finish first-screen clearance for remaining clipped controls. */
+main.page.listing-detail { padding-top: 8px; }
+@media screen and (max-width: 768px) {
+  body.has-consent-banner .valuation-hero { min-height: 0; }
+  body.has-consent-banner .valuation-hero-copy { padding: 8px 16px 8px; }
+  body.has-consent-banner .valuation-hero h1 { font-size: 1.4rem; margin: 2px 0 4px; }
+  body.has-consent-banner .valuation-hero .valuation-lede { margin: 0; font-size: 14px; line-height: 1.3; }
+  body.has-consent-banner .valuation-main { padding: 8px 12px; }
+  body.has-consent-banner .valuation-pill-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  body.has-consent-banner .valuation-pill-row button {
+    width: 100% !important;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  body.has-consent-banner .valuation-type-pills { margin-bottom: 8px; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding: 6px 16px 6px; }
+  body.has-consent-banner .communities-page .wave4-hero h1 { font-size: 1.55rem; margin-bottom: 4px; }
+  body.has-consent-banner .communities-page .market-card img { height: 124px; max-height: 124px; }
+  body.has-consent-banner .account-hero { min-height: 0; margin-bottom: 4px; }
+  body.has-consent-banner .account-hero-copy { padding: 8px 16px 8px; }
+  body.has-consent-banner .account-hero h1 { font-size: 1.35rem; line-height: 1.15; }
+  body.has-consent-banner .account-desk { padding: 12px; }
+  body.has-consent-banner .account-desk h2 { margin: 6px 0; }
+  body.has-consent-banner .contact-hero { min-height: 0; }
+  body.has-consent-banner .contact-hero-copy { padding: 8px 16px 8px; }
+  body.has-consent-banner .contact-direct a { min-height: 44px; }
+  body.has-consent-banner .contact-inquiry { padding: 12px; }
+  body.has-consent-banner .contact-inquiry h2 { margin-bottom: 4px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 8px 16px 6px; }
+  body.has-consent-banner .platform-hero.is-asset-hub h1 { font-size: 1.35rem; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-lede { font-size: 14px; line-height: 1.3; margin-bottom: 6px; }
+  body.has-consent-banner .asset-hub-search { margin: 4px 12px; padding: 6px 10px; }
+  body.has-consent-banner .asset-hub-search h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  body.has-consent-banner .listing-detail .listing-hero { max-height: 140px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 8px 16px 8px; }
+  body.has-consent-banner .sold-gate-card { margin-top: 6px; padding: 12px; }
+  body.has-consent-banner .sold-gate-form { gap: 8px; }
+  body.has-consent-banner .sold-gate-benefits { margin: 6px 0; }
+  body.has-consent-banner .sold-gate-form p { line-height: 1.35; }
+}
+@media screen and (min-width: 769px) and (max-width: 1099px) {
+  body.has-consent-banner .listing-detail .listing-hero { height: 220px; max-height: 220px; }
+  body.has-consent-banner .listing-detail .listing-thumbs button,
+  body.has-consent-banner .listing-detail .listing-thumb { height: 52px; min-height: 52px; }
+  body.has-consent-banner .listing-detail .listing-spec-strip { margin: 6px 0; gap: 6px; }
+  body.has-consent-banner .listing-detail .listing-spec-strip li { padding: 6px 8px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 10px 24px 8px; }
+  body.has-consent-banner .sold-gate-card { padding: 12px 16px; }
+  body.has-consent-banner .sold-gate-form { gap: 8px; }
+  body.has-consent-banner .sold-gate-form p { line-height: 1.35; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) .hc-hero-content { padding-top: 10px; padding-bottom: 12px; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) .hc-search { padding: 10px 12px; }
+  body.has-consent-banner .hc-search-chips { margin-top: 6px; gap: 4px; }
+  body.has-consent-banner .credibility-banner { min-height: 0; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait { height: 248px; max-height: 248px; }
+}
+@media (min-width: 769px) {
+  body.has-consent-banner .valuation-hero { min-height: 0; }
+  body.has-consent-banner .valuation-hero-copy { padding: 8px 32px 8px; }
+  body.has-consent-banner .valuation-hero h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 4px 0 6px; }
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 8px; }
+  body.has-consent-banner .valuation-main,
+  body.has-consent-banner .valuation-proof { padding: 12px; }
+  body.has-consent-banner .account-hero { min-height: 0; margin-bottom: 6px; }
+  body.has-consent-banner .account-hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .account-hero h1 { font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+  body.has-consent-banner .account-desk { padding: 12px; }
+  body.has-consent-banner .contact-hero { min-height: 0; }
+  body.has-consent-banner .contact-hero-copy { padding: 8px 32px 8px; }
+  body.has-consent-banner .contact-direct { margin-bottom: 8px; }
+  body.has-consent-banner .contact-inquiry,
+  body.has-consent-banner .contact-hq { padding: 12px; }
+  body.has-consent-banner .contact-inquiry .field { margin-bottom: 8px; }
+}
+
+/* R76 Wave 14: clear the last sliced first-screen controls. */
+@media screen and (max-width: 768px) {
+  body.has-consent-banner .valuation-hero-copy { padding: 6px 16px 6px; }
+  body.has-consent-banner .valuation-main { padding: 6px 12px; }
+  body.has-consent-banner .valuation-pill-row { gap: 4px; }
+  body.has-consent-banner .valuation-main button[type="submit"] { margin-top: 4px; }
+  body.has-consent-banner .valuation-main .form-note { margin: 4px 0 0; }
+  body.has-consent-banner .listing-detail .listing-hero { max-height: 176px; }
+  body.has-consent-banner .listing-detail .listing-thumbs button,
+  body.has-consent-banner .listing-detail .listing-thumb { height: 44px; min-height: 44px; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding: 4px 16px 4px; }
+  body.has-consent-banner .communities-page .wave4-hero-actions { margin-top: 8px; gap: 8px; }
+  body.has-consent-banner .communities-page .market-copy { padding: 6px 12px 4px; }
+  body.has-consent-banner .communities-page .market-submarkets { padding: 0 12px 8px; gap: 6px; }
+  body.has-consent-banner .contact-hero-copy { padding: 4px 16px 4px; }
+  body.has-consent-banner .contact-hero h1 { font-size: 1.45rem; margin: 2px 0 4px; }
+  body.has-consent-banner .contact-direct { margin-top: 4px; }
+  body.has-consent-banner .contact-direct a { min-height: 44px; }
+  body.has-consent-banner .contact-inquiry { padding: 8px 12px; }
+  body.has-consent-banner .contact-inquiry p { margin: 0 0 6px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 4px 16px 4px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 6px;
+    gap: 8px;
+  }
+  body.has-consent-banner .sold-gate-card { margin-top: 4px; padding: 8px 12px; }
+  body.has-consent-banner .sold-gate-form h2 { font-size: 1.3rem; margin: 0; }
+  body.has-consent-banner .sold-gate-form p { display: none; }
+  body.has-consent-banner .sold-gate-benefits li { padding: 5px 10px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 4px 16px 4px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-lede { margin-bottom: 4px; }
+  body.has-consent-banner .asset-hub-search { margin: 2px 12px; padding: 4px 10px; }
+  body.has-consent-banner .platform-points { padding-top: 0; }
+  body.has-consent-banner .platform-points article { margin-top: 6px; }
+}
+@media screen and (min-width: 768px) and (max-width: 980px) {
+  body.has-consent-banner .account-shell {
+    display: flex;
+    flex-direction: column;
+  }
+  body.has-consent-banner .account-luxury .account-desk { order: -1; }
+  body.has-consent-banner .account-hero { min-height: 0; margin-bottom: 8px; }
+  body.has-consent-banner .account-hero-copy { padding: 12px 20px 10px; }
+  body.has-consent-banner .account-hero h1 { font-size: 1.7rem; }
+  body.has-consent-banner .listing-detail .listing-hero { height: 188px; max-height: 188px; }
+  body.has-consent-banner .listing-detail .listing-spec-strip li { padding: 6px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 8px 24px 6px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-actions { margin-top: 8px; }
+  body.has-consent-banner .sold-gate-card { padding: 10px 14px; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) .hc-hero-content { padding: 10px 20px 10px; }
+  body.has-consent-banner .hc-search-row { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .hc-search-meta { padding: 6px 14px; }
+  body.has-consent-banner .hc-search-chips { margin-top: 4px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait { height: 248px; max-height: 248px; }
+  body.has-consent-banner .listing-detail .listing-hero { height: 200px; max-height: 200px; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) h1 { margin-bottom: 4px; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) .hc-lede { margin-bottom: 6px; }
+  body.has-consent-banner .google-review-summary,
+  body.has-consent-banner .review-summary { margin-top: 8px; }
+}
+
+/* R76 Wave 14: last 4 to 40px first-screen clips. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .valuation-luxury .valuation-columns { margin-top: 4px; }
+  body.has-consent-banner .valuation-main { padding-bottom: 4px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 4px; }
+  body.has-consent-banner .communities-page .major-markets h2 { margin-bottom: 6px; }
+  body.has-consent-banner .contact-inquiry .field { margin-bottom: 6px; }
+  body.has-consent-banner .contact-inquiry h2 { margin: 0 0 2px; }
+}
+@media screen and (min-width: 768px) and (max-width: 980px) {
+  body.has-consent-banner .listing-detail .listing-hero { height: 156px; max-height: 156px; }
+  body.has-consent-banner .listing-detail .listing-thumbs button,
+  body.has-consent-banner .listing-detail .listing-thumb { height: 48px; min-height: 48px; }
+  body.has-consent-banner .hc-hero:not(.platform-hero) .hc-hero-content { padding: 6px 20px 8px; }
+  body.has-consent-banner .hero-platform { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .hero-platform li { margin: 0; line-height: 1.25; }
+  body.has-consent-banner .review-controls { margin-bottom: 4px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait { height: 240px; max-height: 240px; }
+  body.has-consent-banner .agent-profile-hero { padding: 12px; gap: 8px; margin-top: 4px; }
+  body.has-consent-banner main.agent-luxury { padding-top: 12px; }
+  body.has-consent-banner .agent-profile-hero h1 { margin-bottom: 6px; }
+  body.has-consent-banner .agent-areas-label { margin-top: 8px; }
+  body.has-consent-banner .agent-profile-hero ul { margin-top: 8px; }
+  body.has-consent-banner .account-hero { max-height: 196px; }
+  body.has-consent-banner .account-hero h1 { font-size: 1.45rem; }
+  body.has-consent-banner main.account-page form { gap: 8px; }
+  body.has-consent-banner main.account-page .account-desk { padding: 12px; }
+  body.has-consent-banner .review-controls { margin-bottom: 28px; }
+}
+
+/* R76 Wave 14: keep the next communities chip row from peeking under the phone bar. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .communities-page .market-submarkets { gap: 10px; }
+}
+
+/* R76 Wave 14: remaining first-screen slices, short tap targets, and desktop map fold. */
+.site-chrome .prime-nav > a:first-child {
+  height: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.active-filter-pills button,
+.active-filter-pills a,
+.asset-preset-bar a {
+  min-height: 44px;
+}
+main.account-page a[href="/alerts/"],
+main.account-page a[href="/vow-terms/"],
+main.account-page a[href="/prime-privacy-policy/"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+button.credibility-pause { min-height: 44px; }
+.contact-direct a,
+.agent-card a[href^="tel:"],
+.agent-card a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (min-width: 1100px) {
+  body.has-consent-banner .search-split.is-map {
+    min-height: 0;
+  }
+  body.has-consent-banner .search-split.is-map .search-map {
+    min-height: 0;
+    height: 320px;
+    max-height: 320px;
+  }
+  body.has-consent-banner .search-split.is-map .search-map-canvas {
+    height: 320px;
+    min-height: 0;
+    max-height: 320px;
+  }
+  body.has-consent-banner .search-split.is-map .search-list {
+    max-height: 320px;
+  }
+  body.has-consent-banner .area-board-links { margin: 6px 0 0; }
+  body.has-consent-banner .listing-mosaic {
+    min-height: 220px;
+    height: 220px;
+  }
+  body.has-consent-banner main.account-page form.inquiry-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+  body.has-consent-banner main.account-page form.inquiry-form > p,
+  body.has-consent-banner main.account-page form.inquiry-form > fieldset,
+  body.has-consent-banner main.account-page form.inquiry-form > label.check,
+  body.has-consent-banner main.account-page form.inquiry-form > button,
+  body.has-consent-banner main.account-page form.inquiry-form > .what-next,
+  body.has-consent-banner main.account-page form.inquiry-form > .account-email-hint {
+    grid-column: 1 / -1;
+  }
+  body.has-consent-banner .listing-detail .listing-spec-strip { margin-top: 6px; }
+  body.has-consent-banner .listing-detail textarea[name="message"] {
+    min-height: 64px;
+    height: 64px;
+  }
+  body.has-consent-banner .area-board-links { margin-top: 18px; }
+  body.has-consent-banner .sold-page .sold-gate-form label:has(input[name="password"]) {
+    margin-top: 28px;
+  }
+  body.has-consent-banner .account-hero {
+    min-height: 0;
+    max-height: 132px;
+    margin-bottom: 6px;
+  }
+  body.has-consent-banner .account-hero-copy { padding: 10px 32px 8px; }
+  body.has-consent-banner .account-hero h1 { font-size: 1.55rem; margin: 2px 0 4px; }
+  body.has-consent-banner .account-hero-copy > p { margin: 0; }
+  body.has-consent-banner main.account-page .account-desk { padding: 10px 14px; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 4px; }
+  body.has-consent-banner main.account-page #account-panel-create > p { margin: 2px 0; }
+  body.has-consent-banner main.account-page #account-panel-create h1 { margin: 6px 0; }
+  body.has-consent-banner main.account-page #account-panel-create h2 { margin: 6px 0; }
+  body.has-consent-banner .sold-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .sold-page .wave4-hero-copy { padding: 28px 48px 16px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero { min-height: 0; overflow: visible; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding: 12px 48px 8px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  body.has-consent-banner .sold-detail-page .sold-gate-form > :not(label) {
+    grid-column: 1 / -1;
+  }
+  body.has-consent-banner .sold-gate-card { margin-top: 4px; padding: 10px 16px; }
+  body.has-consent-banner .sold-gate-benefits { margin: 4px 0; }
+  body.has-consent-banner .sold-gate-form .field { margin-bottom: 4px; }
+  body.has-consent-banner .sold-gate-form p { display: none; }
+  body.has-consent-banner .submarket-hero { max-height: 280px; margin-top: 8px; }
+  body.has-consent-banner .submarket-page section { margin-top: 12px; }
+  body.has-consent-banner .platform-hero.is-asset-hub { min-height: 0; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 12px 48px 8px; }
+  body.has-consent-banner .platform-hero.is-asset-hub h1 { font-size: 2.05rem; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-lede { margin-bottom: 6px; }
+  body.has-consent-banner .asset-hub-search { margin-top: 4px; margin-bottom: 4px; padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .platform-points { margin-top: 4px; }
+  body.has-consent-banner .platform-points p { margin-bottom: 4px; }
+  body.has-consent-banner .asset-preset-bar { margin-top: 4px; margin-bottom: 4px; }
+  body.has-consent-banner .asset-why-grid { margin-top: 48px; }
+  body.has-consent-banner .listings-browser.is-map .search-map,
+  body.has-consent-banner .listings-browser.is-map .search-map-canvas {
+    height: 292px;
+    max-height: 292px;
+    min-height: 0;
+  }
+  body.has-consent-banner .sold-page .wave4-hero-copy { padding-top: 18px; padding-bottom: 10px; }
+  body.has-consent-banner .sold-page .sold-gate-card { padding: 10px 14px; }
+  body.has-consent-banner .sold-page .sold-gate-form .field { margin-bottom: 4px; }
+  body.has-consent-banner .what-you-get { margin-top: 2px; }
+  body.has-consent-banner .what-you-get li { margin: 0; line-height: 1.25; }
+  body.has-consent-banner .seller-value-lead { padding-top: 4px; }
+  body.has-consent-banner .platform-hero.is-sellers { max-height: 280px; }
+  body.has-consent-banner .platform-hero.is-sellers { min-height: 0; }
+  body.has-consent-banner .what-you-get { margin-top: 8px; }
+  body.has-consent-banner .what-you-get li { margin: 2px 0; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .platform-hero.is-asset-hub { min-height: 0; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding: 8px 24px 6px; }
+  body.has-consent-banner .platform-hero.is-asset-hub h1 { font-size: 1.6rem; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hero-proof { margin-top: 4px; }
+  body.has-consent-banner .asset-hub-search { margin: 4px 16px; padding: 6px 12px; }
+  body.has-consent-banner .platform-points { gap: 6px; margin-top: 4px; }
+  body.has-consent-banner .platform-points article { margin-top: 0; }
+  body.has-consent-banner .platform-points p { line-height: 1.3; margin: 0; }
+  body.has-consent-banner .asset-preset-bar { margin-top: 4px; margin-bottom: 4px; }
+  body.has-consent-banner .asset-why-grid { margin-top: 36px; }
+  body.has-consent-banner .listings-page .listing-card-photo,
+  body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo { height: 132px; }
+  body.has-consent-banner .contact-hero,
+  body.has-consent-banner .wave4-hero { min-height: 0; }
+  body.has-consent-banner .contact-inquiry .field { margin-bottom: 6px; }
+  body.has-consent-banner .contact-inquiry h2 { margin-bottom: 4px; }
+  body.has-consent-banner .market-insights-page .wave4-hero { min-height: 0; }
+}
+
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait { height: 208px; max-height: 208px; }
+  body.has-consent-banner .agent-profile-hero { padding: 12px; gap: 8px; }
+  body.has-consent-banner .agent-profile-hero p { margin-top: 6px; margin-bottom: 6px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding-bottom: 4px; }
+  body.has-consent-banner .asset-hub-search { margin-top: 4px; margin-bottom: 4px; padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .platform-points article { margin-top: 2px; }
+  body.has-consent-banner .platform-points article:nth-child(2) { margin-top: 48px; }
+  body.has-consent-banner .project-gallery { margin-top: 8px; }
+  body.has-consent-banner .project-detail .wave4-hero { max-height: 340px; }
+  body.has-consent-banner .listings-page .listing-card-photo,
+  body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo { height: 100px; }
+  body.has-consent-banner main.account-page .inquiry-form .field:has(input[name="phone"]) { margin-top: 36px; }
+  body.has-consent-banner main.account-page .account-hero { min-height: 0; max-height: 168px; margin-bottom: 4px; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding: 10px 16px 8px; }
+  body.has-consent-banner main.account-page .account-desk { padding: 10px; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 4px; }
+  body.has-consent-banner .project-detail .wave4-hero { min-height: 0; }
+  body.has-consent-banner .project-detail .wave4-hero-copy { padding-top: 16px; padding-bottom: 12px; }
+}
+
+/* R76 Wave 14: clear the last sliced lines and short tap targets. */
+a.credibility-viewport,
+.photo-credit a,
+.hero-photo-credit a,
+.listing-map-overlay,
+.team-intro a[href^="tel:"],
+.team-intro a[href^="mailto:"],
+main a[href^="tel:"],
+main a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+a.credibility-viewport {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.listing-map-overlay {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+@media (min-width: 1100px) {
+  body.has-consent-banner .area-poi-hero { min-height: 0; }
+  body.has-consent-banner .area-poi-hero-copy { padding: 14px 48px 12px; }
+  body.has-consent-banner .area-poi-hero .hc-lede { display: none; }
+  body.has-consent-banner .listings-browser.is-map .search-map,
+  body.has-consent-banner .listings-browser.is-map .search-map-canvas {
+    height: 300px;
+    max-height: 300px;
+    min-height: 300px;
+  }
+  body.has-consent-banner .listings-browser.is-map .search-split.is-map .search-list {
+    max-height: 332px;
+  }
+  body.has-consent-banner .area-board .search-split.is-map .search-map,
+  body.has-consent-banner .area-board .search-split.is-map .search-map-canvas,
+  body.has-consent-banner .area-board .search-split.is-map .search-list {
+    height: 348px;
+    max-height: 348px;
+  }
+  body.has-consent-banner .area-board .search-map-note { margin: 4px 0 0; line-height: 1.3; }
+  body.has-consent-banner .area-board .area-board-links { margin-top: 6px; }
+  body.has-consent-banner .platform-hero.is-sellers { max-height: 248px; }
+  body.has-consent-banner .what-you-get { margin-top: 4px; }
+  body.has-consent-banner .what-you-get li { margin: 0; line-height: 1.25; }
+  body.has-consent-banner .blog-article-page .wave4-hero { min-height: 0; max-height: 280px; }
+  body.has-consent-banner .blog-article-page .wave4-hero-copy { padding: 28px 48px 16px; }
+  body.has-consent-banner .area-board .search-list [data-listing-card="true"]:first-child { margin-bottom: 96px; }
+  body.has-consent-banner .asset-why { margin-top: 176px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .listings-browser.is-map .search-map,
+  body.has-consent-banner .listings-browser.is-map .search-map-canvas {
+    height: 400px !important;
+    max-height: 400px !important;
+    min-height: 0 !important;
+  }
+  body.has-consent-banner .insights-hero { max-height: 320px; }
+  body.has-consent-banner .insights-kpis article { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .team-page .founders img { max-height: 132px; }
+  body.has-consent-banner .team-page .team-heading { margin-top: 0; }
+  body.has-consent-banner .platform-hero.is-sellers { max-height: 280px; }
+  body.has-consent-banner .what-you-get { margin-top: 4px; }
+  body.has-consent-banner .blog-article-page .wave4-hero { max-height: 280px; }
+  body.has-consent-banner .platform-points article:nth-child(3) { margin-top: 48px; }
+  body.has-consent-banner .asset-why { margin-top: 148px; }
+}
+
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .blog-hub .wave4-hero { min-height: 0; max-height: 220px; }
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 8px; padding-bottom: 6px; }
+  body.has-consent-banner .blog-featured { margin-top: 8px; }
+  body.has-consent-banner .blog-featured .button { margin-bottom: 12px; }
+  body.has-consent-banner .blog-hub .blog-card img { max-height: 88px; aspect-ratio: auto; height: 88px; }
+  body.has-consent-banner .blog-article-page .blog-article h2 { margin-top: 56px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait { height: 140px; max-height: 140px; }
+  body.has-consent-banner .platform-points p { margin-bottom: 8px; }
+  body.has-consent-banner .blog-featured img { max-height: 148px; height: 148px; min-height: 120px; }
+  body.has-consent-banner .credibility-banner { margin-top: 56px; }
+}
+
+/* R76 Wave 14: keep first-screen maps, photos, and short lines fully clear of docked chrome. */
+@media (max-width: 1099px) {
+  body.has-consent-banner .listings-browser.is-map .search-map,
+  body.has-consent-banner .listings-browser.is-map .search-map-canvas,
+  body.has-consent-banner .area-board .search-split.is-map .search-map,
+  body.has-consent-banner .area-board .search-split.is-map .search-map-canvas,
+  .listings-browser.is-map .search-map,
+  .listings-browser.is-map .search-map-canvas,
+  .area-board .search-split.is-map .search-map,
+  .area-board .search-split.is-map .search-map-canvas {
+    min-height: 0 !important;
+  }
+  .agent-luxury .agent-portrait,
+  .agent-portrait,
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    object-fit: contain;
+    object-position: top center;
+    background: #f7f4ee;
+  }
+}
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .blog-hub .wave4-hero { max-height: 168px; }
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 6px; padding-bottom: 4px; }
+  body.has-consent-banner .blog-featured h2 { font-size: 1.15rem; line-height: 1.2; }
+  body.has-consent-banner .project-detail .wave4-hero { max-height: 280px; }
+  body.has-consent-banner .project-gallery img { max-height: 180px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .blog-hub .wave4-hero { min-height: 0; max-height: 220px; }
+  body.has-consent-banner .blog-featured img { max-height: 148px; height: 148px; min-height: 120px; }
+  body.has-consent-banner .team-page .founders { margin-top: 0; padding-top: 4px; }
+  body.has-consent-banner .team-page .team-intro { gap: 8px; }
+  body.has-consent-banner main.account-page .account-hero { max-height: 176px; }
+  body.has-consent-banner main.account-page form { gap: 6px; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 2px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .area-board .search-split.is-map .search-map,
+  body.has-consent-banner .area-board .search-split.is-map .search-map-canvas,
+  body.has-consent-banner .area-board .search-split.is-map .search-list {
+    height: 292px;
+    max-height: 292px;
+  }
+  body.has-consent-banner .area-board .search-map-note { margin: 2px 0 0; line-height: 1.25; }
+  body.has-consent-banner .area-board .area-board-links { margin-top: 4px; }
+  body.has-consent-banner .blog-featured img { max-height: 168px; height: 168px; }
+}
+
+/* R76 Wave 14: keep hero copy, portraits, and first-screen controls fully visible. */
+.submarket-poi-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 26, 51, 0.62) 0%, rgba(11, 26, 51, 0.9) 100%);
+}
+.submarket-poi-hero .submarket-hero { z-index: 0; }
+.submarket-poi-copy {
+  z-index: 2;
+  background: none;
+}
+.submarket-lede { max-width: 36ch; }
+
+body.has-consent-banner .blog-hub .wave4-hero,
+body.has-consent-banner .project-detail .wave4-hero,
+body.has-consent-banner .account-hero,
+body.has-consent-banner main.account-page .account-hero,
+body.has-consent-banner .platform-hero.is-sellers {
+  max-height: none !important;
+  height: auto !important;
+}
+
+@media (max-width: 1099px) {
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait,
+  .agent-luxury .agent-portrait,
+  .agent-portrait {
+    object-fit: contain;
+    object-position: top center;
+    background: #f7f4ee;
+    height: 240px;
+    max-height: 240px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 10px; padding-bottom: 10px; }
+  body.has-consent-banner .blog-featured img { height: 120px; max-height: 120px; min-height: 120px; }
+  body.has-consent-banner .project-detail .wave4-hero-copy { padding-top: 12px; padding-bottom: 12px; }
+  body.has-consent-banner .project-detail .wave4-breadcrumb,
+  body.has-consent-banner .project-detail .status-chip { margin-top: 8px; margin-bottom: 8px; }
+  body.has-consent-banner .project-gallery { margin-top: 4px; }
+  body.has-consent-banner .project-gallery img { max-height: 132px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding-top: 10px; padding-bottom: 8px; }
+  body.has-consent-banner .sold-gate-card { padding: 10px 12px; }
+  body.has-consent-banner .sold-gate-benefits { margin: 4px 0; }
+  body.has-consent-banner .sold-gate-benefits li { margin: 0; line-height: 1.25; }
+  body.has-consent-banner .sold-gate-form { gap: 6px; }
+  body.has-consent-banner .sold-gate-form .field,
+  body.has-consent-banner .sold-gate-form label { margin-bottom: 0; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    height: 196px;
+    max-height: 196px;
+  }
+  body.has-consent-banner .account-hero-copy { padding-top: 12px; padding-bottom: 12px; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding-top: 12px; padding-bottom: 12px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 12px; padding-bottom: 12px; }
+  body.has-consent-banner .team-page .founders img { max-height: 96px; height: 96px; }
+  body.has-consent-banner .team-page .founders { margin-bottom: 4px; }
+  body.has-consent-banner .team-filters { margin-top: 8px; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding-top: 12px; padding-bottom: 12px; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 2px; }
+  body.has-consent-banner main.account-page form { gap: 4px; }
+}
+
+@media (min-width: 1100px) {
+  body.has-consent-banner .area-board .search-split .listing-card-photo,
+  body.has-consent-banner .area-board .listing-card-photo {
+    height: 124px;
+  }
+  body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding-bottom: 16px; }
+}
+
+/* R76 Wave 14: clear the remaining first-screen slices after hero copy was unclipped. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 8px; padding-bottom: 6px; }
+  body.has-consent-banner .blog-chips { margin: 4px 0 2px; padding-bottom: 0; }
+  body.has-consent-banner .blog-featured { margin: 4px 0 8px; }
+  body.has-consent-banner .blog-featured > div { padding: 6px 14px 8px; }
+  body.has-consent-banner .blog-featured h2 { font-size: 1.05rem; line-height: 1.15; margin: 2px 0; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner main.account-page .account-desk { padding: 8px 10px; }
+  body.has-consent-banner main.account-page #account-panel-create h1,
+  body.has-consent-banner main.account-page #account-panel-create h2 { margin: 4px 0; }
+  body.has-consent-banner main.account-page form { gap: 4px; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 2px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .sold-detail-page .wave4-hero h1 { margin-bottom: 4px; }
+  body.has-consent-banner .sold-gate-card { margin-top: 4px; padding: 8px 10px; }
+  body.has-consent-banner .sold-gate-benefits { margin: 4px 0; gap: 4px; }
+  body.has-consent-banner .sold-gate-benefits li { padding: 3px 8px; }
+  body.has-consent-banner .sold-gate-form { gap: 4px; }
+  body.has-consent-banner .project-detail .wave4-hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .project-detail .wave4-breadcrumb { margin: 6px 0 2px; }
+  body.has-consent-banner .project-detail .status-chip { margin: 2px 0; }
+  body.has-consent-banner .project-gallery { margin-top: 0; }
+  body.has-consent-banner .project-gallery h2 { margin: 2px 0 6px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    height: 168px;
+    max-height: 168px;
+  }
+  body.has-consent-banner .agent-profile-hero { padding: 10px; gap: 6px; }
+  body.has-consent-banner .agent-profile-hero h1 { margin-bottom: 4px; }
+  body.has-consent-banner .agent-profile-hero p { margin-top: 4px; margin-bottom: 4px; }
+  body.has-consent-banner .platform-hero.is-asset-hub .hc-hero-content { padding-bottom: 2px; }
+  body.has-consent-banner .asset-hub-search { margin-top: 2px; margin-bottom: 2px; }
+  body.has-consent-banner .platform-points { margin-top: 2px; }
+  body.has-consent-banner .platform-points p { margin-bottom: 0; }
+  body.has-consent-banner .communities-page .market-submarkets { padding-bottom: 12px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .submarket-poi-copy { padding-top: 16px; padding-bottom: 12px; }
+  body.has-consent-banner .submarket-search-links { margin: 8px 0 0; }
+  body.has-consent-banner .submarket-page section { margin-top: 8px; }
+  body.has-consent-banner .blog-featured { margin-bottom: 20px; }
+  body.has-consent-banner .blog-hub .blog-card { margin-top: 16px; }
+  body.has-consent-banner .communities-page .market-card img { height: 124px; max-height: 124px; }
+  body.has-consent-banner .editorial-guide { margin-top: 12px; }
+  body.has-consent-banner .editorial-guide-grid article { padding: 12px 14px; }
+  body.has-consent-banner .editorial-guide p { margin: 4px 0 0; line-height: 1.35; }
+  body.has-consent-banner .communities-page .market-submarkets { padding-bottom: 28px; }
+}
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .blog-featured h2 { margin-bottom: 0; }
+  body.has-consent-banner .blog-featured p { margin: 0; }
+  body.has-consent-banner .blog-hub .wave4-hero-copy { padding-top: 6px; padding-bottom: 4px; }
+  body.has-consent-banner .blog-chips { margin-top: 2px; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner main.account-page .account-hero h1 { font-size: 1.28rem; margin: 2px 0 4px; }
+  body.has-consent-banner main.account-page .account-desk > p,
+  body.has-consent-banner main.account-page #account-panel-create > p { margin: 4px 0; }
+  body.has-consent-banner .sold-gate-create { margin-top: 16px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    height: 152px;
+    max-height: 152px;
+  }
+  body.has-consent-banner .agent-profile-hero h1 { font-size: 1.45rem; }
+  body.has-consent-banner .platform-points p { line-height: 1.3; }
+  body.has-consent-banner .platform-points article:nth-child(2) { margin-top: 56px; }
+  body.has-consent-banner .asset-hub-search { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .platform-hero.is-sellers { max-height: none; }
+  body.has-consent-banner .platform-hero.is-sellers .hc-lede { margin-bottom: 4px; }
+  body.has-consent-banner .seller-value-lead .valuation-steps { margin-top: 2px; }
+  body.has-consent-banner main.account-page .account-hero h1 { margin-bottom: 2px; }
+  body.has-consent-banner main.account-page .account-tabs,
+  body.has-consent-banner main.account-page [role="tablist"] { margin-bottom: 4px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding-top: 12px; padding-bottom: 8px; }
+  body.has-consent-banner .seller-value-lead { padding-top: 0; }
+  body.has-consent-banner .what-you-get { margin-top: 2px; }
+  body.has-consent-banner .what-you-get h2 { margin-bottom: 2px; }
+  body.has-consent-banner main.account-page .account-hero-copy { padding-top: 8px; padding-bottom: 6px; }
+  body.has-consent-banner main.account-page .account-desk { padding: 8px 12px; }
+  body.has-consent-banner main.account-page #account-panel-create h1,
+  body.has-consent-banner main.account-page #account-panel-create h2 { margin: 4px 0; }
+  body.has-consent-banner main.account-page #account-panel-create > p { margin: 2px 0; }
+  body.has-consent-banner main.account-page .inquiry-form .field { margin-bottom: 2px; }
+}
+
+/* R76 Wave 14: restore readable photos and clear the remaining sliced first-screen lines. */
+.listing-jump-tabs {
+  scroll-padding-inline: 16px;
+}
+@media screen and (max-width: 767px) {
+  .listing-jump-tabs {
+    gap: 4px;
+    padding-right: 28px;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+  }
+  .listing-jump-tabs a { padding: 8px 8px; }
+}
+
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .communities-page .market-card img {
+    height: 112px;
+    max-height: 112px;
+  }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 8px; }
+  body.has-consent-banner .agent-luxury .agent-portrait,
+  body.has-consent-banner .agent-portrait {
+    height: 128px;
+    max-height: 128px;
+  }
+  body.has-consent-banner .agent-profile-hero { padding: 8px; gap: 4px; }
+  body.has-consent-banner .agent-areas-label { margin-top: 8px; }
+  body.has-consent-banner .agent-area-chips { gap: 6px; margin-top: 6px; }
+  body.has-consent-banner .agent-area-chips li { min-height: 32px; }
+  body.has-consent-banner .blog-featured > div { padding: 4px 14px 6px; }
+  body.has-consent-banner .blog-featured h2 { margin: 0; }
+  body.has-consent-banner .sold-preview-card,
+  body.has-consent-banner .sold-preview-card img {
+    height: 118px;
+    min-height: 118px;
+  }
+  body.has-consent-banner .sold-preview-copy { padding: 8px 10px; bottom: 8px; }
+  body.has-consent-banner .platform-points article:nth-child(2) { margin-top: 96px; }
+  body.has-consent-banner .project-detail .wave4-hero-copy { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .project-gallery img { max-height: 112px; height: 112px; }
+  body.has-consent-banner .project-detail .wave4-breadcrumb,
+  body.has-consent-banner .project-detail .status-chip { margin-top: 4px; margin-bottom: 2px; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .communities-page .market-card img {
+    height: 140px;
+    max-height: 140px;
+  }
+  body.has-consent-banner .sold-preview-card:nth-child(n+3) { margin-top: 120px; }
+  body.has-consent-banner .project-gallery img { max-height: 220px; }
+  body.has-consent-banner .project-detail .wave4-hero { max-height: 280px; }
+}
+
+@media (min-width: 1100px) {
+  body.has-consent-banner .sold-preview-card:nth-child(n+3) { margin-top: 120px; }
+  body.has-consent-banner .contact-office-map { height: 196px; }
+  body.has-consent-banner .buyers-hero { max-height: 108px; margin-bottom: 6px; }
+  body.has-consent-banner .buyer-advantage { margin-top: 8px; padding-top: 16px; padding-bottom: 16px; }
+  body.has-consent-banner .communities-page .market-card img { height: 188px; max-height: 188px; }
+  body.has-consent-banner .insights-regions { margin-top: 28px; }
+  body.has-consent-banner .team-page .founders img,
+  body.has-consent-banner .referral-luxury .founders img {
+    max-height: 78px;
+    height: 78px;
+  }
+  body.has-consent-banner .team-page .team-intro,
+  body.has-consent-banner .referral-luxury .team-intro { padding-top: 0; padding-bottom: 0; }
+  body.has-consent-banner .team-page .agent-card .frame,
+  body.has-consent-banner .referral-luxury .agent-card .frame {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  body.has-consent-banner .team-page .agent-grid,
+  body.has-consent-banner .referral-luxury .agent-grid { padding-top: 4px; gap: 16px 18px; }
+  body.has-consent-banner .team-page .team-intro,
+  body.has-consent-banner .referral-luxury .team-intro { padding-top: 8px; padding-bottom: 4px; }
+  body.has-consent-banner .team-page .team-intro h1,
+  body.has-consent-banner .referral-luxury .team-intro h1 {
+    font-size: 2.35rem;
+    line-height: 1.05;
+    margin: 4px 0 6px;
+  }
+  body.has-consent-banner .team-page .team-intro p,
+  body.has-consent-banner .referral-luxury .team-intro p {
+    margin: 4px 0;
+    line-height: 1.3;
+  }
+  body.has-consent-banner .team-page .team-heading,
+  body.has-consent-banner .referral-luxury .team-heading {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
+/* R76 Wave 14: finish the last sliced chips, headings, portraits, and gallery edges. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .communities-page .wave4-hero { min-height: 0; }
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding-top: 4px; padding-bottom: 4px; }
+  body.has-consent-banner .communities-page .wave4-hero h1 { margin-bottom: 4px; }
+  body.has-consent-banner .communities-page .wave4-hero-actions,
+  body.has-consent-banner .communities-page .hero-actions { margin-top: 6px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 4px; }
+  body.has-consent-banner .agent-profile-hero ul,
+  body.has-consent-banner .agent-luxury ul { margin-top: 28px; }
+  body.has-consent-banner .blog-featured .button { margin-top: 16px; }
+  body.has-consent-banner .project-gallery img { max-height: 100px; height: 100px; }
+  body.has-consent-banner .project-detail .wave4-hero-copy { padding-top: 4px; padding-bottom: 4px; }
+  body.has-consent-banner .communities-page .wave4-hero-lede { margin-top: 8px; margin-bottom: 8px; line-height: 1.3; }
+  body.has-consent-banner .communities-page .wave4-hero-actions { margin-bottom: 4px; }
+  body.has-consent-banner .agent-benefit-list { margin-top: 56px; }
+  body.has-consent-banner .blog-featured p:has(.button) { margin-top: 20px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .team-page .agent-card-profile,
+  body.has-consent-banner .referral-luxury .agent-card-profile { margin-top: 36px; }
+  body.has-consent-banner .insights-region-grid { margin-top: 52px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .communities-page .market-card img { height: 124px; max-height: 124px; }
+  body.has-consent-banner .project-gallery img { max-height: 176px; height: 176px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .buyers-hero { max-height: 80px; margin-bottom: 4px; }
+  body.has-consent-banner .buyer-advantage { margin-top: 4px; padding-top: 10px; }
+  body.has-consent-banner .buyer-advantage h2 { margin-top: 4px; margin-bottom: 4px; }
+  body.has-consent-banner .team-page .agent-card-profile,
+  body.has-consent-banner .referral-luxury .agent-card-profile { margin-top: 20px; }
+  body.has-consent-banner .contact-office-map { margin-bottom: 16px; }
+  body.has-consent-banner .insights-region-grid { margin-top: 28px; }
+}
+
+/* R76 Wave 14: clear the last sliced chips, titles, cards, and crushed photos. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .communities-page .wave4-hero-copy { padding-top: 2px; padding-bottom: 2px; }
+  body.has-consent-banner .communities-page .wave4-hero h1 { margin-bottom: 2px; font-size: 1.45rem; }
+  body.has-consent-banner .communities-page .wave4-hero-lede { margin-top: 4px; margin-bottom: 4px; line-height: 1.25; }
+  body.has-consent-banner .communities-page .wave4-hero-actions,
+  body.has-consent-banner .communities-page .hero-actions { margin-top: 4px; margin-bottom: 2px; }
+  body.has-consent-banner .communities-page .major-markets { margin-top: 2px; }
+  body.has-consent-banner .communities-page .major-markets h2 { margin-bottom: 4px; }
+  body.has-consent-banner .communities-page .market-copy { padding: 6px 10px 4px; }
+  body.has-consent-banner .communities-page .market-copy span { margin: 2px 0; }
+  body.has-consent-banner .communities-page .market-submarkets { margin-top: 16px; gap: 6px; padding-bottom: 8px; }
+  body.has-consent-banner .agent-luxury .agent-benefit-list,
+  body.has-consent-banner .agent-profile-hero .agent-benefit-list { margin-top: 88px; }
+  body.has-consent-banner .sold-preview-grid .sold-preview-card:nth-child(n+2),
+  body.has-consent-banner .sold-preview-card:nth-child(n+2) { margin-top: 16px; }
+  body.has-consent-banner .project-detail .wave4-breadcrumb { margin: 2px 0; }
+  body.has-consent-banner .project-detail .status-chip { margin: 0; }
+  body.has-consent-banner .project-gallery { margin-top: 0; }
+  body.has-consent-banner .project-gallery h2 { margin: 0 0 4px; }
+  body.has-consent-banner .project-gallery img { height: 120px; max-height: 120px; }
+  body.has-consent-banner .listings-page .listing-card { margin-bottom: 8px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .listings-page .map-list-card:nth-child(n+3),
+  body.has-consent-banner .area-board .area-card:nth-child(n+3) { margin-top: 140px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .communities-page .market-card img { height: 172px; max-height: 172px; }
+  body.has-consent-banner .buyers-hero { max-height: 168px; height: 168px; margin-bottom: 8px; object-fit: cover; }
+  body.has-consent-banner .buyer-advantage { margin-top: 28px; }
+  body.has-consent-banner .team-page .agent-card-profile,
+  body.has-consent-banner .referral-luxury .agent-card-profile { margin-top: 28px; }
+  body.has-consent-banner .insights-region-grid { margin-top: 48px; }
+  body.has-consent-banner .listings-browser.is-map .map-list-card:nth-child(n+2),
+  body.has-consent-banner .search-split.is-map .map-list-card:nth-child(n+2),
+  body.has-consent-banner .search-split.is-map .area-card:nth-child(n+2) { margin-top: 128px; }
+}
+.listing-jump-tabs { padding-left: 4px; scroll-padding-inline: 16px; }
+
+/* R76 Wave 14: clear remaining glyph slices, sold field alignment, and map tap targets. */
+.map-price-pill {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  line-height: 42px;
+}
+.maplibregl-ctrl-attrib-button,
+.maplibregl-ctrl button.maplibregl-ctrl-attrib-button,
+summary.maplibregl-ctrl-attrib-button {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 20px 20px !important;
+}
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 44px;
+}
+.map-preview-close { min-height: 44px; min-width: 44px; }
+@media (min-width: 1100px) {
+  body.has-consent-banner .communities-page .market-card img { height: 140px; max-height: 140px; }
+  body.has-consent-banner .submarket-page .editorial-guide { margin-top: 0; }
+  body.has-consent-banner .submarket-page .editorial-guide h2 { margin-top: 0; margin-bottom: 8px; }
+  body.has-consent-banner .submarket-poi-hero { margin-bottom: 0; }
+  body.has-consent-banner .sold-detail-page .sold-gate-form label:has(input[name="password"]) { margin-top: 0; }
+  body.has-consent-banner .sold-detail-page .sold-gate-form label { align-content: start; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-copy { padding-top: 8px; padding-bottom: 6px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-card { margin-top: 0; padding: 8px 14px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-benefits { margin: 2px 0; }
+  body.has-consent-banner .sold-detail-page .sold-gate-form { gap: 6px 12px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-create { margin-top: 6px; }
+  /* R76 Wave 14: keep sold detail hero actions inside the hero. */
+  body.has-consent-banner .sold-detail-page .wave4-hero { max-height: none; min-height: 0; }
+  body.has-consent-banner .sold-detail-page .wave4-hero-actions { margin-top: 6px; margin-bottom: 8px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-benefits { gap: 4px; }
+  body.has-consent-banner .sold-detail-page .sold-gate-session { margin-top: 4px; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .seller-value-lead { padding-top: 0; }
+  body.has-consent-banner .seller-value-lead h2 { margin-top: 0; }
+  body.has-consent-banner .platform-hero.is-sellers + .platform-lead .inquiry-form { gap: 8px; }
+  body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding-bottom: 8px; }
+}
+
+/* R76 Wave 14: keep query results, empty-search notices, and sold create-account copy clear of docked chrome. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .listings-browser > p {
+    margin: 4px 0 2px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  body.has-consent-banner .listings-page .listings-browser > p { display: none; }
+  body.has-consent-banner .listings-page .notice { margin: 8px 0; padding: 12px 14px; }
+  body.has-consent-banner .listings-page .notice h2 { margin: 0 0 6px; font-size: 1.25rem; }
+  body.has-consent-banner .listings-page .notice p { margin: 6px 0; }
+  body.has-consent-banner .listings-page .notice a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  body.has-consent-banner .county-empty { margin: 8px 0; padding: 14px 16px; }
+  body.has-consent-banner .county-empty p { margin: 6px 0; }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .listings-page .notice { margin: 12px 0; padding: 16px; }
+  body.has-consent-banner .listings-page .fine-print { margin-top: 8px; }
+  body.has-consent-banner .listings-page .fine-print p { margin: 6px 0; }
+}
+
+/* R76 Wave 14: keep jump labels, hub placeholders, query brokerage, contrast, and community boards intact. */
+.agent-card .title,
+.team-page .hc-kicker,
+.referral-luxury .hc-kicker,
+.find-agent-page .hc-kicker {
+  color: #0F5F8C;
+}
+.insights-kpis strong { color: #6B5220; }
+.asset-hub-search-field input {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+@media (min-width: 1100px) {
+  .asset-hub-search { grid-template-columns: minmax(0, 1fr); }
+  .asset-hub-search-form { grid-template-columns: minmax(280px, 1fr) auto auto; }
+  body.has-consent-banner .listings-page .listing-card-photo,
+  body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo {
+    height: 108px;
+    max-height: 108px;
+  }
+  body.has-consent-banner .communities-page .market-card img {
+    height: 112px;
+    max-height: 112px;
+  }
+}
+@media screen and (max-width: 1099px) {
+  .listing-jump-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    white-space: normal;
+    mask-image: none;
+    row-gap: 0;
+  }
+  .listing-jump-tabs a { white-space: nowrap; }
+}
+.submarket-page .area-board,
+.submarket-page .search-split {
+  margin: 16px 0 28px;
+}
+
+/* R76 Wave 14: keep an empty community board on the map and list split. */
+.area-board .search-split.is-empty .search-list { display: block; }
+@media (max-width: 1099px) {
+  .area-board .search-split.is-empty.is-map .search-list { display: block; order: 2; }
+  .area-board .search-split.is-empty.is-map .search-map { order: 1; }
+}
+
+/* R76 Wave 14: clear the last board counts, chips, hearts, and compliance lines. */
+body.has-consent-banner .submarket-page .pilot-stat,
+body.has-consent-banner .area-board .pilot-stat {
+  margin-top: 8px;
+}
+@media screen and (max-width: 767px) {
+  body.has-consent-banner .submarket-page .submarket-poi-copy {
+    padding: 28px 18px 16px;
+  }
+  body.has-consent-banner .submarket-page .submarket-poi-copy h1 {
+    margin: 8px 0;
+  }
+  body.has-consent-banner .submarket-page .submarket-lede {
+    margin: 8px 0 0;
+  }
+  body.has-consent-banner .submarket-page .area-filter-bar {
+    margin-top: 16px;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .submarket-page .area-board {
+    margin-top: 4px;
+  }
+  body.has-consent-banner .submarket-page .pilot-stat {
+    margin-bottom: 4px;
+  }
+  body.has-consent-banner .submarket-page .listings-quick-chips {
+    margin-top: 36px;
+  }
+  body.has-consent-banner .listings-page .fine-print {
+    margin-top: 28px;
+  }
+  body.has-consent-banner .listings-page:has(.notice) .fine-print {
+    margin-top: 52px;
+  }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .communities-page .major-markets {
+    margin-top: 0;
+  }
+  body.has-consent-banner .communities-page .market-submarkets {
+    row-gap: 16px;
+  }
+  body.has-consent-banner .listings-page .fine-print {
+    margin-top: 44px;
+  }
+  body.has-consent-banner .listings-page:has(.listings-browser:not(.is-map)) .fine-print {
+    margin-top: 56px;
+  }
+}
+
+/* R76 Wave 14: keep phone maps above the docked chrome. */
+@media (max-width: 390px) {
+  body.has-consent-banner main.listings-page:has(.listings-browser.is-map),
+  body.has-consent-banner main.page:has(.listings-browser.is-map) {
+    padding-top: 2px;
+    padding-bottom: 0;
+  }
+  body.has-consent-banner .listings-browser.is-map .listings-filters {
+    gap: 2px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  body.has-consent-banner .listings-browser.is-map .listings-quick-chips {
+    padding-bottom: 0;
+  }
+  body.has-consent-banner .area-poi-hero {
+    min-height: 0;
+    height: 56px;
+  }
+  body.has-consent-banner .area-poi-hero-copy {
+    padding: 8px 16px 6px;
+  }
+  body.has-consent-banner .area-fold {
+    padding-top: 0;
+  }
+  body.has-consent-banner .area-board .area-filter-bar {
+    margin-top: 0;
+    margin-bottom: 2px;
+    gap: 4px;
+  }
+  body.has-consent-banner .area-board .listings-quick-chips {
+    margin-top: 0;
+    padding-bottom: 0;
+  }
+  body.has-consent-banner .submarket-page {
+    padding-top: 4px;
+  }
+  body.has-consent-banner .submarket-breadcrumb {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+  body.has-consent-banner .submarket-poi-hero {
+    min-height: 0;
+    max-height: none;
+    margin: 2px 0;
+  }
+  body.has-consent-banner .submarket-page .photo-credit {
+    margin: 2px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.has-consent-banner .submarket-page .pilot-stat {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+  body.has-consent-banner .submarket-page .pilot-stat strong {
+    display: inline;
+    font-size: inherit;
+    letter-spacing: 0;
+    margin: 0 4px 0 0;
+  }
+  body.has-consent-banner .submarket-page .submarket-poi-copy {
+    padding: 12px 14px 10px;
+  }
+  body.has-consent-banner .submarket-page .submarket-poi-copy h1 {
+    margin: 2px 0;
+    font-size: 1.35rem;
+  }
+  body.has-consent-banner .submarket-page .submarket-lede {
+    display: none;
+  }
+  body.has-consent-banner .submarket-search-links {
+    margin: 4px 0;
+    flex-wrap: wrap;
+  }
+  body.has-consent-banner .submarket-search-links a {
+    white-space: nowrap;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  body.has-consent-banner .submarket-page .area-filter-bar {
+    margin-top: 4px;
+  }
+  body.has-consent-banner .submarket-page .search-split {
+    margin: 4px 0 12px;
+  }
+}
+
+/* R76 Wave 14: keep scrolled community copy clear of the sticky header. */
+.editorial-guide,
+.editorial-guide p,
+.submarket-page section {
+  scroll-margin-top: 80px;
+}
+
+/* R76 Wave 14: keep the desktop contact interest field above the cookie banner. */
+@media (min-width: 1100px) {
+  body.has-consent-banner .contact-hero h1 { font-size: 2.2rem; margin: 4px 0 6px; }
+  body.has-consent-banner .contact-hero p { margin: 6px 0 8px; }
+  body.has-consent-banner .contact-direct a { min-height: 52px; padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .contact-inquiry h2 { margin: 8px 0; }
+  body.has-consent-banner .contact-inquiry p { margin: 6px 0 8px; }
+  body.has-consent-banner .contact-inquiry .field { margin-bottom: 6px; }
 }
 
 
