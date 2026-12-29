@@ -3975,6 +3975,41 @@ async function assertWave14(browser) {
         if (viewport.width <= 390 && !board.mapSearchVisible) {
           throw new Error(route + ' community Map Search link is clipped at ' + viewport.width + 'px');
         }
+        await page.evaluate(() => {
+          const node = document.querySelector('.area-board .search-map');
+          const shell = document.querySelector('.prime-app-shell');
+          if (!(node instanceof HTMLElement) || !(shell instanceof HTMLElement)) return;
+          const top = node.getBoundingClientRect().top - shell.getBoundingClientRect().top + shell.scrollTop - 80;
+          shell.scrollTo(0, Math.max(0, top));
+        });
+        await page.waitForTimeout(400);
+        const fitted = await page.evaluate(() => {
+          const map = document.querySelector('.area-board .search-map');
+          const mapBox = map ? map.getBoundingClientRect() : null;
+          const pills = [...document.querySelectorAll('.area-board .map-price-pill')].map(node => {
+            const rect = node.getBoundingClientRect();
+            return {
+              text: (node.textContent || '').trim(),
+              inside: Boolean(mapBox) && rect.top >= mapBox.top - 1 && rect.bottom <= mapBox.bottom + 1 && rect.left >= mapBox.left - 1 && rect.right <= mapBox.right + 1,
+            };
+          });
+          const count = document.querySelector('[data-listing-count] strong');
+          return {
+            pills,
+            cards: document.querySelectorAll('.area-board .search-list .listing-card').length,
+            count: count ? Number(String(count.textContent || '').replace(/[^\d]/g, '')) : 0,
+            listHidden: (() => {
+              const list = document.querySelector('.area-board .search-list');
+              return !list || getComputedStyle(list).display === 'none';
+            })(),
+          };
+        });
+        if (fitted.pills.some(pill => !pill.inside)) {
+          throw new Error(route + ' community price pill is outside the map at ' + viewport.width + 'px');
+        }
+        if (fitted.count > 0 && !fitted.listHidden && fitted.cards < 1) {
+          throw new Error(route + ' community list is empty while the map has listings at ' + viewport.width + 'px');
+        }
       }
       if (errors.length) throw new Error('submarket board console error: ' + errors[0]);
     }, viewport.height);

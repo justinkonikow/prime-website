@@ -59,6 +59,8 @@ export function MapCanvas({
     let shellObserver: ResizeObserver | null = null;
     let userMoved = false;
     let lastPanelHeight = 0;
+    let mapWasVisible = false;
+    let onShellScroll = () => {};
     clearChromeRef.current = false;
     chromePassesRef.current = 0;
     const resize = () => {
@@ -167,12 +169,30 @@ export function MapCanvas({
         shellObserver.observe(shell);
       }
       window.addEventListener('resize', resize);
+      const shellScroll = document.querySelector('.prime-app-shell');
+      onShellScroll = () => {
+        if (cancelled || !mapRef.current || userMoved || !fitPinsOnLoadRef.current) return;
+        const panel = ref.current && ref.current.closest('.search-map');
+        if (!panel) return;
+        const visible = mapPanelInView(panel);
+        if (visible && !mapWasVisible) {
+          fitPins(mapRef.current, pinsRef.current);
+          clearChromeRef.current = true;
+          chromePassesRef.current = 0;
+          reportMap(mapRef.current, onBoundsRef.current, onViewportRef.current);
+        }
+        mapWasVisible = visible;
+      };
+      if (shellScroll) shellScroll.addEventListener('scroll', onShellScroll, { passive: true });
       resize();
+      onShellScroll();
     })();
     return () => {
       cancelled = true;
       readyRef.current = false;
       window.removeEventListener('resize', resize);
+      const shellScroll = document.querySelector('.prime-app-shell');
+      if (shellScroll) shellScroll.removeEventListener('scroll', onShellScroll);
       if (observer) observer.disconnect();
       if (shellObserver) shellObserver.disconnect();
       clearMarkers(markersRef.current);
@@ -321,10 +341,18 @@ function fitPins(map: any, pins: MapPin[]) {
   });
 }
 
+function mapPanelInView(panel: Element) {
+  const mapBox = panel.getBoundingClientRect();
+  const shell = document.querySelector('.prime-app-shell');
+  const limit = shell instanceof HTMLElement ? visibleMapLimit(shell) : window.innerHeight;
+  return mapBox.bottom > 48 && mapBox.top < limit - 24;
+}
+
 function clearPricePillChrome(map: any) {
   const canvas = map && map.getCanvas && map.getCanvas();
   const panel = canvas && (canvas.closest('.search-map') || canvas.parentElement);
   if (!canvas || !panel) return false;
+  if (!mapPanelInView(panel)) return false;
   if (!panel.querySelector('.map-price-pill')) return true;
   const mapBox = canvas.getBoundingClientRect();
   const shell = document.querySelector('.prime-app-shell');
@@ -336,6 +364,7 @@ function clearPricePillChrome(map: any) {
   for (const pill of panel.querySelectorAll('.map-price-pill')) {
     const rect = pill.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) continue;
+    if (rect.bottom < mapBox.top || rect.top > mapBox.bottom || rect.right < mapBox.left || rect.left > mapBox.right) continue;
     if (zoomBox && rect.left < zoomBox.right + 8 && rect.right > zoomBox.left - 8 && rect.top < zoomBox.bottom + 8 && rect.bottom > zoomBox.top - 8) {
       dx = Math.max(dx, rect.right - (zoomBox.left - 10));
     }

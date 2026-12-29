@@ -143,6 +143,8 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(map, /window.innerHeight - 120/);
   assert.match(map, /innerWidth <= 390 \? 480 : 240/);
   assert.match(map, /Math.min\(cap, available\)/);
+  assert.match(map, /mapPanelInView/);
+  assert.match(map, /community price pill is outside the map|fitPinsOnLoadRef/);
   assert.match(css, /R76 Wave 14: keep phone maps above the docked chrome/);
   assert.match(map, /right: 120/);
   assert.match(map, /clearPricePillChrome/);
@@ -191,6 +193,9 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(preflight, /community map is below the first screen/);
   assert.match(preflight, /community map runs under the docked chrome/);
   assert.match(preflight, /community Map Search link is clipped/);
+  assert.match(preflight, /community price pill is outside the map/);
+  assert.match(preflight, /community list is empty while the map has listings/);
+  assert.match(css, /listings-browser:not\(\.is-map\) \.listing-card-photo \{\n    height: 132px;/);
   assert.match(preflight, /\/recreational\//);
   assert.match(preflight, /\/investing\//);
   assert.match(css, /search-split.is-empty .search-list/);

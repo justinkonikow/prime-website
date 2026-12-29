@@ -5903,8 +5903,8 @@ summary.maplibregl-ctrl-attrib-button {
   .asset-hub-search-form { grid-template-columns: minmax(280px, 1fr) auto auto; }
   body.has-consent-banner .listings-page .listing-card-photo,
   body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo {
-    height: 108px;
-    max-height: 108px;
+    height: 132px;
+    max-height: 132px;
   }
   body.has-consent-banner .communities-page .market-card img {
     height: 112px;
