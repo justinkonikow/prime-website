@@ -211,6 +211,7 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(css, /aspect-ratio: 4 \/ 5/);
   assert.match(css, /keep the desktop contact interest field above the cookie banner/);
   assert.match(preflight, /contact interest field/);
+  assert.match(preflight, /contact area field/);
   const desk = await fs.readFile('components/AccountDesk.tsx', 'utf8');
   assert.doesNotMatch(desk, /if \(preview\) return;\n    void recordTerms\(\);/);
   assert.match(desk, /onClick=\{\(\) => \{ void recordTerms\(\); \}\}/);

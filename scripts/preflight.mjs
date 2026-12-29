@@ -2443,6 +2443,7 @@ async function assertWave14(browser) {
     { width: 390, height: 844, route: '/contact-us/', selector: '.contact-inquiry input[name="email"]', label: 'contact email field' },
     { width: 768, height: 1024, route: '/listings/SYNTHLONDON1/', selector: '.listing-spec-strip li', label: 'listing spec tile' },
     { width: 1440, height: 900, route: '/contact-us/', selector: '.contact-inquiry select[name="intent"]', label: 'contact interest field' },
+    { width: 1440, height: 900, route: '/contact-us/', selector: '.contact-inquiry input[name="city"]', label: 'contact area field' },
     { width: 390, height: 844, route: '/home-valuation/', selector: '.valuation-main button[type="submit"]', label: 'valuation next button' },
     { width: 768, height: 1024, route: '/account/', selector: 'main.account-page input[name="name"]', label: 'account name field' },
     { width: 390, height: 844, route: '/sold/SYN-LON-0001/', selector: '.sold-gate-form input[name="email"]', label: 'sold gate email field' },

@@ -6085,10 +6085,18 @@ body.has-consent-banner .area-board .pilot-stat {
 @media (min-width: 1100px) {
   body.has-consent-banner .contact-hero h1 { font-size: 2.2rem; margin: 4px 0 6px; }
   body.has-consent-banner .contact-hero p { margin: 6px 0 8px; }
-  body.has-consent-banner .contact-direct a { min-height: 52px; padding-top: 8px; padding-bottom: 8px; }
-  body.has-consent-banner .contact-inquiry h2 { margin: 8px 0; }
-  body.has-consent-banner .contact-inquiry p { margin: 6px 0 8px; }
-  body.has-consent-banner .contact-inquiry .field { margin-bottom: 6px; }
+  body.has-consent-banner .contact-hero-copy { padding-top: 6px; padding-bottom: 6px; }
+  body.has-consent-banner .contact-direct a { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  body.has-consent-banner .contact-inquiry h2 { margin: 4px 0; }
+  body.has-consent-banner .contact-inquiry p { margin: 4px 0 6px; }
+  body.has-consent-banner .contact-inquiry .field { margin-bottom: 2px; }
+  body.has-consent-banner .contact-luxury .contact-inquiry .inquiry-form .field input,
+  body.has-consent-banner .contact-luxury .contact-inquiry .inquiry-form .field select {
+    min-height: 44px;
+    height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
 }
 
 
