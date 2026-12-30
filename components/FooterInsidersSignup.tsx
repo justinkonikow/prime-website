@@ -60,7 +60,7 @@ export function FooterInsidersSignup() {
         <form className="footer-insiders-form" onSubmit={onSubmit} noValidate>
           <div className="mr-honeypot" aria-hidden="true">
             <label htmlFor="footer-company">Company</label>
-            <input id="footer-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+            <input id="footer-company" name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           </div>
           <div className="footer-insiders-fields">
             <label>

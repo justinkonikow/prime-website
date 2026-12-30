@@ -6205,6 +6205,7 @@ body.has-consent-banner .area-board .pilot-stat {
 .mr-fine { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: #5B6483; }
 .mr-fine a { color: #1F6FAE; }
 .mr-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.mr-honeypot input { width: 1px !important; height: 1px !important; min-width: 0 !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; }
 .mr-stats { background: #fff; border-bottom: 1px solid #D3DCEA; padding: 32px 0; }
 .mr-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .mr-stat-grid div { border-left: 3px solid #39B2F8; padding-left: 14px; }

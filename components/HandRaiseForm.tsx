@@ -146,7 +146,7 @@ export function HandRaiseForm() {
       <p className="hand-raise-lead">{lead}</p>
       <div className="mr-honeypot" aria-hidden="true">
         <label htmlFor="hand-company">Company</label>
-        <input id="hand-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="hand-company" name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       </div>
       <fieldset>
         <legend>What are you looking to do?</legend>

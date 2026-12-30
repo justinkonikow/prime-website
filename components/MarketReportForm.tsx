@@ -92,7 +92,7 @@ export function MarketReportForm() {
       <input type="hidden" name="utm_content" value={utmContent} />
       <div className="mr-honeypot" aria-hidden="true">
         <label htmlFor="mr-company">Company</label>
-        <input id="mr-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="mr-company" name="company" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       </div>
 
       <fieldset aria-describedby={errors.region ? 'mr-region-error' : undefined}>
