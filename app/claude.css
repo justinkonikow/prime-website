@@ -7219,4 +7219,15 @@ body.has-consent-banner .hand-raise-form .mr-error {
   }
 }
 
+/* R78: keep the phone report error field and desktop footer links clear of docked chrome. */
+@media (max-width: 640px) {
+  body.has-consent-banner .market-report .mr-card { padding-top: 10px; }
+  body.has-consent-banner .market-report .mr-card fieldset { margin-bottom: 8px; }
+  body.has-consent-banner .market-report .mr-opts { gap: 6px; }
+  body.has-consent-banner .market-report .mr-error { margin-top: 4px; }
+}
+@media (min-width: 1100px) {
+  body.has-consent-banner .site-footer .footer-links > :nth-child(n+6) { margin-top: 36px; }
+}
+
 
