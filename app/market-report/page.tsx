@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { pageMeta } from '../../components/seo';
 import { MarketReportForm } from '../../components/MarketReportForm';
 
@@ -37,12 +38,15 @@ export default function MarketReportPage() {
         <div className="mr-wrap mr-hero-grid">
           <div>
             <p className="mr-eyebrow">Free 1-page report</p>
-            <h1>Buy, Sell <span>or Wait?</span></h1>
+            <h1><span className="mr-h1-line">Buy, Sell</span> <span>or Wait?</span></h1>
             <p className="mr-name">The Free Ontario Real Estate Report</p>
             <p className="mr-lede">See where the market stands in plain words. You get the big picture for Canada and Ontario, plus news on what you care about.</p>
             <ul className="mr-ticks">
               {TICKS.map(item => <li key={item}>{item}</li>)}
             </ul>
+            <figure className="mr-hero-cover">
+              <Image src="/market-report/report-cover.png" width={1200} height={1500} alt="Cover of Buy, Sell or Wait? The Free Ontario Real Estate Report" sizes="(max-width: 640px) 148px, (max-width: 1100px) 280px, 320px" />
+            </figure>
           </div>
           <MarketReportForm />
         </div>
@@ -59,7 +63,7 @@ export default function MarketReportPage() {
 
       <section className="mr-block">
         <div className="mr-wrap mr-inside">
-          <img src="/market-report/report-cover.png" width={1200} height={1500} alt="Cover of Buy, Sell or Wait? The Free Ontario Real Estate Report" />
+          <Image src="/market-report/report-cover.png" width={1200} height={1500} alt="Cover of Buy, Sell or Wait? The Free Ontario Real Estate Report" sizes="(max-width: 900px) 360px, 380px" />
           <div>
             <p className="mr-eyebrow">What's inside</p>
             <h2>The big picture. <span>On one page.</span></h2>
@@ -79,7 +83,7 @@ export default function MarketReportPage() {
           <p className="mr-lead">PRIME Real Estate Brokerage works across Ontario with homes, luxury, farms and land, commercial and investment property.</p>
           <div className="mr-cols">
             <div><i>1</i><h3>Make two picks</h3><p>Tell us where you are looking and what you are watching. Then add your name and email.</p></div>
-            <div><i>2</i><h3>Confirm your email</h3><p>Click the link we send you and your free report is on its way.</p></div>
+            <div><i>2</i><h3>Download the report</h3><p>Your report is ready on the next page. We also email you a copy.</p></div>
             <div><i>3</i><h3>Stay in the loop</h3><p>Each month, PRIME Insiders brings the big picture plus extra parts on the topics you picked.</p></div>
           </div>
         </div>

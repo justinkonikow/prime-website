@@ -581,7 +581,7 @@ function ProductionDetail({ id, go }) {
                 >
                   Ask a question
                 </button>
-                <a href="tel:+15194739992">519 473 9992</a>
+                <a href="tel:+15194739992">519-473-9992</a>
                 <a href="mailto:info@primebrokerage.ca">
                   info@primebrokerage.ca
                 </a>
@@ -823,7 +823,7 @@ function ValuationRequest({ go }) {
         </button>
         <p>
           Prefer to speak directly?{" "}
-          <a href="tel:+15194739992">Call 519 473 9992.</a>
+          <a href="tel:+15194739992">Call 519-473-9992.</a>
         </p>
       </main>
       <ProtoFooter go={go} />
@@ -990,7 +990,7 @@ function InsightsPage({ go }) {
             We can help you interpret asking prices, recent activity, and
             comparable properties.
           </p>
-          <a href="tel:+15194739992">Call 519 473 9992</a>
+          <a href="tel:+15194739992">Call 519-473-9992</a>
         </div>
       </main>
       <ProtoFooter go={go} />
@@ -1043,7 +1043,7 @@ function NewHomesPage({ go }) {
           <label>Moving timeframe<select value={criteria.timing} onChange={e => setCriteria(v => ({...v, timing: e.target.value}))}><option value="">Still exploring</option><option>Within 6 months</option><option>6–12 months</option><option>More than a year</option></select></label>
         </div>
         <button onClick={request}>Discuss my new-home search</button>
-        <p>Prefer to talk? <a href="tel:+15194739992">519 473 9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+        <p>Prefer to talk? <a href="tel:+15194739992">519-473-9992</a> · <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
       </section>
       <section aria-labelledby="new-home-questions"><h2 id="new-home-questions">What to ask before choosing a development</h2>
         <div className="listing-grid">
@@ -1089,7 +1089,7 @@ function ContactPage({ go, params = {} }) {
           {topic?.button || "Send an inquiry"}
         </button>
         <p>
-          <a href="tel:+15194739992">519 473 9992</a>
+          <a href="tel:+15194739992">519-473-9992</a>
         </p>
         <p>
           <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>

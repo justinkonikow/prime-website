@@ -18,7 +18,7 @@ test('the privacy policy explains YouTube API Services and keeps the office deta
   assert.match(footer, /\/privacy-policy\//);
   assert.match(notice, /info@primebrokerage\.ca/);
   assert.match(notice, /302-200 Villagewalk Boulevard, London, ON N5X 0A6/);
-  assert.match(notice, /519 473 9992|519-473-9992/);
+  assert.match(notice, /519-473-9992/);
   for (const file of [policy, page]) {
     assert.equal(file.includes('\u2014'), false);
     assert.equal(file.includes('\u2013'), false);

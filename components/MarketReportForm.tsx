@@ -31,6 +31,12 @@ export function MarketReportForm() {
     return key === 'broad' || key === 'farms' || key === 'invest' ? key : '';
   }, [utmContent]);
 
+  useEffect(() => {
+    if (!Object.keys(errors).length) return;
+    const first = document.querySelector('.mr-card .mr-error') as HTMLElement | null;
+    first?.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }, [errors]);
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -142,7 +148,7 @@ export function MarketReportForm() {
 
       <button className="btn btn--primary mr-submit" type="submit" disabled={pending}>{pending ? 'Sending' : 'Send me the report'}</button>
       {status ? <p className="mr-error" role="alert">{status}</p> : null}
-      <p className="mr-fine">PRIME Real Estate Brokerage, 200 Villagewalk Blvd, Suite 302, London, ON N6G 0W8. 519 473 9992. <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>. Unsubscribe with the link in any email. <a href="/privacy-policy/">Privacy policy</a>.</p>
+      <p className="mr-fine">PRIME Real Estate Brokerage, 302-200 Villagewalk Boulevard, London, ON N5X 0A6. 519-473-9992. <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a>. Unsubscribe with the link in any email. <a href="/privacy-policy/">Privacy policy</a>.</p>
     </form>
   );
 }

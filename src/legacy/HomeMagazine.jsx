@@ -17,7 +17,7 @@ function HomeMagazine({ go }) {
       <div style={magStyles.topBar}>
         <span>SOUTHWESTERN ONTARIO · ESTABLISHED LONDON</span>
         <span>SPRING ISSUE · 2026</span>
-        <span>519 473 9992</span>
+        <span>519-473-9992</span>
       </div>
       {go ? <ProtoNav route="home" go={go} /> : <HomeNav variant="light" />}
 

@@ -14,7 +14,7 @@ export default function HandRaisePage() {
       <div className="hand-raise-wrap">
         <p className="hand-raise-band">PRIME INSIDERS</p>
         <HandRaiseForm />
-        <p className="hand-raise-office">PRIME Real Estate Brokerage<br />200 Villagewalk Blvd, Suite 302, London, Ontario N6G 0W8<br /><a href="tel:+15194739992">519-473-9992</a> | <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
+        <p className="hand-raise-office">PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6<br /><a href="tel:+15194739992">519-473-9992</a> | <a href="mailto:info@primebrokerage.ca">info@primebrokerage.ca</a></p>
       </div>
     </main>
   );

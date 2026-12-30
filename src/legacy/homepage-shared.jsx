@@ -72,7 +72,7 @@ function HomeFooter({ variant = 'navy' }) {
       </div>
       <div style={{ height: 2, background: '#39B2F8', marginBottom: 20 }} />
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>
-        <span>primebrokerage.ca · 519 473 9992 · info@primebrokerage.ca</span>
+        <span>primebrokerage.ca · 519-473-9992 · info@primebrokerage.ca</span>
         <span>© 2026 PRIME Real Estate Brokerage</span>
       </div>
     </footer>

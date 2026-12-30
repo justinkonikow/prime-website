@@ -90,7 +90,7 @@ function HomeConsumer({ go }) {
         <span>SOUTHWESTERN ONTARIO · PRIME REAL ESTATE, BROKERAGE</span>
         <span style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
           <span style={{ color: '#39B2F8' }}>{feed.loading ? 'CONNECTING…' : feed.error ? 'ASK PRIME TO SEARCH' : `${(totalActive||0).toLocaleString()} PROVIDER MATCHES`}</span>
-          <span>519 473 9992</span>
+          <span>519-473-9992</span>
         </span>
       </div>
       <ProtoNav route="home" go={go} />
@@ -149,7 +149,7 @@ function HomeConsumer({ go }) {
               { l: 'Provider matches', v: totalActive ? totalActive.toLocaleString() : '—', d: 'Active status in covered areas', up: null },
               { l: 'PRIME', v: 'Local', d: 'Agents across the region', up: null },
               { l: 'Areas to explore', v: String(SWO_REGIONS.length), d: 'Across Southwestern Ontario', up: null },
-              { l: 'Your next move', v: 'Let’s talk', d: '519 473 9992', up: null },
+              { l: 'Your next move', v: 'Let’s talk', d: '519-473-9992', up: null },
             ].map(s => (
               <div key={s.l} style={hcStyles.pulseStat}>
                 <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.14em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', marginBottom: 8 }}>{s.l}</div>
@@ -325,7 +325,7 @@ function HomeConsumer({ go }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 240 }}>
             <button onClick={() => go('valuation')} style={{ padding: '16px 26px', background: '#39B2F8', color: '#1B2562', border: 'none', fontSize: 14, fontWeight: 700, cursor: 'pointer', borderRadius: 4, fontFamily: 'inherit', letterSpacing: '0.02em' }}>Get my home estimate →</button>
             <button onClick={() => go('agents')} style={{ padding: '16px 26px', background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.4)', fontSize: 14, fontWeight: 600, cursor: 'pointer', borderRadius: 4, fontFamily: 'inherit', letterSpacing: '0.02em' }}>Match me to an agent</button>
-            <a href="tel:5194739992" style={{ marginTop: 4, fontSize: 12, fontWeight: 500, color: '#39B2F8', letterSpacing: '0.06em', textAlign: 'center', textDecoration: 'none' }}>or call 519 473 9992</a>
+            <a href="tel:5194739992" style={{ marginTop: 4, fontSize: 12, fontWeight: 500, color: '#39B2F8', letterSpacing: '0.06em', textAlign: 'center', textDecoration: 'none' }}>or call 519-473-9992</a>
           </div>
         </div>
       </section>

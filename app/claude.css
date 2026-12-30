@@ -2347,6 +2347,27 @@ body.has-consent-banner .valuation-steps[data-step="2"] button {
   .area-board .area-search.is-open button.area-filters-close { display: inline-flex !important; position: sticky; bottom: 0; }
   .area-board .search-map { min-height: max(480px, 62dvh); }
   .area-board .search-map-canvas { height: max(480px, 62dvh); min-height: 480px; }
+  .campaign-page { padding-bottom: 16px; }
+  body.has-consent-banner .campaign-page {
+    height: calc(100dvh - var(--consent-bar-h, 64px) - env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--consent-bar-h, 96px) + 28px) !important;
+  }
+  body.has-consent-banner .mr-fine,
+  body.has-consent-banner .mr-card,
+  body.has-consent-banner .mr-download,
+  body.has-consent-banner .hand-raise-office,
+  body.has-consent-banner .site-footer .footer-heading,
+  body.has-consent-banner .footer-fold > summary {
+    scroll-margin-bottom: calc(var(--consent-bar-h, 96px) + var(--mobile-bar-h, 0px) + 28px + env(safe-area-inset-bottom));
+  }
+  body.has-consent-banner .campaign-page .mr-fine,
+  body.has-consent-banner .campaign-page .mr-card,
+  body.has-consent-banner .campaign-page .mr-download,
+  body.has-consent-banner .campaign-page .hand-raise-office,
+  body.has-consent-banner .campaign-page .site-footer .footer-heading,
+  body.has-consent-banner .campaign-page .footer-fold > summary {
+    scroll-margin-bottom: calc(var(--consent-bar-h, 96px) + 28px + env(safe-area-inset-bottom));
+  }
 }
 
 /* R65: Wave 3 luxury brokerage templates and filter polish. */
@@ -6173,6 +6194,9 @@ body.has-consent-banner .area-board .pilot-stat {
 .mr-hero .mr-eyebrow, .mr-close .mr-eyebrow { color: #39B2F8; }
 .mr-hero h1 { margin: 0 0 12px; color: #fff; font-size: clamp(44px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.03em; }
 .mr-hero h1 span { color: #8DB4DC; }
+.mr-h1-line { display: block; color: #fff; }
+.mr-hero-cover { margin: 28px 0 0; max-width: 320px; }
+.mr-hero-cover img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
 .mr-name { margin: 0 0 10px; font-size: 22px; font-weight: 800; }
 .mr-lede { margin: 0; max-width: 36rem; color: #DCE4F2; font-size: 18px; line-height: 1.5; }
 .mr-ticks { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -6234,15 +6258,18 @@ body.has-consent-banner .area-board .pilot-stat {
 .mr-close .btn { margin-top: 8px; }
 .mr-disc { max-width: 720px; margin: 22px auto 0; font-size: 12.5px; line-height: 1.55; color: #AFC0DC; }
 .market-report-thanks { padding: 48px 0 72px; }
+@media (max-width: 640px) {
+  .market-report-thanks { padding: 8px 0 0; }
+}
 .mr-thanks-card { max-width: 640px; background: #fff; border-radius: 16px; padding: 36px 28px; box-shadow: 0 18px 40px -28px rgba(27,37,98,.4); }
-.mr-thanks-card h1 { margin: 0 0 12px; font-size: 36px; }
-.mr-download { display: inline-flex; margin-top: 8px; min-height: 48px; align-items: center; }
+.mr-thanks-card h1 { margin: 0 0 16px; font-size: 36px; }
+.mr-download { display: inline-flex; margin: 0 0 18px; min-height: 52px; padding: 0 22px; align-items: center; font-weight: 800; }
 .footer-insiders { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 24px 32px; margin: 0 0 36px; padding: 24px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.04); scroll-margin-top: 96px; scroll-margin-bottom: 200px; }
 .footer-insiders-form .btn { width: auto; min-width: 180px; padding: 0 18px; white-space: nowrap; }
 .footer-insiders-kicker { margin: 0 0 6px; color: #39B2F8; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .footer-insiders h2 { margin: 0 0 8px; color: #fff; font-size: 26px; }
 .footer-insiders p { margin: 0; color: rgba(255,255,255,.78); }
-.footer-insiders-fields { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 10px; align-items: end; }
+.footer-insiders-fields { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; align-items: end; }
 .footer-insiders-fields label { display: grid; gap: 6px; color: #fff; }
 .footer-insiders-consent { color: rgba(255,255,255,.82); }
 .footer-insiders .mr-error { color: #FFD0D0; }
@@ -6270,11 +6297,91 @@ body.has-consent-banner .area-board .pilot-stat {
   .mr-opts, .mr-row, .hand-raise-grid, .hand-raise-intents, .mr-cols, .mr-faq { grid-template-columns: 1fr; }
   .mr-stat-grid { grid-template-columns: 1fr 1fr; }
   .mr-ticks { display: none; }
+  .mr-hero-cover { margin-top: 14px; max-width: 112px; }
   .mr-card { padding: 22px 16px 18px; }
-  .footer-insiders { padding: 18px 16px; margin-bottom: 24px; }
+  .footer-insiders { padding: 16px; margin-bottom: 12px; }
   .footer-insiders-form .btn { width: 100%; }
-  .mr-thanks-card { padding: 28px 18px; }
-  .mr-download { width: 100%; justify-content: center; }
+  .mr-thanks-card { padding: 16px 18px; }
+  .mr-thanks-card h1 { margin-bottom: 8px; }
+  .mr-download { width: 100%; justify-content: center; margin-bottom: 12px; }
+}
+@media (max-width: 767px) {
+  .campaign-page .site-footer img.footer-logo { height: 44px; }
+}
+
+.site-footer img.footer-logo {
+  box-sizing: border-box;
+  height: 56px;
+  width: auto;
+  max-width: 180px;
+  padding: 6px 10px;
+  background: #fff;
+  border-radius: 8px;
+  mix-blend-mode: normal;
+  object-fit: contain;
+}
+.campaign-page .context-bar,
+.campaign-page .proto-mobile-bar { display: none !important; }
+body:has(.campaign-page) .consent-banner { bottom: calc(12px + env(safe-area-inset-bottom)); }
+@media (min-width: 769px) {
+  body:has(.campaign-page) .consent-banner { bottom: 16px; }
+  body.has-consent-banner .prime-app-shell {
+    padding-bottom: 196px !important;
+  }
+  body.has-consent-banner .mr-fine,
+  body.has-consent-banner .mr-card,
+  body.has-consent-banner .mr-download,
+  body.has-consent-banner .hand-raise-office,
+  body.has-consent-banner .site-footer .footer-heading,
+  body.has-consent-banner .footer-fold > summary {
+    scroll-margin-bottom: 196px;
+  }
+}
+@media (max-width: 767px) {
+  .site-footer img.footer-logo { height: 52px; margin-bottom: 6px; }
+  .campaign-page { padding-bottom: 16px; }
+  .campaign-page .site-footer { padding-top: 8px !important; }
+  .campaign-page .site-footer img.footer-logo { margin-bottom: 4px; }
+}
+@media (min-width: 1100px) {
+  .mr-hero { padding: 28px 0 36px; }
+  .mr-card { padding: 20px 22px 16px; }
+  .mr-card h2 { font-size: 24px; }
+  .mr-sub { margin-bottom: 10px; }
+  .mr-card fieldset { margin-bottom: 10px; }
+  .mr-field { margin-bottom: 8px; }
+  .mr-consent { margin-top: 4px; margin-bottom: 8px; }
+  .mr-fine { margin-top: 8px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .mr-hero-cover { max-width: 220px; }
+}
+body.has-consent-banner .campaign-page {
+  padding-bottom: 140px !important;
+}
+@media screen and (max-width: 768px) {
+  body.has-consent-banner .campaign-page {
+    height: calc(100dvh - var(--consent-bar-h, 64px) - env(safe-area-inset-bottom)) !important;
+    padding-bottom: 96px !important;
+  }
+  body.has-consent-banner .campaign-page .site-footer .footer-heading,
+  body.has-consent-banner .campaign-page .footer-fold > summary,
+  body.has-consent-banner .campaign-page .footer-blurb,
+  body.has-consent-banner .campaign-page .hand-raise-office,
+  body.has-consent-banner .campaign-page .mr-fine,
+  body.has-consent-banner .campaign-page .mr-error,
+  body.has-consent-banner .campaign-page .hand-raise-form input,
+  body.has-consent-banner .campaign-page .hand-raise-form button[type="submit"] {
+    scroll-margin-bottom: calc(var(--consent-bar-h, 64px) + 20px + env(safe-area-inset-bottom));
+  }
+  body.has-consent-banner .footer-blurb,
+  body.has-consent-banner .site-footer img.footer-logo {
+    scroll-margin-bottom: calc(var(--mobile-bar-h, 66px) + var(--consent-bar-h, 64px) + 20px + env(safe-area-inset-bottom));
+  }
+}
+body.has-consent-banner .mr-error,
+body.has-consent-banner .hand-raise-form .mr-error {
+  scroll-margin-bottom: 120px;
 }
 
 

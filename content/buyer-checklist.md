@@ -29,6 +29,6 @@ Have these ready and your first call with a PRIME specialist will take 15 minute
 - [ ] A home inspector (and for rural properties, a well and septic inspector).
 - [ ] An insurance quote, especially for waterfront and rural properties.
 
-Ready to start? Reply to your PRIME email or call 519 473 9992. PRIME Real Estate Brokerage · info@primebrokerage.ca
+Ready to start? Reply to your PRIME email or call 519-473-9992. PRIME Real Estate Brokerage · info@primebrokerage.ca
 
 This checklist is general information, not legal, tax, building or financial advice.

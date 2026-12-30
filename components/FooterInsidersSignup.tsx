@@ -55,7 +55,7 @@ export function FooterInsidersSignup() {
         <p>Monthly market updates, listings, events and real estate news. Leave any time.</p>
       </div>
       {done ? (
-        <p className="footer-insiders-done" role="status">You are on the list. Check your inbox to confirm.</p>
+        <p className="footer-insiders-done" role="status">You are on the list. Watch for PRIME Insiders in your inbox.</p>
       ) : (
         <form className="footer-insiders-form" onSubmit={onSubmit} noValidate>
           <div className="mr-honeypot" aria-hidden="true">
@@ -71,7 +71,6 @@ export function FooterInsidersSignup() {
               <span>Email</span>
               <input name="email" type="email" autoComplete="email" aria-invalid={errors.email ? true : undefined} />
             </label>
-            <button className="btn btn--primary" type="submit" disabled={pending}>{pending ? 'Sending' : 'Join PRIME Insiders'}</button>
           </div>
           {errors.firstName ? <p className="mr-error" role="alert">{errors.firstName}</p> : null}
           {errors.email ? <p className="mr-error" role="alert">{errors.email}</p> : null}
@@ -80,6 +79,7 @@ export function FooterInsidersSignup() {
             <span>{INSIDERS_CONSENT}</span>
           </label>
           {errors.consent ? <p className="mr-error" role="alert">{errors.consent}</p> : null}
+          <button className="btn btn--primary" type="submit" disabled={pending}>{pending ? 'Sending' : 'Join PRIME Insiders'}</button>
           {status ? <p className="mr-error" role="alert">{status}</p> : null}
         </form>
       )}

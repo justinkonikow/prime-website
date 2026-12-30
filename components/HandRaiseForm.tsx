@@ -56,6 +56,12 @@ export function HandRaiseForm() {
 
   const intentSet = useMemo(() => new Set(intents), [intents]);
 
+  useEffect(() => {
+    if (!Object.keys(errors).length) return;
+    const first = document.querySelector('.hand-raise-form .mr-error') as HTMLElement | null;
+    first?.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }, [errors]);
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;

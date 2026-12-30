@@ -1,4 +1,4 @@
-const uncertain = 'We could not confirm whether your inquiry was received. It may already have reached PRIME. Please call 519 473 9992 before sending it again.';
+const uncertain = 'We could not confirm whether your inquiry was received. It may already have reached PRIME. Please call 519-473-9992 before sending it again.';
 
 export async function submitInquiry(body, {fetchImpl = fetch, timeoutMs = 30000} = {}) {
   const controller = new AbortController();

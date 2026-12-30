@@ -17,10 +17,10 @@ export default async function MarketReportThanksPage({ searchParams }: { searchP
       <ThanksLead eventId={eventId} />
       <div className="mr-wrap mr-thanks-card">
         <p className="mr-eyebrow">PRIME Insiders</p>
-        <h1>Check your inbox</h1>
-        <p>One step left. Open the email we just sent and confirm your address. Then we'll send your report.</p>
-        <p>Don't see it? Check your spam or promotions folder.</p>
+        <h1>Your report is ready</h1>
         <a className="btn btn--primary mr-download" href="/market-report/latest.pdf">Download the free report</a>
+        <p>We also emailed you a copy. Watch for PRIME Insiders in your inbox.</p>
+        <p>Don't see it? Check your spam or promotions folder.</p>
         <p className="mr-fine">Buy, Sell or Wait? The Free Ontario Real Estate Report. Edition 1.</p>
       </div>
     </main>

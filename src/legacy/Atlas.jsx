@@ -362,7 +362,7 @@ function AtlasCommunity({ id, go }) {
             <p style={{ margin: 0 }}>Reach out direct, or book a call through the form below. We do not auto-route, every {c.name} inquiry goes to {broker.name.split(' ')[0]}.</p>
           </div>
           <button onClick={() => go('agents')} style={{ marginTop: 18, padding: '14px 22px', background: '#1B2562', color: '#fff', border: 'none', fontSize: 13, fontWeight: 700, cursor: 'pointer', letterSpacing: '0.04em', fontFamily: 'inherit', borderRadius: 4 }}>Book a call with {broker.name.split(' ')[0]} →</button>
-          <a href="tel:+15194739992" style={{ display: 'block', marginTop: 10, fontSize: 11, color: '#6B7A99', fontWeight: 500, letterSpacing: '0.06em', textDecoration: 'none' }}>or call 519 473 9992</a>
+          <a href="tel:+15194739992" style={{ display: 'block', marginTop: 10, fontSize: 11, color: '#6B7A99', fontWeight: 500, letterSpacing: '0.06em', textDecoration: 'none' }}>or call 519-473-9992</a>
 
           {/* Read */}
           <div style={{ marginTop: 36, padding: '20px 22px', background: '#F5F7FB', borderLeft: '3px solid #39B2F8' }}>

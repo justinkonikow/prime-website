@@ -207,7 +207,7 @@ const server = http.createServer(async (req, res) => {
       try { validateLead(raw); } catch (e) { return send(400, {ok:false,error:e.message}); }
       let result;
       try { result = await acceptLead(raw); } catch {
-        return send(503, {ok:false,error:"Your inquiry could not be saved. Please call 519 473 9992 or email info@primebrokerage.ca."});
+        return send(503, {ok:false,error:"Your inquiry could not be saved. Please call 519-473-9992 or email info@primebrokerage.ca."});
       }
       return send(result.status, result.body);
     }

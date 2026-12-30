@@ -4265,6 +4265,34 @@ async function assertWave15(browser) {
   const thanksHtml = await thanksHead.text();
   if (!/noindex/i.test(thanksHtml)) throw new Error('market report thanks is missing noindex');
   if (!thanksHtml.includes('/market-report/latest.pdf')) throw new Error('market report thanks is missing the PDF download');
+  if (!thanksHtml.includes('Your report is ready')) throw new Error('market report thanks is missing the ready headline');
+  if (!thanksHtml.includes('We also emailed you a copy. Watch for PRIME Insiders in your inbox.')) throw new Error('market report thanks is missing the emailed copy line');
+  if (/confirm your address|One step left|Check your inbox/.test(thanksHtml)) throw new Error('market report thanks still promises a confirmation step');
+
+  const reportHead = await fetch(BASE + '/market-report/');
+  if (reportHead.status !== 200) throw new Error('market report returned ' + reportHead.status);
+  const reportHtml = await reportHead.text();
+  const office = '302-200 Villagewalk Boulevard, London, ON N5X 0A6';
+  const phone = '519-473-9992';
+  if (!reportHtml.includes(office) || !reportHtml.includes(phone)) throw new Error('market report is missing the exact office NAP');
+  const bannedNap = [['N6G', ' 0W8'].join(''), ['Suite', ' 302'].join(''), ['Villagewalk', ' Blvd'].join(''), ['519', ' 473 9992'].join(''), ['519', '.473.9992'].join(''), ['519', '.473.992'].join('')];
+  if (bannedNap.some(item => reportHtml.includes(item))) throw new Error('market report still shows a nonstandard office NAP');
+  const tracked = (await import('node:child_process')).execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const skipNap = /\.(png|jpe?g|webp|gif|pdf|woff2?|ico|pmtiles|otf|ttf|zip)$/i;
+  for (const rel of tracked) {
+    if (skipNap.test(rel)) continue;
+    let text = '';
+    try { text = fs.readFileSync(path.join(ROOT, rel), 'utf8'); } catch { continue; }
+    if (bannedNap.some(item => text.includes(item))) throw new Error(rel + ' still contains a nonstandard office NAP or phone');
+    if (text.includes('200 Villagewalk') && !text.includes(office) && !text.includes('302-200 Villagewalk Boulevard')) {
+      throw new Error(rel + ' uses an office street line without the unit prefix');
+    }
+  }
+
+  const handHead = await fetch(BASE + '/insiders/hand-raise/');
+  const handHtml = await handHead.text();
+  if (!handHtml.includes(office) || !handHtml.includes(phone)) throw new Error('hand raise page is missing the exact office NAP');
+  if (bannedNap.some(item => handHtml.includes(item))) throw new Error('hand raise page still shows a nonstandard office NAP');
 
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
     await withPage(browser, viewport.width, async (page, errors) => {
@@ -4279,11 +4307,25 @@ async function assertWave15(browser) {
       const layout = await page.evaluate(() => {
         const consent = document.querySelector('.mr-card input[name="consent"]');
         const banner = document.querySelector('.consent-banner');
+        const h1 = document.querySelector('.market-report h1');
+        const first = h1?.querySelector('.mr-h1-line');
+        const second = h1 ? [...h1.querySelectorAll('span')].find(node => /or Wait/.test(node.textContent || '')) : null;
+        const cover = document.querySelector('.mr-hero-cover img');
+        const form = document.querySelector('.mr-card');
+        const visible = node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden';
         return {
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
           consentChecked: consent ? consent.checked : null,
-          title: document.querySelector('.market-report h1')?.textContent || '',
+          title: h1?.textContent || '',
+          firstTop: first ? first.getBoundingClientRect().top : null,
+          secondTop: second ? second.getBoundingClientRect().top : null,
+          secondLines: second ? second.getClientRects().length : 0,
+          cover: cover ? { w: cover.getBoundingClientRect().width, h: cover.getBoundingClientRect().height, alt: cover.getAttribute('alt') || '' } : null,
+          formTop: form ? form.getBoundingClientRect().top : null,
+          header: Boolean(document.querySelector('.prime-nav')),
+          sticky: visible(document.querySelector('.context-bar')) || visible(document.querySelector('.proto-mobile-bar')),
+          footerSignup: Boolean(document.querySelector('.footer-insiders')),
           banner: banner ? banner.getBoundingClientRect() : null,
         };
       });
@@ -4291,6 +4333,33 @@ async function assertWave15(browser) {
       if (layout.scrollWidth > layout.innerWidth) throw new Error(label + ' overflowed: ' + layout.scrollWidth + ' > ' + layout.innerWidth);
       if (!/Buy, Sell/.test(layout.title) || !/or Wait/.test(layout.title)) throw new Error(label + ' is missing the offer heading');
       if (layout.consentChecked !== false) throw new Error('market report consent is checked by default');
+      if (!layout.cover || layout.cover.w < 80 || layout.cover.h < 80) throw new Error(label + ' is missing the report cover');
+      if (!/Cover of Buy, Sell or Wait/.test(layout.cover.alt)) throw new Error(label + ' cover is missing alt text');
+      if (viewport.width <= 390 && layout.cover.w > 160) throw new Error(label + ' cover is too large for the phone hero');
+      if (viewport.width <= 390 && layout.formTop > 780) throw new Error(label + ' form was pushed too far down');
+      if (viewport.width >= 768 && (layout.firstTop == null || layout.secondTop == null || layout.secondTop < layout.firstTop + 8)) {
+        throw new Error(label + ' headline is not on a deliberate two-line break');
+      }
+      if (layout.secondLines !== 1) throw new Error(label + ' orphaned the Wait headline');
+      if (!layout.header) throw new Error(label + ' is missing the header');
+      if (layout.sticky) throw new Error(label + ' still shows the mobile sticky bar');
+      if (layout.footerSignup) throw new Error(label + ' still shows the footer Insiders signup');
+      if (viewport.width <= 768) {
+        const shellClear = await page.evaluate(() => {
+          const shell = document.querySelector('.campaign-page');
+          const banner = document.querySelector('.consent-banner');
+          if (!shell || !banner) return false;
+          return shell.getBoundingClientRect().bottom <= banner.getBoundingClientRect().top + 1;
+        });
+        if (!shellClear) throw new Error(label + ' still reserves space for the hidden sticky bar');
+      }
+      if (viewport.width >= 1440) {
+        const fineBox = await page.locator('.mr-fine').boundingBox();
+        const bannerBox = await page.locator('.consent-banner').boundingBox();
+        if (!fineBox || !bannerBox || fineBox.y + fineBox.height > bannerBox.y - 2) {
+          throw new Error(label + ' fine print sits under the cookie bar');
+        }
+      }
       await page.locator('.mr-card button[type="submit"]').click();
       const errorsText = await page.locator('.mr-card .mr-error').allTextContents();
       if (!errorsText.some(text => /where you are looking/.test(text))) throw new Error(label + ' did not require a region');
@@ -4310,32 +4379,155 @@ async function assertWave15(browser) {
         return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
       });
       if (covered) throw new Error(label + ' submit is hidden by the cookie bar');
+      await page.locator('.mr-fine').scrollIntoViewIfNeeded();
+      const fineCovered = await page.evaluate(() => {
+        const fine = document.querySelector('.mr-fine');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        if (!fine) return true;
+        const a = fine.getBoundingClientRect();
+        return bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+        });
+      });
+      if (fineCovered) throw new Error(label + ' fine print is hidden by docked chrome');
+      const errorCovered = await page.evaluate(() => {
+        const alerts = [...document.querySelectorAll('.mr-card .mr-error')];
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        return alerts.some(alert => {
+          const a = alert.getBoundingClientRect();
+          return bars.some(bar => {
+            const b = bar.getBoundingClientRect();
+            return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+          });
+        });
+      });
+      if (errorCovered) throw new Error(label + ' error state is hidden by docked chrome');
       if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
     }, viewport.height);
 
     await withPage(browser, viewport.width, async (page, errors) => {
       await page.goto(BASE + '/insiders/hand-raise/', { waitUntil: 'domcontentloaded' });
       await settle(page);
-      const hand = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-        title: document.querySelector('.hand-raise-form h1')?.textContent || '',
-      }));
+      const hand = await page.evaluate(() => {
+        const visible = node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden';
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          title: document.querySelector('.hand-raise-form h1')?.textContent || '',
+          office: document.querySelector('.hand-raise-office')?.textContent || '',
+          header: Boolean(document.querySelector('.prime-nav')),
+          sticky: visible(document.querySelector('.context-bar')) || visible(document.querySelector('.proto-mobile-bar')),
+          footerSignup: Boolean(document.querySelector('.footer-insiders')),
+        };
+      });
       if (hand.scrollWidth > hand.innerWidth) throw new Error('hand raise overflowed at ' + viewport.width);
       if (!/next move/i.test(hand.title)) throw new Error('hand raise page is missing its heading at ' + viewport.width);
+      if (!hand.office.includes('302-200 Villagewalk Boulevard, London, ON N5X 0A6') || !hand.office.includes('519-473-9992')) {
+        throw new Error('hand raise office line is not the exact NAP at ' + viewport.width);
+      }
+      if (!hand.header) throw new Error('hand raise is missing the header at ' + viewport.width);
+      if (hand.sticky) throw new Error('hand raise still shows the mobile sticky bar at ' + viewport.width);
+      if (hand.footerSignup) throw new Error('hand raise still shows the footer Insiders signup at ' + viewport.width);
+      await page.locator('.hand-raise-form button[type="submit"]').click();
+      const handErrors = await page.locator('.hand-raise-form .mr-error').count();
+      if (!handErrors) throw new Error('hand raise error state is missing at ' + viewport.width);
+      await page.locator('.hand-raise-form input[name="phone"]').scrollIntoViewIfNeeded();
+      const phoneCovered = await page.evaluate(() => {
+        const phone = document.querySelector('.hand-raise-form input[name="phone"]');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        if (!phone) return true;
+        const a = phone.getBoundingClientRect();
+        return bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+        });
+      });
+      if (phoneCovered) throw new Error('hand raise phone field is hidden by docked chrome at ' + viewport.width);
+      await page.locator('.hand-raise-office').scrollIntoViewIfNeeded();
+      const handCovered = await page.evaluate(() => {
+        const office = document.querySelector('.hand-raise-office');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        if (!office) return true;
+        const a = office.getBoundingClientRect();
+        return bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+        });
+      });
+      if (handCovered) throw new Error('hand raise office line is hidden by docked chrome at ' + viewport.width);
       if (errors.length) throw new Error('hand raise console error: ' + errors[0]);
     }, viewport.height);
 
     await withPage(browser, viewport.width, async (page, errors) => {
       await page.goto(BASE + '/market-report/thanks/', { waitUntil: 'domcontentloaded' });
       await settle(page);
-      const thanks = await page.evaluate(() => ({
-        scrollWidth: document.documentElement.scrollWidth,
-        innerWidth: window.innerWidth,
-        download: document.querySelector('.mr-download')?.getAttribute('href') || '',
-      }));
+      const thanks = await page.evaluate(() => {
+        const visible = node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden';
+        const download = document.querySelector('.mr-download');
+        const copy = document.querySelector('.mr-thanks-card')?.innerText || '';
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          download: download?.getAttribute('href') || '',
+          downloadTop: download ? download.getBoundingClientRect().top : null,
+          heading: document.querySelector('.mr-thanks-card h1')?.textContent || '',
+          copy,
+          header: Boolean(document.querySelector('.prime-nav')),
+          sticky: visible(document.querySelector('.context-bar')) || visible(document.querySelector('.proto-mobile-bar')),
+          footerSignup: Boolean(document.querySelector('.footer-insiders')),
+        };
+      });
       if (thanks.scrollWidth > thanks.innerWidth) throw new Error('thanks page overflowed at ' + viewport.width);
       if (thanks.download !== '/market-report/latest.pdf') throw new Error('thanks page download link is wrong');
+      if (thanks.heading !== 'Your report is ready') throw new Error('thanks page headline is wrong at ' + viewport.width);
+      if (!thanks.copy.includes('We also emailed you a copy. Watch for PRIME Insiders in your inbox.')) throw new Error('thanks page is missing the emailed copy line');
+      if (/confirm your address|One step left|Check your inbox/.test(thanks.copy)) throw new Error('thanks page still promises a confirmation step');
+      const emailTop = await page.locator('.mr-thanks-card p', { hasText: 'We also emailed you a copy' }).evaluate(node => node.getBoundingClientRect().top);
+      if (thanks.downloadTop == null || emailTop < thanks.downloadTop) throw new Error('thanks download is not above the email copy');
+      if (!thanks.header) throw new Error('thanks page is missing the header at ' + viewport.width);
+      if (thanks.sticky) throw new Error('thanks page still shows the mobile sticky bar at ' + viewport.width);
+      if (thanks.footerSignup) throw new Error('thanks page still shows the footer Insiders signup at ' + viewport.width);
+      if (viewport.width <= 390) {
+        const initialHeading = await page.evaluate(() => {
+          const heading = document.querySelector('.site-footer .footer-fold > summary, .site-footer .footer-heading');
+          const banner = document.querySelector('.consent-banner');
+          const shell = document.querySelector('.campaign-page');
+          if (!heading || !banner || !shell) return { missing: true };
+          const a = heading.getBoundingClientRect();
+          const b = banner.getBoundingClientRect();
+          const s = shell.getBoundingClientRect();
+          const visible = a.bottom > s.top + 1 && a.top < s.bottom - 1;
+          return { missing: false, visible, clear: a.bottom <= b.top - 2 && a.bottom <= s.bottom - 2, bottom: a.bottom, bannerTop: b.top, shellBottom: s.bottom };
+        });
+        if (initialHeading.missing) throw new Error('thanks footer heading is missing at ' + viewport.width);
+        if (initialHeading.visible && !initialHeading.clear) throw new Error('thanks footer heading sits under docked chrome at ' + viewport.width);
+        const coveredFold = await page.evaluate(() => {
+          const banner = document.querySelector('.consent-banner');
+          const shell = document.querySelector('.campaign-page');
+          if (!banner || !shell) return true;
+          const b = banner.getBoundingClientRect();
+          const s = shell.getBoundingClientRect();
+          return [...document.querySelectorAll('.site-footer .footer-fold > summary, .site-footer .footer-heading')].some(heading => {
+            const a = heading.getBoundingClientRect();
+            const visible = a.bottom > s.top + 1 && a.top < Math.min(s.bottom, b.top) - 1;
+            return visible && (a.bottom > b.top - 2 || a.bottom > s.bottom - 2);
+          });
+        });
+        if (coveredFold) throw new Error('thanks footer heading sits under docked chrome at ' + viewport.width);
+      }
+      await page.locator('.site-footer .footer-heading, .site-footer .footer-fold > summary').first().scrollIntoViewIfNeeded();
+      const footerCovered = await page.evaluate(() => {
+        const heading = document.querySelector('.site-footer .footer-fold > summary, .site-footer .footer-heading');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        if (!heading) return true;
+        const a = heading.getBoundingClientRect();
+        return bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+        });
+      });
+      if (footerCovered) throw new Error('thanks footer heading is hidden by docked chrome at ' + viewport.width);
       if (errors.length) throw new Error('thanks page console error: ' + errors[0]);
     }, viewport.height);
 
@@ -4347,6 +4539,7 @@ async function assertWave15(browser) {
         const form = document.querySelector('.footer-insiders');
         const consent = document.querySelector('.footer-insiders input[name="consent"]');
         const button = document.querySelector('.footer-insiders button[type="submit"]');
+        const logo = document.querySelector('.site-footer img.footer-logo');
         const banner = document.querySelector('.consent-banner');
         const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
         const box = button ? button.getBoundingClientRect() : null;
@@ -4357,6 +4550,8 @@ async function assertWave15(browser) {
         return {
           present: Boolean(form),
           consentChecked: consent ? consent.checked : null,
+          consentAbove: Boolean(consent && button && consent.getBoundingClientRect().bottom <= button.getBoundingClientRect().top + 1),
+          logo: logo ? { w: logo.getBoundingClientRect().width, h: logo.getBoundingClientRect().height, src: logo.getAttribute('src') || '' } : null,
           hit: Boolean(hit),
           banner: Boolean(banner),
           scrollWidth: document.documentElement.scrollWidth,
@@ -4365,8 +4560,37 @@ async function assertWave15(browser) {
       });
       if (!footer.present) throw new Error('footer signup missing at ' + viewport.width);
       if (footer.consentChecked !== false) throw new Error('footer signup consent is checked by default');
+      if (!footer.consentAbove) throw new Error('footer signup consent is not above the Join button at ' + viewport.width);
+      if (!footer.logo || footer.logo.w < 90 || footer.logo.h < 28 || !/prime-logo-navy/.test(footer.logo.src)) {
+        throw new Error('footer logo is still the tiny mark at ' + viewport.width);
+      }
       if (footer.hit) throw new Error('footer signup is hidden by the cookie bar or sticky bar at ' + viewport.width);
+      if (viewport.width <= 390) {
+        const napAtSignup = await page.evaluate(() => {
+          const blurb = document.querySelector('.footer-blurb');
+          const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+          if (!blurb) return true;
+          const a = blurb.getBoundingClientRect();
+          return bars.some(bar => {
+            const b = bar.getBoundingClientRect();
+            return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+          });
+        });
+        if (napAtSignup) throw new Error('footer office line sits under docked chrome beside the signup at ' + viewport.width);
+      }
       if (footer.scrollWidth > footer.innerWidth) throw new Error('footer signup overflowed at ' + viewport.width);
+      await page.locator('.footer-blurb').scrollIntoViewIfNeeded();
+      const napCovered = await page.evaluate(() => {
+        const blurb = document.querySelector('.footer-blurb');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        if (!blurb) return true;
+        const a = blurb.getBoundingClientRect();
+        return bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+        });
+      });
+      if (napCovered) throw new Error('footer office line is hidden by docked chrome at ' + viewport.width);
       if (errors.length) throw new Error('footer signup console error: ' + errors[0]);
     }, viewport.height);
   }

@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { ALLOWED_TAGS, INSIDERS_CONSENT, tagsForSignup, validateInsidersSignup } from '../lib/insiders-copy.mjs';
 import { handleInsidersSignup, resetInsidersSignupState } from '../lib/insiders-signup.mjs';
 import { handRaiseQualifies, validateHandRaise } from '../lib/hand-raise.mjs';
+import { OFFICE_LINE, PHONE_DISPLAY } from '../lib/seller-copy.mjs';
 
 function request(body, headers = {}) {
   return {
@@ -72,6 +75,17 @@ test('Wave 15 copy, tags, and form rules stay exact', async () => {
   assert.equal(missing.errors.watch, 'Please pick at least one.');
   assert.match(thanks, /latest\.pdf/);
   assert.match(thanks, /false/);
+  assert.match(thanks, /Your report is ready/);
+  assert.match(thanks, /We also emailed you a copy\. Watch for PRIME Insiders in your inbox\./);
+  assert.match(thanks, /spam or promotions folder/);
+  assert.equal(thanks.includes('confirm your address'), false);
+  assert.equal(thanks.includes('One step left'), false);
+  assert.match(page, /mr-hero-cover/);
+  assert.match(page, /report-cover\.png/);
+  assert.match(page, /mr-h1-line/);
+  assert.match(form, new RegExp(OFFICE_LINE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(form, new RegExp(PHONE_DISPLAY));
+  assert.match(footer, /footer-insiders-consent[\s\S]*button/);
   assert.match(preflight, /assertWave15/);
   assert.match(preflight, /PI Watch: Farms and Land/);
   assert.match(preflight, /market report consent is checked by default/);
@@ -79,6 +93,47 @@ test('Wave 15 copy, tags, and form rules stay exact', async () => {
   assert.match(preflight, /Lead fired outside the thanks page/);
   const pdf = await fs.stat('public/market-report/latest.pdf');
   assert.ok(pdf.size > 1000);
+});
+
+test('Wave 15 review keeps only the exact office NAP and phone', async () => {
+  assert.equal(OFFICE_LINE, '302-200 Villagewalk Boulevard, London, ON N5X 0A6');
+  assert.equal(PHONE_DISPLAY, '519-473-9992');
+  const forbidden = [
+    ['N6G', ' 0W8'].join(''),
+    ['N6G', '&nbsp;0W8'].join(''),
+    ['Suite', ' 302'].join(''),
+    ['Villagewalk', ' Blvd'].join(''),
+    ['519', ' 473 9992'].join(''),
+    ['519', '.473.9992'].join(''),
+    ['519', '.473.992'].join(''),
+    ['519', '&nbsp;473'].join(''),
+  ];
+  const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  const skip = /\.(png|jpe?g|webp|gif|pdf|woff2?|ico|pmtiles|otf|ttf|zip)$/i;
+  const hits = [];
+  for (const rel of tracked) {
+    if (skip.test(rel)) continue;
+    let text = '';
+    try { text = await fs.readFile(rel, 'utf8'); } catch { continue; }
+    for (const needle of forbidden) {
+      if (text.includes(needle)) hits.push(rel + ' contains a nonstandard office NAP or phone');
+    }
+    if (text.includes('200 Villagewalk') && !text.includes(OFFICE_LINE) && !text.includes('302-200 Villagewalk Boulevard')) {
+      hits.push(rel + ' uses an office street line without the unit prefix');
+    }
+  }
+  assert.deepEqual(hits, []);
+  const chrome = await fs.readFile('components/Chrome.tsx', 'utf8');
+  const hand = await fs.readFile('app/insiders/hand-raise/page.tsx', 'utf8');
+  const form = await fs.readFile('components/MarketReportForm.tsx', 'utf8');
+  for (const source of [chrome, hand, form]) {
+    assert.match(source, /302-200 Villagewalk Boulevard, London, ON N5X 0A6/);
+  }
+  assert.match(form, /519-473-9992/);
+  assert.match(hand, /519-473-9992/);
+  const cover = await fs.stat('public/market-report/report-cover.png');
+  assert.ok(cover.size > 1000);
+  assert.equal(path.basename('public/market-report/report-cover.png'), 'report-cover.png');
 });
 
 test('Wave 15 signup mocks Mailchimp and never logs an email', async () => {

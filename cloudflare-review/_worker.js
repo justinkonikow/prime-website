@@ -33,7 +33,7 @@ export function createPrototypeProxy(fetcher = fetch) {
       for (const [key, value] of Object.entries(reviewHeaders)) result.headers.set(key, value);
       return result;
     } catch {
-      return new Response('The PRIME preview is temporarily unavailable. Please retry or contact info@primebrokerage.ca / 519 473 9992.',
+      return new Response('The PRIME preview is temporarily unavailable. Please retry or contact info@primebrokerage.ca / 519-473-9992.',
         { status: 503, headers: { ...reviewHeaders, 'Content-Type': 'text/plain; charset=utf-8' } });
     }
   };

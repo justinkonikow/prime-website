@@ -722,7 +722,7 @@ Also required: a verified Google Business Profile with matching name, address an
 1. Resolved in review: no individual sold listings or prices on public pages; sourced aggregate market statistics are fine. Still to confirm: which aggregate statistics source and licence to use for the market report pages.
 2. Root level community URLs (`/grand-bend/`) or the `/communities/` prefix (section 1.2). The brief asked for root; the prototype currently uses the prefix.
 3. Cutover timing for the two consolidations (recommend: same day as the new site).
-4. Resolved in review: address 302-200 Villagewalk Boulevard, London, ON N5X 0A6; phone 519-473-9992; LinkedIn company page `the-closers-real-estate-professionals`; no opening hours in schema yet. Still to do: update the commercial.primebrokerage.ca footer, which still shows postal code N6G 0W8 (needs repo access).
+4. Resolved in review: address 302-200 Villagewalk Boulevard, London, ON N5X 0A6; phone 519-473-9992; LinkedIn company page `the-closers-real-estate-professionals`; no opening hours in schema yet. Still to do: update the commercial.primebrokerage.ca footer, which still shows a previous postal code (needs repo access).
 5. Resolved in review: Ipperwash and towns with no listings stay P3 and are not written now. Other not yet confirmed towns (Forest, Thedford, Goderich, Port Dover and others) stay out of the plan until a listing or mandate exists.
 6. Farms stays a placeholder until Justin releases it.
 7. Resolved in review: `/long-point/vacant-land/` does not show BB Ranch lot availability, lot numbers or pricing. The agreed BB Ranch wording is used on all BB Ranch references. Lot availability may be added later only if it is sourced and dated.

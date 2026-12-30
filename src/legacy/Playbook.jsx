@@ -159,7 +159,7 @@ function PlaybookPage({ go }) {
                   <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.18em', color: '#39B2F8', textTransform: 'uppercase', marginBottom: 8 }}>Your broker</div>
                   <h3 style={{ fontSize: 22, fontWeight: 700, color: '#1B2562', margin: '0 0 6px', letterSpacing: '-0.01em' }}>{broker.name}</h3>
                   <div style={{ fontSize: 13, color: '#6B7A99', fontWeight: 400, lineHeight: 1.5, marginBottom: 14 }}>Lead broker on {answers.area[0] || 'your search area'}. Will read your answers, draft the playbook, sign it, and send it inside one business day.</div>
-                  <div style={{ fontSize: 12, color: '#1780C8', fontWeight: 600, letterSpacing: '0.04em', display: 'flex', gap: 14, flexWrap: 'wrap' }}><a href="mailto:justin@primebrokerage.ca" style={{ color: '#1780C8', textDecoration: 'none' }}>justin@primebrokerage.ca</a><span style={{ color: '#B4C0D4' }}>·</span><a href="tel:+15194739992" style={{ color: '#1780C8', textDecoration: 'none' }}>519 473 9992</a></div>
+                  <div style={{ fontSize: 12, color: '#1780C8', fontWeight: 600, letterSpacing: '0.04em', display: 'flex', gap: 14, flexWrap: 'wrap' }}><a href="mailto:justin@primebrokerage.ca" style={{ color: '#1780C8', textDecoration: 'none' }}>justin@primebrokerage.ca</a><span style={{ color: '#B4C0D4' }}>·</span><a href="tel:+15194739992" style={{ color: '#1780C8', textDecoration: 'none' }}>519-473-9992</a></div>
                 </div>
               </div>
             </div>

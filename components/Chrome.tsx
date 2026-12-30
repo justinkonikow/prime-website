@@ -232,6 +232,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   }, [path]);
   const year = new Date().getFullYear();
   const bare = path.length > 1 ? path.replace(/\/$/, '') : path;
+  const campaign = bare === '/market-report' || bare.startsWith('/market-report/') || bare === '/insiders/hand-raise' || bare.startsWith('/insiders/hand-raise/');
   const bar = contextBar(path);
   const current = (href: string) => {
     const target = href.length > 1 ? href.replace(/\/$/, '') : href;
@@ -239,7 +240,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
   };
 
   return (
-    <div className="prime-app-shell">
+    <div className={campaign ? 'prime-app-shell campaign-page' : 'prime-app-shell'}>
       <a className="prime-skip-link" href="#main">Skip to content</a>
       <div className="site-chrome">
       <nav className="prime-nav" aria-label="Main navigation">
@@ -290,10 +291,10 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">
-        <FooterInsidersSignup />
+        {campaign ? null : <FooterInsidersSignup />}
         <div className="footer-grid">
           <div>
-            <img src="/shared/assets/prime-logo-white.png" alt="PRIME Real Estate Brokerage" />
+            <img className="footer-logo" src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate Brokerage" />
             <p className="footer-blurb">More than a brokerage, a real estate platform.<br />PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
@@ -321,19 +322,19 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
           <span>© {year} PRIME Real Estate Brokerage</span>
         </div>
       </footer>
-      <nav className={bare.startsWith('/home-valuation') ? 'context-bar is-compact' : 'context-bar'} aria-label="Page actions">
+      {campaign ? null : <nav className={bare.startsWith('/home-valuation') ? 'context-bar is-compact' : 'context-bar'} aria-label="Page actions">
         {bare.startsWith('/home-valuation') ? null : <Link href={bar.href} aria-label={bar.label}><BarIcon name={bar.label === 'Ask PRIME to watch' ? 'bell' : 'spark'} /><span>{shortBarLabel(bar.label)}</span></Link>}
         <a href={'tel:' + WEBSITE_PHONE_TEL} aria-label="Call"><BarIcon name="phone" /><span>Call</span></a>
         <a href="mailto:info@primebrokerage.ca" aria-label="Email"><BarIcon name="mail" /><span>Email</span></a>
-      </nav>
-      <nav className="proto-mobile-bar" aria-label="Mobile">
+      </nav>}
+      {campaign ? null : <nav className="proto-mobile-bar" aria-label="Mobile">
         {MOBILE.map(([href, label, icon]) => (
           <Link key={label} href={href}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2562" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
             {label}
           </Link>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

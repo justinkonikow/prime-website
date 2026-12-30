@@ -18,7 +18,7 @@ function AgentsPage({ go,agentSlug }) {
         <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.24em', color: '#39B2F8', textTransform: 'uppercase', marginBottom: 14 }}>Our Agents</div>
         <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.0, color: '#1B2562', margin: '0 0 16px', maxWidth: '18ch' }}>Find your PRIME connection.</h1>
         <div style={{ width: 80, height: 3, background: '#39B2F8', marginBottom: 24 }}></div>
-        <p style={{ fontSize: 17, fontWeight: 300, color: '#3F4A6B', maxWidth: '56ch', lineHeight: 1.6 }}>Meet the people at PRIME Real Estate, Brokerage. Open a profile to contact someone directly, or call <a href="tel:+15194739992">519 473 9992</a> for help finding the right person for your property plans.</p>
+        <p style={{ fontSize: 17, fontWeight: 300, color: '#3F4A6B', maxWidth: '56ch', lineHeight: 1.6 }}>Meet the people at PRIME Real Estate, Brokerage. Open a profile to contact someone directly, or call <a href="tel:+15194739992">519-473-9992</a> for help finding the right person for your property plans.</p>
       </section>
 
       <section className="agent-grid" style={{ padding: '32px 64px 96px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 28 }}>
@@ -145,5 +145,5 @@ window.AboutPage = AboutPage;
 // Sprint D audit fix: JoinForm extracted from an IIFE inside AboutPage so
 // the hooks don't risk being skipped in any future conditional render.
 // Drop in as <JoinForm /> wherever the recruiting flow needs to appear.
-function JoinForm(){return <div className="notice"><h3>Explore a career with PRIME.</h3><p>Tell us about your experience and the kind of support you are looking for.</p><button onClick={()=>window.openContactModal({kind:'recruiting',subject:'Recruiting inquiry: joining PRIME'})}>Start a recruiting conversation</button><p><a href="tel:+15194739992">519 473 9992</a></p></div>;}
+function JoinForm(){return <div className="notice"><h3>Explore a career with PRIME.</h3><p>Tell us about your experience and the kind of support you are looking for.</p><button onClick={()=>window.openContactModal({kind:'recruiting',subject:'Recruiting inquiry: joining PRIME'})}>Start a recruiting conversation</button><p><a href="tel:+15194739992">519-473-9992</a></p></div>;}
 window.JoinForm = JoinForm;

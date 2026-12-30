@@ -73,6 +73,6 @@ PRIME's in-house team at PRIME Media Productions handles the photography and vid
 - [ ] Removing fixtures you plan to take with you (tell us instead, and we'll write it into the listing).
 - [ ] Pricing decisions based on an online estimate. Automated estimates can't see your property's condition, your updates or your land.
 
-Want help deciding what's worth doing? Book your free PRIME Pricing Strategy Session, or call 519 473 9992. PRIME Real Estate Brokerage · info@primebrokerage.ca
+Want help deciding what's worth doing? Book your free PRIME Pricing Strategy Session, or call 519-473-9992. PRIME Real Estate Brokerage · info@primebrokerage.ca
 
 This checklist is general information, not legal, tax, building or financial advice. Speak with the appropriate professional about your situation.
