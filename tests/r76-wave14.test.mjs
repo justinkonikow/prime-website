@@ -196,6 +196,8 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(preflight, /community price pill is outside the map/);
   assert.match(preflight, /community list is empty while the map has listings/);
   assert.match(css, /listings-browser:not\(\.is-map\) \.listing-card-photo \{\n    height: 132px;/);
+  assert.match(css, /map-list-card:nth-child\(n\+4\)/);
+  assert.match(preflight, /listings desktop photo/);
   assert.match(preflight, /\/recreational\//);
   assert.match(preflight, /\/investing\//);
   assert.match(css, /search-split.is-empty .search-list/);

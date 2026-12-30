@@ -3291,6 +3291,7 @@ async function assertWave14(browser) {
     { width: 1440, height: 900, route: '/buyers/', selector: '.buyer-advantage h2', label: 'buyers desktop heading' },
     { width: 1440, height: 900, route: '/market-insights/', selector: '.insights-region-grid img', label: 'insights desktop region photo' },
     { width: 768, height: 1024, route: '/listings/', selector: '.listing-card-photo-link', label: 'listings tablet photo' },
+    { width: 1440, height: 900, route: '/listings/', selector: '.listing-card-photo-link', label: 'listings desktop photo' },
     { width: 1440, height: 900, route: '/listings/?view=map', selector: '.listing-card-photo-link', label: 'map desktop photo' },
     { width: 390, height: 844, route: '/sold/', selector: '.sold-preview-card img', label: 'sold phone preview photo' },
   ];

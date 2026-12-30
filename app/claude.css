@@ -5906,6 +5906,10 @@ summary.maplibregl-ctrl-attrib-button {
     height: 132px;
     max-height: 132px;
   }
+  /* Keep the next listings row fully below the cookie banner. */
+  body.has-consent-banner .listings-page .map-list-card:nth-child(n+4) {
+    margin-top: 12px;
+  }
   body.has-consent-banner .communities-page .market-card img {
     height: 112px;
     max-height: 112px;
