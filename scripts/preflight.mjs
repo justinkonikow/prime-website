@@ -4678,10 +4678,10 @@ async function main() {
         await page.getByRole('button', { name: 'Next: where should we send it?' }).click();
         await page.locator('.valuation-steps[data-step="2"]').waitFor();
         await page.locator('input[name="timeline"][value="curious"]').check();
-        await page.locator('input[name="firstName"]').fill('Preview');
-        await page.locator('input[name="email"]').fill('preview@example.invalid');
-        await page.locator('input[name="phone"]').fill('abc');
-        await page.locator('input[name="consent"]').check();
+        await page.locator('.inquiry-form input[name="firstName"]').fill('Preview');
+        await page.locator('.inquiry-form input[name="email"]').fill('preview@example.invalid');
+        await page.locator('.inquiry-form input[name="phone"]').fill('abc');
+        await page.locator('.inquiry-form input[name="consent"]').check();
         await page.getByRole('button', { name: 'Send me my value range' }).click();
         const phoneAlert = await page.locator('[role="alert"]').allTextContents();
         if (!phoneAlert.some(text => /10-digit phone number/.test(text))) {
