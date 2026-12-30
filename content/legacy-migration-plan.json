@@ -1,0 +1,891 @@
+{
+  "updatedAt": "2026-11-22",
+  "purpose": "Unpublished migration recommendations and original draft copy. Not an approval or runtime configuration.",
+  "records": {
+    "49-compass-trail-port-stanley": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "f4c25da194e558a0e25cd98c2008e79a5ce74a935814ca00536cab78abb940d7",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/49-compass-trail-port-stanley/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "10-poole-crescent-st-thomas-on": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "fadfd33c59d09cad2f2e40f199515df8c459de2c1fcee887e34e96071c53d862",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/10-poole-crescent-st-thomas-on/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "83707-bowers-lane-port-albert-on": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "02fd3765f3892e5fe9208fd37ef3df094faea8c58f4ab797d63d88219164c920",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/83707-bowers-lane-port-albert-on/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "3442-silverleaf-chase-london-on": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "db737288e48fc99823183fb9cd2252bda79c5e064f30d6fc4081f41278ae9e54",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/3442-silverleaf-chase-london-on/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "9791-elviage-drive-middlesex-centre-ontario-n6p-1p2": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "e4340a786b682eac2ec40f8e5d94392c83757237b74e1474862cfa1987fc77e8",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/9791-elviage-drive-middlesex-centre-ontario-n6p-1p2/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "94-mill-pond-crescent-dorchester-ontario-n0l-1g5": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "a76306a4ff3c356f6faf5a388a1c1f98379f2f1fd39ce44a2131b3fb31d8908a",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/94-mill-pond-crescent-dorchester-ontario-n0l-1g5/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "10607-glendon-drive-komoka-ontario-n0l-1r0": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "2ef29a99faadad76426ffc75605b091a9ce4499fec4f6e1c1894de4f5d892ce5",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/10607-glendon-drive-komoka-ontario-n0l-1r0/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "7292-leighton-drive-port-franks-on-n0m-2l0": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "9231057e8d6d96ca68a321e235ce83c58f7be36b945844e38ac70ef33705da81",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/7292-leighton-drive-port-franks-on-n0m-2l0/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "3497-singleton-avenue-london-on-n6l-0c5": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "e8c23cd508ff154762db6ef4fe64e641debbc272b12fe134d495bdd8d52787a1",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/3497-singleton-avenue-london-on-n6l-0c5/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "42-scottsdale-street-london-on-n6p-1c7": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "d99f023d8d647f1ca6d76e604e65421de8aa273a882f2c55ed12141d845dcf33",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/42-scottsdale-street-london-on-n6p-1c7/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "1963-whippoorwill-place-london-on-n6g-5l7": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "4c04da7ab56bbed8c2d1ed11eeb61a27665cd30caf924a144cc05f6d298068ce",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/1963-whippoorwill-place-london-on-n6g-5l7/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "10223-pinetree-drive-grand-bend-ontario-n0m-1t0": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "48e8692ac50a66d184d1fe142284be147668cb71eb5b825a31c51c8545871ec4",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/10223-pinetree-drive-grand-bend-ontario-n0m-1t0/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "756-riverside-drive-unit-2-london-ontario-n6h-2s4": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "94658e8fa79da4bc99fdf177ede8211579b0e7b95bf37d63f3c4d234366f534c",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Retain as an unpublished historical archive candidate; no current offer or public sold-price page inferred.",
+      "proposedTarget": "https://www.primebrokerage.ca/listings/756-riverside-drive-unit-2-london-ontario-n6h-2s4/",
+      "remaining": [
+        "Archive/display rights and intended public treatment",
+        "Remove current-offer calls to action, historical prices and unverified agent claims"
+      ]
+    },
+    "49-gill-road": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "79cef9456a8527351a12c2cb0902486ae07b9db2767dfebae63650c50d3fa96d",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Hold as current property. Existing October10 supplement supports four total bedrooms but is dated; omit legacy price and PRIME attribution from candidate copy. Reconcile current listing before any active-property page.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "corrections": [
+        "Preserve summary3 versus description4 conflict and prior corroboration; do not diagnose agent error."
+      ],
+      "sources": [
+        "https://www.primebrokerage.ca/listings/49-gill-road/"
+      ]
+    },
+    "558-crumlin-sideroad": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "db511abec5b37c0e79f32701fe61a27acc9aef0f598dbf3b2f1ef85644c732e4",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Prepare an original factual page using verified project identity only; hold current offer, price, inventory, representative and images until supported.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "corrections": [
+        "Omit investment upside, guaranteed/value-growth language and tree-value assertions without supporting evidence."
+      ],
+      "draftIntro": "Researching a property near Crumlin Sideroad? Ask PRIME about current property information and the documents needed for your plans."
+    },
+    "halcyon-homes": {
+      "state": "original full text-only draft complete; role/rights/publication held",
+      "sourceTextSha256": "564c9fbc258b04aaf3eddb3428d72e443b28bcee25d742351144d1057fba374f",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Keep generic builder overview distinct from the Heathwoods project page. Use original concise identity text; omit awards, numerical track record and superlatives without current proof.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "draftIntro": "Explore home-building ideas with Halcyon Homes. The builder publishes model-home information for several communities. Start with the area and layout that fit your plans, then confirm the details of the specific home or lot you are considering.",
+      "sources": [
+        "https://halcyonbuilt.com/model-homes/"
+      ],
+      "identityCorroborated": true,
+      "draftSections": [
+        {
+          "heading": "Use a model home to build your questions",
+          "body": "As you compare layouts, note how the rooms, storage, stairs and outdoor space would work for your household. Keep a list of the features you like and ask which are included, optional or unavailable in the proposal you receive."
+        },
+        {
+          "heading": "Keep each proposal tied to its property",
+          "body": "Record the community, lot, home plan and date alongside any quote. Ask for the included finishes, optional changes and proposed timing in writing. A model-home page does not confirm that a particular home or lot is available to purchase."
+        },
+        {
+          "heading": "Discuss your search with PRIME",
+          "body": "Tell PRIME where you would like to live, your preferred home style and your timing. We can discuss your search and help identify the questions to resolve before your next step."
+        }
+      ],
+      "draftCompletedAt": "2026-11-21",
+      "primarySourceCheckedAt": "2026-11-21",
+      "sourceReviewNote": "Retrieved the existing builder model-homes URL November21; index crawl approximately four days old. Supports builder identity/model-home context only, not live availability, prices, PRIME representation, photo rights or publication. Original text-only draft; no third-party images or promotional claims copied."
+    },
+    "landings-port-stanley": {
+      "state": "original descriptive content installed on private test site; public launch and current offering verification remain held",
+      "sourceTextSha256": "afd566c0807d2db0a3c4a44aa3923190635535ca2774a1636c546ff9dc07e969",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Private R68 is installed and verified; preserve source history. Public cutover remains separately authorized. Do not add current availability, prices or third-party images without supporting evidence.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "proposedCanonicalPath": "/listings/landings-port-stanley/",
+      "draftIntro": "The Landings Condos is a Domus Developments community in Port Stanley. The project website describes bungalow townhomes with main-floor living and basement space. Explore the community, then confirm the details of the particular home you are considering.",
+      "sources": [
+        "https://domusdev.com/condominiums/",
+        "https://www.portlandings.ca/"
+      ],
+      "identityCorroborated": true,
+      "corrections": [
+        "Do not reuse historical52-unit count, price range, allowances or specification promises. Distinct phases/layout sources must not be combined."
+      ],
+      "sourceReviewNote": "November20 direct HTTPS retrieval returned200. Linked destination calls the community The Landings Condos in Port Stanley, names Domus Developments and uses Bow/Port model names matching archived PRIME pages; PRIME inquiry email appears in footer. Corroborates marketed project identity for proposed consolidation, not current unit/phase inventory, representation agreement, image licence or publication approval. Previous indexed-tool timeouts were retrieval failures, not evidence the site was unavailable.",
+      "identityReconciliationPending": false,
+      "primarySourceCheckedAt": "2026-11-20",
+      "draftSections": [
+        {
+          "heading": "Compare the home, not just the model name",
+          "body": "Consider the layout, garage, storage and outdoor space that fit your plans. Ask which features are included in the specific home and which are optional. A published floor plan is a starting point for questions, not confirmation of an available residence."
+        },
+        {
+          "heading": "Understand the ownership details",
+          "body": "Request the current condominium information, fees, maintenance responsibilities, inclusions and any restrictions relevant to your intended use. Confirm price, availability and timing in the current written proposal before making plans around them."
+        },
+        {
+          "heading": "Discuss your next move",
+          "body": "Contact PRIME with your preferred layout and timing, and whether you also have a home to sell. We can discuss your search and the information you need to compare your options."
+        }
+      ],
+      "draftCompletedAt": "2026-11-20",
+      "ownerRelevanceConfirmed20261121": true,
+      "ownerRelevanceNote": "Justin specifically selected Crown Homes at Sunningdale and Landings Port Stanley for development content. This confirms business relevance, not prices, current inventory, third-party image rights or publication.",
+      "privateInstallation20261122": {
+        "release": "R68",
+        "commit": "025cabb725e60555e4e56648247b341c146e981b",
+        "target": "/new-development#landings-port-stanley",
+        "legacyStatus": 302,
+        "originalTextOnly": true,
+        "currentInventoryOrPricesClaimed": false,
+        "newThirdPartyPhotosUsed": false,
+        "projectInquiryVerified": true
+      }
+    },
+    "10224-lakeview-avenue": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "57b864f73f5d1bfa7ca35f26253306577aaf4f24c391185ebd3fece96a523547",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Prepare an original factual page using verified project identity only; hold current offer, price, inventory, representative and images until supported.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "corrections": [
+        "Source summary says3 baths; prose describes4. May reflect different bathroom counting; do not choose either without current records.",
+        "Omit old price, furnished-sale claim and measured travel times until current evidence."
+      ]
+    },
+    "134-lake-margaret-trail": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "bcb8feb493384cf92d9f21a65f8209e658541b0841d86ffe83a97c587e8d5c56",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Prepare an original factual page using verified project identity only; hold current offer, price, inventory, representative and images until supported.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "corrections": [
+        "Summary4 baths versus description3.5 needs total/full/half-bath reconciliation, not automatic correction.",
+        "Omit legacy price, availability and unverified property measurements."
+      ]
+    },
+    "new-development-sample": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "4056e2f2d9db0d7973d86af88c234137434eb24901787c15bb02f9badba48b22",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Exclude from rebuilt content and recommend410 retirement of this sample URL at eventual authorized cutover.",
+      "proposedHttpStatus": 410,
+      "remaining": [
+        "Final migration/cutover decision; preserve source snapshot"
+      ]
+    },
+    "new-development-sample-2": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "f83199eaf349a9dd89320a377fc96d139c3466d676bb2d4ed8ee6c434ba807a3",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Exclude from rebuilt content and recommend410 retirement of this sample URL at eventual authorized cutover.",
+      "proposedHttpStatus": 410,
+      "remaining": [
+        "Final migration/cutover decision; preserve source snapshot"
+      ]
+    },
+    "south-of-main-beach-town-villas-grand-bend": {
+      "state": "excluded from replacement project content by owner correction",
+      "sourceTextSha256": "8ab02ad135d351d7b53a82d8e5085c34d8ebb6ef3d797f92d47286fc9e1347cb",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Do not migrate as a PRIME project. Preserve original and superseded draft privately; determine retired URL treatment separately before cutover.",
+      "remaining": [
+        "Finalize retired URL treatment before cutover; do not publish a project page or imply current representation."
+      ],
+      "sources": [
+        "https://medwayhomes.ca/communities/",
+        "https://southofmain.ca/"
+      ],
+      "identityCorroborated": true,
+      "corrections": [
+        "Do not carry starting prices, sold-out models or timing between different phases without current plan-level evidence."
+      ],
+      "primarySourceCheckedAt": "2026-11-21",
+      "sourceReviewNote": "November21 primary-page retrieval: Medway communities index crawl approximately four days old; Melchers Westwood page approximately three weeks old. Identity context only. Different builder availability descriptions remain unresolved at lot/phase level; no development-wide availability, price, timing, PRIME representation or image-rights claim made.",
+      "supersededDraft20261121": {
+        "draftIntro": "South of Main is a Medway Homes community in Grand Bend. Use community information as a starting point, then confirm the details of the particular home you are considering.",
+        "draftSections": [
+          {
+            "heading": "Start with the home, not just the community name",
+            "body": "Identify the address or unit, phase and floor plan before comparing options. Ask which documents describe that particular home and whether the information reflects a proposed build, a completed home or an earlier phase."
+          },
+          {
+            "heading": "Check what comes with the property",
+            "body": "Ask for the included features, parking and outdoor-space details, along with the proposed ownership and maintenance arrangements. Confirm which items shown in plans or marketing materials form part of the actual offer."
+          },
+          {
+            "heading": "Discuss your Grand Bend search",
+            "body": "Tell PRIME your preferred home style, intended use and timing. We can discuss your search and help identify the information to gather before deciding on the next step."
+          }
+        ],
+        "draftCompletedAt": "2026-11-21"
+      },
+      "ownerCorrection20261121": "Justin confirms South of Main is no longer a PRIME project and Amanda has left the company."
+    },
+    "westwood-estates-subdivision": {
+      "state": "excluded from active migration pending evidence of current PRIME relationship",
+      "sourceTextSha256": "b8212772cb4f315cff3dafff15cff361e14a91b8e5deacdc1ce188fd04fd864c",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Do not continue drafting or include as a PRIME project based solely on an old website page or builder identity. Owner does not recognize the project; current PRIME relationship is unestablished.",
+      "remaining": [
+        "Current PRIME relationship and owner relevance must be established before reconsidering project content; otherwise retire legacy URL."
+      ],
+      "sources": [
+        "https://medwayhomes.ca/communities/",
+        "https://www.melchersconstruction.com/communities/westwood-estates",
+        "https://www.pattyngroup.ca/pattyn-holdings"
+      ],
+      "identityCorroborated": true,
+      "corrections": [
+        "Medway labels its Westwood offer sold out; Melchers advertises remaining lots. These may be builder/phase differences, not a whole-development conflict. Do not label entire development active or sold out.",
+        "Do not equate project existence with PRIME representation or current sellable stock."
+      ],
+      "primarySourceCheckedAt": "2026-11-21",
+      "sourceReviewNote": "November21 primary-page retrieval: Medway communities index crawl approximately four days old; Melchers Westwood page approximately three weeks old. Identity context only. Different builder availability descriptions remain unresolved at lot/phase level; no development-wide availability, price, timing, PRIME representation or image-rights claim made.",
+      "supersededDraft20261121": {
+        "draftIntro": "Westwood Estates is a residential development in Parkhill. Builder pages describe offerings within the development, so any availability inquiry should identify the particular builder and property.",
+        "draftSections": [
+          {
+            "heading": "Identify the builder and lot",
+            "body": "Keep the builder name, lot or address, phase and home plan together when reviewing an offer. Information about one builder\u2019s homes does not establish the status of every property in the development."
+          },
+          {
+            "heading": "Compare the complete proposal",
+            "body": "Ask for a dated proposal covering the home, lot, included finishes and optional changes. Confirm the proposed construction schedule and what information is available for that specific property before relying on an older advertisement."
+          },
+          {
+            "heading": "Plan your Parkhill search",
+            "body": "Contact PRIME with the location, layout and timing you have in mind. We can discuss your priorities and the questions to resolve as you compare homes in the area."
+          }
+        ],
+        "draftCompletedAt": "2026-11-21"
+      },
+      "ownerCorrection20261121": "Justin does not recognize Westwood Estates and questioned why it was being prepared."
+    },
+    "wasko-lucan-townhomes-kent-villas": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "659148e84d569620b41151f2c76b655313c66a9fac0adf7ffc7673fe0c21857e",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Hold current-sales claims while reconciling existing builder/project records. The October20 Wasko email asks for an update on changing Kent Villas timelines; it is not a builder confirmation.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "privateEvidenceReferences": [
+        "Gmail1a1590787be87ca0, Wasko Update,October20; no client details or correspondence copied into public draft."
+      ],
+      "corrections": [
+        "Do not promise delivery dates, current lot stock or a new marketing agreement."
+      ]
+    },
+    "61-deer-ridge-lane-huron-bluewater-ontario": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "dbb048ecc1d25dfebe8d4c43695d0cf471dbd43ed3d51b7153ab6ce4011519c6",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Keep the specific61 Deer Ridge property identity distinct from general Chase community information. Hold property-level availability and unverified net-zero/price claims until current listing/project evidence.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "corrections": [
+        "Do not merge a specific home with another currently marketed Deer Ridge address."
+      ]
+    },
+    "sunningdale-court": {
+      "state": "original descriptive content installed on private test site; public launch and current offering verification remain held",
+      "sourceTextSha256": "2061df7b9790ec12fd97d21a3ff6bbf3acc62a18d44587d4aaec88785461bec9",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Private R68 is installed and verified; preserve source history. Public cutover remains separately authorized. Do not add current availability, prices or third-party images without supporting evidence.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "draftIntro": "Explore custom-home options at Sunningdale Court in north London. Crown Homes identifies the community on the south side of Sunningdale Road, between Medway Valley and Wonderland Road.",
+      "sources": [
+        "https://crownhomesoflondon.com/sunningdale-court/"
+      ],
+      "identityCorroborated": true,
+      "corrections": [
+        "Do not reuse old numerical lot counts, prices, travel times or builder-history/award claims."
+      ],
+      "draftSections": [
+        {
+          "heading": "Start with your plans",
+          "body": "Consider your preferred home size, layout, outdoor space and timing. Compare the location with your day-to-day needs before narrowing your choices."
+        },
+        {
+          "heading": "Confirm the details before deciding",
+          "body": "Ask for current lot availability, the total proposed price, what is included, site-specific requirements and the expected construction schedule. Confirm these details for the particular lot and home you are considering; a community overview is not an offer or a guarantee of availability."
+        },
+        {
+          "heading": "Talk through your next step",
+          "body": "Contact PRIME with your questions about new-home options. We can discuss your search and the information you need before deciding how to proceed."
+        }
+      ],
+      "draftCompletedAt": "2026-11-19",
+      "primarySourceCheckedAt": "2026-11-19",
+      "sourceReviewNote": "Builder page retrieved November19 corroborates community/location and promotes custom-home consultation. Published phase/lot dimensions do not establish live available inventory or PRIME representation. No photographs or promotional guarantees reused.",
+      "ownerRelevanceConfirmed20261121": true,
+      "ownerRelevanceNote": "Justin specifically selected Crown Homes at Sunningdale and Landings Port Stanley for development content. This confirms business relevance, not prices, current inventory, third-party image rights or publication.",
+      "privateInstallation20261122": {
+        "release": "R68",
+        "commit": "025cabb725e60555e4e56648247b341c146e981b",
+        "target": "/new-development#crown-sunningdale",
+        "legacyStatus": 302,
+        "originalTextOnly": true,
+        "currentInventoryOrPricesClaimed": false,
+        "newThirdPartyPhotosUsed": false,
+        "projectInquiryVerified": true
+      }
+    },
+    "landings-port-stanley-2": {
+      "state": "original descriptive content installed on private test site; public launch and current offering verification remain held",
+      "sourceTextSha256": "5c1ddac15542eb13e72e918bdff80c9dbd7aceae5a33ff81d59495bd4fec308a",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Private R68 is installed and verified; preserve source history. Public cutover remains separately authorized. Do not add current availability, prices or third-party images without supporting evidence.",
+      "remaining": [
+        "Current project/property status and PRIME role",
+        "Display/photo rights",
+        "Final current offer/price or omission"
+      ],
+      "proposedHttpStatus": 301,
+      "proposedTarget": "/listings/landings-port-stanley/",
+      "sources": [
+        "https://domusdev.com/condominiums/",
+        "https://www.portlandings.ca/"
+      ],
+      "identityCorroborated": true,
+      "sourceReviewNote": "November20 direct HTTPS retrieval returned200. Linked destination calls the community The Landings Condos in Port Stanley, names Domus Developments and uses Bow/Port model names matching archived PRIME pages; PRIME inquiry email appears in footer. Corroborates marketed project identity for proposed consolidation, not current unit/phase inventory, representation agreement, image licence or publication approval. Previous indexed-tool timeouts were retrieval failures, not evidence the site was unavailable.",
+      "identityReconciliationPending": false,
+      "primarySourceCheckedAt": "2026-11-20",
+      "ownerRelevanceConfirmed20261121": true,
+      "ownerRelevanceNote": "Justin specifically selected Crown Homes at Sunningdale and Landings Port Stanley for development content. This confirms business relevance, not prices, current inventory, third-party image rights or publication.",
+      "privateInstallation20261122": {
+        "release": "R68",
+        "commit": "025cabb725e60555e4e56648247b341c146e981b",
+        "target": "/new-development#landings-port-stanley",
+        "legacyStatus": 302,
+        "originalTextOnly": true,
+        "currentInventoryOrPricesClaimed": false,
+        "newThirdPartyPhotosUsed": false,
+        "projectInquiryVerified": true
+      }
+    },
+    "halcyon-homes-heathwoods-lambeth": {
+      "state": "original full text-only draft complete; role/rights/publication held",
+      "sourceTextSha256": "0101c9beb9d8830f862a7390b981a28c9d5c84487f83b238eeef11565275cad5",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Prepare an original factual page using verified project identity only; hold current offer, price, inventory, representative and images until supported.",
+      "remaining": [
+        "Verify current brokerage/project assignment before representative or inventory claims",
+        "Reconcile exact lot/phase and current builder-approved sales package before availability, dimensions, specifications, prices or incentives",
+        "Verify rights to any images or other third-party material proposed for reuse",
+        "Review existing selector ownership/current data before linking or duplicating it",
+        "Finalize editorial/migration treatment; candidate remains unpublished"
+      ],
+      "draftIntro": "Explore new-home options at The Heathwoods at Lambeth. Halcyon Homes describes the community as being off Colonel Talbot Road in the north end of Lambeth and publishes both bungalow and two-storey designs.",
+      "sources": [
+        "https://halcyonbuilt.com/the-heathwoods-at-lambeth/"
+      ],
+      "identityCorroborated": true,
+      "corrections": [
+        "Omit the source1500\u20135000 acres field. Its intended size/unit needs verification; do not silently relabel it square feet.",
+        "Preserve owner instruction removing Justin and Kyle from project attribution; no replacement agent inferred.",
+        "Do not reuse old starting price, incentive or lot availability."
+      ],
+      "sourceReconciliation20261101": {
+        "reviewedAt": "2026-11-01",
+        "emailThread": "1a192f37a6008fd4",
+        "emailDate": "2026-10-31",
+        "emailSource": "Existing PRIME team marketing message, not builder agreement or publication authorization",
+        "builderSource": "https://halcyonbuilt.com/the-heathwoods-at-lambeth/",
+        "existingSelector": "https://halcyon-pondside.roger-horvat-1874.chatgpt.site/",
+        "selectorReviewed": true,
+        "finding": "Recent team marketing refers to a pond-side selection; builder page displays a different phase/lot selection. Neither establishes an exhaustive current inventory or current brokerage assignment. Do not merge their availability or infer an error.",
+        "reusableAssetRecommendation": "Reuse the existing selector/comparison pattern if approved, rather than create a second competing configurator. For the replacement site, preserve model/style context into the existing native inquiry flow; mailto selection alone is not CRM delivery. Obtain current project/offer and imagery rights before linking or copying. Do not modify the separate agent-owned site.",
+        "ownerAttributionCorrectionPreserved": "Do not reinstate Justin Konikow or Kyle Henry as project representatives.",
+        "selectorAccess": "Web retrieval unavailable; page content, ownership and current figures not verified. Not diagnosed broken.",
+        "browserFollowThrough": {
+          "date": "2026-11-01",
+          "rendered": true,
+          "modelFiltersObserved": [
+            "bungalow",
+            "two-storey"
+          ],
+          "modelCounts": {
+            "bungalow": 7,
+            "two-storey": 12
+          },
+          "modelSpecificMailtoContextObserved": true,
+          "mailLinksClicked": false,
+          "formsSubmitted": false,
+          "importantScope": "Page describes lot availability as Halcyon acquisition opportunities subject to finalized agreement. Do not describe these as confirmed consumer inventory. Pricing is estimated and dated, not a verified current quote.",
+          "ownershipOrEditorialAccessVerified": false,
+          "crmDeliveryVerified": false,
+          "rightsVerified": false
+        }
+      },
+      "originalReplacementDraft": {
+        "status": "Original editorial candidate; unpublished; not current inventory",
+        "title": "The Heathwoods at Lambeth: new-home planning",
+        "intro": "The Heathwoods is a new-home community in Lambeth, London. Halcyon Homes publishes community information and home designs for the development. Before selecting a home or lot, check the current documents for the specific property you are considering.",
+        "sections": [
+          {
+            "heading": "Start with the exact lot and home plan",
+            "body": "Confirm which lot and phase the documents describe. Ask for the current site plan, dimensions, grading and proposed home plan. Community-level descriptions do not establish what is included with an individual home."
+          },
+          {
+            "heading": "Get the details in writing",
+            "body": "Request the proposed purchase agreement, specifications, inclusions and exclusions. Review deposit terms, construction timing, changes and any optional work with the appropriate advisers before making a commitment."
+          },
+          {
+            "heading": "Compare the full proposal",
+            "body": "Keep the quoted home, lot, options and date together when comparing alternatives. Confirm any incentive, tax treatment or additional cost for the specific agreement rather than relying on an earlier advertisement."
+          },
+          {
+            "heading": "Bring your questions to PRIME",
+            "body": "Tell us the community and home type you are researching. We can help identify the information you need and discuss the next step for your search."
+          }
+        ],
+        "omittedPendingEvidence": [
+          "Current lot inventory, prices and incentives",
+          "Measurements or specification promises",
+          "Construction or closing dates",
+          "Builder photos, renderings and customer quotations",
+          "Named representative or exclusive brokerage relationship"
+        ]
+      },
+      "draftSections": [
+        {
+          "heading": "Choose a layout around daily life",
+          "body": "Consider how you use your home now and what may change: bedrooms, workspace, stairs, storage and outdoor space. Use a model plan to start the conversation, then confirm which design and changes can be offered for the lot you are considering."
+        },
+        {
+          "heading": "Compare the complete proposal",
+          "body": "Ask for the specific lot, included finishes, optional upgrades, total proposed price and expected construction schedule. Confirm current availability and any incentive terms directly before relying on them. An online plan or lot illustration is not a reservation or a confirmed offer."
+        },
+        {
+          "heading": "Plan your next step",
+          "body": "Contact PRIME with your preferred layout, area and timing. We can discuss your search and the property information you need to gather before deciding how to proceed."
+        }
+      ],
+      "draftCompletedAt": "2026-11-20",
+      "primarySourceCheckedAt": "2026-11-20",
+      "sourceReviewNote": "Builder page retrieved November20; search service crawl dated approximately two weeks earlier. Corroborates community/location and design categories only. Listed lots and incentive are not independently verified live availability or terms. No incentive amount, dimensions, imagery, plan specifications or superlatives migrated."
+    },
+    "testimonials": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Review each exact source quotation once for speaker, relationship and display permission. A repeated page label does not establish authorship. Hold ambiguous response text separately; do not rewrite quotations or describe every endorsement as a buyer experience.",
+      "remaining": [
+        "Confirm display permission for each exact quote and its named attribution",
+        "Resolve any withdrawal/privacy request and retain exact source wording",
+        "Decide which approved quotes belong on the replacement; do not imply recent review dates"
+      ],
+      "corrections": [
+        "Remove duplicate/truncated previews from the proposed migration, not from the original source.",
+        "Separate display-rights/attribution review from quote extraction.",
+        "November6: Nathan-labelled thank-you excluded from testimonial candidates; exact wording/hash preserved in separate speaker-uncertain hold. Ryan self-identifies as an agent, not a buyer."
+      ],
+      "exactFullQuotes": [
+        {
+          "attribution": "Shawn Terpstra",
+          "quote": "Justin and his team are very knowledgeable and friendly. You can't go wrong with hiring them!",
+          "sourceExcerptLineIndex": 3,
+          "quoteSha256": "4b65f5f7694cc80370b280d84584cd38e59e2ceab237030753c948a7dc95d449",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Sandy G",
+          "quote": "Nathan is amazing to work with! He listened to what me and my partner wanted, and helped us book many viewings in and surrounding London. He is very patient and knowledgeable of the market and gives great suggestions on the Does and Don'ts, especially for First time home buyers like ourselves. He definitely made the experience easy, enjoyable and was very responsive and easily able to get ahold every time we had any questions or concerns. We strongly recommend Nathan, and hope to see and work with him in the future when the time comes to sell and look.",
+          "sourceExcerptLineIndex": 8,
+          "quoteSha256": "215da47a370110719afc824929df66d49dcb7ace2316e77fccc583524d55c19a",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Ryan Strong",
+          "quote": "As an agent who always wants to make sure my clients are served at the highest level, in Ontario I only trust Justin Konikow and his team at Prime Real Estate. In a tough market whether you\u2019re buying or selling they are TOP NOTCH!",
+          "sourceExcerptLineIndex": 13,
+          "quoteSha256": "c9930b0fd43ea7282c259f8eb3c7880f83fc2a1d57e69f5f76b6daba4f66ff57",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false,
+          "relationshipEvidence": "Quotation self-identifies speaker as an agent; no buyer-client experience or current affiliation inferred."
+        },
+        {
+          "attribution": "Rremida Shkoza",
+          "quote": "Justin and the team are committed to bring quality, value and integrity with each business partnership.",
+          "sourceExcerptLineIndex": 18,
+          "quoteSha256": "653d41b30375b327c66d8d3ec496031bbaf9426c04a286d776ccd503ed6621ab",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Richard and Rieky Vendrig",
+          "quote": "We bought our Beautiful spot in Grand Bend in 2013. Through a friend we got in contact with Justin from Prime Real Estate. Justin is a very nice, energetic, professional, hard working realtor who listens to his customers and tries hard to please them. The deal went fast and smooth and we love and enjoy our property very much. For some reason we had to decided to sell our property in 2016 and contacted Justin. Justin came, listened to what we wanted him to do and he put our house on the market. Justin did his very best but there was hardly any interest for our property at that time. So after a bit we took it of the market. Then it was on the market 2x with 2 different realtors, but no success. We found the 2 realtors were not so professional as Justin was the first time. In 2020 we called Justin again and told him we were really ready to sell. Justin made it happen; he did his very best and more, we were in contact often and we had quit some people who were interested. Timing was also right we think. Last May the deal went through, Justin found the buyer and we are really happy with the new owners who bought our beautiful place. For Justin, we became good friends and we wish him all the best in the future. For sure recommend him and Prime Real Estate !!",
+          "sourceExcerptLineIndex": 23,
+          "quoteSha256": "0bda093f70f9020cd9496d4b9a1121a67e4a583a050024135266104cf39147b2",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Olivier Maurice",
+          "quote": "The Prime team thinks outside the box and is super creative. If you have real estate needs in the London area, you have to give them a call and you will be blown away!",
+          "sourceExcerptLineIndex": 28,
+          "quoteSha256": "b8cc440166545821f76b585d0dbe76d5f68c338e49ec4bf933a42742147c31a7",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Nancy Gowan",
+          "quote": "All I can say is Lindsay Gowan made a difficult life decision so easy for us. She first found us our DREAM home on the beach... WOW and was able to work to negotiate a great deal for us to be able to make the next step. Then came the challenge of selling our home place. She held our hands through the staging, the decisions on pricing, the listing, the showings and finally the sale.... AND we sold within 2 days on market OVER Asking! Since then she has used her skill in interior design to change our home on the beach to the SHOWPIECE home we can live in forever. All I can say is THANK YOU! It does pay to have the right real estate agent in your corner. Lindsay Gowan is the only real estate agent we will ever hire again! She also has an amazing mentor in Justin who backed her up with support, knowledge and positive energy. Thank you Justin!",
+          "sourceExcerptLineIndex": 38,
+          "quoteSha256": "dc0d28205ca57e9bdce812e7b10c89d138d5e5dc899a88589091c8fea78097cd",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        },
+        {
+          "attribution": "Mandy Mondor",
+          "quote": "Bought my first commercial building with them and they are the best real estate agency I have ever worked with!",
+          "sourceExcerptLineIndex": 43,
+          "quoteSha256": "7f38a321141f799593bffe7dfd4c7ba2f88dcccb0c382198d51e17f8aac26323",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false
+        }
+      ],
+      "availabilityReviewApplicable": false,
+      "heldAmbiguousSourceEntries": [
+        {
+          "attribution": "Nathan Herbert",
+          "quote": "Thank you so much for stopping by Nathan we appreciate you.",
+          "sourceExcerptLineIndex": 33,
+          "quoteSha256": "ecf3f5fee9d582868d3507dae3f619f54979e0ee0f2483507b9bdd6a7c905597",
+          "sourceTextSha256": "2267d7111eceb70099232a9fa08e6d55f7dec70d5339b18edda035beec4fb230",
+          "exactSourceText": true,
+          "displayApproved": false,
+          "classification": "speaker unresolved; possible business response, not established customer testimonial",
+          "reviewReason": "Text thanks Nathan, whereas the captured page repeats Nathan Herbert as the attribution. A repeated source label does not establish the actual speaker. No reviewer or business authorship is inferred."
+        }
+      ]
+    },
+    "new-development": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "6f0444115bf34c3e07055b65c409390cb85b9c78e1b52f383eeb4a8117f3dd82",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Prepare a development directory with original project summaries and inquiry actions. Include only projects whose current relationship/display scope is supported; no unverified price cards, sold-out/current badges or copied builder images.",
+      "remaining": [
+        "For any future project inventory, verify current project identity, PRIME relationship and display scope",
+        "Verify current inventory/prices/images separately before adding project cards",
+        "Original planning overview already implemented on staging; no builder inventory migration inferred"
+      ],
+      "proposedCanonicalPath": "/new-development/",
+      "draftIntro": "Find the right questions to ask before buying a new home. Explore community information and ask PRIME about current plans, available documents and the next steps for your search.",
+      "stagingImplementation": {
+        "date": "2026-10-27",
+        "path": "/new-development",
+        "kind": "original new-home planning guide and inquiry, not a project inventory",
+        "legacySourceRepublished": false,
+        "projectAvailabilityClaimed": false,
+        "productionActivated": false,
+        "status": "hosted and verified on existing prototype",
+        "release": "R46",
+        "commit": "8a3dfe2c596e6b316b8b9a5925ba3e80b7f469ac"
+      }
+    },
+    "exclusive-listing": {
+      "state": "draft recommendation; no publication approval",
+      "sourceTextSha256": "4aa04bdc48675d0307aeb7511eb442fa4843627c45f1971c9cb974acb770c025",
+      "publicationApproved": false,
+      "currentAvailabilityVerified": false,
+      "displayRightsVerified": false,
+      "recommendation": "Recommend temporary302 to/contact-us rather than inventing an exclusive inventory or a blank property page. Keep original snapshot and finalize migration behavior before cutover.",
+      "remaining": [
+        "Decide whether a dedicated original inquiry page is needed or use the proposed temporary contact redirect",
+        "Do not imply a current exclusive catalogue without authorized source inventory",
+        "Check traffic/backlinks and confirm final cutover treatment; original snapshot retained"
+      ],
+      "proposedHttpStatus": 302,
+      "proposedTarget": "/contact-us"
+    }
+  },
+  "sourceRefresh": "prime-content-source-refresh-2026-10-26.json",
+  "primarySourceReviewDate": "2026-10-26",
+  "utilityRouteReview": {
+    "reviewedAt": "2026-10-29T22:34:05.245Z",
+    "evidence": "prime-legacy-utility-review-2026-10-29.json",
+    "publicationOrRetirementApproved": false,
+    "trafficAndBacklinksVerified": false,
+    "recommendation": "Retain these eight legacy utility/template paths outside the replacement sitemap and customer navigation. Keep current404 until migration/cutover decisions are approved; do not redirect all to homepage or retire incumbent utilities now.",
+    "routes": [
+      {
+        "path": "/aios-custom-idx-broker-details-page/",
+        "sourceTitle": "AIOS Custom IDX Broker Details Page - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/test/",
+        "sourceTitle": "test - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/development-details-template/",
+        "sourceTitle": "Development Details Template - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/new-development-template/",
+        "sourceTitle": "New Development Template - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/details-page/",
+        "sourceTitle": "Details Page Wrapper - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/test-2/",
+        "sourceTitle": "Test - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/aios-custom-idx-broker-saved-link-page/",
+        "sourceTitle": "AIOS Custom IDX Broker Saved Link Page - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      },
+      {
+        "path": "/aios-custom-idx-broker-global-page/",
+        "sourceTitle": "AIOS Custom IDX Broker Global Page - Prime Real Estate Brokerage",
+        "sourceStatus": 200,
+        "stagingStatus": 404,
+        "stagingEntryReference": false,
+        "stagingSitemap": false
+      }
+    ]
+  },
+  "businessReviewCorrection": {
+    "date": "2026-10-30",
+    "reason": "Removed inherited property-availability and offer/price blockers from testimonials and separated already-built development overview from future project inventory. No display/redirect/publication approval inferred.",
+    "runtimeChanged": false
+  }
+}

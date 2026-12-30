@@ -1,0 +1,40 @@
+[
+  {
+    "ListingKey": "SYNTHETIC-QA-1",
+    "MlsStatus": "Sold",
+    "UnparsedAddress": "SYNTHETIC QA: 1 Test Street",
+    "City": "Synthetic City",
+    "ClosePrice": 480000,
+    "ListPrice": 500000,
+    "CloseDate": "2026-10-01",
+    "DaysOnMarket": 0,
+    "BedroomsTotal": 3,
+    "BathroomsTotalInteger": 2,
+    "PropertyType": "Residential",
+    "ListOfficeName": "SYNTHETIC TEST BROKERAGE",
+    "ListAgentFullName": "Synthetic QA Agent",
+    "InternetEntireListingDisplayYN": true,
+    "InternetAddressDisplayYN": true,
+    "ListingContractDate": "2026-09-01",
+    "TransactionType": "For Sale"
+  },
+  {
+    "ListingKey": "SYNTHETIC-QA-2",
+    "MlsStatus": "Sold",
+    "UnparsedAddress": "SYNTHETIC QA: 2 Test Street",
+    "City": "Synthetic City",
+    "ClosePrice": null,
+    "ListPrice": 700000,
+    "CloseDate": null,
+    "DaysOnMarket": null,
+    "BedroomsTotal": null,
+    "BathroomsTotalInteger": null,
+    "PropertyType": "Residential",
+    "ListOfficeName": "SYNTHETIC TEST BROKERAGE",
+    "ListAgentFullName": null,
+    "InternetEntireListingDisplayYN": true,
+    "InternetAddressDisplayYN": true,
+    "ListingContractDate": "2026-09-01",
+    "TransactionType": "For Sale"
+  }
+]

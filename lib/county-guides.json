@@ -1,0 +1,59 @@
+{
+  "oxford-county": {
+    "name": "Oxford County",
+    "checkedAt": "2026-10-11",
+    "overview": "Start with the part of Oxford County that fits your daily routine. A county-wide search is useful for comparing locations; narrowing to a municipality helps you focus your shortlist before arranging property visits.",
+    "geography": "Oxford County has eight area municipalities: Woodstock, Tillsonburg, Ingersoll, Blandford-Blenheim, East Zorra-Tavistock, Norwich, South-West Oxford and Zorra. The county and local municipalities share service responsibilities.",
+    "source": {
+      "title": "Oxford County: who does what",
+      "url": "https://www.oxfordcounty.ca/your-government/departments-and-offices/who-does-what/"
+    },
+    "questions": [
+      "Which municipality and exact address suit the journeys you make regularly?",
+      "Are you looking for a home, a commercial property, or farm and land?",
+      "For a property you like, what services, access and property features need to be confirmed before a visit?"
+    ],
+    "resource": {
+      "title": "About Oxford County",
+      "url": "https://www.oxfordcounty.ca/your-government/about-oxford-county/"
+    }
+  },
+  "perth-county": {
+    "name": "Perth County",
+    "checkedAt": "2026-10-11",
+    "overview": "Use the county search to compare available properties across North Perth, West Perth, Perth East and Perth South. Once you have a preferred location, share the property category, budget and features that matter to you so PRIME can help narrow the next step.",
+    "geography": "Perth County has four lower-tier municipalities: North Perth, West Perth, Perth East and Perth South. Stratford and St. Marys have their own independent municipal governments. They are not included in this website’s Perth County filter.",
+    "source": {
+      "title": "Perth County: about the county",
+      "url": "https://www.perthcounty.ca/living-here/about-perth-county/"
+    },
+    "questions": [
+      "Do you want one of the four county municipalities, or are you also considering Stratford or St. Marys?",
+      "Which locations fit your work, travel and day-to-day needs?",
+      "For a rural property, which access, servicing and intended-use questions should be checked with the appropriate professionals?"
+    ],
+    "resource": {
+      "title": "Perth County: who does what",
+      "url": "https://www.perthcounty.ca/county-government/who-does-what/"
+    }
+  },
+  "norfolk-county": {
+    "name": "Norfolk County",
+    "checkedAt": "2026-10-11",
+    "overview": "Begin with a Norfolk-wide search, then identify the addresses and property features that fit your plans. A broad result list is a starting point; your preferred community, type of property and everyday journeys make the next conversation more useful.",
+    "geography": "Norfolk County is a single-tier municipality. The listing search uses the provider’s Norfolk municipality label, so a street address or MLS number can help you focus on a specific property.",
+    "source": {
+      "title": "Norfolk County: municipal overview",
+      "url": "https://www.norfolkcounty.ca/council-administration-and-government/careers/"
+    },
+    "questions": [
+      "Which community and exact address are you considering?",
+      "Will the property be your home, a business location, or farm and land?",
+      "Which local services and daily journeys should you research before you shortlist properties?"
+    ],
+    "resource": {
+      "title": "Norfolk County: newcomer guide",
+      "url": "https://www.norfolkcounty.ca/emergency-health-and-social-services/new-to-norfolk-guide-for-newcomers/"
+    }
+  }
+}

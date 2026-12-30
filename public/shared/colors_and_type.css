@@ -1,0 +1,287 @@
+/* ============================================================
+   PRIME Real Estate — Colors & Type
+   Current system (Apr 2026). Navy dominant, cornflower accented,
+   light gray scaffolded. Legacy values listed at bottom only.
+   ============================================================ */
+
+/* ---- Webfonts ----
+   Avenir is the working sans (primary typeface), supplied as an OTF.
+   Only a single weight shipped (Roman / 400). Other weights fall back to
+   the OS stack until additional faces are provided.
+   Cormorant Garamond is RESERVED for the SWO Capital Markets Brief
+   cinematic editorial treatment. Do not use on any other collateral. */
+@font-face {
+  font-family: 'Avenir';
+  src: url('fonts/avenir_roman_12.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ============ BRAND PALETTE ============ */
+  --prime-navy:          #1B2562;  /* Primary. 50-70% of any layout. */
+  --prime-cornflower:    #39B2F8;  /* Accent. Headers, rules, type-on-navy, accent lines. */
+  --prime-gray:          #E8EDF5;  /* Background workhorse. Panels, dividers. */
+  --prime-white:         #FFFFFF;  /* Body copy areas, page base. */
+  --prime-black:         #000000;  /* Reserved for globe in logomark ONLY. */
+
+  /* ============ EXTENDED NEUTRALS (derived, for UI scaffolding) ============ */
+  --prime-gray-50:       #F5F7FB;  /* Lightest surface */
+  --prime-gray-100:      #E8EDF5;  /* = --prime-gray. Panels. */
+  --prime-gray-200:      #D2DAE8;  /* Dividers on light backgrounds */
+  --prime-gray-300:      #B4C0D4;  /* Disabled text, hairlines */
+  --prime-gray-500:      #6B7A99;  /* Tertiary body */
+  --prime-gray-700:      #3F4A6B;  /* Secondary body */
+  --prime-gray-900:      #1B2562;  /* = navy. Primary body on light. */
+
+  /* ============ NAVY TINT SCALE (for dark UI depth) ============ */
+  --prime-navy-900:      #10173F;  /* Deepest, used sparingly */
+  --prime-navy-800:      #141C50;
+  --prime-navy-700:      #1B2562;  /* = --prime-navy */
+  --prime-navy-600:      #2B3880;
+  --prime-navy-500:      #3F4FA0;
+
+  /* ============ CORNFLOWER TINT SCALE ============ */
+  --prime-cornflower-700: #1780C8;  /* Hover/pressed for links */
+  --prime-cornflower-600: #2699E0;
+  --prime-cornflower-500: #39B2F8;  /* = --prime-cornflower */
+  --prime-cornflower-300: #8ED2F9;  /* Soft tint for surfaces */
+  --prime-cornflower-100: #D9EEFD;  /* Lightest surface tint */
+
+  /* ============ SEMANTIC — light mode (default) ============ */
+  --bg:                  var(--prime-white);
+  --bg-subtle:           var(--prime-gray-50);
+  --bg-panel:            var(--prime-gray-100);
+  --bg-inverse:          var(--prime-navy);
+
+  --fg:                  var(--prime-navy);        /* Primary text */
+  --fg-secondary:        var(--prime-gray-700);
+  --fg-tertiary:         var(--prime-gray-500);
+  --fg-inverse:          var(--prime-white);       /* Text on navy */
+  --fg-accent:           var(--prime-cornflower);  /* On navy, or as highlight */
+
+  --border:              var(--prime-gray-200);
+  --border-strong:       var(--prime-navy);
+  --rule-accent:         var(--prime-cornflower);  /* Cornflower rules */
+
+  --link:                var(--prime-cornflower-700);
+  --link-on-dark:        var(--prime-cornflower);
+
+  /* ============ TYPOGRAPHY ============ */
+  --font-sans:           'Avenir', 'Avenir Next', 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial:      'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+                         /* Editorial serif — SWO Capital Markets Brief ONLY. */
+  --font-mono:           ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  /* Weights — restrained shifts. Bold for titles/highlighted body,
+     Regular for subtitles, Light for body. */
+  --fw-light:            300;
+  --fw-regular:          400;
+  --fw-medium:           500;
+  --fw-bold:             700;
+
+  /* Type scale — anchored to legacy print spec (10/14/30/40pt) and
+     extended for digital. All in rem; 1rem = 16px. */
+  --fs-xs:               0.75rem;   /* 12 */
+  --fs-sm:               0.875rem;  /* 14 — subtitle */
+  --fs-base:             1rem;      /* 16 — body digital */
+  --fs-md:               1.125rem;  /* 18 */
+  --fs-lg:               1.25rem;   /* 20 */
+  --fs-xl:               1.5rem;    /* 24 */
+  --fs-2xl:              1.875rem;  /* 30 — title print */
+  --fs-3xl:              2.5rem;    /* 40 — title large */
+  --fs-4xl:              3.25rem;   /* 52 */
+  --fs-5xl:              5rem;      /* 80 — Facebook post hero */
+  --fs-6xl:              6.5rem;    /* 104 — Instagram story hero */
+
+  --lh-tight:            1.1;       /* Display headlines */
+  --lh-snug:             1.25;      /* Titles */
+  --lh-normal:           1.5;       /* Body */
+  --lh-relaxed:          1.7;       /* Long-form */
+
+  --tracking-tight:      -0.01em;
+  --tracking-normal:     0;
+  --tracking-wide:       0.08em;    /* Eyebrow / small caps */
+  --tracking-wider:      0.15em;    /* "REAL ESTATE" logo-feel lockups */
+
+  /* ============ SPACING ============ */
+  --space-0:             0;
+  --space-1:             0.25rem;   /*  4 */
+  --space-2:             0.5rem;    /*  8 */
+  --space-3:             0.75rem;   /* 12 */
+  --space-4:             1rem;      /* 16 */
+  --space-5:             1.5rem;    /* 24 */
+  --space-6:             2rem;      /* 32 */
+  --space-7:             3rem;      /* 48 */
+  --space-8:             4rem;      /* 64 */
+  --space-9:             6rem;      /* 96 */
+  --space-10:            8rem;      /* 128 */
+
+  /* ============ RADII ============ */
+  /* PRIME leans rectilinear/editorial. Radii are minimal. */
+  --radius-none:         0;
+  --radius-sm:           2px;       /* Input corners */
+  --radius-md:           4px;       /* Buttons, cards */
+  --radius-lg:           8px;       /* Large surfaces, modals */
+  --radius-pill:         999px;     /* Tags, small status chips */
+
+  /* ============ ELEVATION ============ */
+  /* Navy-tinted shadows — never neutral gray. Editorial, not material. */
+  --shadow-xs:           0 1px 2px rgba(27, 37, 98, 0.06);
+  --shadow-sm:           0 2px 6px rgba(27, 37, 98, 0.08);
+  --shadow-md:           0 8px 24px rgba(27, 37, 98, 0.10);
+  --shadow-lg:           0 20px 48px rgba(27, 37, 98, 0.14);
+  --shadow-xl:           0 32px 80px rgba(27, 37, 98, 0.20);
+  --shadow-inset:        inset 0 1px 0 rgba(255, 255, 255, 0.08); /* Subtle top-gloss on navy */
+
+  /* ============ MOTION ============ */
+  /* Restrained. Editorial tempo. No bounces. */
+  --ease-standard:       cubic-bezier(0.32, 0.08, 0.24, 1);
+  --ease-out:            cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:            120ms;
+  --dur-base:            200ms;
+  --dur-slow:            360ms;
+
+  /* ============ LAYOUT ============ */
+  --content-max:         1200px;
+  --prose-max:           68ch;
+  --gutter:              clamp(1rem, 4vw, 2.5rem);
+
+  /* Cornflower rule — appears above footers, under headlines */
+  --cornflower-rule:     2px solid var(--prime-cornflower);
+  --cornflower-rule-thick: 4px solid var(--prime-cornflower);
+}
+
+/* ============================================================
+   BASE TYPOGRAPHY
+   Weight hierarchy: Bold for titles + highlighted body,
+   Regular for subtitles, Light for body.
+   Initial caps on headlines + subheads. Emails/URLs lowercase.
+   ============================================================ */
+
+html { font-family: var(--font-sans); color: var(--fg); background: var(--bg); }
+body { font-family: var(--font-sans); font-weight: var(--fw-light); font-size: var(--fs-base); line-height: var(--lh-normal); color: var(--fg); }
+
+h1, .h1 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--fg);
+  margin: 0;
+}
+
+h2, .h2 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  color: var(--fg);
+  margin: 0;
+}
+
+/* Eyebrow — the PRIME small-caps accent, cornflower on navy or navy on light */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--prime-cornflower);
+}
+
+/* Subtitle — Regular weight, steady cadence under titles */
+.subtitle {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  color: var(--fg-secondary);
+}
+
+/* Body — Light weight. The default. */
+p, .body {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--fg);
+}
+
+/* Highlighted body — Bold inline emphasis (phone numbers, agent names) */
+.highlight, strong, b {
+  font-weight: var(--fw-bold);
+  color: var(--fg);
+}
+
+/* Small / caption */
+small, .small {
+  font-size: var(--fs-sm);
+  color: var(--fg-secondary);
+}
+
+/* Cornflower inline accent — phone, URL, contact fragments */
+.accent {
+  color: var(--prime-cornflower);
+  font-weight: var(--fw-medium);
+}
+
+/* ------ Editorial — SWO Capital Markets Brief ONLY ------ */
+.editorial {
+  font-family: var(--font-editorial);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-normal);
+}
+.editorial-display {
+  font-family: var(--font-editorial);
+  font-weight: var(--fw-regular);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* ------ Links ------ */
+a { color: var(--link); text-decoration: none; transition: color var(--dur-fast) var(--ease-standard); }
+a:hover { color: var(--prime-cornflower-600); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ------ Section breaks: cornflower underline ------ */
+.section-break {
+  border: none;
+  border-top: var(--cornflower-rule);
+  margin: var(--space-6) 0;
+}
+
+/* ============================================================
+   LEGACY APPENDIX — 2021 system. DO NOT USE ON NEW ASSETS.
+   Kept here for historical code that references them.
+   ============================================================ */
+:root {
+  --legacy-dark-blue:    #1B1E2A;  /* Primary, 2021 */
+  --legacy-light-blue:   #699ABD;  /* Secondary, 2021 */
+  --legacy-light-grey:   #E2E3E4;
+  --legacy-dark-grey:    #58595A;
+  --legacy-brand-blue:   #19469D;  /* CTA, 2021 */
+  --legacy-brand-orange: #F5821F;  /* CTA, 2021 — RETIRED */
+}
