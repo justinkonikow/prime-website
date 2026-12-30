@@ -3,7 +3,7 @@ import { safeArticleHtml } from '../lib/article-html.mjs';
 
 export function PrivacyPolicy() {
   return (
-    <main className="page narrow">
+    <main className="page narrow privacy-page">
       <h1>Privacy Policy</h1>
       <p><a href="/vow-terms/">VOW terms of use</a></p>
       <article className="blog-article" dangerouslySetInnerHTML={{ __html: safeArticleHtml(privacy.content) }} />

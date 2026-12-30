@@ -295,7 +295,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
         <div className="footer-grid">
           <div>
             <img className="footer-logo" src="/shared/assets/prime-logo-navy.png" alt="PRIME Real Estate Brokerage" />
-            <p className="footer-blurb">More than a brokerage, a real estate platform.<br />PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
+            <p className="footer-blurb"><span className="footer-blurb-lead">More than a brokerage, a real estate platform.<br /></span>PRIME Real Estate Brokerage<br />302-200 Villagewalk Boulevard, London, ON N5X 0A6</p>
           </div>
           {FOOTER.map(([heading, links]) => (
             <details className="footer-fold footer-col" key={String(heading)}>

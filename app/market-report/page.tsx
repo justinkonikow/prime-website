@@ -36,16 +36,19 @@ export default function MarketReportPage() {
     <main className="market-report">
       <section className="mr-hero">
         <div className="mr-wrap mr-hero-grid">
-          <div>
+          <div className="mr-hero-copy">
             <p className="mr-eyebrow">Free 1-page report</p>
             <h1><span className="mr-h1-line">Buy, Sell</span> <span>or Wait?</span></h1>
             <p className="mr-name">The Free Ontario Real Estate Report</p>
-            <p className="mr-lede">See where the market stands in plain words. You get the big picture for Canada and Ontario, plus news on what you care about.</p>
+            <p className="mr-lede">
+              <span className="mr-lede-phone">See where the market stands, in plain words.</span>
+              <span className="mr-lede-full">See where the market stands in plain words. You get the big picture for Canada and Ontario, plus news on what you care about.</span>
+            </p>
             <ul className="mr-ticks">
               {TICKS.map(item => <li key={item}>{item}</li>)}
             </ul>
             <figure className="mr-hero-cover">
-              <Image src="/market-report/report-cover.png" width={1200} height={1500} alt="Cover of Buy, Sell or Wait? The Free Ontario Real Estate Report" sizes="(max-width: 640px) 148px, (max-width: 1100px) 280px, 320px" />
+              <Image src="/market-report/report-cover.png" width={1200} height={1500} alt="Cover of Buy, Sell or Wait? The Free Ontario Real Estate Report" sizes="(max-width: 640px) 80px, (max-width: 1100px) 280px, 320px" />
             </figure>
           </div>
           <MarketReportForm />

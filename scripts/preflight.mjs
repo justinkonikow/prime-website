@@ -3385,6 +3385,7 @@ async function assertWave14(browser) {
     '/blog/tips-for-first-time-homebuyers/',
     '/listings/?q=london%20ontario', '/listings/?q=London%2C%20ON', '/listings/?q=Komoka',
     '/listings/?q=zzzz-no-match', '/listings/?view=map&q=zzzz-no-match',
+    '/prime-privacy-policy/',
   ];
   for (const viewport of viewports) {
     for (const route of glyphRoutes) {
@@ -4233,6 +4234,217 @@ async function assertWave14(browser) {
   }, 844);
 }
 
+async function campaignClearance(page) {
+  return page.evaluate(() => {
+    const banner = document.querySelector('.consent-banner');
+    const shell = document.querySelector('.prime-app-shell');
+    if (!banner || !shell) return { missing: true, problems: ['missing chrome'] };
+    const bannerBox = banner.getBoundingClientRect();
+    const shellBox = shell.getBoundingClientRect();
+    const problems = [...document.querySelectorAll('a, button, input, select, textarea, summary, .mr-opt')].filter(node => {
+      if (node.closest('.consent-banner') || node.closest('.context-bar') || node.closest('.proto-mobile-bar') || node.closest('.mr-honeypot')) return false;
+      const style = getComputedStyle(node);
+      if (style.display === 'none' || style.visibility === 'hidden') return false;
+      const details = node.closest('details');
+      if (details && !details.open && node.tagName === 'A') return false;
+      const rect = node.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return false;
+      if (!(rect.bottom > shellBox.top + 1 && rect.top < shellBox.bottom - 1)) return false;
+      return bannerBox.top - rect.bottom < 16 || rect.bottom > shellBox.bottom + 0.5;
+    }).map(node => (node.textContent || node.getAttribute('name') || node.tagName).trim().slice(0, 40));
+    return {
+      missing: false,
+      bannerHeight: bannerBox.height,
+      bannerTop: bannerBox.top,
+      shellBottom: shellBox.bottom,
+      problems,
+    };
+  });
+}
+
+async function assertWave16(browser) {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/market-report/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const first = await page.evaluate(() => {
+        const banner = document.querySelector('.consent-banner');
+        const shell = document.querySelector('.prime-app-shell');
+        const headline = document.querySelector('.market-report h1');
+        const promise = document.querySelector('.mr-lede-phone');
+        const options = [...document.querySelectorAll('.mr-card fieldset:first-of-type .mr-opt')];
+        const bannerTop = banner ? banner.getBoundingClientRect().top : 0;
+        const shellBottom = shell ? shell.getBoundingClientRect().bottom : 0;
+        return {
+          headline: headline ? headline.getBoundingClientRect().bottom > 0 && headline.getBoundingClientRect().top < shellBottom : false,
+          promise: promise ? promise.textContent.trim() : '',
+          promiseLines: promise ? promise.getClientRects().length : 0,
+          promiseVisible: promise ? getComputedStyle(promise).display !== 'none' && promise.getBoundingClientRect().bottom < shellBottom : false,
+          options: options.map(node => {
+            const rect = node.getBoundingClientRect();
+            return { text: node.textContent.trim(), height: rect.height, bottom: rect.bottom, clear: bannerTop - rect.bottom, inView: rect.top >= 0 && rect.bottom <= shellBottom + 0.5 };
+          }),
+          bannerHeight: banner ? banner.getBoundingClientRect().height : 0,
+        };
+      });
+      const label = 'market report first screen at ' + viewport.width + 'x' + viewport.height;
+      if (!first.headline) throw new Error(label + ' is missing the headline');
+      if (!first.promiseVisible || first.promiseLines !== 1 || !/plain words/.test(first.promise)) throw new Error(label + ' is missing the one-line promise');
+      if (first.options.length !== 3) throw new Error(label + ' is missing the first question');
+      for (const option of first.options) {
+        if (!option.inView) throw new Error(label + ' hides ' + option.text);
+        if (option.height < 44) throw new Error(label + ' tap target under 44px: ' + option.text);
+        if (option.clear < 16) throw new Error(label + ' ' + option.text + ' is within 16px of the cookie bar');
+      }
+      if (first.bannerHeight > 60) throw new Error(label + ' cookie bar is taller than the compact phone bar');
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 768, async (page, errors) => {
+    await page.goto(BASE + '/market-report/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const names = await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      const banner = document.querySelector('.consent-banner');
+      const input = document.querySelector('input[name="firstName"]');
+      const label = document.querySelector('label[for="mr-fname"]');
+      if (!shell || !banner || !input || !label) return null;
+      const shellBottom = shell.getBoundingClientRect().bottom;
+      const bannerTop = banner.getBoundingClientRect().top;
+      const inputBox = input.getBoundingClientRect();
+      const labelBox = label.getBoundingClientRect();
+      return {
+        shellBottom,
+        bannerTop,
+        labelTop: labelBox.top,
+        labelBottom: labelBox.bottom,
+        inputTop: inputBox.top,
+        inputBottom: inputBox.bottom,
+      };
+    });
+    if (!names) throw new Error('market report name fields are missing at 768px');
+    const labelVisible = names.labelTop < names.shellBottom - 1;
+    const inputVisible = names.inputTop < names.shellBottom - 1;
+    if (labelVisible && names.labelBottom > names.shellBottom + 1) throw new Error('market report first name label is clipped at 768px');
+    if (labelVisible && !inputVisible) throw new Error('market report first name label is stranded above the cookie bar at 768px');
+    if (inputVisible && (names.inputBottom > names.shellBottom + 1 || names.bannerTop - names.inputBottom < 16)) {
+      throw new Error('market report first name field is within 16px of the cookie bar at 768px');
+    }
+    if (errors.length) throw new Error('market report 768 name fold console error: ' + errors[0]);
+  }, 1024);
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    for (const route of ['/market-report/', '/market-report/thanks/', '/insiders/hand-raise/']) {
+      await withPage(browser, viewport.width, async (page, errors) => {
+        await page.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+        await settle(page);
+        const initial = await campaignClearance(page);
+        const label = route + ' at ' + viewport.width + 'x' + viewport.height;
+        if (initial.missing) throw new Error(label + ' is missing the cookie bar or shell');
+        if (initial.shellBottom > initial.bannerTop - 15) throw new Error(label + ' does not reserve space above the cookie bar');
+        if (initial.problems.length) throw new Error(label + ' interactive control is within 16px of the cookie bar: ' + initial.problems[0]);
+        if (viewport.width <= 390 && initial.bannerHeight > 60) throw new Error(label + ' cookie bar is taller than the compact phone bar');
+        await page.evaluate(() => { document.querySelector('.prime-app-shell').scrollTop = 99999; });
+        await page.waitForTimeout(200);
+        const end = await campaignClearance(page);
+        if (end.problems.length) throw new Error(label + ' scrolled control is within 16px of the cookie bar: ' + end.problems[0]);
+        if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+      }, viewport.height);
+    }
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/market-report/thanks/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const pad = await page.locator('.mr-thanks-card').evaluate(node => parseFloat(getComputedStyle(node).paddingTop));
+    if (pad < 22) throw new Error('thanks card padding is too tight at 390px: ' + pad);
+    if (errors.length) throw new Error('thanks spacing console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.locator('.footer-insiders button[type="submit"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    const footer = await page.evaluate(() => {
+      const bar = document.querySelector('.context-bar');
+      const banner = document.querySelector('.consent-banner');
+      const limit = Math.min(bar.getBoundingClientRect().top, banner.getBoundingClientRect().top);
+      const join = document.querySelector('.footer-insiders button[type="submit"]').getBoundingClientRect();
+      const read = [...document.querySelectorAll('.site-footer .footer-fold > summary')].find(node => node.textContent.trim() === 'Read');
+      const readBox = read ? read.getBoundingClientRect() : null;
+      return {
+        joinClear: limit - join.bottom,
+        readClear: readBox ? limit - readBox.bottom : null,
+        readVisible: readBox ? readBox.top < document.querySelector('.prime-app-shell').getBoundingClientRect().bottom : false,
+      };
+    });
+    if (footer.joinClear < 16) throw new Error('footer signup Join is within 16px of docked chrome at 390px');
+    if (footer.readVisible && footer.readClear < 16) throw new Error('footer Read heading is within 16px of docked chrome at 390px');
+    if (errors.length) throw new Error('footer signup clearance console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/home-valuation/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const lede = await page.evaluate(() => {
+      const hero = document.querySelector('.valuation-hero');
+      const line = [...document.querySelectorAll('.valuation-lede')].pop();
+      if (!hero || !line) return null;
+      return { heroBottom: hero.getBoundingClientRect().bottom, lineBottom: line.getBoundingClientRect().bottom, text: line.textContent.trim() };
+    });
+    if (!lede || !/no obligation/.test(lede.text)) throw new Error('valuation phone hero is missing the obligation line');
+    if (lede.lineBottom > lede.heroBottom + 0.5) throw new Error('valuation phone hero clips the obligation line');
+    if (errors.length) throw new Error('valuation hero console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/sold/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const card = await page.evaluate(() => {
+      const node = document.querySelector('.sold-preview-card');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!node || !shell) return null;
+      return { bottom: node.getBoundingClientRect().bottom, shell: shell.getBoundingClientRect().bottom };
+    });
+    if (!card) throw new Error('sold preview card is missing at 390px');
+    if (card.bottom > card.shell - 8) throw new Error('sold preview card is sliced by docked chrome at 390px');
+    if (errors.length) throw new Error('sold preview console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/home-valuation/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const next = await page.evaluate(() => {
+      const button = document.querySelector('.valuation-main button[type="submit"]');
+      const shell = document.querySelector('.prime-app-shell');
+      if (!button || !shell) return null;
+      return { bottom: button.getBoundingClientRect().bottom, shell: shell.getBoundingClientRect().bottom, height: button.getBoundingClientRect().height };
+    });
+    if (!next) throw new Error('valuation next button is missing at 390px');
+    if (next.height < 44) throw new Error('valuation next button tap target is under 44px at 390px');
+    if (next.bottom > next.shell - 12) throw new Error('valuation next button is sliced by docked chrome at 390px');
+    if (errors.length) throw new Error('valuation next button console error: ' + errors[0]);
+  }, 844);
+
+  await withPage(browser, 1440, async (page, errors) => {
+    await page.goto(BASE + '/market-report/thanks/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const sliced = await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      const limit = shell.getBoundingClientRect().bottom;
+      return [...document.querySelectorAll('.site-footer a')].flatMap(node => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < limit - 1 && rect.bottom > limit + 0.5) return [node.textContent.trim()];
+        return [];
+      });
+    });
+    if (sliced.length) throw new Error('thanks footer link is sliced by docked chrome at 1440px: ' + sliced[0]);
+    if (errors.length) throw new Error('thanks footer console error: ' + errors[0]);
+  }, 900);
+}
+
 async function assertWave15(browser) {
   const tags = [
     'PI Region: Southwestern Ontario',
@@ -4962,6 +5174,7 @@ async function main() {
       await assertWave12(browser);
       await assertWave14(browser);
       await assertWave15(browser);
+      await assertWave16(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

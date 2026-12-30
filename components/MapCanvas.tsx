@@ -407,9 +407,10 @@ function fitSearchMapPanel(canvas: HTMLElement | null) {
   if (top >= limit - 24) return false;
   const floor = window.innerWidth <= 390 ? 480 : 240;
   const cap = Math.max(floor, Math.floor(window.innerHeight - 120));
+  const room = Math.floor(limit - top);
   const available = Math.floor(limit - top - 8);
   const next = window.innerWidth <= 390
-    ? Math.max(1, Math.min(cap, available))
+    ? Math.max(1, Math.min(cap, room >= floor ? Math.max(available, floor) : available))
     : Math.min(cap, Math.max(floor, available));
   panel.style.height = next + 'px';
   panel.style.maxHeight = next + 'px';

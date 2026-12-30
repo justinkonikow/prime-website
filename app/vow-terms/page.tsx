@@ -12,7 +12,7 @@ export const metadata = pageMeta(
 export default function VowTermsPage() {
   const lines = VOW_TERMS_TEXT.split('\n').filter(line => line.trim());
   return (
-    <main className="page narrow">
+    <main className="page narrow vow-page">
       <h1>VOW terms of use</h1>
       <p><Link href="/prime-privacy-policy/">Privacy policy</Link></p>
       {lines.map(line => <p key={line}>{renderLine(line)}</p>)}

@@ -27,7 +27,7 @@ export default function UnsubscribePage() {
   }
 
   return (
-    <main className="page narrow">
+    <main className="page narrow unsubscribe-page">
       <h1>Unsubscribe</h1>
       <p>PRIME Real Estate Brokerage will stop market updates to the email address you enter. A confirmation of a request you already sent is separate from those updates.</p>
       <form className="inquiry-form" onSubmit={submit}>

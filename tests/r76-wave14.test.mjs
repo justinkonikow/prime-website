@@ -142,7 +142,7 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(map, /visibleMapLimit/);
   assert.match(map, /window.innerHeight - 120/);
   assert.match(map, /innerWidth <= 390 \? 480 : 240/);
-  assert.match(map, /Math.min\(cap, available\)/);
+  assert.match(map, /room >= floor \? Math.max\(available, floor\) : available/);
   assert.match(map, /mapPanelInView/);
   assert.match(map, /community price pill is outside the map|fitPinsOnLoadRef/);
   assert.match(css, /R76 Wave 14: keep phone maps above the docked chrome/);

@@ -41,7 +41,7 @@ export function ChecklistPage({
   const blocks = checklistBlocks(readChecklist(file)) as Block[];
   const { intro, sections } = sectionsOf(blocks);
   return (
-    <main className="checklist-page">
+    <main className={file.includes('buyer') ? 'checklist-page buyer-checklist-page' : 'checklist-page seller-prep-page'}>
       {photo ? (
         <section className="wave4-hero">
           <img className="wave4-hero-photo" src={photo} alt={photoAlt || ''} />
