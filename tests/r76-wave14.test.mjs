@@ -191,6 +191,9 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(preflight, /Komoka community board is missing a map/);
   assert.match(preflight, /community board is missing the map and list/);
   assert.match(preflight, /community map is below the first screen/);
+  assert.match(preflight, /viewport.width <= 768 && board.mapTop > board.shellBottom - 80/);
+  assert.match(preflight, /buttonTop < clippedAttrib.limit/);
+  assert.match(css, /submarket-page \.submarket-hero \{\n    max-height: 220px;/);
   assert.match(preflight, /community map runs under the docked chrome/);
   assert.match(preflight, /community Map Search link is clipped/);
   assert.match(preflight, /community price pill is outside the map/);

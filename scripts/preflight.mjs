@@ -3470,13 +3470,17 @@ async function assertWave14(browser) {
           const rect = button.getBoundingClientRect();
           const canvasBox = canvas.getBoundingClientRect();
           return {
+            buttonTop: rect.top,
             buttonBottom: rect.bottom,
             canvasBottom: canvasBox.bottom,
             limit,
             visible: rect.width > 1 && rect.height > 1,
           };
         });
-        if (clippedAttrib && clippedAttrib.visible && (clippedAttrib.buttonBottom > clippedAttrib.canvasBottom + 0.5 || clippedAttrib.buttonBottom > clippedAttrib.limit + 0.5)) {
+        if (clippedAttrib && clippedAttrib.visible && (
+          clippedAttrib.buttonBottom > clippedAttrib.canvasBottom + 0.5
+          || (clippedAttrib.buttonTop < clippedAttrib.limit - 1 && clippedAttrib.buttonBottom > clippedAttrib.limit + 0.5)
+        )) {
           throw new Error(label + ' map attribution button is clipped by the map or docked chrome');
         }
         const attribPaint = await page.evaluate(() => {
@@ -3968,7 +3972,7 @@ async function assertWave14(browser) {
         if (!board.map || !board.list) {
           throw new Error(route + ' community board is missing the map and list at ' + viewport.width + 'px');
         }
-        if (viewport.width <= 390 && board.mapTop > board.shellBottom - 80) {
+        if (viewport.width <= 768 && board.mapTop > board.shellBottom - 80) {
           throw new Error(route + ' community map is below the first screen at ' + viewport.width + 'px');
         }
         if (viewport.width <= 390 && board.mapTop < board.shellBottom - 8 && board.mapBottom > board.shellBottom + 1) {

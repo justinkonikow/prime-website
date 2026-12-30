@@ -5966,8 +5966,21 @@ body.has-consent-banner .area-board .pilot-stat {
     margin-bottom: 4px;
   }
   body.has-consent-banner .submarket-page .listings-quick-chips {
-    margin-top: 36px;
+    margin-top: 8px;
   }
+  body.has-consent-banner .submarket-page .submarket-poi-hero { max-height: 220px; }
+  body.has-consent-banner .submarket-page .submarket-hero {
+    max-height: 220px;
+    height: 220px;
+    object-fit: cover;
+  }
+  body.has-consent-banner .submarket-page .submarket-lede {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  body.has-consent-banner .submarket-page .search-split { margin-top: 4px; }
   body.has-consent-banner .listings-page .fine-print {
     margin-top: 28px;
   }
