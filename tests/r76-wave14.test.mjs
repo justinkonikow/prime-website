@@ -198,6 +198,8 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(css, /listings-browser:not\(\.is-map\) \.listing-card-photo \{\n    height: 132px;/);
   assert.match(css, /map-list-card:nth-child\(n\+4\)/);
   assert.match(preflight, /listings desktop photo/);
+  assert.match(css, /project-card-grid \{ margin-top: 16px; \}/);
+  assert.match(preflight, /glyph is sliced by docked chrome/);
   assert.match(preflight, /\/recreational\//);
   assert.match(preflight, /\/investing\//);
   assert.match(css, /search-split.is-empty .search-list/);

@@ -5910,6 +5910,8 @@ summary.maplibregl-ctrl-attrib-button {
   body.has-consent-banner .listings-page .map-list-card:nth-child(n+4) {
     margin-top: 12px;
   }
+  /* Keep the Current projects heading fully above the cookie banner. */
+  body.has-consent-banner .project-card-grid { margin-top: 16px; }
   body.has-consent-banner .communities-page .market-card img {
     height: 112px;
     max-height: 112px;
