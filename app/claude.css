@@ -7229,4 +7229,9 @@ body.has-consent-banner .hand-raise-form .mr-error {
   body.has-consent-banner .agent-contact-card { margin-top: 36px; }
 }
 
+/* R78: keep the privacy inquiry line clear of the phone fold. */
+@media screen and (max-width: 767px) {
+  body.has-consent-banner main.privacy-page.page.narrow .blog-article { padding-top: 37px; }
+}
+
 
