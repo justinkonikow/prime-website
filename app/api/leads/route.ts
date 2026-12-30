@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isOpenCallChoice } from '../../../lib/call-times.mjs';
+import { handRaiseQualifies } from '../../../lib/hand-raise.mjs';
 import { acceptLead, updateCallTime, validateLead } from '../../../lib/leads.mjs';
 
 export async function POST(request: Request) {
@@ -27,6 +28,17 @@ export async function POST(request: Request) {
   catch (error) {
     const message = error instanceof Error ? error.message : 'Invalid inquiry.';
     return NextResponse.json({ ok: false, error: message }, { status: 400 });
+  }
+  const sourcePage = raw && typeof raw === 'object' && 'sourcePage' in raw ? String((raw as { sourcePage?: unknown }).sourcePage || '') : '';
+  if (sourcePage.startsWith('/insiders/hand-raise')) {
+    const handRaise = raw && typeof raw === 'object' && 'handRaise' in raw ? (raw as { handRaise?: { request?: unknown; timeline?: unknown; propertyAddress?: unknown } }).handRaise : undefined;
+    const propertyAddress = raw && typeof raw === 'object' && 'propertyAddress' in raw ? String((raw as { propertyAddress?: unknown }).propertyAddress || '') : '';
+    const qualifies = handRaiseQualifies({
+      request: handRaise?.request,
+      timeline: handRaise?.timeline,
+      propertyAddress: propertyAddress || handRaise?.propertyAddress,
+    });
+    if (!qualifies) return NextResponse.json({ ok: true, qualified: false }, { headers: { 'cache-control': 'no-store' } });
   }
   try {
     const result = await acceptLead(raw);

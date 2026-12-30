@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [{
       userAgent: '*',
       allow: '/',
-      disallow: ['/account/', '/api/', '/sold', '/*?utm_', '/*?sid='],
+      disallow: ['/account/', '/api/', '/sold', '/market-report/thanks/', '/market-report/latest.pdf', '/*?utm_', '/*?sid='],
     }],
     sitemap: 'https://www.primebrokerage.ca/sitemap.xml',
   };

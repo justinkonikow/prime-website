@@ -4233,6 +4233,188 @@ async function assertWave14(browser) {
   }, 844);
 }
 
+async function assertWave15(browser) {
+  const tags = [
+    'PI Region: Southwestern Ontario',
+    'PI Region: Other Ontario',
+    'PI Region: Elsewhere in Canada',
+    'PI Watch: Homes',
+    'PI Watch: Luxury',
+    'PI Watch: Farms and Land',
+    'PI Watch: Commercial',
+    'PI Watch: Investment and Multi-family',
+    'PI Source: Meta Ad Broad',
+    'PI Source: Meta Ad Farms',
+    'PI Source: Meta Ad Invest',
+    'PI Source: Website Footer',
+  ];
+  const copy = fs.readFileSync(path.join(ROOT, 'lib', 'insiders-copy.mjs'), 'utf8');
+  for (const tag of tags) {
+    if (!copy.includes("'" + tag + "'")) throw new Error('insiders tag whitelist is missing ' + tag);
+  }
+
+  const pdf = await fetch(BASE + '/market-report/latest.pdf');
+  if (pdf.status !== 200) throw new Error('market report PDF returned ' + pdf.status);
+  const pdfType = pdf.headers.get('content-type') || '';
+  if (!pdfType.includes('pdf')) throw new Error('market report PDF content type is ' + pdfType);
+  const pdfRobots = pdf.headers.get('x-robots-tag') || '';
+  if (!/noindex/i.test(pdfRobots)) throw new Error('market report PDF is missing noindex');
+
+  const thanksHead = await fetch(BASE + '/market-report/thanks/');
+  if (thanksHead.status !== 200) throw new Error('market report thanks returned ' + thanksHead.status);
+  const thanksHtml = await thanksHead.text();
+  if (!/noindex/i.test(thanksHtml)) throw new Error('market report thanks is missing noindex');
+  if (!thanksHtml.includes('/market-report/latest.pdf')) throw new Error('market report thanks is missing the PDF download');
+
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.route('https://connect.facebook.net/**', route => route.fulfill({
+        status: 200,
+        contentType: 'application/javascript',
+        body: 'window.__primeFbqCalls=window.__primeFbqCalls||[];var queued=(window.fbq&&window.fbq.queue)||[];window.fbq=function(){window.__primeFbqCalls.push([].slice.call(arguments));};queued.forEach(function(args){window.fbq.apply(null,args);});',
+      }));
+      const response = await page.goto(BASE + '/market-report/?utm_content=broad', { waitUntil: 'domcontentloaded' });
+      if (!response || response.status() >= 400) throw new Error('market report returned ' + (response && response.status()));
+      await settle(page);
+      const layout = await page.evaluate(() => {
+        const consent = document.querySelector('.mr-card input[name="consent"]');
+        const banner = document.querySelector('.consent-banner');
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          consentChecked: consent ? consent.checked : null,
+          title: document.querySelector('.market-report h1')?.textContent || '',
+          banner: banner ? banner.getBoundingClientRect() : null,
+        };
+      });
+      const label = 'market report at ' + viewport.width + 'x' + viewport.height;
+      if (layout.scrollWidth > layout.innerWidth) throw new Error(label + ' overflowed: ' + layout.scrollWidth + ' > ' + layout.innerWidth);
+      if (!/Buy, Sell/.test(layout.title) || !/or Wait/.test(layout.title)) throw new Error(label + ' is missing the offer heading');
+      if (layout.consentChecked !== false) throw new Error('market report consent is checked by default');
+      await page.locator('.mr-card button[type="submit"]').click();
+      const errorsText = await page.locator('.mr-card .mr-error').allTextContents();
+      if (!errorsText.some(text => /where you are looking/.test(text))) throw new Error(label + ' did not require a region');
+      if (!errorsText.some(text => /at least one/.test(text))) throw new Error(label + ' did not require a watch choice');
+      if (!errorsText.some(text => /first name/.test(text))) throw new Error(label + ' did not require a first name');
+      if (!errorsText.some(text => /email/.test(text))) throw new Error(label + ' did not require an email');
+      if (!errorsText.some(text => /agree/.test(text))) throw new Error(label + ' did not require consent');
+      const alert = await page.locator('.mr-card [role="alert"]').count();
+      if (!alert) throw new Error(label + ' validation is not announced');
+      await page.locator('.mr-card button[type="submit"]').scrollIntoViewIfNeeded();
+      const covered = await page.evaluate(() => {
+        const button = document.querySelector('.mr-card button[type="submit"]');
+        const banner = document.querySelector('.consent-banner');
+        if (!button || !banner) return false;
+        const a = button.getBoundingClientRect();
+        const b = banner.getBoundingClientRect();
+        return a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left && a.left < b.right;
+      });
+      if (covered) throw new Error(label + ' submit is hidden by the cookie bar');
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/insiders/hand-raise/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const hand = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        title: document.querySelector('.hand-raise-form h1')?.textContent || '',
+      }));
+      if (hand.scrollWidth > hand.innerWidth) throw new Error('hand raise overflowed at ' + viewport.width);
+      if (!/next move/i.test(hand.title)) throw new Error('hand raise page is missing its heading at ' + viewport.width);
+      if (errors.length) throw new Error('hand raise console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/market-report/thanks/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const thanks = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        download: document.querySelector('.mr-download')?.getAttribute('href') || '',
+      }));
+      if (thanks.scrollWidth > thanks.innerWidth) throw new Error('thanks page overflowed at ' + viewport.width);
+      if (thanks.download !== '/market-report/latest.pdf') throw new Error('thanks page download link is wrong');
+      if (errors.length) throw new Error('thanks page console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      await page.locator('.footer-insiders').scrollIntoViewIfNeeded();
+      const footer = await page.evaluate(() => {
+        const form = document.querySelector('.footer-insiders');
+        const consent = document.querySelector('.footer-insiders input[name="consent"]');
+        const button = document.querySelector('.footer-insiders button[type="submit"]');
+        const banner = document.querySelector('.consent-banner');
+        const bars = ['.consent-banner', '.context-bar', '.proto-mobile-bar'].map(sel => document.querySelector(sel)).filter(node => node && getComputedStyle(node).display !== 'none' && getComputedStyle(node).visibility !== 'hidden');
+        const box = button ? button.getBoundingClientRect() : null;
+        const hit = box && bars.some(bar => {
+          const b = bar.getBoundingClientRect();
+          return box.bottom > b.top + 1 && box.top < b.bottom - 1 && box.right > b.left && box.left < b.right;
+        });
+        return {
+          present: Boolean(form),
+          consentChecked: consent ? consent.checked : null,
+          hit: Boolean(hit),
+          banner: Boolean(banner),
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+        };
+      });
+      if (!footer.present) throw new Error('footer signup missing at ' + viewport.width);
+      if (footer.consentChecked !== false) throw new Error('footer signup consent is checked by default');
+      if (footer.hit) throw new Error('footer signup is hidden by the cookie bar or sticky bar at ' + viewport.width);
+      if (footer.scrollWidth > footer.innerWidth) throw new Error('footer signup overflowed at ' + viewport.width);
+      if (errors.length) throw new Error('footer signup console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.route('https://connect.facebook.net/**', route => route.fulfill({
+      status: 200,
+      contentType: 'application/javascript',
+      body: 'window.__primeFbqCalls=window.__primeFbqCalls||[];var queued=(window.fbq&&window.fbq.queue)||[];window.fbq=function(){window.__primeFbqCalls.push([].slice.call(arguments));};queued.forEach(function(args){window.fbq.apply(null,args);});',
+    }));
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const accept = page.locator('.consent-banner button', { hasText: 'Accept' });
+    if (await accept.count()) await accept.click();
+    await page.waitForTimeout(800);
+    const home = await page.evaluate(() => ({
+      inits: window.__primeMetaPixelInits || 0,
+      calls: window.__primeFbqCalls || [],
+      scripts: document.querySelectorAll('script[data-prime-meta-pixel]').length,
+    }));
+    if (home.scripts > 1) throw new Error('meta pixel script was added more than once');
+    if (home.inits !== 1) throw new Error('meta pixel init count is ' + home.inits);
+    if (home.calls.some(call => call[0] === 'track' && call[1] === 'Lead')) throw new Error('Lead fired outside the thanks page');
+
+    await page.goto(BASE + '/market-report/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const report = await page.evaluate(() => ({
+      inits: window.__primeMetaPixelInits || 0,
+      calls: window.__primeFbqCalls || [],
+    }));
+    if (report.inits !== 1) throw new Error('meta pixel init count on the report page is ' + report.inits);
+    if (report.calls.some(call => call[0] === 'track' && call[1] === 'Lead')) throw new Error('Lead fired outside the thanks page');
+
+    await page.goto(BASE + '/market-report/thanks/?event_id=wave15lead', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await page.waitForTimeout(1200);
+    const thanks = await page.evaluate(() => ({
+      inits: window.__primeMetaPixelInits || 0,
+      calls: window.__primeFbqCalls || [],
+    }));
+    if (thanks.inits !== 1) throw new Error('meta pixel init count on the thanks page is ' + thanks.inits);
+    const leads = thanks.calls.filter(call => call[0] === 'track' && call[1] === 'Lead');
+    if (leads.length !== 1) throw new Error('thanks page Lead count is ' + leads.length);
+    if (!leads[0][3] || leads[0][3].eventID !== 'wave15lead') throw new Error('thanks page Lead is missing the form event id');
+    if (errors.length) throw new Error('wave 15 pixel console error: ' + errors[0]);
+  }, 844);
+}
+
 async function main() {
   await run(process.execPath, ['--test', 'tests/r54-preflight.test.mjs', 'tests/r55-card-attribution.test.mjs', 'tests/r57-lead-delivery.test.mjs']);
   if (!fs.existsSync(path.join(ROOT, '.next', 'BUILD_ID'))) {
@@ -4246,6 +4428,7 @@ async function main() {
     PRIME_TEST_MODE: '1',
     PRIME_PREFLIGHT_FIXTURES: '1',
     PRIME_SYNTHETIC_LISTING: '1',
+    NEXT_PUBLIC_META_PIXEL_ID: '733174257081095',
     PORT: String(PORT),
   };
   if (!preflightFixturesEnabled(env)) throw new Error('preflight fixtures stayed disabled');
@@ -4554,6 +4737,7 @@ async function main() {
       await assertWave11(browser);
       await assertWave12(browser);
       await assertWave14(browser);
+      await assertWave15(browser);
       await withPage(browser, 390, async (page, errors) => {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
         await settle(page);

@@ -9,6 +9,21 @@ const nextConfig = {
   devIndicators: { position: 'bottom-right' },
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
+  async headers() {
+    return [
+      {
+        source: '/market-report/latest.pdf',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Content-Type', value: 'application/pdf' },
+        ],
+      },
+      {
+        source: '/market-report/thanks/',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
   async redirects() {
     const rules = [];
     const seen = new Set();

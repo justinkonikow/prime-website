@@ -7,6 +7,7 @@ import { LegalFinePrint } from '../components/LegalFinePrint';
 import { JsonLd } from '../components/JsonLd';
 import { AccountActivity } from '../components/AccountActivity';
 import { Analytics } from '../components/Analytics';
+import { MetaPixel } from '../components/MetaPixel';
 import { MeasureEvents } from '../components/MeasureEvents';
 import { TrackingBridge } from '../components/TrackingBridge';
 import { organizationJsonLd, websiteJsonLd } from '../lib/structured-data.mjs';
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={websiteJsonLd()} />
         <AccountActivity />
         <Analytics />
+        <MetaPixel />
         <TrackingBridge publicSite={process.env.PRIME_PUBLIC === '1'} />
         <MeasureEvents />
         <Chrome notices={<LegalFinePrint />}>{children}</Chrome>

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { WEBSITE_PHONE_DISPLAY, WEBSITE_PHONE_TEL } from '../lib/site-config';
 import { ConsentBanner } from './ConsentBanner';
+import { FooterInsidersSignup } from './FooterInsidersSignup';
 
 const LINKS = [
   ['/buyers', 'Buy'],
@@ -72,7 +73,7 @@ const MOBILE = [
   ['/our-team', 'Team', 'M4 21v-2a4 4 0 014-4h4a4 4 0 014 4v2M10 11a4 4 0 100-8 4 4 0 000 8z'],
 ];
 
-const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist', 'find-an-agent']);
+const CONTENT_ROUTES = new Set(['about', 'accreditations', 'join', 'sellers', 'buyers', 'account', 'alerts', 'contact-us', 'contact', 'our-team', 'agents', 'blog', 'market-insights', 'market-report', 'insiders', 'new-development', 'testimonials', 'vow-terms', 'prime-privacy-policy', 'privacy-policy', 'privacy', 'sold', 'unsubscribe', 'home-valuation', 'commercial', 'investing', 'seller-prep-checklist', 'buyer-checklist', 'find-an-agent']);
 const SEARCH_ROUTES = new Set(['listings', 'featured-listings', 'communities', 'farms']);
 
 function shortBarLabel(label: string) {
@@ -289,6 +290,7 @@ export function Chrome({ children, notices = null }: { children: React.ReactNode
       <span id="main" tabIndex={-1} />
       {children}
       <footer className="site-footer">
+        <FooterInsidersSignup />
         <div className="footer-grid">
           <div>
             <img src="/shared/assets/prime-logo-white.png" alt="PRIME Real Estate Brokerage" />
