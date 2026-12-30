@@ -35,6 +35,16 @@ export function MarketReportForm() {
     if (!Object.keys(errors).length) return;
     const first = document.querySelector('.mr-card .mr-error') as HTMLElement | null;
     first?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    const shell = document.querySelector('.prime-app-shell') as HTMLElement | null;
+    const banner = document.querySelector('.consent-banner');
+    if (!shell || !banner) return;
+    const limit = Math.min(shell.getBoundingClientRect().bottom, banner.getBoundingClientRect().top - 16);
+    const sliced = [...document.querySelectorAll('.mr-card input, .mr-card button, .mr-card .mr-opt')].find(node => {
+      const rect = (node as HTMLElement).getBoundingClientRect();
+      return rect.width > 2 && rect.height > 2 && rect.top < limit && rect.bottom > limit;
+    }) as HTMLElement | undefined;
+    if (!sliced) return;
+    shell.scrollTop += Math.ceil(sliced.getBoundingClientRect().bottom - limit + 8);
   }, [errors]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
