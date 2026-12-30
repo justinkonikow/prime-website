@@ -10,6 +10,7 @@ import { MortgageEstimate } from './MortgageEstimate';
 import { SoldPrompt } from './SoldPrompt';
 import { ViewGate } from './ViewGate';
 import { communityHref } from '../lib/listing-detail.mjs';
+import { formatOpenHouseLine } from '../lib/open-house.mjs';
 
 type DetailListing = ListingFactFields & {
   id: string;
@@ -47,6 +48,7 @@ export function ListingDetailView({
             status={sold ? 'Sold' : lease ? 'For Lease' : 'For Sale'}
             daysOnMarket={listing.daysOnMarket ?? null}
             openHouse={Boolean(listing.openHouses && listing.openHouses.length)}
+            openHouseLabel={formatOpenHouseLine(listing.openHouses)}
             mapHref={mapHref}
           />
         ) : (

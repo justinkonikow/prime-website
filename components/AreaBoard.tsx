@@ -7,6 +7,7 @@ import { listingTypeLabel } from '../lib/listing-type.mjs';
 import { MAP_ATTRIBUTION, listingsInView, mapPins } from '../lib/map-search.mjs';
 import { cardMatchesExtraFilters, soldSearchHref } from '../lib/listing-filters.mjs';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { listingOpenHouseLine } from '../lib/open-house.mjs';
 import { listingCountCopy } from '../lib/area-count-line.mjs';
 import { resolveListingCoordinates } from '../lib/ontario-coordinates.mjs';
 import { MapCanvas, type MapBounds } from './MapCanvas';
@@ -24,6 +25,7 @@ export type BoardCard = ListingCardData & {
   parkingTotal?: number | null;
   basement?: string | null;
   openHouse?: boolean;
+  openHouses?: Array<{ date: string; start: string; end: string }>;
 };
 
 export type BoardQuery = {
@@ -429,6 +431,7 @@ export function AreaBoard({
                       <p className="sold-price">{preview.listPrice == null ? 'Price not reported' : new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(preview.listPrice)}</p>
                       <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba'].filter(Boolean).join(' · ')}</p>
                       <p>{preview.address || 'Address withheld by the seller'}</p>
+                      {listingOpenHouseLine(preview) ? <p className="listing-card-open-house">{listingOpenHouseLine(preview)}</p> : null}
                       <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
                     </span>
                   </a>

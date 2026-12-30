@@ -4133,6 +4133,104 @@ async function assertWave14(browser) {
       if (errors.length) throw new Error('listings compliance console error: ' + errors[0]);
     }, viewport.height);
   }
+
+  const openHouseCopy = 'Open House Sun, Jan 10, 2:00 to 4:00 PM';
+  for (const viewport of viewports) {
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/SYNTHLONDON1/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const detail = await page.evaluate(() => ({
+        line: (document.querySelector('.listing-open-house')?.textContent || '').replace(/\s+/g, ' ').trim(),
+        badge: (document.querySelector('.listing-open-house-badge')?.textContent || '').replace(/\s+/g, ' ').trim(),
+        raw: document.body.innerText,
+      }));
+      const label = 'listing detail at ' + viewport.width + 'x' + viewport.height;
+      if (detail.line !== openHouseCopy) throw new Error(label + ' open house is not buyer-friendly Toronto time: ' + detail.line);
+      if (detail.badge && detail.badge !== openHouseCopy) throw new Error(label + ' open house badge is not buyer-friendly Toronto time: ' + detail.badge);
+      if (/2027-01-10|14:00 to 16:00/.test(detail.raw)) throw new Error(label + ' still shows a raw open house date');
+      if (errors.length) throw new Error(label + ' open house console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/listings/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const card = await page.evaluate(() => (document.querySelector('.listing-card-open-house')?.textContent || '').replace(/\s+/g, ' ').trim());
+      if (card !== openHouseCopy) throw new Error('listing card at ' + viewport.width + 'x' + viewport.height + ' open house is not buyer-friendly Toronto time: ' + card);
+      if (errors.length) throw new Error('listing card open house console error: ' + errors[0]);
+    }, viewport.height);
+
+    await withPage(browser, viewport.width, async (page, errors) => {
+      await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+      await settle(page);
+      const logo = await page.evaluate(async () => {
+        const img = document.querySelector('.site-chrome .prime-nav img');
+        if (!img) return { missing: true };
+        if (!img.complete) await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+        const blend = getComputedStyle(img).mixBlendMode;
+        const rect = img.getBoundingClientRect();
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(rect.width));
+        canvas.height = Math.max(1, Math.round(rect.height));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        const inkAt = (x, y) => {
+          if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return false;
+          const i = (y * canvas.width + x) * 4;
+          const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+          return b > r + 8 && b > g + 2 && r < 210;
+        };
+        let grey = 0;
+        let navy = 0;
+        for (let y = 0; y < canvas.height; y += 1) {
+          for (let x = 0; x < canvas.width; x += 1) {
+            const i = (y * canvas.width + x) * 4;
+            const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+            if (b > r + 20 && b > 40 && r < 80) navy += 1;
+            const sat = Math.max(r, g, b) - Math.min(r, g, b);
+            if (!(sat < 18 && r > 150 && r < 236 && g > 150 && b > 150)) continue;
+            let nearInk = false;
+            for (let dy = -2; dy <= 2 && !nearInk; dy += 1) {
+              for (let dx = -2; dx <= 2; dx += 1) {
+                if (inkAt(x + dx, y + dy)) { nearInk = true; break; }
+              }
+            }
+            if (!nearInk) grey += 1;
+          }
+        }
+        return { missing: false, blend, grey, navy, width: rect.width, height: rect.height, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight };
+      });
+      const label = 'header logo at ' + viewport.width + 'x' + viewport.height;
+      if (logo.missing) throw new Error(label + ' is missing');
+      if (logo.blend && logo.blend !== 'normal') throw new Error(label + ' still uses blend mode ' + logo.blend);
+      if (logo.naturalWidth < logo.naturalHeight) throw new Error(label + ' asset is still a padded square');
+      if (logo.navy < 40) throw new Error(label + ' wordmark is missing');
+      if (logo.grey > 8) throw new Error(label + ' has a grey smudge behind the mark: ' + logo.grey);
+      if (errors.length) throw new Error(label + ' console error: ' + errors[0]);
+    }, viewport.height);
+  }
+
+  await withPage(browser, 390, async (page, errors) => {
+    await page.goto(BASE + '/account/', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const phone = await page.evaluate(() => {
+      const shell = document.querySelector('.prime-app-shell');
+      const banner = document.querySelector('.consent-banner');
+      const limit = Math.min(
+        shell ? shell.getBoundingClientRect().bottom : window.innerHeight,
+        banner && getComputedStyle(banner).display !== 'none' ? banner.getBoundingClientRect().top : window.innerHeight,
+      );
+      const field = [...document.querySelectorAll('label')].find(node => /Phone \(optional\)/.test(node.textContent || ''));
+      if (!field) return null;
+      const rect = field.getBoundingClientRect();
+      return { top: rect.top, limit };
+    });
+    if (!phone) throw new Error('account phone field is missing at 390px');
+    if (phone.top < phone.limit + 12) throw new Error('account phone field is not fully below docked chrome at 390px: ' + Math.round(phone.top) + ' vs ' + Math.round(phone.limit));
+    if (errors.length) throw new Error('account phone clearance console error: ' + errors[0]);
+  }, 844);
 }
 
 async function main() {

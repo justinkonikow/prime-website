@@ -15,7 +15,7 @@
 .topbar a { color: inherit; text-decoration: none; }
 .topbar-right { display: flex; gap: 24px; align-items: center; }
 .topbar-accent { color: #39b2f8; }
-.prime-nav img { mix-blend-mode: multiply; }
+.prime-nav img { mix-blend-mode: normal; }
 .site-footer {
   background: #10173f;
   color: rgba(255, 255, 255, 0.7);
@@ -5323,8 +5323,8 @@ button.credibility-pause { min-height: 44px; }
   body.has-consent-banner .project-gallery { margin-top: 8px; }
   body.has-consent-banner .project-detail .wave4-hero { max-height: 340px; }
   body.has-consent-banner .listings-page .listing-card-photo,
-  body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo { height: 100px; }
-  body.has-consent-banner main.account-page .inquiry-form .field:has(input[name="phone"]) { margin-top: 36px; }
+  body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo { height: 78px; }
+  body.has-consent-banner main.account-page .inquiry-form .field:has(input[name="phone"]) { margin-top: 88px; }
   body.has-consent-banner main.account-page .account-hero { min-height: 0; max-height: 168px; margin-bottom: 4px; }
   body.has-consent-banner main.account-page .account-hero-copy { padding: 10px 16px 8px; }
   body.has-consent-banner main.account-page .account-desk { padding: 10px; }
@@ -5549,7 +5549,7 @@ body.has-consent-banner .platform-hero.is-sellers {
 @media (min-width: 1100px) {
   body.has-consent-banner .area-board .search-split .listing-card-photo,
   body.has-consent-banner .area-board .listing-card-photo {
-    height: 124px;
+    height: 104px;
   }
   body.has-consent-banner .platform-hero.is-sellers .hc-hero-content { padding-bottom: 16px; }
 }
@@ -5909,8 +5909,8 @@ summary.maplibregl-ctrl-attrib-button {
   .asset-hub-search-form { grid-template-columns: minmax(280px, 1fr) auto auto; }
   body.has-consent-banner .listings-page .listing-card-photo,
   body.has-consent-banner .listings-browser:not(.is-map) .listing-card-photo {
-    height: 132px;
-    max-height: 132px;
+    height: 108px;
+    max-height: 108px;
   }
   /* Keep the next listings row fully below the cookie banner. */
   body.has-consent-banner .listings-page .map-list-card:nth-child(n+4) {
@@ -6132,6 +6132,36 @@ body.has-consent-banner .area-board .pilot-stat {
     padding-top: 8px;
     padding-bottom: 8px;
   }
+}
+
+/* Header logo stays a clean navy wordmark on white at every width. */
+.site-chrome .prime-nav > a:first-child {
+  width: auto;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  overflow: visible;
+}
+.site-chrome .prime-nav > a:first-child img,
+.site-chrome .prime-nav img {
+  width: auto;
+  height: 40px;
+  min-width: 0;
+  max-width: 160px;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+.listing-card-open-house {
+  display: block;
+  margin-top: 0;
+  color: #0B1A33;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.listing-mosaic-pills span.listing-open-house-badge,
+.listing-open-house {
+  white-space: normal;
 }
 
 

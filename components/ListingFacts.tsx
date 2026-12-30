@@ -1,6 +1,7 @@
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
 import { communityHref } from '../lib/listing-detail.mjs';
 import { monthlyHousingCost } from '../lib/mortgage.mjs';
+import { formatOpenHouseLine } from '../lib/open-house.mjs';
 
 export function listingMoney(value: number | null | undefined) {
   if (value == null) return 'Price on request';
@@ -169,7 +170,7 @@ export function ListingFacts({
     <section id="overview" className="listing-section" data-public-remarks="true">
       <h2>Overview</h2>
       {listing.openHouses && listing.openHouses.length ? (
-        <p className="listing-open-house">Open House {listing.openHouses.map(item => item.date + (item.start ? ' ' + item.start : '') + (item.end ? ' to ' + item.end : '')).join(' · ')}</p>
+        <p className="listing-open-house">{formatOpenHouseLine(listing.openHouses)}</p>
       ) : null}
       <p className="listing-remarks">{listing.publicRemarks || 'The public description was not included for this listing.'}</p>
       <ul className="listing-highlights">

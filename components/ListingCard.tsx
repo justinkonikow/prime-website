@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { listingOpenHouseLine } from '../lib/open-house.mjs';
 import { readFavouriteIds, toggleFavouriteId } from '../lib/saved-homes.mjs';
 
 export type ListingCardData = {
@@ -21,6 +22,8 @@ export type ListingCardData = {
   status?: string | null;
   daysOnMarket?: number | null;
   buildingAreaTotal?: number | null;
+  openHouse?: boolean;
+  openHouses?: Array<{ date: string; start: string; end: string }>;
 };
 
 function money(value: number | null, transactionType?: string | null) {
@@ -147,6 +150,7 @@ export function ListingCard({
 }) {
   const specs = listingSpecs(listing);
   const pills = statusPills(listing);
+  const openHouse = listingOpenHouseLine(listing);
   return (
     <article className="listing-card" data-listing-card="true">
       <div className="listing-card-photo">
@@ -164,6 +168,7 @@ export function ListingCard({
           {specs ? <span className="listing-card-specs">{specs}</span> : null}
           <span className="listing-card-address">{listing.address || 'Address withheld by the seller'}</span>
           {listing.city ? <span className="listing-card-city">{listing.city}</span> : null}
+          {openHouse ? <span className="listing-card-open-house">{openHouse}</span> : null}
           <span className="listing-card-broker">{listingCardAttribution(listing)}</span>
         </span>
       </Link>

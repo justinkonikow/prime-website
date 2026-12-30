@@ -203,7 +203,7 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(preflight, /community Map Search link is clipped/);
   assert.match(preflight, /community price pill is outside the map/);
   assert.match(preflight, /community list is empty while the map has listings/);
-  assert.match(css, /listings-browser:not\(\.is-map\) \.listing-card-photo \{\n    height: 132px;/);
+  assert.match(css, /listings-browser:not\(\.is-map\) \.listing-card-photo \{\n    height: 108px;/);
   assert.match(css, /map-list-card:nth-child\(n\+4\)/);
   assert.match(preflight, /listings desktop photo/);
   assert.match(css, /project-card-grid \{ margin-top: 16px; \}/);
@@ -242,6 +242,14 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.doesNotMatch(css, /\u2014|\u2013/);
   assert.doesNotMatch(page, /\u2014|\u2013/);
   assert.doesNotMatch(responsive, /\u2014|\u2013/);
+  assert.match(css, /margin-top: 88px/);
+  assert.match(css, /mix-blend-mode: normal/);
+  assert.match(preflight, /open house is not buyer-friendly Toronto time/);
+  assert.match(preflight, /has a grey smudge behind the mark/);
+  assert.match(preflight, /account phone field is not fully below docked chrome/);
+  const facts = await fs.readFile('components/ListingFacts.tsx', 'utf8');
+  assert.match(facts, /formatOpenHouseLine/);
+  assert.doesNotMatch(facts, /item\.date \+ \(item\.start/);
 });
 
 test('community boards and neighbourhood searches stay inside the named place', () => {

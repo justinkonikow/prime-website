@@ -9,6 +9,7 @@ import { MapCanvas, type MapBounds, type MapView } from './MapCanvas';
 import { ListingCard, SaveHeart } from './ListingCard';
 import { BATH_OPTIONS, BED_OPTIONS, FilterChoice, FilterSheetHead } from './FilterChoice';
 import { listingCardAttribution } from '../lib/listing-attribution.mjs';
+import { listingOpenHouseLine } from '../lib/open-house.mjs';
 import { resolveListingsCity } from '../lib/listing-search.mjs';
 import { SEARCH_FILTER_KEYS, soldSearchHref } from '../lib/listing-filters.mjs';
 
@@ -40,6 +41,7 @@ export type ActiveCard = {
   parkingTotal?: number | null;
   basement?: string | null;
   openHouse?: boolean;
+  openHouses?: Array<{ date: string; start: string; end: string }>;
   waterfront?: string | null;
 };
 
@@ -482,6 +484,7 @@ export function ListingsBrowser({ initial, feed, action = '/listings/', primeOnl
                       <p className="sold-price">{money(preview.listPrice, preview.transactionType)}</p>
                       <p>{[preview.beds == null ? null : preview.beds + ' bd', preview.baths == null ? null : preview.baths + ' ba', preview.propertyType, leaseLabel(preview.transactionType)].filter(Boolean).join(' · ')}</p>
                       <p>{preview.address || 'Address withheld by the seller'}</p>
+                      {listingOpenHouseLine(preview) ? <p className="listing-card-open-house">{listingOpenHouseLine(preview)}</p> : null}
                       <p className="listing-card-broker">{listingCardAttribution(preview)}</p>
                     </span>
                     <span className="map-preview-open">View full listing</span>

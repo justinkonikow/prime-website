@@ -27,12 +27,14 @@ export function ListingGallery({
   status = 'For Sale',
   daysOnMarket = null,
   openHouse = false,
+  openHouseLabel = '',
   mapHref = '',
 }: {
   photos: string[];
   status?: string;
   daysOnMarket?: number | null;
   openHouse?: boolean;
+  openHouseLabel?: string;
   mapHref?: string;
 }) {
   const [index, setIndex] = useState(0);
@@ -95,7 +97,7 @@ export function ListingGallery({
         <div className="listing-mosaic-pills">
           <span>{status}</span>
           {daysOnMarket == null ? null : <span>{daysOnMarket} Days on Market</span>}
-          {openHouse ? <span>Open House</span> : null}
+          {openHouse ? <span className="listing-open-house-badge">{openHouseLabel || 'Open House'}</span> : null}
         </div>
         {mapHref ? <a className="listing-map-overlay" href={mapHref}>View Listing In Full Map</a> : null}
         <button type="button" className="listing-all-photos" onClick={() => openAt(0)}>All {count} Photos</button>
