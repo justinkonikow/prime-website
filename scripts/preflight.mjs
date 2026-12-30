@@ -3990,6 +3990,14 @@ async function assertWave14(browser) {
               const box = link.getBoundingClientRect();
               return box.width > 40 && box.left >= 0 && box.right <= window.innerWidth + 1;
             })(),
+            heroBottom: (() => {
+              const hero = document.querySelector('.submarket-poi-hero');
+              return hero ? hero.getBoundingClientRect().bottom : 0;
+            })(),
+            copyBottom: (() => {
+              const nodes = [document.querySelector('.submarket-poi-hero h1'), document.querySelector('.submarket-lede')].filter(Boolean);
+              return nodes.length ? Math.max(...nodes.map(node => node.getBoundingClientRect().bottom)) : 0;
+            })(),
           };
         });
         if (!board.map || !board.list) {
@@ -3997,6 +4005,9 @@ async function assertWave14(browser) {
         }
         if (viewport.width <= 768 && board.mapTop > board.shellBottom - 80) {
           throw new Error(route + ' community map is below the first screen at ' + viewport.width + 'px');
+        }
+        if (viewport.width === 768 && board.copyBottom > board.heroBottom + 1) {
+          throw new Error(route + ' community hero copy is clipped at ' + viewport.width + 'px');
         }
         if (viewport.width <= 390 && board.mapTop < board.shellBottom - 8 && board.mapBottom > board.shellBottom + 1) {
           throw new Error(route + ' community map runs under the docked chrome at ' + viewport.width + 'px');
@@ -4024,6 +4035,7 @@ async function assertWave14(browser) {
           });
           const count = document.querySelector('[data-listing-count] strong');
           return {
+            mapHeight: mapBox ? mapBox.height : 0,
             pills,
             cards: document.querySelectorAll('.area-board .search-list .listing-card').length,
             count: count ? Number(String(count.textContent || '').replace(/[^\d]/g, '')) : 0,
@@ -4033,6 +4045,9 @@ async function assertWave14(browser) {
             })(),
           };
         });
+        if (viewport.width === 768 && fitted.mapHeight < 240) {
+          throw new Error(route + ' community map collapsed below a usable height at ' + viewport.width + 'px: ' + Math.round(fitted.mapHeight));
+        }
         if (fitted.pills.some(pill => !pill.inside)) {
           throw new Error(route + ' community price pill is outside the map at ' + viewport.width + 'px');
         }

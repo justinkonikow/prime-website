@@ -5972,12 +5972,12 @@ body.has-consent-banner .area-board .pilot-stat {
     margin-bottom: 4px;
   }
   body.has-consent-banner .submarket-page .listings-quick-chips {
-    margin-top: 8px;
+    margin-top: 4px;
   }
-  body.has-consent-banner .submarket-page .submarket-poi-hero { max-height: 220px; }
+  body.has-consent-banner .submarket-page .submarket-poi-hero { max-height: 196px; }
   body.has-consent-banner .submarket-page .submarket-hero {
-    max-height: 220px;
-    height: 220px;
+    max-height: 196px;
+    height: 196px;
     object-fit: cover;
   }
   body.has-consent-banner .submarket-page .submarket-lede {
@@ -5986,7 +5986,17 @@ body.has-consent-banner .area-board .pilot-stat {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+  body.has-consent-banner .submarket-page .submarket-poi-copy h1 {
+    font-size: 1.7rem;
+    line-height: 1.15;
+  }
   body.has-consent-banner .submarket-page .search-split { margin-top: 4px; }
+  body.has-consent-banner .submarket-page .photo-credit {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   body.has-consent-banner .listings-page .fine-print {
     margin-top: 28px;
   }
