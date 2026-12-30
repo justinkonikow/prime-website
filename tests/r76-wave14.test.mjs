@@ -212,6 +212,9 @@ test('Wave 14 locks tablet chrome, first-screen clearance, and community search'
   assert.match(preflight, /Komoka board control is sliced by docked chrome/);
   assert.match(preflight, /map save heart is sliced by docked chrome/);
   assert.match(preflight, /listings compliance line is sliced by docked chrome/);
+  assert.match(preflight, /empty area search glyph is sliced by docked chrome/);
+  assert.match(preflight, /empty area TRREB line is sliced by docked chrome/);
+  assert.match(css, /search-split.is-empty.is-map .search-map/);
   assert.match(preflight, /map after consent decline/);
   assert.match(preflight, /london area map height is unusable/);
   assert.match(css, /R76 Wave 14: clear the last board counts, chips, hearts, and compliance lines/);

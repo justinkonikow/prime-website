@@ -5465,6 +5465,12 @@ a.credibility-viewport {
   }
   body.has-consent-banner .area-board .search-map-note { margin: 2px 0 0; line-height: 1.25; }
   body.has-consent-banner .area-board .area-board-links { margin-top: 4px; }
+  body.has-consent-banner .area-board .search-split.is-empty.is-map .search-map,
+  body.has-consent-banner .area-board .search-split.is-empty.is-map .search-map-canvas,
+  body.has-consent-banner .area-board .search-split.is-empty.is-map .search-list {
+    height: 268px;
+    max-height: 268px;
+  }
   body.has-consent-banner .blog-featured img { max-height: 168px; height: 168px; }
 }
 

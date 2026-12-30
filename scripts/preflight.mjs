@@ -3669,6 +3669,29 @@ async function assertWave14(browser) {
           return hits.slice(0, 4);
         });
         if (sliced.length) throw new Error(route + ' empty area search glyph is sliced by docked chrome at ' + viewport.width + 'px: ' + sliced.join(' | '));
+        const emptyNote = await page.evaluate(() => {
+          const shell = document.querySelector('.prime-app-shell');
+          const chrome = ['.consent-banner', '.context-bar', '.proto-mobile-bar', '.listing-mobile-bar']
+            .map(sel => document.querySelector(sel))
+            .filter(node => node && getComputedStyle(node).display !== 'none' && node.getBoundingClientRect().height > 1)
+            .map(node => node.getBoundingClientRect().top);
+          if (!shell) return null;
+          const limit = Math.min(shell.getBoundingClientRect().bottom, ...(chrome.length ? chrome : [shell.getBoundingClientRect().bottom]));
+          const note = [...document.querySelectorAll('.search-map-note')].find(node => /TRREB IDX/.test(node.textContent || ''));
+          const whole = [...document.querySelectorAll('button')].find(node => /Show the whole area/.test(node.textContent || ''));
+          const box = node => {
+            if (!node) return null;
+            const rect = node.getBoundingClientRect();
+            return { top: rect.top, bottom: rect.bottom, height: rect.height };
+          };
+          return { limit, note: box(note), whole: box(whole) };
+        });
+        if (emptyNote && emptyNote.note && emptyNote.note.top < emptyNote.limit - 1 && emptyNote.note.bottom > emptyNote.limit + 0.5) {
+          throw new Error(route + ' empty area TRREB line is sliced by docked chrome at ' + viewport.width + 'px');
+        }
+        if (emptyNote && emptyNote.whole && emptyNote.whole.height > 8 && emptyNote.whole.top < emptyNote.limit - 1 && emptyNote.whole.bottom > emptyNote.limit + 0.5) {
+          throw new Error(route + ' empty area Show the whole area control is sliced by docked chrome at ' + viewport.width + 'px');
+        }
         await page.getByRole('button', { name: 'Reset all' }).first().click();
         await page.waitForTimeout(300);
         const restored = await page.locator('body').innerText();
