@@ -23,6 +23,8 @@ test('Wave 16 phone pass keeps the campaign first screen and cookie clearance', 
   assert.match(css, /R78: keep query-search listing city and brokerage lines above the cookie bar/);
   assert.match(css, /R78: keep the phone project gallery fully above docked chrome/);
   assert.match(css, /R78: keep the empty area-search attribution above docked chrome at 1440/);
+  assert.match(css, /R78: keep the agent consultation line fully below the tablet fold/);
+  assert.match(css, /agent-contact-card \{ margin-top: 36px; \}/);
   assert.match(preflight, /valuation next button is sliced by docked chrome at 390px/);
   assert.match(preflight, /thanks footer link is sliced by docked chrome at 1440px/);
   assert.match(preflight, /valuation phone hero clips the obligation line/);

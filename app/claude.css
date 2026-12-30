@@ -7224,4 +7224,9 @@ body.has-consent-banner .hand-raise-form .mr-error {
   body.has-consent-banner .site-footer .footer-links > :nth-child(n+6) { margin-top: 36px; }
 }
 
+/* R78: keep the agent consultation line fully below the tablet fold. */
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  body.has-consent-banner .agent-contact-card { margin-top: 36px; }
+}
+
 
